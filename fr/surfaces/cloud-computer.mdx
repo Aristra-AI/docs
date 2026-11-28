@@ -138,11 +138,38 @@ Une application publique fonctionne comme un [site public](/fr/sites) : toute pe
 
 Demandez à Aristra de régler une application sur « always on » quand elle doit répondre sans cette attente, ou travailler quand personne ne la visite, comme le fait un bot. L'ordinateur ne se met alors plus en veille tant que l'application existe, et son temps d'exécution est facturé pour chaque heure. **Apps** indique à peu près ce que cela représente par mois.
 
+### Garder une application en ligne sur sa propre machine
+
+Une application sur l'ordinateur ne répond plus quand l'ordinateur est arrêté, et disparaît quand vous le supprimez. Quand une application est prête pour d'autres personnes, demandez à Aristra de la déplacer sur une petite machine à elle :
+
+- **Elle garde son adresse**, qui peut l'ouvrir, le nom que vous lui avez choisi et ses domaines.
+- **Elle reste en ligne** quand l'ordinateur est en veille, et après que vous l'avez supprimé.
+- **Elle se met en veille seule** quelques minutes après la dernière requête, et se réveille pour la suivante. La première page après une veille prend une ou deux secondes, quelques secondes de plus si elle était arrêtée.
+- **Elle s'exécute comme sur l'ordinateur :** même commande, même port et même dossier, avec ce qu'elle a installé dans son dossier, comme `node_modules` ou un `.venv`. Aristra emballe le dossier tel quel, jusqu'à 300 Mo. Ce qui a été installé dans le système avec `apt` ne suit pas : Aristra donne à la machine des commandes de préparation pour cela, qui s'exécutent chaque fois que la machine démarre à neuf.
+- **Les fichiers à garder** vont dans le dossier `$DATA_DIR`, que chaque version conserve. Tout ce qu'elle écrit ailleurs est remplacé à la version suivante.
+
+Pour la modifier, demandez à Aristra sur l'ordinateur : il exécute là l'application modifiée pour la vérifier, puis l'envoie à la machine comme nouvelle version. La copie sur l'ordinateur est arrêtée après chaque déplacement.
+
+Dans **Apps**, **Machine** sur l'application montre :
+
+| Élément | Ce qu'il fait |
+|---|---|
+| **Size** | Small (512 Mo) ou Medium (1 Go), avec le prix de chacun. Un changement redémarre l'application |
+| **How it starts** | Sa commande et ses commandes de préparation. Pour les changer, demandez à Aristra de la déplacer à nouveau |
+| **Secrets** | Ses variables d'environnement, comme une clé d'API. L'environnement qu'elle avait sur l'ordinateur la suit. Une valeur n'est plus jamais affichée, et l'application redémarre pour prendre un changement en compte |
+| **Logs** | La fin de ce qu'elle a affiché, et ce qu'a affiché sa préparation. Une application en veille se réveille pour les montrer |
+
+**Releases** garde les cinq dernières versions. **Serve this release** revient à l'une d'elles, démarrée comme elle l'était, et les fichiers de `$DATA_DIR` restent tels quels. **Take down** met fin à ses adresses et supprime sa machine, avec tout ce qu'elle gardait.
+
+Vous pouvez avoir 1 application sur sa propre machine avec un compte Free, 2 avec Plus, 10 avec Pro et 25 avec Max.
+
 ### Ce qu'Aristra demande d'abord
 
 Quand Aristra vous demande avant de démarrer ou d'arrêter une application, **Allow** vaut pour cette seule fois. La réponse qui commence par **Allow, and don't ask again for running and stopping apps** vaut pour tous les démarrages, redémarrages et arrêts suivants dans ce dossier.
 
 L'activation de « always on » est toujours demandée, quel que soit le mode du chat et quoi que vous ayez autorisé par ailleurs, parce qu'elle change ce que vous payez. Cette question a sa propre réponse **don't ask again**, qui couvre aussi « always on ».
+
+Le déplacement d'une application sur sa propre machine est toujours demandé de la même façon, parce qu'il fait commencer une facturation, et sa réponse **don't ask again** couvre aussi les nouvelles machines. Une nouvelle version d'une application déjà déplacée est demandée comme le démarrage d'une application.
 
 Si une application s'arrête sans cesse dès qu'elle démarre, Aristra vous prévient une fois : sur Telegram si vous l'avez lié, sinon par e-mail.
 
@@ -199,6 +226,7 @@ Les serveurs d'Aristra transmettent le code et ne voient jamais la connexion. Le
 - **Pendant l'activité**, le temps d'exécution est facturé à la seconde sur la consommation mensuelle de votre forfait si vous en avez un, puis sur votre solde rechargé.
 - **Le disque** est facturé que l'ordinateur soit actif ou en veille.
 - **Une application réglée sur « always on »** garde l'ordinateur actif : le temps d'exécution est donc facturé pour chaque heure tant que l'application existe.
+- **Une application sur sa propre machine** est facturée quand elle est active : environ $0.0061 l'heure en Small ou $0.011 en Medium, plus $0.18 par mois pour son disque de 1 Go. À un solde nul elle est arrêtée, et une fois votre solde revenu, son prochain visiteur la redémarre.
 - Quand votre solde est bas, vous recevez un e-mail (au plus une fois par jour).
 - **Avec un forfait, à solde nul, il se met en veille.** Rien de ce qu'il contient n'est supprimé tant que vous avez un forfait. Il se réveille de lui-même pour votre prochain message une fois votre solde rétabli, par une [recharge](/fr/account/credits) ou le renouvellement mensuel de votre forfait. Le coût du disque pour cette période est prélevé sur le prochain argent qui arrive.
 - **Sans forfait, quand votre solde rechargé est épuisé**, il est arrêté, et son disque est conservé 30 jours. Vous recevez un e-mail une semaine avant la suppression du disque. Rechargez pendant cette période pour le faire revenir avec tout ce qu'il contient, ou exportez d'abord ses données.

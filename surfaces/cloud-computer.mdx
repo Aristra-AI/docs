@@ -138,11 +138,38 @@ A public app works like a [public site](/sites#make-it-public): anyone with the 
 
 Ask Aristra to set an app to always on when it must answer without that wait, or work while nobody visits it, as a bot does. The computer then does not sleep while the app exists, and its running time is charged for every hour. **Apps** shows about what that comes to in a month.
 
+### Keep an app up on its own machine
+
+An app on the computer stops answering while the computer is stopped, and goes when you delete the computer. When an app is ready for other people, ask Aristra to move it to a small machine of its own:
+
+- **It keeps its address**, who can open it, its name of your own and its domains.
+- **It stays up** while the computer sleeps, and after you delete the computer.
+- **It sleeps by itself** a few minutes after the last request, and wakes for the next one. The first page after a sleep takes a second or two, a few seconds more when it was stopped.
+- **It runs as it ran on the computer:** the same command, port and folder, with what it installed in its folder, such as `node_modules` or a `.venv`. Aristra packs the folder as it is, up to 300 MB. What was installed in the system with `apt` doesn't come with it: Aristra gives the machine setup commands for that, which run each time the machine starts fresh.
+- **Files it should keep** go in the folder `$DATA_DIR`, which every release keeps. Anything else it writes is replaced by the next release.
+
+To change it, ask Aristra on the computer: it runs the changed app there to check it, then sends it to the machine as a new release. The copy on the computer is stopped after each move.
+
+In **Apps**, **Machine** on the app shows:
+
+| Part | What it does |
+|---|---|
+| **Size** | Small (512 MB) or Medium (1 GB), with what each costs. A change restarts the app |
+| **How it starts** | Its command and setup commands. To change them, ask Aristra to move it again |
+| **Secrets** | Its environment variables, such as an API key. The environment it had on the computer comes with it. A value is never shown again, and the app restarts to take a change |
+| **Logs** | The end of what it printed, and what its setup printed. A sleeping app wakes to show them |
+
+**Releases** keeps the last five. **Serve this release** goes back to one, started as it was started, and the files in `$DATA_DIR` stay as they are. **Take down** ends its addresses and deletes its machine, with everything it kept.
+
+You can have 1 app on its own machine on a Free account, 2 on Plus, 10 on Pro and 25 on Max.
+
 ### What Aristra asks first
 
 When Aristra asks before it starts or stops an app, **Allow** covers that one time. The answer that begins **Allow, and don't ask again for running and stopping apps** covers every later start, restart and stop in that folder.
 
 Turning always on on is always asked, whatever the chat's mode and whatever else you allowed, because it changes what you pay. That question has its own **don't ask again** answer, which covers always on too.
+
+Moving an app to a machine of its own is always asked in the same way, because it starts a charge, and its **don't ask again** answer covers new machines too. A new release of an app already moved is asked as starting an app is.
 
 If an app keeps ending as soon as it starts, Aristra tells you once: on Telegram if you linked it, otherwise by email.
 
@@ -199,6 +226,7 @@ Aristra's servers pass the code along and never see the sign-in. Aristra's model
 - **While awake**, running time is charged by the second from your plan's monthly usage when you have a plan, then from your top-up balance.
 - **The disk** is charged whether the computer is awake or asleep.
 - **An app set to always on** keeps the computer awake, so running time is charged for every hour while the app exists.
+- **An app on its own machine** is charged while it is awake: about $0.0061 an hour on Small or $0.011 on Medium, plus $0.18 a month for its 1 GB disk. At a zero balance it is stopped, and once your balance is back its next visitor starts it again.
 - When your balance is low, you get an email (at most once a day).
 - **With a plan, at a zero balance it goes to sleep.** Nothing on it is deleted while you have a plan. It wakes by itself for your next message once your balance is back, from a [top-up](/account/credits) or your plan's monthly reset. The disk's charge for that time is taken from the next money that arrives.
 - **Without a plan, when your top-up balance runs out** it is stopped, and its disk is kept for 30 days. You get an email a week before the disk is deleted. Top up within that time to bring it back with everything on it, or export its data first.
