@@ -53,7 +53,7 @@ Una regla es `tool` o `tool(specifier)`. Los nombres de herramientas de Claude C
 ```
 
 - **Los patrones de ruta** usan el estilo de gitignore: `//abs/path` desde la raíz, `~/path` desde tu carpeta personal, `/path` desde la carpeta del proyecto en la configuración de un proyecto, o desde `~/.aristra` en la tuya, y cualquier otra cosa desde la carpeta del chat. `**` atraviesa carpetas; `*` no.
-- **Comandos compuestos** (`;`, `&&`, `|`, redirecciones): una regla de permitir debe cubrir cada parte; basta con que una regla de denegación o de pregunta coincida con cualquier parte. Los envoltorios como `timeout` y `nohup` se miran por dentro.
+- **Comandos compuestos** (`;`, `&&`, `|`, redirecciones): una regla de permitir debe cubrir cada parte; basta con que una regla de denegación o de pregunta coincida con cualquier parte. Los envoltorios como `timeout` y `nohup` se miran por dentro. Un bucle o una condición (`for`, `while`, `if`) se comprueba como los comandos que contiene.
 - **Una denegación en cualquier lugar gana a un permiso en cualquier lugar.**
 
 `aristra doctor` y `/config` señalan las reglas que no se pueden leer o que nunca pueden aplicarse.

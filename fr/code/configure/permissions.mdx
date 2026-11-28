@@ -53,7 +53,7 @@ Une règle s'écrit `tool` ou `tool(specifier)`. Les noms d'outils de Claude Cod
 ```
 
 - **Les motifs de chemin** suivent le style gitignore : `//abs/path` depuis la racine, `~/path` depuis votre dossier personnel, `/path` depuis le dossier du projet dans les paramètres d'un projet, ou depuis `~/.aristra` dans les vôtres, et tout le reste depuis le dossier du chat. `**` traverse les dossiers, `*` non.
-- **Les commandes composées** (`;`, `&&`, `|`, redirections) : une règle d'autorisation doit couvrir chaque partie ; une règle de refus ou de demande qui correspond à n'importe quelle partie suffit. Les commandes enveloppes comme `timeout` et `nohup` sont traversées.
+- **Les commandes composées** (`;`, `&&`, `|`, redirections) : une règle d'autorisation doit couvrir chaque partie ; une règle de refus ou de demande qui correspond à n'importe quelle partie suffit. Les commandes enveloppes comme `timeout` et `nohup` sont traversées. Une boucle ou une condition (`for`, `while`, `if`) est vérifiée comme les commandes qu'elle contient.
 - **Un refus, où qu'il soit, l'emporte sur une autorisation, où qu'elle soit.**
 
 `aristra doctor` et `/config` signalent les règles illisibles ou qui ne peuvent jamais s'appliquer.
