@@ -138,11 +138,38 @@ Una aplicación pública funciona como un [sitio público](/es/sites): cualquier
 
 Pídele a Aristra que configure una aplicación como «always on» cuando deba responder sin esa espera, o trabajar mientras nadie la visita, como hace un bot. La computadora entonces no se duerme mientras la aplicación exista, y su tiempo de ejecución se cobra por cada hora. **Apps** muestra aproximadamente cuánto supone al mes.
 
+### Mantener una aplicación en línea en su propia máquina
+
+Una aplicación en la computadora deja de responder mientras la computadora está detenida, y desaparece cuando la eliminas. Cuando una aplicación esté lista para otras personas, pídele a Aristra que la mueva a una pequeña máquina propia:
+
+- **Conserva su dirección**, quién puede abrirla, el nombre que le elegiste y sus dominios.
+- **Sigue en línea** mientras la computadora duerme, y después de que la elimines.
+- **Se duerme sola** unos minutos después de la última solicitud, y despierta con la siguiente. La primera página después de dormir tarda uno o dos segundos, unos segundos más si estaba detenida.
+- **Se ejecuta como en la computadora:** el mismo comando, puerto y carpeta, con lo que instaló en su carpeta, como `node_modules` o un `.venv`. Aristra empaqueta la carpeta tal como está, hasta 300 MB. Lo que se instaló en el sistema con `apt` no la acompaña: Aristra le da a la máquina comandos de preparación para eso, que se ejecutan cada vez que la máquina arranca desde cero.
+- **Los archivos que deba conservar** van en la carpeta `$DATA_DIR`, que cada versión conserva. Lo que escriba en cualquier otro lugar se reemplaza con la versión siguiente.
+
+Para cambiarla, pídeselo a Aristra en la computadora: ejecuta allí la aplicación cambiada para comprobarla y luego la envía a la máquina como una versión nueva. La copia en la computadora se detiene después de cada movimiento.
+
+En **Apps**, **Machine** en la aplicación muestra:
+
+| Parte | Qué hace |
+|---|---|
+| **Size** | Small (512 MB) o Medium (1 GB), con lo que cuesta cada uno. Un cambio reinicia la aplicación |
+| **How it starts** | Su comando y sus comandos de preparación. Para cambiarlos, pídele a Aristra que la mueva de nuevo |
+| **Secrets** | Sus variables de entorno, como una clave de API. El entorno que tenía en la computadora la acompaña. Un valor nunca se vuelve a mostrar, y la aplicación se reinicia para aplicar un cambio |
+| **Logs** | El final de lo que imprimió, y lo que imprimió su preparación. Una aplicación dormida despierta para mostrarlos |
+
+**Releases** conserva las cinco últimas versiones. **Serve this release** vuelve a una de ellas, iniciada como se inició, y los archivos de `$DATA_DIR` siguen como están. **Take down** termina sus direcciones y elimina su máquina, con todo lo que guardaba.
+
+Puedes tener 1 aplicación en su propia máquina con una cuenta Free, 2 con Plus, 10 con Pro y 25 con Max.
+
 ### Qué pregunta Aristra primero
 
 Cuando Aristra te pregunta antes de iniciar o detener una aplicación, **Allow** vale solo para esa vez. La respuesta que empieza por **Allow, and don't ask again for running and stopping apps** vale para todos los inicios, reinicios y paradas posteriores en esa carpeta.
 
 Activar «always on» se pregunta siempre, sea cual sea el modo del chat y lo que hayas permitido, porque cambia lo que pagas. Esa pregunta tiene su propia respuesta **don't ask again**, que también cubre «always on».
+
+Mover una aplicación a su propia máquina se pregunta siempre de la misma forma, porque empieza un cobro, y su respuesta **don't ask again** también cubre las máquinas nuevas. Una versión nueva de una aplicación ya movida se pregunta como el inicio de una aplicación.
 
 Si una aplicación termina una y otra vez en cuanto se inicia, Aristra te avisa una vez: por Telegram si lo vinculaste, o si no por correo.
 
@@ -199,6 +226,7 @@ Los servidores de Aristra transmiten el código y nunca ven el inicio de sesión
 - **Mientras está despierta**, el tiempo de ejecución se cobra por segundos del uso mensual de tu plan, si tienes uno, y después de tu saldo de recargas.
 - **El disco** se cobra tanto si la computadora está despierta como dormida.
 - **Una aplicación configurada como «always on»** mantiene despierta a la computadora, así que el tiempo de ejecución se cobra por cada hora mientras la aplicación exista.
+- **Una aplicación en su propia máquina** se cobra mientras está despierta: unos $0.0061 la hora en Small o $0.011 en Medium, más $0.18 al mes por su disco de 1 GB. Con el saldo en cero se detiene, y cuando tu saldo vuelve, su siguiente visitante la inicia de nuevo.
 - Cuando tu saldo es bajo, recibes un correo (como máximo uno al día).
 - **Con un plan, si el saldo llega a cero, se duerme.** No se elimina nada de ella mientras tengas un plan. Despierta sola con tu siguiente mensaje cuando vuelvas a tener saldo, por una [recarga](/es/account/credits) o por el reinicio mensual de tu plan. El cargo del disco por ese tiempo se descuenta del siguiente dinero que llegue.
 - **Sin plan, cuando se acaba tu saldo de recargas**, se detiene y su disco se conserva durante 30 días. Recibes un correo una semana antes de que se elimine el disco. Recarga dentro de ese plazo para recuperarla con todo lo que tenía, o exporta antes sus datos.
