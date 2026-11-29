@@ -24,7 +24,7 @@ Un ordinateur cloud fonctionne sur votre solde : avec un [forfait](/fr/account/p
 | Large | 8 CPU partagés, 4 Go de mémoire | $0.0487 l'heure | Tous les forfaits, et avec des recharges |
 | Extra large | 8 CPU partagés, 8 Go de mémoire | $0.0881 l'heure | Max |
 
-Medium suffit pour la plupart des travaux d'agent. Small convient aux messages, aux scripts et aux tâches planifiées ; les builds demandent Large. Son navigateur, plus bas, fonctionne sur toutes les tailles et se limite à quelques onglets sur Small. Une nouvelle taille prend effet immédiatement s'il est actif : l'ordinateur redémarre en quelques secondes avec tout ce qui se trouve sur son disque. S'il est en veille, il se réveille avec la nouvelle taille.
+Medium suffit pour la plupart des travaux d'agent. Small convient aux messages, aux scripts et aux tâches planifiées ; les builds demandent Large. Son navigateur, plus bas, fonctionne sur toutes les tailles et garde au plus trois onglets ouverts sur Small. Une nouvelle taille prend effet immédiatement s'il est actif : l'ordinateur redémarre en quelques secondes avec tout ce qui se trouve sur son disque. S'il est en veille, il se réveille avec la nouvelle taille.
 
 **Le disque** se choisit à la création, à partir de 5 Go (10 Go si vous ne changez rien), par paliers de 5 Go, et peut grandir jusqu'à la limite de votre forfait : 25 Go avec Plus, 100 Go avec Pro et Max, et 100 Go avec des recharges. Il ne rétrécit jamais. Il coûte $0.18 par mois et par Go, que l'ordinateur soit actif ou en veille, parce qu'il conserve vos données.
 
@@ -58,7 +58,7 @@ Les programmes du système accèdent à Internet. Ils ne peuvent joindre ni les 
 Chaque ordinateur cloud a son propre navigateur, un Chromium qui tourne dans son système. Aristra s'en sert pour tester ce qu'il y construit : il ouvre l'application à son adresse `localhost`, y tape du texte, appuie sur ses boutons et regarde des captures d'écran, si bien qu'une application n'a pas besoin d'adresse pour cela. Il lit les pages publiques et agit dessus de la même façon.
 
 - **Il ne garde aucune connexion.** Pour un site qui demande votre compte, ou qui refuse les navigateurs automatisés, Aristra utilise le navigateur cloud si votre forfait l'inclut.
-- **Il partage la mémoire de l'ordinateur.** Il démarre quand Aristra s'en sert pour la première fois et s'arrête après 10 minutes sans usage. Sur un Small, il tourne en mode léger et se limite à quelques onglets, il ne démarre pas quand le système a moins d'environ 450 Mo de libre, et quand la mémoire vient à manquer, ses pages se ferment avant vos propres programmes.
+- **Il partage la mémoire de l'ordinateur.** Il démarre quand Aristra s'en sert pour la première fois et s'arrête après 10 minutes sans usage. Sur un Small, il tourne en mode léger et garde au plus trois onglets ouverts en fermant les plus anciens, il ne démarre pas quand le système a moins d'environ 250 Mo de libre, et quand la mémoire vient à manquer, ses pages se ferment avant vos propres programmes.
 - **Aristra demande avant chaque usage** en mode **Asks first**, comme pour une commande, puisqu'un seul usage peut ouvrir n'importe quel site et y taper du texte. **Allow, and don't ask again** laisse passer les usages suivants dans ce dossier.
 
 ## Les fichiers et le terminal
