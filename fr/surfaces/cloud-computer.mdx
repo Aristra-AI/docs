@@ -176,10 +176,10 @@ Si une application s'arrête sans cesse dès qu'elle démarre, Aristra vous pré
 
 ## L'utiliser de partout
 
-- **Le web et votre téléphone :** sur un nouveau chat, **Where it runs** liste Aristra Cloud, votre ordinateur cloud et vos autres ordinateurs ; choisissez l'ordinateur cloud pour ouvrir sa page dans votre compte, et envoyez-y un message. Avec **Saved to your account**, le chat s'ouvre sur la page de chat habituelle ; sinon, sur la page propre à l'ordinateur cloud.
+- **Le web et votre téléphone :** sur un nouveau chat, **Where it runs** liste Aristra Cloud, votre ordinateur cloud et vos autres ordinateurs ; choisissez l'ordinateur cloud pour ouvrir sa page dans votre compte, et envoyez-y un message. Avec **Saved to your account**, le chat s'ouvre sur la page de chat habituelle ; sinon, sur la page propre à l'ordinateur cloud. À côté de la zone de message, vous pouvez choisir le modèle du chat ; sinon, il utilise le modèle par défaut de votre forfait.
 - **Telegram** (avec un forfait) : activez **Telegram messages go to this computer** sur sa page. Votre chat privé avec Aristra s'exécute alors dessus. Envoyez `/new` pour y démarrer un nouveau chat.
 - **Les tâches planifiées** (avec un forfait) : une tâche réglée pour s'exécuter sur votre ordinateur cloud y démarre un chat avec son prompt à chaque exécution, en le réveillant s'il est en veille. L'historique de la tâche indique que chaque exécution a démarré ; la réponse se trouve dans le chat.
-- **Ses propres tâches planifiées :** sous **Scheduled tasks** sur sa page, donnez-lui un prompt à exécuter tous les jours, en semaine, un jour par semaine, toutes les heures ou une seule fois, à des heures de votre propre fuseau horaire. L'ordinateur les conserve, se réveille pour chacune et l'exécute dans un nouveau chat, que **Read it** ouvre. Elles ne nécessitent pas de forfait : chaque exécution est payée depuis votre solde, comme ses chats. Consulter la liste pendant sa veille le réveille un instant. Les heures suivent le navigateur dans lequel vous avez ouvert la liste en dernier : ouverte depuis un autre fuseau horaire, chaque tâche s'exécute à la même heure d'horloge là-bas.
+- **Ses propres tâches planifiées :** sous **Scheduled tasks** sur sa page, donnez-lui un prompt à exécuter tous les jours, en semaine, un jour par semaine, toutes les heures ou une seule fois, à des heures de votre propre fuseau horaire. L'ordinateur les conserve, se réveille pour chacune et l'exécute dans un nouveau chat, que **Read it** ouvre. Elles ne nécessitent pas de forfait : chaque exécution est payée depuis votre solde, comme ses chats. Consulter la liste pendant sa veille le réveille un instant. L'ordinateur garde le fuseau horaire du navigateur qui a ouvert la liste en premier. Ouverte depuis un autre fuseau horaire, la carte indique sur quelle horloge sont les heures, et **Use … time** y fait passer toutes les tâches sur la vôtre.
 - **Aristra Desktop :** les chats d'un ordinateur cloud qui enregistre dans votre compte apparaissent dans l'onglet Code sous **On other devices**. Pour y démarrer un chat, utilisez sa page sur le web.
 
 ## Webhooks
@@ -201,6 +201,7 @@ Donnez l'adresse au service qui envoie les événements. Chaque requête démarr
 - **Toute personne qui a l'adresse peut démarrer des chats** : gardez-la secrète. **New address** en crée une autre, et l'ancienne cesse de fonctionner aussitôt. **Pause** refuse les requêtes jusqu'à ce que vous le relanciez.
 - **Une requête renvoyée ne fait qu'un chat** quand son expéditeur numérote chaque envoi, comme GitHub, Stripe et bien d'autres. Sinon, chaque requête est un chat.
 - Une requête réveille l'ordinateur s'il est en veille, et son chat est payé comme tout chat sur l'ordinateur.
+- Ses chats utilisent le modèle par défaut de votre forfait.
 - Jusqu'à 10 webhooks par ordinateur, une requête jusqu'à 256 Ko, et jusqu'à 30 requêtes par minute et 500 par jour pour chacun.
 - La carte indique comment s'est passée la dernière requête de chaque webhook.
 
