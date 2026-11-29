@@ -11,7 +11,7 @@ Un ordinateur cloud est différent d'un [chat cloud](/fr/code/cloud-chats). Un c
 
 ## En créer un
 
-Un ordinateur cloud fonctionne sur votre solde : avec un [forfait](/fr/account/plans), ou avec des [recharges](/fr/account/credits) sans forfait. Avec un forfait, n'importe quel solde supérieur à zéro suffit pour en créer un. Sans forfait, il vous faut au moins $2 provenant de recharges ; le crédit de bienvenue ne compte pas. Votre forfait fixe la plus grande taille et le plus grand disque possibles ; sans forfait, jusqu'à Large avec un disque de 100 Go.
+Un ordinateur cloud fonctionne sur votre solde : avec un [forfait](/fr/account/plans), ou avec des [recharges](/fr/account/credits) sans forfait. Avec un forfait, n'importe quel solde supérieur à zéro suffit pour en créer un. Sans forfait, il vous faut au moins $2 provenant de recharges ; le crédit de bienvenue ne compte pas. Votre forfait fixe la plus grande taille et le plus grand disque possibles ; sans forfait, jusqu'à Large avec un disque de 25 Go, comme avec Plus.
 
 1. Ouvrez **Cloud computer** dans votre compte, à `app.aristralabs.com/account/computer`. C'est le seul endroit où le créer, l'utiliser et le gérer.
 2. Choisissez une taille, un disque et l'endroit où il conserve ses données (voir plus bas), puis choisissez **Create cloud computer**.
@@ -26,7 +26,7 @@ Un ordinateur cloud fonctionne sur votre solde : avec un [forfait](/fr/account/p
 
 Medium suffit pour la plupart des travaux d'agent. Small convient aux messages, aux scripts et aux tâches planifiées ; les builds demandent Large. Son navigateur, plus bas, fonctionne sur toutes les tailles et garde au plus trois onglets ouverts sur Small. Une nouvelle taille prend effet immédiatement s'il est actif : l'ordinateur redémarre en quelques secondes avec tout ce qui se trouve sur son disque. S'il est en veille, il se réveille avec la nouvelle taille.
 
-**Le disque** se choisit à la création, à partir de 5 Go (10 Go si vous ne changez rien), par paliers de 5 Go, et peut grandir jusqu'à la limite de votre forfait : 25 Go avec Plus, 100 Go avec Pro et Max, et 100 Go avec des recharges. Il ne rétrécit jamais. Il coûte $0.18 par mois et par Go, que l'ordinateur soit actif ou en veille, parce qu'il conserve vos données.
+**Le disque** se choisit à la création, à partir de 5 Go (10 Go si vous ne changez rien), par paliers de 5 Go, et peut grandir jusqu'à la limite de votre forfait : 25 Go avec Plus et avec des recharges, et 100 Go avec Pro et Max. Il ne rétrécit jamais. Il coûte $0.18 par mois et par Go, que l'ordinateur soit actif ou en veille, parce qu'il conserve vos données.
 
 Les appels de modèles et les outils sont facturés comme partout ailleurs dans Aristra.
 
@@ -57,9 +57,25 @@ Les programmes du système accèdent à Internet. Ils ne peuvent joindre ni les 
 
 Chaque ordinateur cloud a son propre navigateur, un Chromium qui tourne dans son système. Aristra s'en sert pour tester ce qu'il y construit : il ouvre l'application à son adresse `localhost`, y tape du texte, appuie sur ses boutons et regarde des captures d'écran, si bien qu'une application n'a pas besoin d'adresse pour cela. Il lit les pages publiques et agit dessus de la même façon.
 
-- **Il ne garde aucune connexion.** Pour un site qui demande votre compte, ou qui refuse les navigateurs automatisés, Aristra utilise le navigateur cloud si votre forfait l'inclut.
+- **Il ne garde aucune connexion.** Pour un site qui demande votre compte, ou qui refuse les navigateurs automatisés, Aristra utilise le navigateur cloud, inclus avec un forfait ou des recharges.
 - **Il partage la mémoire de l'ordinateur.** Il démarre quand Aristra s'en sert pour la première fois et s'arrête après 10 minutes sans usage. Sur un Small, il tourne en mode léger et garde au plus trois onglets ouverts en fermant les plus anciens, il ne démarre pas quand le système a moins d'environ 250 Mo de libre, et quand la mémoire vient à manquer, ses pages se ferment avant vos propres programmes.
 - **Aristra demande avant chaque usage** en mode **Asks first**, comme pour une commande, puisqu'un seul usage peut ouvrir n'importe quel site et y taper du texte. **Allow, and don't ask again** laisse passer les usages suivants dans ce dossier.
+
+#### Sur votre propre compte Browserbase
+
+Vous pouvez faire tourner ce navigateur sur votre propre compte [Browserbase](https://www.browserbase.com), avec la discrétion et les proxies de Browserbase et sans prendre de mémoire à l'ordinateur. Browserbase vous le facture.
+
+1. Copiez votre clé d'API depuis les paramètres de Browserbase.
+2. Sur la page de l'ordinateur, sous **Settings**, choisissez **Use Browserbase…** à côté de **Browser**, collez la clé et choisissez **Save**.
+
+La clé est gardée sur l'ordinateur, jamais dans votre compte Aristra, et la page indique seulement qu'une clé est définie. Ensuite :
+
+- Les pages publiques s'ouvrent dans une session Browserbase sur votre compte, une pour l'ordinateur, partagée par ses chats. Elle se termine après 10 minutes sans usage et quand l'ordinateur se met en veille.
+- Les pages de l'ordinateur lui-même (son `localhost`) ou d'un réseau privé s'ouvrent toujours dans son propre navigateur, que Browserbase ne peut pas atteindre.
+- Si Browserbase ne démarre pas de session, par exemple parce que la clé est fausse ou que votre forfait Browserbase est à sa limite, Aristra utilise le navigateur propre à l'ordinateur et dit pourquoi.
+- Le navigateur cloud d'Aristra n'est pas utilisé sur cet ordinateur tant que la clé est définie : la navigation n'est donc pas débitée de votre solde.
+
+Pour arrêter, choisissez **Remove key**.
 
 ## Les fichiers et le terminal
 
