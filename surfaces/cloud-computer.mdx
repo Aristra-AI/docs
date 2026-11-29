@@ -24,7 +24,7 @@ A cloud computer runs on your balance: with a [plan](/account/plans), or on [top
 | Large | 8 shared CPUs, 4 GB memory | $0.0487 an hour | Every plan, and on top-ups |
 | Extra large | 8 shared CPUs, 8 GB memory | $0.0881 an hour | Max |
 
-Medium is enough for most agent work. Small suits messages, scripts and scheduled tasks; builds want Large. [Its browser](#its-browser) works on every size, and keeps to a few tabs on Small. A new size takes effect at once when it is awake: the computer restarts in a few seconds with everything on its disk. If it is asleep, it wakes with the new size.
+Medium is enough for most agent work. Small suits messages, scripts and scheduled tasks; builds want Large. [Its browser](#its-browser) works on every size, and keeps at most three tabs open on Small. A new size takes effect at once when it is awake: the computer restarts in a few seconds with everything on its disk. If it is asleep, it wakes with the new size.
 
 **The disk** is chosen when you make it, from 5 GB (10 GB unless you change it), in steps of 5 GB, and can grow up to your plan's limit: 25 GB on Plus, 100 GB on Pro and Max, and 100 GB on top-ups. It never shrinks. It costs $0.18 a month for each GB, whether the computer is awake or asleep, because it keeps your data.
 
@@ -58,7 +58,7 @@ Programs in the system reach the internet. They can't reach private networks or 
 Every cloud computer has a browser of its own, a Chromium that runs in its system. Aristra uses it to test what it builds there: it opens the app at its `localhost` address, types into it, presses its buttons and looks at screenshots, so an app needs no address for that. It reads and acts on public pages the same way.
 
 - **It holds no sign-ins.** For a site that needs your account, or one that turns away automated browsers, Aristra uses the cloud browser when your plan has it.
-- **It shares the computer's memory.** It starts when Aristra first uses it and stops after 10 minutes unused. On a Small it runs lean and keeps to a few tabs, it doesn't start when the system has less than about 450 MB free, and when memory runs out its pages close before your own programs do.
+- **It shares the computer's memory.** It starts when Aristra first uses it and stops after 10 minutes unused. On a Small it runs lean and keeps at most three tabs open, closing the oldest, it doesn't start when the system has less than about 250 MB free, and when memory runs out its pages close before your own programs do.
 - **Aristra asks before each use** in **Asks first** mode, as it does for a command, since one use can open any site and type into it. **Allow, and don't ask again** lets later uses in that folder through.
 
 ## Files and the terminal

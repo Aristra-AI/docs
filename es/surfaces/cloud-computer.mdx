@@ -24,7 +24,7 @@ Una computadora en la nube funciona con tu saldo: con un [plan](/es/account/plan
 | Large | 8 CPU compartidas, 4 GB de memoria | $0.0487 por hora | Todos los planes, y con recargas |
 | Extra large | 8 CPU compartidas, 8 GB de memoria | $0.0881 por hora | Max |
 
-Medium basta para la mayoría del trabajo del agente. Small sirve para mensajes, scripts y tareas programadas; las compilaciones piden Large. Su navegador, más abajo, funciona en todos los tamaños y se limita a unas pocas pestañas en Small. Un tamaño nuevo se aplica de inmediato si está despierta: la computadora se reinicia en unos segundos con todo lo que hay en su disco. Si está dormida, despierta con el tamaño nuevo.
+Medium basta para la mayoría del trabajo del agente. Small sirve para mensajes, scripts y tareas programadas; las compilaciones piden Large. Su navegador, más abajo, funciona en todos los tamaños y mantiene como mucho tres pestañas abiertas en Small. Un tamaño nuevo se aplica de inmediato si está despierta: la computadora se reinicia en unos segundos con todo lo que hay en su disco. Si está dormida, despierta con el tamaño nuevo.
 
 **El disco** se elige al crearla, desde 5 GB (10 GB si no lo cambias), en pasos de 5 GB, y puede crecer hasta el límite de tu plan: 25 GB en Plus, 100 GB en Pro y Max, y 100 GB con recargas. Nunca se reduce. Cuesta $0.18 al mes por cada GB, esté la computadora despierta o dormida, porque guarda tus datos.
 
@@ -58,7 +58,7 @@ Los programas del sistema tienen acceso a internet. No pueden llegar a redes pri
 Cada computadora en la nube tiene un navegador propio, un Chromium que se ejecuta en su sistema. Aristra lo usa para probar lo que construye allí: abre la aplicación en su dirección `localhost`, escribe en ella, pulsa sus botones y mira capturas de pantalla, así que una aplicación no necesita dirección para eso. Lee páginas públicas y actúa en ellas de la misma forma.
 
 - **No guarda ningún inicio de sesión.** Para un sitio que necesita tu cuenta, o uno que rechaza los navegadores automatizados, Aristra usa el navegador en la nube si tu plan lo incluye.
-- **Comparte la memoria de la computadora.** Arranca cuando Aristra lo usa por primera vez y se detiene tras 10 minutos sin uso. En una Small funciona en modo ligero y se limita a unas pocas pestañas, no arranca cuando el sistema tiene menos de unos 450 MB libres, y cuando se acaba la memoria sus páginas se cierran antes que tus propios programas.
+- **Comparte la memoria de la computadora.** Arranca cuando Aristra lo usa por primera vez y se detiene tras 10 minutos sin uso. En una Small funciona en modo ligero y mantiene como mucho tres pestañas abiertas y cierra las más antiguas, no arranca cuando el sistema tiene menos de unos 250 MB libres, y cuando se acaba la memoria sus páginas se cierran antes que tus propios programas.
 - **Aristra pregunta antes de cada uso** en el modo **Asks first**, como con un comando, porque un solo uso puede abrir cualquier sitio y escribir en él. **Allow, and don't ask again** deja pasar los usos siguientes en esa carpeta.
 
 ## Archivos y terminal
