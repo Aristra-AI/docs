@@ -11,7 +11,7 @@ Una computadora en la nube es distinta de un [chat en la nube](/es/code/cloud-ch
 
 ## Crear una
 
-Una computadora en la nube funciona con tu saldo: con un [plan](/es/account/plans), o con [recargas](/es/account/credits) si no tienes plan. Con un plan, basta con cualquier saldo mayor que cero para crear una. Sin plan, necesitas al menos $2 de recargas; el crédito inicial no cuenta. Tu plan fija el tamaño y el disco máximos que puedes tener; sin plan, hasta Large con un disco de 100 GB.
+Una computadora en la nube funciona con tu saldo: con un [plan](/es/account/plans), o con [recargas](/es/account/credits) si no tienes plan. Con un plan, basta con cualquier saldo mayor que cero para crear una. Sin plan, necesitas al menos $2 de recargas; el crédito inicial no cuenta. Tu plan fija el tamaño y el disco máximos que puedes tener; sin plan, hasta Large con un disco de 25 GB, como en Plus.
 
 1. Abre **Cloud computer** en tu cuenta, en `app.aristralabs.com/account/computer`. Es el único lugar para crearla, usarla y gestionarla.
 2. Elige un tamaño, un disco y dónde guarda sus datos (más abajo), y luego elige **Create cloud computer**.
@@ -26,7 +26,7 @@ Una computadora en la nube funciona con tu saldo: con un [plan](/es/account/plan
 
 Medium basta para la mayoría del trabajo del agente. Small sirve para mensajes, scripts y tareas programadas; las compilaciones piden Large. Su navegador, más abajo, funciona en todos los tamaños y mantiene como mucho tres pestañas abiertas en Small. Un tamaño nuevo se aplica de inmediato si está despierta: la computadora se reinicia en unos segundos con todo lo que hay en su disco. Si está dormida, despierta con el tamaño nuevo.
 
-**El disco** se elige al crearla, desde 5 GB (10 GB si no lo cambias), en pasos de 5 GB, y puede crecer hasta el límite de tu plan: 25 GB en Plus, 100 GB en Pro y Max, y 100 GB con recargas. Nunca se reduce. Cuesta $0.18 al mes por cada GB, esté la computadora despierta o dormida, porque guarda tus datos.
+**El disco** se elige al crearla, desde 5 GB (10 GB si no lo cambias), en pasos de 5 GB, y puede crecer hasta el límite de tu plan: 25 GB en Plus y con recargas, y 100 GB en Pro y Max. Nunca se reduce. Cuesta $0.18 al mes por cada GB, esté la computadora despierta o dormida, porque guarda tus datos.
 
 Las llamadas a modelos y las herramientas se cobran igual que en cualquier otro lugar de Aristra.
 
@@ -57,9 +57,25 @@ Los programas del sistema tienen acceso a internet. No pueden llegar a redes pri
 
 Cada computadora en la nube tiene un navegador propio, un Chromium que se ejecuta en su sistema. Aristra lo usa para probar lo que construye allí: abre la aplicación en su dirección `localhost`, escribe en ella, pulsa sus botones y mira capturas de pantalla, así que una aplicación no necesita dirección para eso. Lee páginas públicas y actúa en ellas de la misma forma.
 
-- **No guarda ningún inicio de sesión.** Para un sitio que necesita tu cuenta, o uno que rechaza los navegadores automatizados, Aristra usa el navegador en la nube si tu plan lo incluye.
+- **No guarda ningún inicio de sesión.** Para un sitio que necesita tu cuenta, o uno que rechaza los navegadores automatizados, Aristra usa el navegador en la nube, que viene con un plan o con recargas.
 - **Comparte la memoria de la computadora.** Arranca cuando Aristra lo usa por primera vez y se detiene tras 10 minutos sin uso. En una Small funciona en modo ligero y mantiene como mucho tres pestañas abiertas y cierra las más antiguas, no arranca cuando el sistema tiene menos de unos 250 MB libres, y cuando se acaba la memoria sus páginas se cierran antes que tus propios programas.
 - **Aristra pregunta antes de cada uso** en el modo **Asks first**, como con un comando, porque un solo uso puede abrir cualquier sitio y escribir en él. **Allow, and don't ask again** deja pasar los usos siguientes en esa carpeta.
+
+#### En tu propia cuenta de Browserbase
+
+Puedes hacer que este navegador funcione en tu propia cuenta de [Browserbase](https://www.browserbase.com), con el sigilo y los proxies de Browserbase y sin tomar memoria de la computadora. Browserbase te lo cobra.
+
+1. Copia tu clave de API desde la configuración de Browserbase.
+2. En la página de la computadora, en **Settings**, elige **Use Browserbase…** junto a **Browser**, pega la clave y elige **Save**.
+
+La clave se guarda en la computadora, nunca en tu cuenta de Aristra, y la página solo muestra que hay una configurada. Después:
+
+- Las páginas públicas se abren en una sesión de Browserbase en tu cuenta, una para la computadora, compartida por sus chats. Termina tras 10 minutos sin uso y cuando la computadora se duerme.
+- Las páginas de la propia computadora (su `localhost`) o de una red privada se siguen abriendo en su propio navegador, al que Browserbase no llega.
+- Si Browserbase no inicia una sesión, por ejemplo porque la clave es incorrecta o tu plan de Browserbase llegó a su límite, Aristra usa el navegador propio de la computadora y dice por qué.
+- El navegador en la nube de Aristra no se usa en esa computadora mientras la clave esté configurada, así que no se cobra nada de tu saldo por navegar.
+
+Para dejar de usarlo, elige **Remove key**.
 
 ## Archivos y terminal
 
