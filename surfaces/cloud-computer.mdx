@@ -177,10 +177,10 @@ If an app keeps ending as soon as it starts, Aristra tells you once: on Telegram
 
 ## Use it from anywhere
 
-- **The web and your phone:** on a new chat, **Where it runs** lists Aristra Cloud, your cloud computer and your other computers; choose the cloud computer to open its page in your account, and send a message there. With **Saved to your account**, the chat opens on the usual chat page; otherwise on the cloud computer's own page.
+- **The web and your phone:** on a new chat, **Where it runs** lists Aristra Cloud, your cloud computer and your other computers; choose the cloud computer to open its page in your account, and send a message there. With **Saved to your account**, the chat opens on the usual chat page; otherwise on the cloud computer's own page. Beside the message box you can choose the chat's model; left alone, it uses your plan's default.
 - **Telegram** (with a plan): turn on **Telegram messages go to this computer** on its page. Your private chat with Aristra then runs on it. Send `/new` to start a fresh chat there.
 - **Scheduled tasks** (with a plan): a task set to run on your cloud computer starts a chat there with its prompt each time it runs, waking it if it sleeps. The task's own history shows that each run started; the reply is in the chat.
-- **Its own scheduled tasks:** under **Scheduled tasks** on its page, give it a prompt to run every day, on weekdays, one day a week, every hour or once, at times in your own time zone. The computer keeps them, wakes for each one, and runs it in a new chat, which **Read it** opens. They need no plan: each run is paid from your balance, as its chats are. Reading the list while it sleeps wakes it for a moment. The times follow the browser you last opened the list in: opened from another time zone, each task runs at the same clock time there.
+- **Its own scheduled tasks:** under **Scheduled tasks** on its page, give it a prompt to run every day, on weekdays, one day a week, every hour or once, at times in your own time zone. The computer keeps them, wakes for each one, and runs it in a new chat, which **Read it** opens. They need no plan: each run is paid from your balance, as its chats are. Reading the list while it sleeps wakes it for a moment. The computer keeps the time zone of the browser that first opened the list. Opened from another time zone, the card says whose clock the times are on, and **Use … time** there moves every task to yours.
 - **Aristra Desktop:** the chats of a cloud computer that saves to your account show in the Code tab under **On other devices**. To start a chat on it, use its page on the web.
 
 ## Webhooks
@@ -202,6 +202,7 @@ Give the address to the service that sends the events. Each request starts a cha
 - **Anyone with the address can start chats**, so keep it secret. **New address** makes another, and the old one stops working at once. **Pause** refuses requests until you resume it.
 - **A retried request is one chat** when its sender names each delivery, as GitHub, Stripe and many others do. Otherwise each request is a chat.
 - A request wakes the computer if it sleeps, and its chat is paid for as any chat on it.
+- Its chats run on your plan's default model.
 - Up to 10 webhooks a computer, a request of up to 256 KB, and up to 30 requests a minute and 500 a day for each.
 - The card shows how each webhook's last request went.
 
