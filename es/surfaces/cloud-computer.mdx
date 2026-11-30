@@ -57,23 +57,23 @@ Los programas del sistema tienen acceso a internet. No pueden llegar a redes pri
 
 Cada computadora en la nube tiene un navegador propio, un Chromium que se ejecuta en su sistema. Aristra lo usa para probar lo que construye allí: abre la aplicación en su dirección `localhost`, escribe en ella, pulsa sus botones y mira capturas de pantalla, así que una aplicación no necesita dirección para eso. Lee páginas públicas y actúa en ellas de la misma forma.
 
-- **No guarda ningún inicio de sesión.** Para un sitio que necesita tu cuenta, o uno que rechaza los navegadores automatizados, Aristra usa el navegador en la nube, que viene con un plan o con recargas.
+- **No guarda ningún inicio de sesión.** Para un sitio que necesita tu cuenta, o uno que rechaza los navegadores automatizados, haz que funcione en tu propia cuenta de Browserbase o Browser Use (abajo).
 - **Comparte la memoria de la computadora.** Arranca cuando Aristra lo usa por primera vez y se detiene tras 10 minutos sin uso. En una Small funciona en modo ligero y mantiene como mucho tres pestañas abiertas y cierra las más antiguas, no arranca cuando el sistema tiene menos de unos 250 MB libres, y cuando se acaba la memoria sus páginas se cierran antes que tus propios programas.
 - **Aristra pregunta antes de cada uso** en el modo **Asks first**, como con un comando, porque un solo uso puede abrir cualquier sitio y escribir en él. **Allow, and don't ask again** deja pasar los usos siguientes en esa carpeta.
 
-#### En tu propia cuenta de Browserbase
+#### En tu propia cuenta de Browserbase o Browser Use
 
-Puedes hacer que este navegador funcione en tu propia cuenta de [Browserbase](https://www.browserbase.com), con el sigilo y los proxies de Browserbase y sin tomar memoria de la computadora. Browserbase te lo cobra.
+Puedes hacer que este navegador funcione en tu propia cuenta de [Browserbase](https://www.browserbase.com) o [Browser Use](https://cloud.browser-use.com), con el sigilo y los proxies de ese proveedor y sin tomar memoria de la computadora. El proveedor te lo cobra. Aristra no tiene una cuenta de navegador propia, así que esta es la única forma de que la computadora navegue en un navegador en la nube.
 
-1. Copia tu clave de API desde la configuración de Browserbase.
-2. En la página de la computadora, en **Settings**, elige **Use Browserbase…** junto a **Browser**, pega la clave y elige **Save**.
+1. Copia tu clave de API desde la configuración del proveedor.
+2. En la página de la computadora, en **Settings**, elige **Use your own key…** junto a **Browser**.
+3. Elige **Browserbase** o **Browser Use**, pega la clave y elige **Save**. Aristra comprueba primero la clave con el proveedor.
 
-La clave se guarda en la computadora, nunca en tu cuenta de Aristra, y la página solo muestra que hay una configurada. Después:
+La clave se guarda en la computadora, nunca en tu cuenta de Aristra, y la página solo muestra cuál está configurada. Una computadora usa un proveedor a la vez: guardar la clave de uno quita la del otro. Después:
 
-- Las páginas públicas se abren en una sesión de Browserbase en tu cuenta, una para la computadora, compartida por sus chats. Termina tras 10 minutos sin uso y cuando la computadora se duerme.
-- Las páginas de la propia computadora (su `localhost`) o de una red privada se siguen abriendo en su propio navegador, al que Browserbase no llega.
-- Si Browserbase no inicia una sesión, por ejemplo porque la clave es incorrecta o tu plan de Browserbase llegó a su límite, Aristra usa el navegador propio de la computadora y dice por qué.
-- El navegador en la nube de Aristra no se usa en esa computadora mientras la clave esté configurada, así que no se cobra nada de tu saldo por navegar.
+- Las páginas públicas se abren en una sesión en tu cuenta, una para la computadora, compartida por sus chats. Termina tras 10 minutos sin uso y cuando la computadora se duerme.
+- Las páginas de la propia computadora (su `localhost`) o de una red privada se siguen abriendo en su propio navegador, al que el proveedor no llega.
+- Si el proveedor no inicia una sesión, por ejemplo porque la clave es incorrecta o tu plan con él llegó a su límite, Aristra usa el navegador propio de la computadora y dice por qué.
 
 Para dejar de usarlo, elige **Remove key**.
 

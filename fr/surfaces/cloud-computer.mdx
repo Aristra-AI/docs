@@ -57,23 +57,23 @@ Les programmes du système accèdent à Internet. Ils ne peuvent joindre ni les 
 
 Chaque ordinateur cloud a son propre navigateur, un Chromium qui tourne dans son système. Aristra s'en sert pour tester ce qu'il y construit : il ouvre l'application à son adresse `localhost`, y tape du texte, appuie sur ses boutons et regarde des captures d'écran, si bien qu'une application n'a pas besoin d'adresse pour cela. Il lit les pages publiques et agit dessus de la même façon.
 
-- **Il ne garde aucune connexion.** Pour un site qui demande votre compte, ou qui refuse les navigateurs automatisés, Aristra utilise le navigateur cloud, inclus avec un forfait ou des recharges.
+- **Il ne garde aucune connexion.** Pour un site qui demande votre compte, ou qui refuse les navigateurs automatisés, faites-le tourner sur votre propre compte Browserbase ou Browser Use (ci-dessous).
 - **Il partage la mémoire de l'ordinateur.** Il démarre quand Aristra s'en sert pour la première fois et s'arrête après 10 minutes sans usage. Sur un Small, il tourne en mode léger et garde au plus trois onglets ouverts en fermant les plus anciens, il ne démarre pas quand le système a moins d'environ 250 Mo de libre, et quand la mémoire vient à manquer, ses pages se ferment avant vos propres programmes.
 - **Aristra demande avant chaque usage** en mode **Asks first**, comme pour une commande, puisqu'un seul usage peut ouvrir n'importe quel site et y taper du texte. **Allow, and don't ask again** laisse passer les usages suivants dans ce dossier.
 
-#### Sur votre propre compte Browserbase
+#### Sur votre propre compte Browserbase ou Browser Use
 
-Vous pouvez faire tourner ce navigateur sur votre propre compte [Browserbase](https://www.browserbase.com), avec la discrétion et les proxies de Browserbase et sans prendre de mémoire à l'ordinateur. Browserbase vous le facture.
+Vous pouvez faire tourner ce navigateur sur votre propre compte [Browserbase](https://www.browserbase.com) ou [Browser Use](https://cloud.browser-use.com), avec la discrétion et les proxies de ce fournisseur et sans prendre de mémoire à l'ordinateur. Le fournisseur vous le facture. Aristra n'a pas de compte de navigateur à lui : c'est la seule façon pour l'ordinateur de naviguer sur un navigateur cloud.
 
-1. Copiez votre clé d'API depuis les paramètres de Browserbase.
-2. Sur la page de l'ordinateur, sous **Settings**, choisissez **Use Browserbase…** à côté de **Browser**, collez la clé et choisissez **Save**.
+1. Copiez votre clé d'API depuis les paramètres du fournisseur.
+2. Sur la page de l'ordinateur, sous **Settings**, choisissez **Use your own key…** à côté de **Browser**.
+3. Choisissez **Browserbase** ou **Browser Use**, collez la clé et choisissez **Save**. Aristra vérifie d'abord la clé auprès du fournisseur.
 
-La clé est gardée sur l'ordinateur, jamais dans votre compte Aristra, et la page indique seulement qu'une clé est définie. Ensuite :
+La clé est gardée sur l'ordinateur, jamais dans votre compte Aristra, et la page indique seulement laquelle est définie. Un ordinateur utilise un seul fournisseur à la fois : enregistrer la clé de l'un retire celle de l'autre. Ensuite :
 
-- Les pages publiques s'ouvrent dans une session Browserbase sur votre compte, une pour l'ordinateur, partagée par ses chats. Elle se termine après 10 minutes sans usage et quand l'ordinateur se met en veille.
-- Les pages de l'ordinateur lui-même (son `localhost`) ou d'un réseau privé s'ouvrent toujours dans son propre navigateur, que Browserbase ne peut pas atteindre.
-- Si Browserbase ne démarre pas de session, par exemple parce que la clé est fausse ou que votre forfait Browserbase est à sa limite, Aristra utilise le navigateur propre à l'ordinateur et dit pourquoi.
-- Le navigateur cloud d'Aristra n'est pas utilisé sur cet ordinateur tant que la clé est définie : la navigation n'est donc pas débitée de votre solde.
+- Les pages publiques s'ouvrent dans une session sur votre compte, une pour l'ordinateur, partagée par ses chats. Elle se termine après 10 minutes sans usage et quand l'ordinateur se met en veille.
+- Les pages de l'ordinateur lui-même (son `localhost`) ou d'un réseau privé s'ouvrent toujours dans son propre navigateur, que le fournisseur ne peut pas atteindre.
+- Si le fournisseur ne démarre pas de session, par exemple parce que la clé est fausse ou que votre forfait chez lui est à sa limite, Aristra utilise le navigateur propre à l'ordinateur et dit pourquoi.
 
 Pour arrêter, choisissez **Remove key**.
 
