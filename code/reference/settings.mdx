@@ -121,6 +121,7 @@ Settings live in `~/.aristra/settings.json` (yours), `<folder>/.aristra/settings
 | `runtime.notifications` | `true` | Post a notification when nobody attached can show one |
 | `memory.enabled` | `true` | New chats start with memory on |
 | `web.keylessFallback` | `true` | When Aristra's search can't serve (your balance used up, or the service down), searches go to the free public search of Exa, Parallel, Firecrawl or Keenable, with only the search words sent (those services may keep them). `false` keeps them on your key or Aristra |
+| `web.browser` | `"chromium"` | The browser `browser_exec` uses on this computer. `"chromium"`: a headless Chromium Aristra downloads on first use (about 110 MB, checked against the version it pins) and runs with a throwaway profile, stopped after 10 minutes unused. `"chrome"`: your own Chrome with your sign-ins (Edge, Brave and Arc work too): in Chrome, open `chrome://inspect/#remote-debugging`, turn on remote debugging and keep Chrome open; Chrome asks you to allow Aristra the first time. Aristra works in a tab of its own and never closes your browser. *Yours only* |
 | `remoteControl.allowStart` | `false` | Let the web and phone start chats on this computer (needs an Aristra plan). *Yours only* |
 | `remoteControl.startFolders` | `[]` | The trusted folders they may start chats in; never the home folder, a hidden folder in it or the root. *Yours only* |
 | `telemetry.usage` | `true` | Content-free usage events |
