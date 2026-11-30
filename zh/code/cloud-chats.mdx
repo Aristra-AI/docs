@@ -65,16 +65,6 @@ aristra sessions connect-folder <id> --folder ~/code/site   # give an existing c
 
 `aristra --cloud --project <name>`会在你个人工作区的该项目中开始对话，所以它会在网站上显示在该项目下，并使用项目的指令和记忆。加上`--folder`时，项目会记住这个文件夹；项目的主文件夹是它在Aristra Desktop中的新对话开始的地方。项目在网站上创建。
 
-## 在你的云电脑上
-
-`aristra --computer`会在你的云电脑上开始对话，而不是使用云端智能体。它在云电脑自己的工作区里工作，使用那里的文件、工具、浏览器和在它的页面上设置的密钥，运行你套餐里的模型（用`-m`指定）。
-
-```sh
-aristra --computer "open the staging site and check the sign-up form"
-```
-
-这个对话在你的账户里，所以`aristra sessions --cloud`会把它和云电脑上的其他对话列为**on your cloud computer**，`aristra resume <id>`可以继续其中任何一个。云电脑休眠时，一条消息就会唤醒它。它的步骤和批准请求会显示在这里；你可以在这里、在Aristra Desktop中或在网站上批准，以最先给出的回答为准。`--computer`不接受文件夹、项目、worktree或无痕模式。
-
 ## 模式和提问
 
 云端对话处于**Manual**模式（智能体在你的设置不允许的每一步之前询问你）或**Auto**模式（由Aristra的审核模型决定这些步骤）。它使用为它选择的模式，否则使用你在网站设置中的账户默认模式。Shift+Tab或`/mode`可以切换，选择会保存在对话上。

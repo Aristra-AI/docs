@@ -65,16 +65,6 @@ aristra sessions connect-folder <id> --folder ~/code/site   # give an existing c
 
 `aristra --cloud --project <name>` starts the chat in that project of your personal workspace, so it shows under the project on the website, with the project's instructions and memory. With `--folder`, the project remembers the folder; the project's main folder is where its new chats start in Aristra Desktop. Projects are made on the website.
 
-## On your cloud computer
-
-`aristra --computer` starts a chat on your cloud computer instead of the cloud agent. It works in the computer's own workspace, with its files, tools, browser and the keys set on its page, and runs your plan's models (`-m` names one).
-
-```sh
-aristra --computer "open the staging site and check the sign-up form"
-```
-
-The chat is in your account, so `aristra sessions --cloud` lists it, and the computer's other chats, as **on your cloud computer**, and `aristra resume <id>` continues any of them. A message starts the computer when it sleeps. Its steps and approvals show here; approve them here, in Aristra Desktop or on the website, and the first answer wins. `--computer` takes no folder, project, worktree or incognito.
-
 ## Modes and questions
 
 A cloud chat is in **Manual** mode (the agent asks before each step your settings don't allow) or **Auto** mode (Aristra's reviewer decides those steps). It uses the mode chosen for it, else your account's default from the website's settings. Shift+Tab or `/mode` switches, and the choice is kept on the chat.
