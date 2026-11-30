@@ -65,6 +65,16 @@ aristra sessions connect-folder <id> --folder ~/code/site   # give an existing c
 
 `aristra --cloud --project <name>` inicia el chat en ese proyecto de tu espacio de trabajo personal, así que aparece bajo el proyecto en el sitio web, con las instrucciones y la memoria del proyecto. Con `--folder`, el proyecto recuerda la carpeta; la carpeta principal del proyecto es donde empiezan sus chats nuevos en Aristra Desktop. Los proyectos se crean en el sitio web.
 
+## En tu computadora en la nube
+
+`aristra --computer` inicia un chat en tu computadora en la nube en lugar del agente en la nube. Trabaja en el espacio de trabajo de la computadora, con sus archivos, herramientas, navegador y las claves definidas en su página, y usa los modelos de tu plan (`-m` elige uno).
+
+```sh
+aristra --computer "open the staging site and check the sign-up form"
+```
+
+El chat está en tu cuenta, así que `aristra sessions --cloud` lo muestra, junto a los demás chats de la computadora, como **on your cloud computer**, y `aristra resume <id>` continúa cualquiera de ellos. Un mensaje despierta la computadora si está dormida. Sus pasos y aprobaciones aparecen aquí; apruébalos aquí, en Aristra Desktop o en el sitio web, y vale la primera respuesta. `--computer` no admite carpeta, proyecto, worktree ni modo incógnito.
+
 ## Modos y preguntas
 
 Un chat en la nube está en el modo **Manual** (el agente pregunta antes de cada paso que tu configuración no permite) o en el modo **Auto** (el revisor de Aristra decide esos pasos). Usa el modo elegido para él o, si no, el predeterminado de tu cuenta según la configuración del sitio web. Shift+Tab o `/mode` lo cambian, y la elección se guarda en el chat.
