@@ -1,7 +1,21 @@
 ---
 title: "Máquinas remotas"
-description: "Ejecuta Aristra Code en otra máquina por SSH, con los archivos, el sandbox y los chats de esa máquina, desde tu propia terminal."
+description: "Ejecuta Aristra Code en tu computadora en la nube, o en otra máquina por SSH, con los archivos, el sandbox y los chats de esa máquina, desde tu propia terminal."
 ---
+
+## Tu computadora en la nube
+
+```sh
+aristra --computer                             # Aristra Code, trabajando en tu computadora en la nube
+aristra --computer run "update the site's dependencies" -o json
+aristra --computer sessions --all
+```
+
+`--computer` funciona con todos los comandos, antes o después de ellos, y conecta tu terminal a tu [computadora en la nube](/es/surfaces/cloud-computer): sus carpetas, chats, modelos, claves, tareas programadas y aprobaciones. Si está dormida, se despierta para ello, lo que puede tardar hasta un minuto, y sigue despierta mientras tu terminal esté conectada. Tu computadora en la nube sigue con la sesión iniciada en tu cuenta, así que no hay nada que configurar: la terminal llega a ella con tu sesión en esta computadora. El trabajo empieza en el espacio de trabajo de la computadora, salvo que `--folder` indique otra de sus carpetas.
+
+Los archivos que pegas o arrastras a un chat se envían a la computadora. Iniciar o cerrar la sesión de la computadora, y detener su runtime, se hace desde su página en la web.
+
+## Otra máquina por SSH
 
 ```sh
 aristra --remote dev-box                       # Aristra Code, working on dev-box
@@ -13,7 +27,7 @@ aristra --remote dev-box sessions --all
 
 `--remote <host>` acepta un destino SSH igual que `ssh` (un host, `user@host` o un alias de `~/.ssh/config`) y funciona con los comandos que usan el runtime: los chats, `run`, `sessions`, `login`, `status`, `models`, `keys`, `tasks`, `doctor` y la configuración a nivel de usuario. `logs`, `install`, `update`, `serve` y `acp` actúan sobre esta computadora, y `runtime status` y `runtime stop` solo ven allí el runtime de esta conexión. Para los cambios de `config`, `mcp`, `hooks` y `plugin` a nivel de proyecto, y para `service`, ejecuta `aristra` en esa máquina. Tu terminal se conecta con `ssh` y habla con Aristra Code en esa máquina: sus archivos, su sandbox, su configuración, sus chats y su inicio de sesión. Tu terminal es solo la pantalla. No se abre ningún puerto en ninguna de las dos máquinas, y no se copia nada entre ellas.
 
-## Configurarla
+### Configurarla
 
 1. **Instala Aristra Code en la máquina remota:**
 
@@ -31,9 +45,9 @@ aristra --remote dev-box sessions --all
 
 3. **Empieza a trabajar:** `aristra --remote dev-box`. La cabecera indica el nombre de la máquina.
 
-## Conviene saber
+### Conviene saber
 
 - **La carpeta** es donde llega SSH (normalmente tu carpeta personal), salvo que `--folder` indique otra. Un `--folder` relativo parte de ahí. Indica `--folder` de forma relativa a donde llega SSH, o como la ruta absoluta de esa máquina: tu propio shell expande `~` a tu carpeta personal de aquí.
-- **Adjuntar un archivo.** Un archivo arrastrado o pegado se comprueba en tu computadora y luego se lee en la máquina remota, así que solo se adjunta cuando la misma ruta existe en ambas. Las imágenes pegadas, y los archivos que solo están en tu computadora, todavía no se pueden enviar a un chat remoto. Para usar un archivo de la máquina remota, indica su ruta en tu mensaje.
+- **Adjuntar un archivo.** Un archivo que arrastras o pegas, y una imagen pegada, se envían a la máquina remota. Si la máquina remota usa una versión anterior de Aristra Code, solo se adjunta un archivo que esté en la misma ruta en ambas máquinas; actualízala allí con `aristra update`.
 - **La conexión lleva el chat.** Cuando se corta, se detiene el turno que se esté ejecutando allí. Para dejar trabajo ejecutándose en la máquina remota, ejecuta `aristra` allí dentro de `tmux` o `screen`.
 - `ARISTRA_SSH` indica otro programa que usar en lugar de `ssh`.
