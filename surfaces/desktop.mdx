@@ -1,28 +1,39 @@
 ---
 title: "Aristra Desktop"
-description: "The Aristra app for Mac: a Chat tab for your conversations in Aristra Cloud and a Code tab for Aristra Code, with Files, Craft, quick entry, dictation and your account."
+description: "The Aristra app for Mac: a Chat tab for your conversations and a Code tab for Aristra Code, on this Mac, Aristra Cloud or your cloud computer, with Files, Craft, quick entry, dictation and your account."
 ---
 
 Aristra Desktop is the Aristra app for Mac (Apple silicon and Intel). Download it from your account's **Downloads** page and sign in, in your browser or with a code. Its sidebar has two tabs:
 
-- **Chat**: your [chats](/chats) without a folder, with Files and Craft. These chats run in Aristra Cloud (a chat beside a doc kept on this Mac runs on this Mac) and are kept in your account, so they are the same chats as on the website and your phone. They are paid from your [balance](/account/credits): a new account's starter credit, your plan's monthly usage, then top-ups.
+- **Chat**: your [chats](/chats) without a folder, with Files and Craft. Chats on Aristra Cloud are kept in your account, so they are the same chats as on the website and your phone. They are paid from your [balance](/account/credits): a new account's starter credit, your plan's monthly usage, then top-ups.
 - **Code**: [Aristra Code](/code/desktop). Your folders with their chats, and everything you use while coding beside the chat.
 
-Switch between them with the switch at the top of the sidebar, or with **⌥⌘←** and **⌥⌘→**. The tab you are not on shows a dot when a chat there waits for you (amber) or is working (green), or when the Code tab has scheduled runs you haven't read (accent color). Opening any chat, from search, a notification or the Dock, moves to its tab.
+Switch between them in the sidebar, or with **⌥⌘←** and **⌥⌘→**. The tab you are not on shows a dot when a chat there waits for you (amber) or is working (green), or when the Code tab has scheduled runs you haven't read (accent color). Opening any chat, from search, a notification or the Dock, moves to its tab.
 
 Aristra Desktop includes Aristra Code, so you don't need to install the Aristra CLI separately. Both use the same runtime and the same `~/.aristra` folder: a chat started in the terminal shows in the Code tab, and the other way round.
 
-## Your cloud computer
+## Where chats run
 
-With a [cloud computer](/surfaces/cloud-computer), a switch above the tabs shows **This Mac** or your cloud computer, with a dot that turns green when it is connected. Choose your cloud computer to work there: its folders, chats, models and approvals, as on this Mac. Files you attach are sent to it. Aristra Desktop keeps your cloud computer connected while it is open, which keeps it awake; its running time is paid from your balance.
+A chat runs in one of three places and stays there:
 
-Under the switch, a line says how it stands: **Awake while Aristra is open**, with what an hour costs; **Waking**, which takes up to a minute after it slept; or **Can't reach it**, with why and **Try again**. A message you send while it wakes waits for it. **Settings › Cloud computer** has the same, with its size and **Manage**, which opens its page on the website. To let it sleep, quit Aristra Desktop.
+| Place | What it is |
+|---|---|
+| **This Mac** | Aristra on this Mac: your folders here and any model you set up. Its chats are saved only on this Mac. It pauses while this Mac sleeps |
+| **Aristra Cloud** | Aristra's shared agent, with nothing to run or manage. Its chats are saved to your account, so they are on the web and your phone too. Its models and tools are paid from your balance. You need to be signed in |
+| Your [cloud computer](/surfaces/cloud-computer), by its name | Your own Linux machine in Aristra's cloud, with its own folders, chats, models and approvals. It keeps working while this Mac sleeps. Its running time is paid from your balance |
+
+The top of the sidebar names the place whose chats are listed. Choose it to show another place: its menu lists the three, and **Where chats run…** opens Settings. A new chat runs on the place the sidebar shows. **Runs on**, under the message box of a new chat in either tab, changes it, and the sidebar follows. A project chat and an incognito chat always run on Aristra Cloud.
+
+Under your cloud computer's name, a line says how it stands: **Awake**, with what an hour costs; **Waking…**, which takes up to a minute after it slept; **Asleep · wakes when you open it**; or **Can't reach it**, with **Try again** in the menu. A message you send while it wakes waits for it. Files you attach to its chats are sent to it. What works on this Mac's files (the Files page, terminal panes, opening a file in your editor or Finder, sharing to phone and web) is left out there.
+
+**Settings › Where chats run** has the place for new chats, your cloud computer's size, **Manage**, which opens its page on the website, and **Keep it awake while Aristra is open**. That switch is on at first: Aristra Desktop keeps your cloud computer connected while it is open, so it answers at once and its running time is paid. Turn it off, and Aristra Desktop connects to it only while its chats are shown or a reply runs there, so it sleeps when idle.
 
 ## Start a chat
 
-A new chat in the Chat tab runs in the cloud, so you need to be signed in. On a new chat:
+On a new chat in the Chat tab:
 
-- **Project**: a [project](/projects), whose instructions and memory the chat uses.
+- **Runs on**: This Mac, Aristra Cloud or your cloud computer. See [Where chats run](#where-chats-run).
+- **Project**: a [project](/projects), whose instructions and memory the chat uses. It runs on Aristra Cloud.
 - **Incognito** (the ghost at the top right of a new chat): a chat that isn't in your history or memory, and nothing of it is kept on this Mac. See [Incognito chats](/chats#incognito-chats).
 - The **microphone** button: dictate up to 10 minutes, typed for you and paid from your balance.
 

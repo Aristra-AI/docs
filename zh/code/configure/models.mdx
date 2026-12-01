@@ -55,7 +55,7 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
     - **工具**：Aristra Code通过工具工作，所以请选择能够调用工具的模型。不能调用工具的模型会以其服务器的错误失败。
     - **上下文窗口**：至少16,384个token。Ollama默认给的通常更少；这时这一轮会停止，并说明如何调大它（Ollama应用中的Context length，或`OLLAMA_CONTEXT_LENGTH=16384`）。LM Studio会在模型加载后检查；请以16K或更大的上下文加载它。在Ollama上的每一轮之前，Aristra会等待模型加载。
     - **适配**：`aristra models`会说明每个模型是**fits this computer**、**tight on memory**还是**too big for this computer**（`/model`中为**fits**、**tight on memory**、**too big for this computer**，并显示内存；Aristra Desktop中为**Fits**、**Tight fit**、**Too big**）。估算值是模型加上它在16K或更大窗口下的工作内存，与你电脑的总内存相比：不超过75%为fits，不超过90%为tight。这只是建议；任何模型仍然都可以选择。
-    - **在哪里使用**：本地模型在这台电脑上的对话中运行。云端对话使用Aristra的模型。在Aristra Desktop中，设置了文件夹并设为**On this Mac**的Code对话可以使用它们。
+    - **在哪里使用**：本地模型在这台电脑上的对话中运行。云端对话使用Aristra的模型。在Aristra Desktop中，任一标签页里把**Runs on**设为**This Mac**的对话都可以使用它们。
     - **限制**：对于不接受图片的模型，图片会被排除；本地模型没有推理级别，所以`/effort`不适用。
     - `aristra doctor`会向每个本地服务器请求5秒，并把有响应的列为就绪。没有响应的本地服务器，只有当它是你默认模型（终端的默认模型）的来源时，才会被标记为`fix`。
   </Accordion>

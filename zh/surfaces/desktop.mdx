@@ -1,28 +1,39 @@
 ---
 title: "Aristra Desktop"
-description: "Aristra的Mac应用：Chat标签页用于你在Aristra Cloud中的对话，Code标签页用于Aristra Code，还有Files、Craft、快速输入、听写和你的账户。"
+description: "Aristra的Mac应用：Chat标签页用于你的对话，Code标签页用于Aristra Code，可以在这台Mac、Aristra Cloud或你的云电脑上运行，还有Files、Craft、快速输入、听写和你的账户。"
 ---
 
 Aristra Desktop是Aristra的Mac应用（支持Apple芯片和Intel）。从你账户的**Downloads**页面下载，然后在浏览器中或用验证码登录。它的侧边栏有两个标签页：
 
-- **Chat**：不带文件夹的[对话](/zh/chats)，以及Files和Craft。这些对话在Aristra Cloud中运行（保存在这台Mac上的文档旁边的对话则在这台Mac上运行），并保存在你的账户中，所以它们与网站和手机上的是同一批对话。它们从你的[余额](/zh/account/credits)中扣费：先用新账户的初始额度，然后是套餐的每月用量，最后是充值。
+- **Chat**：不带文件夹的[对话](/zh/chats)，以及Files和Craft。在Aristra Cloud上的对话保存在你的账户中，所以它们与网站和手机上的是同一批对话。它们从你的[余额](/zh/account/credits)中扣费：先用新账户的初始额度，然后是套餐的每月用量，最后是充值。
 - **Code**：[Aristra Code](/zh/code/desktop)。你的文件夹及其对话，以及写代码时在对话旁边用到的一切。
 
-用侧边栏顶部的切换开关，或用<strong>⌥⌘←</strong>和<strong>⌥⌘→</strong>在两者之间切换。当另一个标签页中有对话在等你（琥珀色）或正在工作（绿色），或者Code标签页有你尚未查看的定时运行（强调色）时，那个标签页会显示一个圆点。从搜索、通知或程序坞打开任何对话时，都会切换到它所在的标签页。
+在侧边栏中，或用<strong>⌥⌘←</strong>和<strong>⌥⌘→</strong>在两者之间切换。当另一个标签页中有对话在等你（琥珀色）或正在工作（绿色），或者Code标签页有你尚未查看的定时运行（强调色）时，那个标签页会显示一个圆点。从搜索、通知或程序坞打开任何对话时，都会切换到它所在的标签页。
 
 Aristra Desktop内置了Aristra Code，所以你不需要另外安装Aristra CLI。两者使用同一个运行时和同一个`~/.aristra`文件夹：在终端中开始的对话会显示在Code标签页中，反之亦然。
 
-## 你的云电脑
+## 对话在哪里运行
 
-如果你有[云电脑](/zh/surfaces/cloud-computer)，标签页上方会出现一个切换开关，显示**This Mac**或你的云电脑，连接成功时旁边的圆点会变成绿色。选择你的云电脑即可在那里工作：它的文件夹、对话、模型和审批，用法和在这台Mac上一样。你附加的文件会发送到云电脑上。Aristra Desktop打开期间会让你的云电脑保持连接，因此它会保持唤醒；它的运行时间从你的余额中支付。
+对话在三个地方之一运行，并且一直留在那里：
 
-切换开关下方有一行字说明它的状态：**Awake while Aristra is open**，并显示每小时的费用；**Waking**，休眠后唤醒最多需要一分钟；或**Can't reach it**，附带原因和**Try again**。它唤醒期间你发送的消息会等它连接后再发送。**Settings › Cloud computer**中也有同样的信息和它的规格，**Manage**会在网站上打开它的页面。要让它休眠，请退出Aristra Desktop。
+| 地方 | 它是什么 |
+|---|---|
+| **This Mac** | 这台Mac上的Aristra：使用你在这里的文件夹和你设置的任何模型。它的对话只保存在这台Mac上。这台Mac休眠时它会暂停 |
+| **Aristra Cloud** | Aristra的共享智能体，无需运行或管理任何东西。它的对话保存在你的账户中，所以在网页版和手机上也能看到。它的模型和工具从你的余额中扣费。你需要先登录 |
+| 你的[云电脑](/zh/surfaces/cloud-computer)，以它的名字显示 | 你在Aristra云端的专属Linux机器，有它自己的文件夹、对话、模型和审批。这台Mac休眠时它仍在工作。它的运行时间从你的余额中支付 |
+
+侧边栏顶部显示当前列出的是哪个地方的对话。点击它可以显示另一个地方：它的菜单列出这三个地方，**Where chats run…**会打开设置。新对话在侧边栏显示的地方运行。在任一标签页中，新对话消息框下方的**Runs on**可以更改它，侧边栏也会随之切换。项目对话和无痕对话始终在Aristra Cloud上运行。
+
+你的云电脑名字下方有一行字说明它的状态：**Awake**，并显示每小时的费用；**Waking…**，休眠后唤醒最多需要一分钟；**Asleep · wakes when you open it**；或**Can't reach it**，菜单中有**Try again**。它唤醒期间你发送的消息会等它连接后再发送。你在它的对话中附加的文件会发送到云电脑上。依赖这台Mac上文件的功能（Files页面、终端面板、在编辑器或Finder中打开文件、分享到手机和网页）在那里不提供。
+
+**Settings › Where chats run**中有新对话的运行地方、你的云电脑的规格、**Manage**（会在网站上打开它的页面），以及**Keep it awake while Aristra is open**。这个开关一开始是打开的：Aristra Desktop打开期间会让你的云电脑保持连接，所以它能立即响应，运行时间照常计费。关闭后，Aristra Desktop只在显示它的对话或有回复在那里运行时才连接它，所以它空闲时会休眠。
 
 ## 开始对话
 
-Chat标签页中的新对话在云端运行，所以你需要先登录。新建对话时：
+在Chat标签页中新建对话时：
 
-- **Project**：一个[项目](/zh/projects)，对话会使用它的指令和记忆。
+- **Runs on**：This Mac、Aristra Cloud或你的云电脑，见上文。
+- **Project**：一个[项目](/zh/projects)，对话会使用它的指令和记忆。它在Aristra Cloud上运行。
 - **Incognito**（新对话右上角的幽灵图标）：不会进入你的历史记录或记忆的对话，这台Mac上也不会保留它的任何内容。参见[无痕对话](/zh/chats)。
 - **麦克风**按钮：听写最长10分钟，替你输入成文字，费用从你的余额中扣除。
 

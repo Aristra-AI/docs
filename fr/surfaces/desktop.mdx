@@ -1,28 +1,39 @@
 ---
 title: "Aristra Desktop"
-description: "L'app Aristra pour Mac : un onglet Chat pour vos conversations dans Aristra Cloud et un onglet Code pour Aristra Code, avec Files, Craft, la saisie rapide, la dictée et votre compte."
+description: "L'app Aristra pour Mac : un onglet Chat pour vos conversations et un onglet Code pour Aristra Code, sur ce Mac, Aristra Cloud ou votre ordinateur cloud, avec Files, Craft, la saisie rapide, la dictée et votre compte."
 ---
 
 Aristra Desktop est l'app Aristra pour Mac (Apple silicon et Intel). Téléchargez-la depuis la page **Downloads** de votre compte et connectez-vous, dans votre navigateur ou avec un code. Sa barre latérale a deux onglets :
 
-- **Chat** : vos [chats](/fr/chats) sans dossier, avec Files et Craft. Ces chats s'exécutent dans Aristra Cloud (un chat à côté d'un document conservé sur ce Mac s'exécute sur ce Mac) et sont conservés dans votre compte : ce sont donc les mêmes chats que sur le site web et sur votre téléphone. Ils sont payés depuis votre [solde](/fr/account/credits) : le crédit de bienvenue d'un nouveau compte, la consommation mensuelle de votre forfait, puis les recharges.
+- **Chat** : vos [chats](/fr/chats) sans dossier, avec Files et Craft. Les chats sur Aristra Cloud sont conservés dans votre compte : ce sont donc les mêmes chats que sur le site web et sur votre téléphone. Ils sont payés depuis votre [solde](/fr/account/credits) : le crédit de bienvenue d'un nouveau compte, la consommation mensuelle de votre forfait, puis les recharges.
 - **Code** : [Aristra Code](/fr/code/desktop). Vos dossiers avec leurs chats, et tout ce que vous utilisez pour coder, à côté du chat.
 
-Passez de l'un à l'autre avec le sélecteur en haut de la barre latérale, ou avec **⌥⌘←** et **⌥⌘→**. L'onglet sur lequel vous n'êtes pas affiche un point quand un chat y attend votre réponse (ambre) ou travaille (vert), ou quand l'onglet Code a des exécutions planifiées que vous n'avez pas lues (couleur d'accent). Ouvrir un chat, depuis la recherche, une notification ou le Dock, bascule sur son onglet.
+Passez de l'un à l'autre dans la barre latérale, ou avec **⌥⌘←** et **⌥⌘→**. L'onglet sur lequel vous n'êtes pas affiche un point quand un chat y attend votre réponse (ambre) ou travaille (vert), ou quand l'onglet Code a des exécutions planifiées que vous n'avez pas lues (couleur d'accent). Ouvrir un chat, depuis la recherche, une notification ou le Dock, bascule sur son onglet.
 
 Aristra Desktop inclut Aristra Code : vous n'avez donc pas besoin d'installer l'Aristra CLI séparément. Les deux utilisent le même runtime et le même dossier `~/.aristra` : un chat démarré dans le terminal apparaît dans l'onglet Code, et inversement.
 
-## Votre ordinateur cloud
+## Où s'exécutent les chats
 
-Avec un [ordinateur cloud](/fr/surfaces/cloud-computer), un sélecteur au-dessus des onglets affiche **This Mac** ou votre ordinateur cloud, avec un point qui devient vert une fois la connexion établie. Choisissez votre ordinateur cloud pour y travailler : ses dossiers, ses chats, ses modèles et ses approbations, comme sur ce Mac. Les fichiers que vous joignez lui sont envoyés. Aristra Desktop garde votre ordinateur cloud connecté tant qu'il est ouvert, ce qui le garde éveillé ; son temps de fonctionnement est payé avec votre solde.
+Un chat s'exécute dans l'un de trois endroits et y reste :
 
-Sous le sélecteur, une ligne indique où il en est : **Awake while Aristra is open**, avec le coût d'une heure ; **Waking**, qui prend jusqu'à une minute s'il était en veille ; ou **Can't reach it**, avec la raison et **Try again**. Un message envoyé pendant son réveil l'attend. **Settings › Cloud computer** affiche la même chose, avec sa taille et **Manage**, qui ouvre sa page sur le site web. Pour le laisser se mettre en veille, quittez Aristra Desktop.
+| Endroit | Ce que c'est |
+|---|---|
+| **This Mac** | Aristra sur ce Mac : vos dossiers ici et n'importe quel modèle que vous avez configuré. Ses chats sont enregistrés uniquement sur ce Mac. Il se met en pause pendant que ce Mac est en veille |
+| **Aristra Cloud** | L'agent partagé d'Aristra, sans rien à faire tourner ni à gérer. Ses chats sont enregistrés dans votre compte : ils sont donc aussi sur le web et votre téléphone. Ses modèles et ses outils sont payés depuis votre solde. Vous devez être connecté |
+| Votre [ordinateur cloud](/fr/surfaces/cloud-computer), sous son nom | Votre propre machine Linux dans le cloud d'Aristra, avec ses propres dossiers, chats, modèles et approbations. Il continue de travailler pendant que ce Mac est en veille. Son temps de fonctionnement est payé depuis votre solde |
+
+Le haut de la barre latérale indique l'endroit dont les chats sont listés. Choisissez-le pour en afficher un autre : son menu liste les trois, et **Where chats run…** ouvre les réglages. Un nouveau chat s'exécute à l'endroit qu'affiche la barre latérale. **Runs on**, sous la zone de message d'un nouveau chat dans l'un ou l'autre onglet, le change, et la barre latérale suit. Un chat de projet et un chat incognito s'exécutent toujours sur Aristra Cloud.
+
+Sous le nom de votre ordinateur cloud, une ligne indique son état : **Awake**, avec le coût d'une heure ; **Waking…**, qui prend jusqu'à une minute après une mise en veille ; **Asleep · wakes when you open it** ; ou **Can't reach it**, avec **Try again** dans le menu. Un message que vous envoyez pendant qu'il se réveille l'attend. Les fichiers que vous joignez à ses chats lui sont envoyés. Ce qui fonctionne sur les fichiers de ce Mac (la page Files, les panneaux de terminal, l'ouverture d'un fichier dans votre éditeur ou dans le Finder, le partage vers le téléphone et le web) n'y est pas disponible.
+
+**Settings › Where chats run** contient l'endroit des nouveaux chats, la taille de votre ordinateur cloud, **Manage**, qui ouvre sa page sur le site web, et **Keep it awake while Aristra is open**. Cet interrupteur est activé au départ : Aristra Desktop garde votre ordinateur cloud connecté tant qu'il est ouvert, si bien qu'il répond tout de suite et que son temps de fonctionnement est payé. Désactivez-le, et Aristra Desktop ne s'y connecte que pendant que ses chats sont affichés ou qu'une réponse s'y exécute : il se met donc en veille quand il est inactif.
 
 ## Démarrer un chat
 
-Un nouveau chat dans l'onglet Chat s'exécute dans le cloud : vous devez donc être connecté. Sur un nouveau chat :
+Sur un nouveau chat de l'onglet Chat :
 
-- **Project** : un [projet](/fr/projects), dont le chat utilise les instructions et la mémoire.
+- **Runs on** : This Mac, Aristra Cloud ou votre ordinateur cloud, comme décrit ci-dessus.
+- **Project** : un [projet](/fr/projects), dont le chat utilise les instructions et la mémoire. Il s'exécute sur Aristra Cloud.
 - **Incognito** (le fantôme en haut à droite d'un nouveau chat) : un chat qui n'apparaît ni dans votre historique ni dans votre mémoire, et dont rien n'est conservé sur ce Mac. Consultez [Chats incognito](/fr/chats).
 - Le bouton **micro** : dictez jusqu'à 10 minutes, tapées pour vous et payées depuis votre solde.
 
