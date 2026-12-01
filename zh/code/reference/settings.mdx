@@ -121,6 +121,7 @@ description: "Aristra Code设置文件中的每个键，以及它的默认值和
 | `runtime.notifications` | `true` | 当没有连接的使用端可以显示通知时，发出系统通知 |
 | `memory.enabled` | `true` | 新对话开始时开启记忆 |
 | `web.keylessFallback` | `true` | 当Aristra的搜索无法提供服务时（你的余额已用完，或服务中断），搜索会改用Exa、Parallel、Firecrawl或Keenable的免费公共搜索，只发送搜索词（这些服务可能会保留它们）。`false`会让搜索只使用你的密钥或Aristra |
+| `web.browser` | 未设置 | `browser_exec`在终端里使用的浏览器。未设置：如果你为Browserbase或Browser Use设置了密钥（`aristra keys add browser_use`或`browserbase`，或环境变量`BROWSER_USE_API_KEY` / `BROWSERBASE_API_KEY`），就使用你自己的那个账户，费用由它向你收取；这台电脑上或私有网络里的页面仍在下面的无界面Chromium中打开。没有密钥时，使用那个Chromium。`"chromium"`：始终使用一个无界面的Chromium，Aristra在首次使用时下载（约110 MB，并与它固定的版本核对），用一次性的配置文件运行，闲置10分钟后停止。`"chrome"`：你自己的Chrome，带着你的登录状态（Edge、Brave和Arc也可以）：在Chrome中打开`chrome://inspect/#remote-debugging`，开启远程调试，并保持Chrome打开；Chrome第一次会请你允许Aristra。Aristra在自己的标签页里工作，从不关闭你的浏览器。*仅限你自己的文件* |
 | `remoteControl.allowStart` | `false` | 允许网页版和手机在这台电脑上开始对话（需要Aristra套餐）。*仅限你自己的文件* |
 | `remoteControl.startFolders` | `[]` | 它们可以开始对话的受信任文件夹；绝不包括主文件夹、其中的隐藏文件夹或根目录。*仅限你自己的文件* |
 | `telemetry.usage` | `true` | 不含内容的使用事件 |
