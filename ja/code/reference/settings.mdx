@@ -121,6 +121,7 @@ description: "Aristra Code の設定ファイルのすべてのキーと、そ�
 | `runtime.notifications` | `true` | 接続しているサーフェスが通知を表示できないときに、通知を表示します |
 | `memory.enabled` | `true` | 新しいチャットをメモリがオンの状態で始めます |
 | `web.keylessFallback` | `true` | Aristra の検索を使えない場合（残高を使い切った、またはサービスが停止している）に、検索を Exa、Parallel、Firecrawl、Keenable のいずれかの無料の公開検索に送ります。送信されるのは検索語だけです（それらのサービスは検索語を保持することがあります）。`false` にすると、自分のキーか Aristra の検索だけを使います |
+| `web.browser` | 未設定 | ターミナルで `browser_exec` が使うブラウザー。未設定：Browserbase か Browser Use のキー（`aristra keys add browser_use` か `browserbase`、または環境変数 `BROWSER_USE_API_KEY` / `BROWSERBASE_API_KEY`）を設定していれば自分のそのアカウントを使い、料金はそちらから請求されます。このコンピューターやプライベートネットワーク上のページは、引き続き下のヘッドレスの Chromium で開きます。キーがなければその Chromium。`"chromium"`：常に、Aristra が初回にダウンロードする（約 110 MB、固定したバージョンと照合）ヘッドレスの Chromium を使い捨てのプロファイルで動かし、10 分使わなければ停止します。`"chrome"`：ログイン状態のままの自分の Chrome（Edge、Brave、Arc も使えます）。Chrome で `chrome://inspect/#remote-debugging` を開いてリモートデバッグをオンにし、Chrome を開いたままにします。初回は Chrome が Aristra を許可するか尋ねます。Aristra は専用のタブで作業し、ブラウザーを閉じることはありません。*自分のファイルのみ* |
 | `remoteControl.allowStart` | `false` | ウェブとスマートフォンからこのコンピューターでチャットを始められるようにします（Aristra のプランが必要）。*自分のファイルのみ* |
 | `remoteControl.startFolders` | `[]` | チャットを始めてよい信頼済みのフォルダー。ホームフォルダー、その中の隠しフォルダー、ルートは指定できません。*自分のファイルのみ* |
 | `telemetry.usage` | `true` | 内容を含まない利用イベント |
