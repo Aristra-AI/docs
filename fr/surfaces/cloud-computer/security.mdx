@@ -1,0 +1,11 @@
+---
+title: "Sécurité de l'ordinateur cloud"
+sidebarTitle: "Sécurité"
+description: "Comment votre ordinateur cloud est isolé : sa propre machine et son propre réseau, un côté que votre système ne peut pas atteindre, une seule porte et une connexion qui lui est propre."
+---
+
+- Chaque ordinateur cloud est une machine à part sur son propre réseau privé : il ne peut joindre ni les machines des autres utilisateurs ni les serveurs d'Aristra, sauf par l'API publique, comme votre Mac.
+- L'ordinateur a deux côtés. L'un est votre système Ubuntu, où vous et Aristra travaillez en root. L'autre contient sa connexion, ses clés, ainsi que ses chats, sa mémoire et ses réglages. Aucun programme de votre système ne peut lire ni modifier ce côté-là, pas même root.
+- Il n'a qu'une porte, pour les adresses de vos applications, votre terminal, et Aristra Desktop ou l'Aristra CLI sur vos propres ordinateurs. Une requête n'entre qu'après qu'Aristra a vérifié qu'elle vient de vous, ou d'une personne avec qui vous avez partagé l'application, sauf si vous avez rendu l'application publique. Le terminal, Aristra Desktop et la CLI ne sont qu'à vous : chaque connexion utilise un laissez-passer de votre compte, valable une seule fois et dans les 30 secondes, et par elle rien ne peut connecter ou déconnecter l'ordinateur, lire sa connexion ni l'arrêter. Vos applications écoutent à l'intérieur de votre système et ne sont joignables par aucun autre chemin.
+- Pour tout le reste, il se connecte en sortie à votre compte en HTTPS, authentifié par sa propre clé d'appareil, comme votre Mac.
+- Il ne détient aucun identifiant d'Aristra. Il se connecte avec un jeton à usage unique lors de sa création, et avec un nouveau jeton s'il a été en veille pendant des semaines ou s'il passe sur un autre hôte.

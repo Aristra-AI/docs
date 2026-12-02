@@ -1,0 +1,34 @@
+---
+title: "Veille, arrêt et coût"
+sidebarTitle: "Veille, arrêt et coût"
+description: "Quand votre ordinateur cloud se met en veille et se réveille, comment l'arrêter, le démarrer ou le supprimer, et ce qu'il coûte."
+---
+
+## Veille et réveil
+
+- **Il se met en veille après deux minutes d'inactivité** : aucune réponse en cours, aucune approbation en attente, aucune commande en arrière-plan, rien de votre part, aucune visite sur l'une de ses applications, aucun terminal ouvert, et aucun Aristra Desktop ni Aristra CLI relié à lui. Tout ce qu'il ne peut pas vérifier compte comme une activité : il ne se met donc jamais en veille au milieu d'un travail.
+- **Il se réveille quand vous lui envoyez quelque chose** : un message depuis le web, votre téléphone ou Telegram, ou une approbation. Un message envoyé pendant sa veille attend et reçoit une réponse une fois l'ordinateur réveillé, généralement en quelques secondes. Small, Medium et Large gardent en mémoire ce qui tournait pendant la veille ; Extra large s'éteint à la place et redémarre à neuf, ce qui rend son réveil un peu plus long. Vos fichiers et vos chats sont sur son disque dans tous les cas.
+- **Une visite sur l'une de ses applications le réveille aussi.** La première page après une veille prend environ une seconde. Un Extra large met plus longtemps, parce qu'il redémarre à neuf.
+- **Les prompts planifiés s'exécutent quand même à l'heure.** L'ordinateur les conserve sur son disque et n'indique à Aristra que l'heure du prochain, pour qu'Aristra puisse le démarrer juste avant. Aristra ne sait jamais ce que disent les prompts.
+- Pendant sa veille, vous ne payez que son disque.
+- S'il s'arrête pour une autre raison (un plantage, une maintenance de son hôte), il redémarre de lui-même, ou bien son prochain prompt planifié ou votre prochain message le démarre.
+
+## L'arrêter, le démarrer ou le supprimer
+
+Le haut de sa page propose **Stop** tant que l'ordinateur est éveillé ou en veille, et **Start** une fois qu'il est arrêté. S'il n'a pas pu démarrer, **Try again** s'y trouve à la place.
+
+- **Stop** l'éteint jusqu'à ce que vous le redémarriez. Rien ne le réveille tant qu'il est arrêté : un message qui lui est envoyé n'est pas remis, ses applications ne répondent plus, et une tâche planifiée depuis le site web échoue cette fois-là, avec la raison. Les prompts et les tâches que l'ordinateur garde lui-même s'exécutent une fois quand vous le redémarrez. Vous ne payez que son disque.
+- **Start** le ramène avec tout ce qui est sur son disque. Il faut un solde supérieur à zéro.
+- **Delete…**, en bas de sa page, supprime la machine et son disque une fois que vous avez saisi son nom pour confirmer. Ses fichiers, ses outils installés et ses points de contrôle disparaissent, tout comme les adresses de ses applications. Une application sur sa propre machine reste. Avec **Saved to your account**, ses chats et sa mémoire restent dans votre compte. Avec **Kept on the computer only**, ils disparaissent aussi : utilisez d'abord **Export chats and memory**. Vous pouvez en créer un nouveau ensuite.
+
+## Le payer
+
+- **Pendant l'activité**, le temps d'exécution est facturé à la seconde sur la consommation mensuelle de votre forfait si vous en avez un, puis sur votre solde rechargé.
+- **Le disque** est facturé que l'ordinateur soit actif ou en veille.
+- **Une application réglée sur « always on »** garde l'ordinateur actif : le temps d'exécution est donc facturé pour chaque heure tant que l'application existe.
+- **Une application sur sa propre machine** est facturée quand elle est active : environ $0.0061 l'heure en Small ou $0.011 en Medium, plus $0.18 par mois pour son disque de 1 Go. À un solde nul elle est arrêtée, et une fois votre solde revenu, son prochain visiteur la redémarre.
+- Quand votre solde est bas, vous recevez un e-mail (au plus une fois par jour).
+- **Avec un forfait, à solde nul, il se met en veille.** Rien de ce qu'il contient n'est supprimé tant que vous avez un forfait. Il se réveille de lui-même pour votre prochain message une fois votre solde rétabli, par une [recharge](/fr/account/credits) ou le renouvellement mensuel de votre forfait. Le coût du disque pour cette période est prélevé sur le prochain argent qui arrive.
+- **Sans forfait, quand votre solde rechargé est épuisé**, il est arrêté, et son disque est conservé 30 jours. Vous recevez un e-mail une semaine avant la suppression du disque. Rechargez pendant cette période pour le faire revenir avec tout ce qu'il contient, ou exportez d'abord ses données.
+- **Quand votre forfait prend fin**, il continue de fonctionner sur votre solde rechargé, et un Extra large passe à Large. Quand il ne reste plus rien, il est arrêté et son disque est conservé 30 jours de la même façon ; renouvelez ou rechargez pendant cette période pour le faire revenir.
+- **Si vous passez à un forfait avec une limite plus basse**, sa taille descend à la plus grande taille de ce forfait lors de votre renouvellement. Son disque reste tel quel et ne peut plus grandir.

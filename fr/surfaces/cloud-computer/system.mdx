@@ -1,0 +1,80 @@
+---
+title: "Son système, ses fichiers et son navigateur"
+sidebarTitle: "Système, fichiers et navigateur"
+description: "Le système Ubuntu de votre ordinateur cloud, avec ses points de contrôle et ses mises à jour de sécurité, son navigateur, et ses fichiers et son terminal sur sa page."
+---
+
+## Son système
+
+Un ordinateur cloud tourne sous Ubuntu 24.04, et ce système est à vous : modifiez-le comme vous voulez. Vous et Aristra y travaillez en tant que `user`, avec `sudo` sans mot de passe : installez des paquets avec `apt`, lancez des serveurs, changez ses réglages. Node 24 est déjà installé.
+
+Son disque garde deux choses séparées :
+
+- **Votre dossier personnel**, `/home/user`. Les chats démarrent dans `/home/user/workspace`. Rien de ce qui suit ne le modifie.
+- **Le système** : tout ce qui se trouve hors de votre dossier personnel, comme les paquets que vous installez.
+
+**System**, sur sa page, s'occupe du second. Quand l'ordinateur est en veille, **Show its system** le réveille un instant.
+
+| | Ce que cela fait |
+|---|---|
+| **Save a checkpoint** | Enregistre le système tel qu'il est maintenant, sous un nom si vous en donnez un. Les trois plus récents sont conservés. |
+| **Go back to this** | Remet le système tel qu'il était à ce point de contrôle. Ce qui a été installé ou modifié dans le système depuis est perdu. |
+| **Security updates** | Les correctifs de sécurité d'Ubuntu s'installent environ une fois par semaine, quand l'ordinateur est inactif. Si vous désactivez l'interrupteur, le système n'en reçoit aucun, sauf si vous les installez vous-même. |
+| **Download files** | Télécharge votre dossier personnel et les listes de ce qui est installé, en une seule archive. Gardez aussi votre code dans git : un push est la copie la plus rapide. |
+| **Reset the system** | Donne à l'ordinateur un système neuf. Tout ce qui y était installé et tous les points de contrôle sont perdus. |
+
+Enregistrer un point de contrôle, revenir à l'un d'eux et réinitialiser le système le redémarrent, ce qui arrête toutes les commandes en cours sur l'ordinateur. Aucune de ces actions ne touche à votre dossier personnel.
+
+Les programmes du système accèdent à Internet. Ils ne peuvent joindre ni les réseaux privés ni les ports qu'utilisent les serveurs de messagerie (25, 465, 587 et 2525) : envoyez donc vos e-mails par l'API d'un fournisseur.
+
+### Son navigateur
+
+Chaque ordinateur cloud a son propre navigateur, un Chromium qui tourne dans son système. Aristra s'en sert pour tester ce qu'il y construit : il ouvre l'application à son adresse `localhost`, y tape du texte, appuie sur ses boutons et regarde des captures d'écran, si bien qu'une application n'a pas besoin d'adresse pour cela. Il lit les pages publiques et agit dessus de la même façon.
+
+- **Il ne garde aucune connexion.** Pour un site qui demande votre compte, ou qui refuse les navigateurs automatisés, faites-le tourner sur votre propre compte Browserbase ou Browser Use (ci-dessous).
+- **Il partage la mémoire de l'ordinateur.** Il démarre quand Aristra s'en sert pour la première fois et s'arrête après 10 minutes sans usage. Sur un Small, il tourne en mode léger et garde au plus trois onglets ouverts en fermant les plus anciens, il ne démarre pas quand le système a moins d'environ 250 Mo de libre, et quand la mémoire vient à manquer, ses pages se ferment avant vos propres programmes.
+- **Aristra demande avant chaque usage** en mode **Asks first**, comme pour une commande, puisqu'un seul usage peut ouvrir n'importe quel site et y taper du texte. **Allow, and don't ask again** laisse passer les usages suivants dans ce dossier.
+
+#### Sur votre propre compte Browserbase ou Browser Use
+
+Vous pouvez faire tourner ce navigateur sur votre propre compte [Browserbase](https://www.browserbase.com) ou [Browser Use](https://cloud.browser-use.com), avec la discrétion et les proxies de ce fournisseur et sans prendre de mémoire à l'ordinateur. Le fournisseur vous le facture. Aristra n'a pas de compte de navigateur à lui : c'est la seule façon pour l'ordinateur de naviguer sur un navigateur cloud.
+
+1. Copiez votre clé d'API depuis les paramètres du fournisseur.
+2. Sur la page de l'ordinateur, sous **Settings**, choisissez **Use your own key…** à côté de **Browser**.
+3. Choisissez **Browserbase** ou **Browser Use**, collez la clé et choisissez **Save**. Aristra vérifie d'abord la clé auprès du fournisseur.
+
+La clé est gardée sur l'ordinateur, jamais dans votre compte Aristra, et la page indique seulement laquelle est définie. Un ordinateur utilise un seul fournisseur à la fois : enregistrer la clé de l'un retire celle de l'autre. Ensuite :
+
+- Les pages publiques s'ouvrent dans une session sur votre compte, une pour l'ordinateur, partagée par ses chats. Elle se termine après 10 minutes sans usage et quand l'ordinateur se met en veille.
+- Les pages de l'ordinateur lui-même (son `localhost`) ou d'un réseau privé s'ouvrent toujours dans son propre navigateur, que le fournisseur ne peut pas atteindre.
+- Si le fournisseur ne démarre pas de session, par exemple parce que la clé est fausse ou que votre forfait chez lui est à sa limite, Aristra utilise le navigateur propre à l'ordinateur et dit pourquoi.
+
+Pour arrêter, choisissez **Remove key**.
+
+## Les fichiers et le terminal
+
+Deux autres cartes de sa page vous permettent de travailler vous-même sur l'ordinateur, sans chat. Toutes deux agissent en tant que `user`, comme Aristra, et réveillent un ordinateur en veille.
+
+### Fichiers
+
+**Files** affiche un dossier à la fois, en commençant par votre dossier personnel. Ouvrez un dossier, téléchargez un fichier, envoyez des fichiers dans le dossier où vous êtes, créez un dossier, renommez ou supprimez.
+
+- Jusqu'à 500 Mo par fichier. Un envoi n'apparaît qu'une fois arrivé en entier, et remplacer un fichier déjà là demande d'abord votre accord.
+- Un dossier que votre utilisateur ne peut pas lire le dit. Pour les fichiers du système lui-même, utilisez le terminal et `sudo`.
+- Les fichiers passent par Aristra en chemin, et n'y sont pas conservés.
+- Pendant que l'ordinateur est en veille, **Show its files** le réveille un instant.
+
+### Terminal
+
+**Open terminal** vous donne un shell sur l'ordinateur, en tant que `user` ; `sudo` vous rend root. Il convient à ce qui n'a pas sa place dans un chat :
+
+- Se connecter à un outil, par exemple `gh auth login`, ou mettre une clé dans un fichier sans l'écrire dans un chat.
+- Les programmes que vous pilotez vous-même, comme `psql`, `htop`, `vim` ou un journal que vous suivez.
+- Une commande rapide, sans dépenser de temps de modèle.
+
+Ce que vous tapez va à l'ordinateur et en revient, et Aristra n'en garde rien. Vous seul pouvez l'ouvrir, depuis le site web.
+
+- **Un seul à la fois.** L'ouvrir dans un autre onglet ferme le premier.
+- **Il garde l'ordinateur éveillé** tant qu'il est ouvert, et vous payez ce temps. Il se ferme après 30 minutes sans rien de tapé ni d'affiché.
+- **Le fermer met fin à ce qui y tourne**, comme fermer une fenêtre de terminal. Pour qu'un programme continue, lancez-le avec `nohup` ou dans `tmux`, ou demandez à Aristra de le faire tourner comme une application.
+- Un ordinateur arrêté doit d'abord être démarré.

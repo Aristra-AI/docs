@@ -1,0 +1,32 @@
+---
+title: "Usar tu computadora en la nube"
+sidebarTitle: "Usarla"
+description: "Usa tu computadora en la nube desde la web, tu teléfono, Aristra Desktop, la terminal y Telegram, ejecuta tareas programadas en ella, responde a sus aprobaciones y hazla funcionar con tu plan de ChatGPT."
+---
+
+## Úsala desde cualquier lugar
+
+- **La web y tu teléfono:** en un chat nuevo, **Where it runs**, debajo del cuadro de mensaje, muestra Aristra Cloud, tu computadora en la nube y tus otras computadoras. Elige tu computadora en la nube y envía tu mensaje: el chat empieza en ella, y la despierta si está dormida. **New chat on …** en su página abre un chat nuevo con ella ya elegida. Se usa el modelo que elijas junto al cuadro de mensaje; si no eliges, usa el modelo predeterminado de tu plan. Todavía no se le pueden enviar archivos ni imágenes de esta forma. Con **Saved to your account**, el chat se abre en la página de chat habitual; si no, en la página propia de la computadora en la nube, que muestra sus chats.
+- **Telegram** (con un plan): activa **Telegram messages go to this computer** en su página. Tu chat privado con Aristra pasa entonces a ejecutarse en ella. Envía `/new` para empezar un chat nuevo allí.
+- **Tareas programadas** (con un plan): una tarea configurada para ejecutarse en tu computadora en la nube inicia allí un chat con su prompt cada vez que se ejecuta, y la despierta si está dormida. El historial de la propia tarea muestra que cada ejecución empezó; la respuesta está en el chat.
+- **Sus propias tareas programadas:** en **Scheduled tasks**, en su página, dale un prompt para ejecutar todos los días, los días laborables, un día a la semana, cada hora o una sola vez, a horas de tu propia zona horaria. La computadora las guarda, despierta para cada una y la ejecuta en un chat nuevo, que **Read it** abre. No necesitan plan: cada ejecución se paga con tu saldo, igual que sus chats. Leer la lista mientras duerme la despierta un momento. La computadora conserva la zona horaria del navegador que abrió la lista por primera vez. Abierta desde otra zona horaria, la tarjeta dice en qué reloj están las horas, y **Use … time** allí pasa todas las tareas al tuyo.
+- **Aristra Desktop:** elige tu computadora en la nube en la parte superior de la barra lateral, o en **Runs on** debajo del cuadro de mensaje de un chat nuevo. Sus carpetas, chats, modelos, claves y aprobaciones son suyos: inicia chats allí, con o sin carpeta, y adjunta archivos, que se le envían. Sus chats aparecen allí, no entre los chats de tus otros dispositivos. Lo que funciona con los archivos de tu Mac (la página Files, los paneles de terminal, abrir un archivo en tu editor o en Finder, compartir al teléfono y a la web) no está disponible allí. Al principio, Aristra Desktop mantiene conectada tu computadora en la nube mientras está abierto, así que sigue despierta y su tiempo de funcionamiento se paga. Para dejar que entre en reposo cuando no la usas, desactiva **Keep it awake while Aristra is open** en **Settings › Where chats run**. Consulta [Aristra Desktop](/es/surfaces/desktop).
+- **La terminal:** `aristra --computer` conecta la Aristra CLI a tu computadora en la nube, con todos los comandos. Consulta [Máquinas remotas](/es/code/remote-machines).
+
+## Aprobaciones
+
+Cuando Aristra, en tu computadora en la nube, pregunta antes de un paso, la pregunta aparece en el chat, en la web y en tu teléfono. La computadora sigue despierta mientras espera.
+
+- **Allow** vale solo para ese paso.
+- Una respuesta que empieza por **Allow, and don't ask again** además guarda en la computadora lo que nombra, así que Aristra no vuelve a preguntarlo.
+- Tu inicio de sesión basta para responder, o para cambiar el modo del chat. Un chat en [una computadora tuya](/es/code/remote-control) pide una nueva verificación del inicio de sesión antes de que permitas un paso desde otro dispositivo. Una computadora en la nube no la pide, porque la web es donde trabajas con ella.
+
+## Su propio modelo
+
+De forma predeterminada, una computadora en la nube usa los modelos de Aristra, pagados con tu saldo. También puede funcionar con **tu plan de ChatGPT**:
+
+1. En la página de la computadora en la nube, en **Your own model**, elige **Set up…**.
+2. La computadora inicia su propio inicio de sesión y la página muestra un código. Abre la página de OpenAI y escribe el código.
+3. La computadora termina el inicio de sesión por sí misma y lo guarda en su propio disco.
+
+Los servidores de Aristra transmiten el código y nunca ven el inicio de sesión. Los modelos de Aristra siguen disponibles con tu saldo.

@@ -1,0 +1,34 @@
+---
+title: "Reposo, detención y costo"
+sidebarTitle: "Reposo, detención y costo"
+description: "Cuándo tu computadora en la nube entra en reposo y despierta, cómo detenerla, iniciarla o eliminarla, y cuánto cuesta."
+---
+
+## Dormir y despertar
+
+- **Se duerme tras dos minutos de inactividad**: ninguna respuesta en curso, ninguna aprobación pendiente, ningún comando en segundo plano, nada de tu parte, ninguna visita a una de sus aplicaciones, ninguna terminal abierta y ningún Aristra Desktop ni Aristra CLI conectado a ella. Todo lo que no puede comprobar cuenta como ocupado, así que nunca se duerme a mitad de un trabajo.
+- **Despierta cuando le envías algo**: un mensaje desde la web, tu teléfono o Telegram, o una aprobación. Un mensaje enviado mientras duerme espera y se responde cuando está lista, normalmente en segundos. Small, Medium y Large conservan en memoria lo que se estaba ejecutando mientras duermen; Extra large, en cambio, se apaga y arranca de cero, así que tarda un poco más en despertar. Tus archivos y chats están en su disco en cualquier caso.
+- **Una visita a una de sus aplicaciones también la despierta.** La primera página después de dormir tarda cerca de un segundo. Una Extra large tarda más, porque arranca de cero.
+- **Los prompts programados se siguen ejecutando a su hora.** La computadora los guarda en su disco y solo le indica a Aristra cuándo toca el siguiente, para que Aristra pueda arrancarla justo antes. Aristra nunca sabe qué dicen los prompts.
+- Mientras duerme, solo pagas su disco.
+- Si se detiene por otro motivo (un fallo, mantenimiento en su host), se reinicia sola, o la arranca su siguiente prompt programado o tu siguiente mensaje.
+
+## Detenerla, iniciarla o eliminarla
+
+La parte superior de su página tiene **Stop** mientras la computadora está despierta o en reposo, y **Start** cuando está detenida. Si no pudo iniciarse, ahí aparece **Try again** en su lugar.
+
+- **Stop** la apaga hasta que la vuelvas a iniciar. Mientras está detenida, nada la despierta: un mensaje que le envías no se entrega, sus aplicaciones dejan de responder y una tarea programada desde el sitio web falla esa vez, con el motivo. Los prompts y las tareas que la computadora guarda por su cuenta se ejecutan una vez cuando la vuelves a iniciar. Solo pagas su disco.
+- **Start** la devuelve con todo lo que hay en su disco. Necesita un saldo mayor que cero.
+- **Delete…**, al final de su página, elimina la máquina y su disco después de que escribes su nombre para confirmar. Sus archivos, herramientas instaladas y puntos de control desaparecen, y también las direcciones de sus aplicaciones. Una aplicación en su propia máquina se queda. Con **Saved to your account**, sus chats y su memoria se quedan en tu cuenta. Con **Kept on the computer only**, también desaparecen, así que usa antes **Export chats and memory**. Después puedes crear una nueva.
+
+## Cómo se paga
+
+- **Mientras está despierta**, el tiempo de ejecución se cobra por segundos del uso mensual de tu plan, si tienes uno, y después de tu saldo de recargas.
+- **El disco** se cobra tanto si la computadora está despierta como dormida.
+- **Una aplicación configurada como «always on»** mantiene despierta a la computadora, así que el tiempo de ejecución se cobra por cada hora mientras la aplicación exista.
+- **Una aplicación en su propia máquina** se cobra mientras está despierta: unos $0.0061 la hora en Small o $0.011 en Medium, más $0.18 al mes por su disco de 1 GB. Con el saldo en cero se detiene, y cuando tu saldo vuelve, su siguiente visitante la inicia de nuevo.
+- Cuando tu saldo es bajo, recibes un correo (como máximo uno al día).
+- **Con un plan, si el saldo llega a cero, se duerme.** No se elimina nada de ella mientras tengas un plan. Despierta sola con tu siguiente mensaje cuando vuelvas a tener saldo, por una [recarga](/es/account/credits) o por el reinicio mensual de tu plan. El cargo del disco por ese tiempo se descuenta del siguiente dinero que llegue.
+- **Sin plan, cuando se acaba tu saldo de recargas**, se detiene y su disco se conserva durante 30 días. Recibes un correo una semana antes de que se elimine el disco. Recarga dentro de ese plazo para recuperarla con todo lo que tenía, o exporta antes sus datos.
+- **Cuando termina tu plan**, sigue funcionando con tu saldo de recargas, y una Extra large baja a Large. Si no queda saldo, se detiene y su disco se conserva durante 30 días de la misma forma; renueva o recarga dentro de ese plazo para recuperarla.
+- **Si cambias a un plan con un límite menor**, su tamaño baja al máximo de ese plan en tu renovación. Su disco se queda como está y ya no puede crecer.

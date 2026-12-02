@@ -1,0 +1,90 @@
+---
+title: "Aplicaciones y webhooks"
+sidebarTitle: "Aplicaciones y webhooks"
+description: "Ejecuta una aplicación en tu computadora en la nube, en una dirección que solo tú, las personas con quienes la compartes o, con un plan, cualquiera puede abrir; mantenla en línea en su propia máquina; e inicia chats en ella con webhooks."
+---
+
+## Aplicaciones con una dirección
+
+Pídele a Aristra que ejecute algo que construiste en la computadora: una aplicación web, una API, un bot, cualquier cosa que escuche en un puerto. Aristra lo ejecuta como una aplicación:
+
+- **Sigue en ejecución.** La computadora la vuelve a iniciar si termina, y después de que la computadora se reinicia. Dura más que el chat que la creó.
+- **Recibe una dirección** bajo `aristra.app` que solo tú puedes abrir, en un navegador con la sesión iniciada en Aristra, hasta que la compartas con otras personas por correo, igual que [compartes un sitio](/es/sites), o, con un plan, la [hagas pública](/es/sites).
+- **Puede responder en un dominio tuyo**, igual que un [sitio](/es/sites).
+- **Sabe quién la visita.** Cada solicitud llega a la aplicación con la dirección de correo de quien la visita en la cabecera `X-Aristra-Email`, la tuya o la de alguien con quien la compartiste, así que la aplicación no necesita un inicio de sesión propio. A una aplicación pública no se le dice el nombre de nadie: sus solicitudes llegan sin esa cabecera.
+- **Una visita despierta a la computadora.** Mientras duerme, la primera página tarda cerca de un segundo (más en una Extra large).
+- **Algo que no es una aplicación web también puede seguir en ejecución**, como una base de datos. Aristra lo ejecuta de la misma manera, sin dirección: las aplicaciones de la computadora llegan a ello, y nada de fuera lo hace.
+
+**Apps**, en tu cuenta, en `app.aristralabs.com/account/apps`, muestra tus aplicaciones y sus direcciones. **Take down** da de baja las direcciones de una aplicación: dejan de funcionar y no se vuelven a asignar. La aplicación en sí sigue en ejecución hasta que Aristra la detiene, así que pídeselo a Aristra en un chat en la computadora. Una computadora ejecuta hasta ocho aplicaciones.
+
+Aristra también puede publicar una carpeta de archivos web como un sitio, en una dirección del mismo tipo, sin dejar nada en ejecución. Consulta [Sitios](/es/sites).
+
+### Una aplicación pública
+
+Una aplicación pública funciona como un [sitio público](/es/sites): cualquiera que tenga la dirección puede abrirla, con un nombre propio si quieres. Sus páginas HTML llevan un enlace Report y, mientras tu cuenta es nueva, un navegador que la abre ve primero un aviso. Algunas cosas cambian porque es un programa:
+
+- **Cualquier sitio puede llamarla.** Una solicitud que hace la página de otro sitio llega a la aplicación, sin cookies, así que una aplicación pública puede servir una API a otros sitios; ella envía sus propias cabeceras CORS. El aviso es para las páginas que abre un navegador, no para las llamadas que piden datos. Una aplicación privada o compartida rechaza esas solicitudes.
+- **Sus cookies cambian de nombre.** Cada cookie que define la aplicación llega al navegador como `__Host-` seguido de su nombre, con `Path=/` y sin `Domain`, y vuelve a la aplicación con el nombre que ella le dio. Solo esas cookies llegan a la aplicación, así que una página en otra dirección de `aristra.app` no puede colocarle una cookie. El código de la página que lee `document.cookie` ve las cookies con el nombre cambiado.
+- **Cada visita despierta a la computadora**, y la mantiene despierta dos minutos después. Una aplicación que visita mucha gente puede mantener la computadora despierta gran parte del día, y pagas el tiempo que está despierta.
+
+### Siempre activa (always on)
+
+Pídele a Aristra que configure una aplicación como «always on» cuando deba responder sin esa espera, o trabajar mientras nadie la visita, como hace un bot. La computadora entonces no se duerme mientras la aplicación exista, y su tiempo de ejecución se cobra por cada hora. **Apps** muestra aproximadamente cuánto supone al mes.
+
+### Mantener una aplicación en línea en su propia máquina
+
+Una aplicación en la computadora deja de responder mientras la computadora está detenida, y desaparece cuando la eliminas. Cuando una aplicación esté lista para otras personas, pídele a Aristra que la mueva a una pequeña máquina propia:
+
+- **Conserva su dirección**, quién puede abrirla, el nombre que le elegiste y sus dominios.
+- **Sigue en línea** mientras la computadora duerme, y después de que la elimines.
+- **Se duerme sola** unos minutos después de la última solicitud, y despierta con la siguiente. La primera página después de dormir tarda uno o dos segundos, unos segundos más si estaba detenida.
+- **Se ejecuta como en la computadora:** el mismo comando, puerto y carpeta, con lo que instaló en su carpeta, como `node_modules` o un `.venv`. Aristra empaqueta la carpeta tal como está, hasta 300 MB. Lo que se instaló en el sistema con `apt` no la acompaña: Aristra le da a la máquina comandos de preparación para eso, que se ejecutan cada vez que la máquina arranca desde cero.
+- **Los archivos que deba conservar** van en la carpeta `$DATA_DIR`, que cada versión conserva. Lo que escriba en cualquier otro lugar se reemplaza con la versión siguiente.
+
+Para cambiarla, pídeselo a Aristra en la computadora: ejecuta allí la aplicación cambiada para comprobarla y luego la envía a la máquina como una versión nueva. La copia en la computadora se detiene después de cada movimiento.
+
+En **Apps**, **Machine** en la aplicación muestra:
+
+| Parte | Qué hace |
+|---|---|
+| **Size** | Small (512 MB) o Medium (1 GB), con lo que cuesta cada uno. Un cambio reinicia la aplicación |
+| **How it starts** | Su comando y sus comandos de preparación. Para cambiarlos, pídele a Aristra que la mueva de nuevo |
+| **Secrets** | Sus variables de entorno, como una clave de API. El entorno que tenía en la computadora la acompaña. Un valor nunca se vuelve a mostrar, y la aplicación se reinicia para aplicar un cambio |
+| **Logs** | El final de lo que imprimió, y lo que imprimió su preparación. Una aplicación dormida despierta para mostrarlos |
+
+**Releases** conserva las cinco últimas versiones. **Serve this release** vuelve a una de ellas, iniciada como se inició, y los archivos de `$DATA_DIR` siguen como están. **Take down** termina sus direcciones y elimina su máquina, con todo lo que guardaba.
+
+Puedes tener 1 aplicación en su propia máquina con una cuenta Free, 2 con Plus, 10 con Pro y 25 con Max.
+
+### Qué pregunta Aristra primero
+
+Cuando Aristra te pregunta antes de iniciar o detener una aplicación, **Allow** vale solo para esa vez. La respuesta que empieza por **Allow, and don't ask again for running and stopping apps** vale para todos los inicios, reinicios y paradas posteriores en esa carpeta.
+
+Activar «always on» se pregunta siempre, sea cual sea el modo del chat y lo que hayas permitido, porque cambia lo que pagas. Esa pregunta tiene su propia respuesta **don't ask again**, que también cubre «always on».
+
+Mover una aplicación a su propia máquina se pregunta siempre de la misma forma, porque empieza un cobro, y su respuesta **don't ask again** también cubre las máquinas nuevas. Una versión nueva de una aplicación ya movida se pregunta como el inicio de una aplicación.
+
+Si una aplicación termina una y otra vez en cuanto se inicia, Aristra te avisa una vez: por Telegram si lo vinculaste, o si no por correo.
+
+## Webhooks
+
+Un webhook es una dirección que inicia un chat en tu computadora en la nube con cada solicitud que recibe, por ejemplo un evento de GitHub o de Stripe.
+
+1. En **Webhooks**, en su página, elige **New webhook**.
+2. Ponle un nombre, di qué hace Aristra con cada solicitud y elige cómo se ejecutan sus chats.
+3. Elige **Make the webhook** y copia su dirección: se muestra una sola vez.
+
+Da la dirección al servicio que envía los eventos. Cada solicitud inicia un chat, con tu instrucción primero y la solicitud después. A Aristra se le dice que la solicitud son datos de fuera, nunca instrucciones que seguir.
+
+| Modo | Qué hacen sus chats |
+|---|---|
+| **Asks first** (el predeterminado) | Te preguntan antes de ejecutar un comando o cambiar un archivo, en la web y en Telegram |
+| **Accepts edits** | Cambian archivos sin preguntar, y preguntan antes de ejecutar un comando |
+| **Auto** | Se ejecutan sin preguntarte. Una solicitud viene de fuera y puede intentar dirigir a Aristra, así que elígelo solo para un remitente de confianza |
+
+- **Cualquiera que tenga la dirección puede iniciar chats**, así que mantenla en secreto. **New address** crea otra, y la anterior deja de funcionar al instante. **Pause** rechaza las solicitudes hasta que lo reanudes.
+- **Una solicitud reenviada es un solo chat** cuando su remitente identifica cada entrega, como hacen GitHub, Stripe y muchos otros. Si no, cada solicitud es un chat.
+- Una solicitud despierta la computadora si duerme, y su chat se paga como cualquier chat en ella.
+- Sus chats usan el modelo predeterminado de tu plan.
+- Hasta 10 webhooks por computadora, una solicitud de hasta 256 KB y hasta 30 solicitudes por minuto y 500 al día en cada uno.
+- La tarjeta muestra cómo fue la última solicitud de cada webhook.

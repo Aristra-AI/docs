@@ -68,7 +68,17 @@
                   "surfaces/desktop",
                   "surfaces/aristra-code",
                   "surfaces/telegram",
-                  "surfaces/cloud-computer"
+                  {
+                    "group": "Cloud computer",
+                    "pages": [
+                      "surfaces/cloud-computer",
+                      "surfaces/cloud-computer/use",
+                      "surfaces/cloud-computer/system",
+                      "surfaces/cloud-computer/apps",
+                      "surfaces/cloud-computer/sleep-and-cost",
+                      "surfaces/cloud-computer/security"
+                    ]
+                  }
                 ]
               }
             ]
@@ -208,7 +218,17 @@
                   "zh/surfaces/desktop",
                   "zh/surfaces/aristra-code",
                   "zh/surfaces/telegram",
-                  "zh/surfaces/cloud-computer"
+                  {
+                    "group": "云电脑",
+                    "pages": [
+                      "zh/surfaces/cloud-computer",
+                      "zh/surfaces/cloud-computer/use",
+                      "zh/surfaces/cloud-computer/system",
+                      "zh/surfaces/cloud-computer/apps",
+                      "zh/surfaces/cloud-computer/sleep-and-cost",
+                      "zh/surfaces/cloud-computer/security"
+                    ]
+                  }
                 ]
               }
             ]
@@ -348,7 +368,17 @@
                   "ja/surfaces/desktop",
                   "ja/surfaces/aristra-code",
                   "ja/surfaces/telegram",
-                  "ja/surfaces/cloud-computer"
+                  {
+                    "group": "クラウドコンピューター",
+                    "pages": [
+                      "ja/surfaces/cloud-computer",
+                      "ja/surfaces/cloud-computer/use",
+                      "ja/surfaces/cloud-computer/system",
+                      "ja/surfaces/cloud-computer/apps",
+                      "ja/surfaces/cloud-computer/sleep-and-cost",
+                      "ja/surfaces/cloud-computer/security"
+                    ]
+                  }
                 ]
               }
             ]
@@ -488,7 +518,17 @@
                   "fr/surfaces/desktop",
                   "fr/surfaces/aristra-code",
                   "fr/surfaces/telegram",
-                  "fr/surfaces/cloud-computer"
+                  {
+                    "group": "Ordinateur cloud",
+                    "pages": [
+                      "fr/surfaces/cloud-computer",
+                      "fr/surfaces/cloud-computer/use",
+                      "fr/surfaces/cloud-computer/system",
+                      "fr/surfaces/cloud-computer/apps",
+                      "fr/surfaces/cloud-computer/sleep-and-cost",
+                      "fr/surfaces/cloud-computer/security"
+                    ]
+                  }
                 ]
               }
             ]
@@ -628,7 +668,17 @@
                   "es/surfaces/desktop",
                   "es/surfaces/aristra-code",
                   "es/surfaces/telegram",
-                  "es/surfaces/cloud-computer"
+                  {
+                    "group": "Computadora en la nube",
+                    "pages": [
+                      "es/surfaces/cloud-computer",
+                      "es/surfaces/cloud-computer/use",
+                      "es/surfaces/cloud-computer/system",
+                      "es/surfaces/cloud-computer/apps",
+                      "es/surfaces/cloud-computer/sleep-and-cost",
+                      "es/surfaces/cloud-computer/security"
+                    ]
+                  }
                 ]
               }
             ]

@@ -1,0 +1,80 @@
+---
+title: "Su sistema, archivos y navegador"
+sidebarTitle: "Sistema, archivos y navegador"
+description: "El sistema Ubuntu de tu computadora en la nube, con puntos de control y actualizaciones de seguridad, su navegador, y sus archivos y su terminal en su página."
+---
+
+## Su sistema
+
+Una computadora en la nube ejecuta Ubuntu 24.04, y el sistema es tuyo para cambiarlo. Tú y Aristra trabajan en él como `user`, con `sudo` y sin contraseña: instala paquetes con `apt`, ejecuta servidores, cambia su configuración. Node 24 viene instalado.
+
+Su disco mantiene dos cosas separadas:
+
+- **Tu carpeta personal**, `/home/user`. Los chats empiezan en `/home/user/workspace`. Nada de lo que sigue la cambia.
+- **El sistema**: todo lo que está fuera de tu carpeta personal, como los paquetes que instalas.
+
+**System**, en su página, se encarga de lo segundo. Cuando la computadora duerme, **Show its system** la despierta por un momento.
+
+| | Qué hace |
+|---|---|
+| **Save a checkpoint** | Guarda el sistema tal como está ahora, con un nombre si le das uno. Se conservan los tres más recientes. |
+| **Go back to this** | Deja el sistema como estaba en ese punto de control. Lo que se instaló o cambió en el sistema desde entonces se pierde. |
+| **Security updates** | Las correcciones de seguridad de Ubuntu se instalan más o menos una vez por semana, mientras la computadora está inactiva. Con el interruptor apagado, el sistema no recibe ninguna a menos que las instales tú. |
+| **Download files** | Descarga tu carpeta personal y las listas de lo que está instalado, en un solo archivo comprimido. Guarda también tu código en git: un push es la copia más rápida. |
+| **Reset the system** | Le da a la computadora un sistema nuevo. Todo lo instalado en él y todos los puntos de control se pierden. |
+
+Guardar un punto de control, volver a uno y restablecer el sistema lo reinician, lo que detiene todos los comandos en ejecución en la computadora. Ninguna de estas acciones toca tu carpeta personal.
+
+Los programas del sistema tienen acceso a internet. No pueden llegar a redes privadas ni a los puertos que usan los servidores de correo (25, 465, 587 y 2525), así que envía el correo mediante la API de un proveedor.
+
+### Su navegador
+
+Cada computadora en la nube tiene un navegador propio, un Chromium que se ejecuta en su sistema. Aristra lo usa para probar lo que construye allí: abre la aplicación en su dirección `localhost`, escribe en ella, pulsa sus botones y mira capturas de pantalla, así que una aplicación no necesita dirección para eso. Lee páginas públicas y actúa en ellas de la misma forma.
+
+- **No guarda ningún inicio de sesión.** Para un sitio que necesita tu cuenta, o uno que rechaza los navegadores automatizados, haz que funcione en tu propia cuenta de Browserbase o Browser Use (abajo).
+- **Comparte la memoria de la computadora.** Arranca cuando Aristra lo usa por primera vez y se detiene tras 10 minutos sin uso. En una Small funciona en modo ligero y mantiene como mucho tres pestañas abiertas y cierra las más antiguas, no arranca cuando el sistema tiene menos de unos 250 MB libres, y cuando se acaba la memoria sus páginas se cierran antes que tus propios programas.
+- **Aristra pregunta antes de cada uso** en el modo **Asks first**, como con un comando, porque un solo uso puede abrir cualquier sitio y escribir en él. **Allow, and don't ask again** deja pasar los usos siguientes en esa carpeta.
+
+#### En tu propia cuenta de Browserbase o Browser Use
+
+Puedes hacer que este navegador funcione en tu propia cuenta de [Browserbase](https://www.browserbase.com) o [Browser Use](https://cloud.browser-use.com), con el sigilo y los proxies de ese proveedor y sin tomar memoria de la computadora. El proveedor te lo cobra. Aristra no tiene una cuenta de navegador propia, así que esta es la única forma de que la computadora navegue en un navegador en la nube.
+
+1. Copia tu clave de API desde la configuración del proveedor.
+2. En la página de la computadora, en **Settings**, elige **Use your own key…** junto a **Browser**.
+3. Elige **Browserbase** o **Browser Use**, pega la clave y elige **Save**. Aristra comprueba primero la clave con el proveedor.
+
+La clave se guarda en la computadora, nunca en tu cuenta de Aristra, y la página solo muestra cuál está configurada. Una computadora usa un proveedor a la vez: guardar la clave de uno quita la del otro. Después:
+
+- Las páginas públicas se abren en una sesión en tu cuenta, una para la computadora, compartida por sus chats. Termina tras 10 minutos sin uso y cuando la computadora se duerme.
+- Las páginas de la propia computadora (su `localhost`) o de una red privada se siguen abriendo en su propio navegador, al que el proveedor no llega.
+- Si el proveedor no inicia una sesión, por ejemplo porque la clave es incorrecta o tu plan con él llegó a su límite, Aristra usa el navegador propio de la computadora y dice por qué.
+
+Para dejar de usarlo, elige **Remove key**.
+
+## Archivos y terminal
+
+Otras dos tarjetas de su página te permiten trabajar tú mismo en la computadora, sin un chat. Las dos actúan como `user`, igual que Aristra, y las dos despiertan una computadora dormida.
+
+### Archivos
+
+**Files** muestra una carpeta cada vez, empezando por tu carpeta personal. Abre una carpeta, descarga un archivo, sube archivos a la carpeta en la que estás, crea una carpeta, cambia un nombre o borra.
+
+- Hasta 500 MB por archivo. Lo que subes aparece solo cuando ha llegado entero, y reemplazar un archivo que ya está pide confirmación antes.
+- Una carpeta que tu usuario no puede leer lo dice. Para los archivos del propio sistema, usa la terminal y `sudo`.
+- Los archivos pasan por Aristra de camino, y no se guardan allí.
+- Mientras la computadora duerme, **Show its files** la despierta un momento.
+
+### Terminal
+
+**Open terminal** te da una shell en la computadora, como `user`; `sudo` te hace root. Sirve para lo que no tiene sitio en un chat:
+
+- Iniciar sesión en una herramienta, como `gh auth login`, o guardar una clave en un archivo sin escribirla en un chat.
+- Programas que manejas tú, como `psql`, `htop`, `vim` o un registro que sigues en vivo.
+- Un comando rápido, sin gastar tiempo de un modelo.
+
+Lo que escribes va a la computadora y vuelve, y Aristra no guarda nada. Solo tú puedes abrirla, desde el sitio web.
+
+- **Una a la vez.** Abrirla en otra pestaña cierra la primera.
+- **Mantiene la computadora despierta** mientras está abierta, y pagas ese tiempo. Se cierra tras 30 minutos sin nada escrito ni mostrado.
+- **Cerrarla termina lo que se ejecuta en ella**, como cerrar una ventana de terminal. Para que algo siga en ejecución, inícialo con `nohup` o en `tmux`, o pide a Aristra que lo ejecute como una aplicación.
+- Una computadora detenida tiene que iniciarse primero.

@@ -1,0 +1,32 @@
+---
+title: "Use your cloud computer"
+sidebarTitle: "Use it"
+description: "Reach your cloud computer from the web, your phone, Aristra Desktop, the terminal and Telegram, run scheduled tasks on it, answer its approvals, and run it on your ChatGPT plan."
+---
+
+## Use it from anywhere
+
+- **The web and your phone:** on a new chat, **Where it runs**, under the message box, lists Aristra Cloud, your cloud computer and your other computers. Choose your cloud computer, then send your message: the chat starts on it, and wakes it if it sleeps. **New chat on …** on its page opens a new chat with it chosen. The model you choose beside the message box is used; left alone, it uses your plan's default. Files and pictures can't be sent to it this way yet. With **Saved to your account**, the chat opens on the usual chat page; otherwise on the cloud computer's own page, which lists its chats.
+- **Telegram** (with a plan): turn on **Telegram messages go to this computer** on its page. Your private chat with Aristra then runs on it. Send `/new` to start a fresh chat there.
+- **Scheduled tasks** (with a plan): a task set to run on your cloud computer starts a chat there with its prompt each time it runs, waking it if it sleeps. The task's own history shows that each run started; the reply is in the chat.
+- **Its own scheduled tasks:** under **Scheduled tasks** on its page, give it a prompt to run every day, on weekdays, one day a week, every hour or once, at times in your own time zone. The computer keeps them, wakes for each one, and runs it in a new chat, which **Read it** opens. They need no plan: each run is paid from your balance, as its chats are. Reading the list while it sleeps wakes it for a moment. The computer keeps the time zone of the browser that first opened the list. Opened from another time zone, the card says whose clock the times are on, and **Use … time** there moves every task to yours.
+- **Aristra Desktop:** choose your cloud computer at the top of the sidebar, or in **Runs on** under a new chat's message box. Its folders, chats, models, keys and approvals are its own: start chats there, with a folder or without, and attach files, which are sent to it. Its chats are listed there, not among your other devices' chats. What works on your Mac's files (the Files page, terminal panes, opening a file in your editor or Finder, sharing to phone and web) is left out there. At first Aristra Desktop keeps your cloud computer connected while it is open, so it stays awake and its running time is paid. To let it sleep when you're not using it, turn off **Keep it awake while Aristra is open** in **Settings › Where chats run**. See [Aristra Desktop](/surfaces/desktop#where-chats-run).
+- **The terminal:** `aristra --computer` attaches the Aristra CLI to your cloud computer, with every command. See [Remote machines](/code/remote-machines#your-cloud-computer).
+
+## Approvals
+
+When Aristra on your cloud computer asks before a step, the question shows in the chat, on the web and your phone. The computer stays awake while it waits.
+
+- **Allow** covers that one step.
+- An answer that begins **Allow, and don't ask again** also saves what it names on the computer, so Aristra doesn't ask about it again.
+- Your sign-in is all it takes to answer, or to change the chat's mode. A chat on a [computer of your own](/code/remote-control) asks for a fresh sign-in check before you allow a step from another device. A cloud computer doesn't, because the web is where you work with it.
+
+## Its own model
+
+By default a cloud computer uses Aristra's models, paid from your balance. It can also run on **your ChatGPT plan**:
+
+1. On the cloud computer's page, under **Your own model**, choose **Set up…**.
+2. The computer starts its own sign-in and the page shows a code. Open OpenAI's page and enter the code.
+3. The computer finishes the sign-in itself and keeps it on its own disk.
+
+Aristra's servers pass the code along and never see the sign-in. Aristra's models stay available from your balance.
