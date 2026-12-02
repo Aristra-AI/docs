@@ -15,7 +15,7 @@ Una computadora en la nube funciona con tu saldo: con un [plan](/es/account/plan
 
 1. Abre **Cloud computer** en tu cuenta, en `app.aristralabs.com/account/computer`. Es el único lugar para crearla, usarla y gestionarla.
 2. Elige un tamaño, un disco y dónde guarda sus datos (más abajo), y luego elige **Create cloud computer**.
-3. Está lista en unos minutos, y la página muestra cada paso. Inicia un chat en ella desde su página, o desde **Where it runs** en un chat nuevo.
+3. Está lista en unos minutos, y la página muestra cada paso. Inicia un chat en ella desde **Where it runs** en un chat nuevo, o con **New chat on …** en su página.
 
 | Tamaño | Máquina | Mientras está despierta | Disponible |
 |---|---|---|---|
@@ -136,6 +136,14 @@ Cuando cambias a **Kept on the computer only**, la página ofrece eliminar las c
 - Mientras duerme, solo pagas su disco.
 - Si se detiene por otro motivo (un fallo, mantenimiento en su host), se reinicia sola, o la arranca su siguiente prompt programado o tu siguiente mensaje.
 
+## Detenerla, iniciarla o eliminarla
+
+La parte superior de su página tiene **Stop** mientras la computadora está despierta o en reposo, y **Start** cuando está detenida. Si no pudo iniciarse, ahí aparece **Try again** en su lugar.
+
+- **Stop** la apaga hasta que la vuelvas a iniciar. Mientras está detenida, nada la despierta: un mensaje que le envías no se entrega, sus aplicaciones dejan de responder y una tarea programada desde el sitio web falla esa vez, con el motivo. Los prompts y las tareas que la computadora guarda por su cuenta se ejecutan una vez cuando la vuelves a iniciar. Solo pagas su disco.
+- **Start** la devuelve con todo lo que hay en su disco. Necesita un saldo mayor que cero.
+- **Delete…**, al final de su página, elimina la máquina y su disco después de que escribes su nombre para confirmar. Sus archivos, herramientas instaladas y puntos de control desaparecen, y también las direcciones de sus aplicaciones. Una aplicación en su propia máquina se queda. Con **Saved to your account**, sus chats y su memoria se quedan en tu cuenta. Con **Kept on the computer only**, también desaparecen, así que usa antes **Export chats and memory**. Después puedes crear una nueva.
+
 ## Aplicaciones con una dirección
 
 Pídele a Aristra que ejecute algo que construiste en la computadora: una aplicación web, una API, un bot, cualquier cosa que escuche en un puerto. Aristra lo ejecuta como una aplicación:
@@ -200,7 +208,7 @@ Si una aplicación termina una y otra vez en cuanto se inicia, Aristra te avisa 
 
 ## Úsala desde cualquier lugar
 
-- **La web y tu teléfono:** en un chat nuevo, **Where it runs** muestra Aristra Cloud, tu computadora en la nube y tus otras computadoras; elige la computadora en la nube para abrir su página en tu cuenta y envía un mensaje allí. Con **Saved to your account**, el chat se abre en la página de chat habitual; si no, en la página propia de la computadora en la nube. Junto al cuadro de mensaje puedes elegir el modelo del chat; si no eliges, usa el modelo predeterminado de tu plan.
+- **La web y tu teléfono:** en un chat nuevo, **Where it runs**, debajo del cuadro de mensaje, muestra Aristra Cloud, tu computadora en la nube y tus otras computadoras. Elige tu computadora en la nube y envía tu mensaje: el chat empieza en ella, y la despierta si está dormida. **New chat on …** en su página abre un chat nuevo con ella ya elegida. Se usa el modelo que elijas junto al cuadro de mensaje; si no eliges, usa el modelo predeterminado de tu plan. Todavía no se le pueden enviar archivos ni imágenes de esta forma. Con **Saved to your account**, el chat se abre en la página de chat habitual; si no, en la página propia de la computadora en la nube, que muestra sus chats.
 - **Telegram** (con un plan): activa **Telegram messages go to this computer** en su página. Tu chat privado con Aristra pasa entonces a ejecutarse en ella. Envía `/new` para empezar un chat nuevo allí.
 - **Tareas programadas** (con un plan): una tarea configurada para ejecutarse en tu computadora en la nube inicia allí un chat con su prompt cada vez que se ejecuta, y la despierta si está dormida. El historial de la propia tarea muestra que cada ejecución empezó; la respuesta está en el chat.
 - **Sus propias tareas programadas:** en **Scheduled tasks**, en su página, dale un prompt para ejecutar todos los días, los días laborables, un día a la semana, cada hora o una sola vez, a horas de tu propia zona horaria. La computadora las guarda, despierta para cada una y la ejecuta en un chat nuevo, que **Read it** abre. No necesitan plan: cada ejecución se paga con tu saldo, igual que sus chats. Leer la lista mientras duerme la despierta un momento. La computadora conserva la zona horaria del navegador que abrió la lista por primera vez. Abierta desde otra zona horaria, la tarjeta dice en qué reloj están las horas, y **Use … time** allí pasa todas las tareas al tuyo.

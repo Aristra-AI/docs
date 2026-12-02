@@ -15,7 +15,7 @@ A cloud computer runs on your balance: with a [plan](/account/plans), or on [top
 
 1. Open **Cloud computer** in your account, at `app.aristralabs.com/account/computer`. It is the one place to make, use and manage it.
 2. Pick a size, a disk and where it keeps its data (below), then choose **Create cloud computer**.
-3. It is ready in a few minutes, and the page shows each step. Start a chat on it from its page, or from **Where it runs** on a new chat.
+3. It is ready in a few minutes, and the page shows each step. Start a chat on it from **Where it runs** on a new chat, or with **New chat on …** on its page.
 
 | Size | Machine | While awake | Available |
 |---|---|---|---|
@@ -136,6 +136,14 @@ When you switch to **Kept on the computer only**, the page offers to delete the 
 - While it sleeps you pay only for its disk.
 - If it stops for another reason (a crash, maintenance on its host), it restarts by itself, or its next scheduled prompt or your next message starts it.
 
+## Stop, start or delete it
+
+The top of its page has **Stop** while the computer is awake or asleep, and **Start** once it is stopped. If it could not start, **Try again** is there instead.
+
+- **Stop** shuts it down until you start it again. Nothing wakes it while it is stopped: a message sent to it is not delivered, its [apps](#apps-with-an-address) stop answering, and a scheduled task from the website fails that time, with the reason. Prompts and tasks the computer keeps itself run once when you start it again. You pay only for its disk.
+- **Start** brings it back with everything on its disk. It needs a balance above zero.
+- **Delete…**, at the bottom of its page, deletes the machine and its disk after you type its name to confirm. Its files, installed tools and checkpoints go, and so do its apps' addresses. An app [on its own machine](#keep-an-app-up-on-its-own-machine) stays. With **Saved to your account**, its chats and memory stay in your account. With **Kept on the computer only**, they go too, so use **Export chats and memory** first. You can make a new one afterwards.
+
 ## Apps with an address
 
 Ask Aristra to run something you built on the computer: a web app, an API, a bot, anything that listens on a port. Aristra runs it as an app:
@@ -200,7 +208,7 @@ If an app keeps ending as soon as it starts, Aristra tells you once: on Telegram
 
 ## Use it from anywhere
 
-- **The web and your phone:** on a new chat, **Where it runs** lists Aristra Cloud, your cloud computer and your other computers; choose the cloud computer to open its page in your account, and send a message there. With **Saved to your account**, the chat opens on the usual chat page; otherwise on the cloud computer's own page. Beside the message box you can choose the chat's model; left alone, it uses your plan's default.
+- **The web and your phone:** on a new chat, **Where it runs**, under the message box, lists Aristra Cloud, your cloud computer and your other computers. Choose your cloud computer, then send your message: the chat starts on it, and wakes it if it sleeps. **New chat on …** on its page opens a new chat with it chosen. The model you choose beside the message box is used; left alone, it uses your plan's default. Files and pictures can't be sent to it this way yet. With **Saved to your account**, the chat opens on the usual chat page; otherwise on the cloud computer's own page, which lists its chats.
 - **Telegram** (with a plan): turn on **Telegram messages go to this computer** on its page. Your private chat with Aristra then runs on it. Send `/new` to start a fresh chat there.
 - **Scheduled tasks** (with a plan): a task set to run on your cloud computer starts a chat there with its prompt each time it runs, waking it if it sleeps. The task's own history shows that each run started; the reply is in the chat.
 - **Its own scheduled tasks:** under **Scheduled tasks** on its page, give it a prompt to run every day, on weekdays, one day a week, every hour or once, at times in your own time zone. The computer keeps them, wakes for each one, and runs it in a new chat, which **Read it** opens. They need no plan: each run is paid from your balance, as its chats are. Reading the list while it sleeps wakes it for a moment. The computer keeps the time zone of the browser that first opened the list. Opened from another time zone, the card says whose clock the times are on, and **Use … time** there moves every task to yours.
