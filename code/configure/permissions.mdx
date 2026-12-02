@@ -53,7 +53,7 @@ A rule is `tool` or `tool(specifier)`. Claude Code's tool names work too (`Bash(
 ```
 
 - **Path patterns** use gitignore style: `//abs/path` from the root, `~/path` from your home folder, `/path` from the project folder in a project's settings, or from `~/.aristra` in yours, anything else from the chat's folder. `**` crosses folders, `*` does not.
-- **Compound commands** (`;`, `&&`, `|`, redirections): an allow rule must cover each part; a deny or ask rule matching any part is enough. Wrappers such as `timeout` and `nohup` are looked through.
+- **Compound commands** (`;`, `&&`, `|`, redirections): an allow rule must cover each part; a deny or ask rule matching any part is enough. Wrappers such as `timeout` and `nohup` are looked through. A loop or a condition (`for`, `while`, `if`) is checked as the commands inside it.
 - **A deny anywhere beats an allow anywhere.**
 
 `aristra doctor` and `/config` point out rules that can't be read or can never apply.
