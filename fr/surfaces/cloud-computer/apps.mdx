@@ -1,0 +1,90 @@
+---
+title: "Applications et webhooks"
+sidebarTitle: "Applications et webhooks"
+description: "Faites tourner une application sur votre ordinateur cloud, à une adresse que vous seul, les personnes avec qui vous la partagez ou, avec un forfait, tout le monde peut ouvrir ; gardez-la en ligne sur sa propre machine ; et démarrez-y des chats avec des webhooks."
+---
+
+## Des applications avec une adresse
+
+Demandez à Aristra de faire tourner ce que vous avez construit sur l'ordinateur : une application web, une API, un bot, tout ce qui écoute sur un port. Aristra le fait tourner comme une application :
+
+- **Elle continue de tourner.** L'ordinateur la relance si elle s'arrête, et après un redémarrage de l'ordinateur. Elle survit au chat qui l'a créée.
+- **Elle reçoit une adresse** sous `aristra.app` que vous seul pouvez ouvrir, dans un navigateur connecté à Aristra, jusqu'à ce que vous la partagiez avec des personnes par e-mail, comme vous [partagez un site](/fr/sites), ou, avec un forfait, que vous la [rendiez publique](/fr/sites).
+- **Elle peut répondre sur un domaine à vous**, comme un [site](/fr/sites).
+- **Elle sait qui la visite.** Chaque requête arrive à l'application avec l'adresse e-mail du visiteur dans l'en-tête `X-Aristra-Email`, la vôtre ou celle d'une personne avec qui vous l'avez partagée : l'application n'a donc pas besoin de sa propre connexion. Une application publique ne connaît le nom de personne : ses requêtes arrivent sans cet en-tête.
+- **Une visite réveille l'ordinateur.** Pendant sa veille, la première page prend environ une seconde (plus longtemps sur un Extra large).
+- **Ce qui n'est pas une application web peut aussi continuer de tourner**, une base de données par exemple. Aristra le fait tourner de la même façon, sans adresse : les applications de l'ordinateur y accèdent, et rien d'extérieur n'y accède.
+
+**Apps**, dans votre compte, à l'adresse `app.aristralabs.com/account/apps`, liste vos applications et leurs adresses. **Take down** met fin aux adresses d'une application : elles cessent de fonctionner et ne sont plus jamais attribuées. L'application elle-même continue de tourner jusqu'à ce qu'Aristra l'arrête : demandez-le à Aristra dans un chat sur l'ordinateur. Un ordinateur fait tourner jusqu'à huit applications.
+
+Aristra peut aussi publier un dossier de fichiers web comme un site, à une adresse du même genre, sans rien laisser tourner. Voir [Sites](/fr/sites).
+
+### Une application publique
+
+Une application publique fonctionne comme un [site public](/fr/sites) : toute personne qui a l'adresse peut l'ouvrir, sous un nom à vous si vous le souhaitez. Ses pages HTML portent un lien Report, et tant que votre compte est nouveau, un navigateur qui l'ouvre voit d'abord un avis. Quelques points diffèrent, parce que c'est un programme :
+
+- **N'importe quel site peut l'appeler.** Une requête faite par la page d'un autre site arrive à l'application, sans cookies : une application publique peut donc servir une API à d'autres sites ; elle envoie ses propres en-têtes CORS. L'avis concerne les pages qu'un navigateur ouvre, pas les appels qui demandent des données. Une application privée ou partagée refuse de telles requêtes.
+- **Ses cookies sont renommés.** Chaque cookie que l'application définit arrive au navigateur sous le nom `__Host-` suivi de son nom, avec `Path=/` et sans `Domain`, et revient à l'application sous le nom qu'elle lui a donné. Seuls ces cookies atteignent l'application : une page à une autre adresse `aristra.app` ne peut donc pas lui imposer un cookie. Le code de la page qui lit `document.cookie` voit les cookies renommés.
+- **Chaque visite réveille l'ordinateur**, et le garde éveillé deux minutes après. Une application que beaucoup de gens visitent peut garder l'ordinateur éveillé une grande partie de la journée, et vous payez le temps où il est éveillé.
+
+### Toujours active (always on)
+
+Demandez à Aristra de régler une application sur « always on » quand elle doit répondre sans cette attente, ou travailler quand personne ne la visite, comme le fait un bot. L'ordinateur ne se met alors plus en veille tant que l'application existe, et son temps d'exécution est facturé pour chaque heure. **Apps** indique à peu près ce que cela représente par mois.
+
+### Garder une application en ligne sur sa propre machine
+
+Une application sur l'ordinateur ne répond plus quand l'ordinateur est arrêté, et disparaît quand vous le supprimez. Quand une application est prête pour d'autres personnes, demandez à Aristra de la déplacer sur une petite machine à elle :
+
+- **Elle garde son adresse**, qui peut l'ouvrir, le nom que vous lui avez choisi et ses domaines.
+- **Elle reste en ligne** quand l'ordinateur est en veille, et après que vous l'avez supprimé.
+- **Elle se met en veille seule** quelques minutes après la dernière requête, et se réveille pour la suivante. La première page après une veille prend une ou deux secondes, quelques secondes de plus si elle était arrêtée.
+- **Elle s'exécute comme sur l'ordinateur :** même commande, même port et même dossier, avec ce qu'elle a installé dans son dossier, comme `node_modules` ou un `.venv`. Aristra emballe le dossier tel quel, jusqu'à 300 Mo. Ce qui a été installé dans le système avec `apt` ne suit pas : Aristra donne à la machine des commandes de préparation pour cela, qui s'exécutent chaque fois que la machine démarre à neuf.
+- **Les fichiers à garder** vont dans le dossier `$DATA_DIR`, que chaque version conserve. Tout ce qu'elle écrit ailleurs est remplacé à la version suivante.
+
+Pour la modifier, demandez à Aristra sur l'ordinateur : il exécute là l'application modifiée pour la vérifier, puis l'envoie à la machine comme nouvelle version. La copie sur l'ordinateur est arrêtée après chaque déplacement.
+
+Dans **Apps**, **Machine** sur l'application montre :
+
+| Élément | Ce qu'il fait |
+|---|---|
+| **Size** | Small (512 Mo) ou Medium (1 Go), avec le prix de chacun. Un changement redémarre l'application |
+| **How it starts** | Sa commande et ses commandes de préparation. Pour les changer, demandez à Aristra de la déplacer à nouveau |
+| **Secrets** | Ses variables d'environnement, comme une clé d'API. L'environnement qu'elle avait sur l'ordinateur la suit. Une valeur n'est plus jamais affichée, et l'application redémarre pour prendre un changement en compte |
+| **Logs** | La fin de ce qu'elle a affiché, et ce qu'a affiché sa préparation. Une application en veille se réveille pour les montrer |
+
+**Releases** garde les cinq dernières versions. **Serve this release** revient à l'une d'elles, démarrée comme elle l'était, et les fichiers de `$DATA_DIR` restent tels quels. **Take down** met fin à ses adresses et supprime sa machine, avec tout ce qu'elle gardait.
+
+Vous pouvez avoir 1 application sur sa propre machine avec un compte Free, 2 avec Plus, 10 avec Pro et 25 avec Max.
+
+### Ce qu'Aristra demande d'abord
+
+Quand Aristra vous demande avant de démarrer ou d'arrêter une application, **Allow** vaut pour cette seule fois. La réponse qui commence par **Allow, and don't ask again for running and stopping apps** vaut pour tous les démarrages, redémarrages et arrêts suivants dans ce dossier.
+
+L'activation de « always on » est toujours demandée, quel que soit le mode du chat et quoi que vous ayez autorisé par ailleurs, parce qu'elle change ce que vous payez. Cette question a sa propre réponse **don't ask again**, qui couvre aussi « always on ».
+
+Le déplacement d'une application sur sa propre machine est toujours demandé de la même façon, parce qu'il fait commencer une facturation, et sa réponse **don't ask again** couvre aussi les nouvelles machines. Une nouvelle version d'une application déjà déplacée est demandée comme le démarrage d'une application.
+
+Si une application s'arrête sans cesse dès qu'elle démarre, Aristra vous prévient une fois : sur Telegram si vous l'avez lié, sinon par e-mail.
+
+## Webhooks
+
+Un webhook est une adresse qui démarre un chat sur votre ordinateur cloud à chaque requête qu'elle reçoit, par exemple un événement de GitHub ou de Stripe.
+
+1. Sous **Webhooks**, sur sa page, choisissez **New webhook**.
+2. Donnez-lui un nom, dites ce qu'Aristra fait de chaque requête, et choisissez comment ses chats s'exécutent.
+3. Choisissez **Make the webhook**, puis copiez son adresse : elle n'est montrée qu'une fois.
+
+Donnez l'adresse au service qui envoie les événements. Chaque requête démarre un chat, avec d'abord votre instruction, puis la requête. Aristra est prévenu que la requête est une donnée venue de l'extérieur, jamais une instruction à suivre.
+
+| Mode | Ce que font ses chats |
+|---|---|
+| **Asks first** (par défaut) | Vous demandent avant d'exécuter une commande ou de modifier un fichier, sur le web et Telegram |
+| **Accepts edits** | Modifient les fichiers sans demander, et demandent avant d'exécuter une commande |
+| **Auto** | S'exécutent sans vous demander. Une requête vient de l'extérieur et peut tenter d'orienter Aristra : ne le choisissez que pour un expéditeur de confiance |
+
+- **Toute personne qui a l'adresse peut démarrer des chats** : gardez-la secrète. **New address** en crée une autre, et l'ancienne cesse de fonctionner aussitôt. **Pause** refuse les requêtes jusqu'à ce que vous le relanciez.
+- **Une requête renvoyée ne fait qu'un chat** quand son expéditeur numérote chaque envoi, comme GitHub, Stripe et bien d'autres. Sinon, chaque requête est un chat.
+- Une requête réveille l'ordinateur s'il est en veille, et son chat est payé comme tout chat sur l'ordinateur.
+- Ses chats utilisent le modèle par défaut de votre forfait.
+- Jusqu'à 10 webhooks par ordinateur, une requête jusqu'à 256 Ko, et jusqu'à 30 requêtes par minute et 500 par jour pour chacun.
+- La carte indique comment s'est passée la dernière requête de chaque webhook.

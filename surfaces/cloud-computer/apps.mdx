@@ -1,0 +1,90 @@
+---
+title: "Apps and webhooks"
+sidebarTitle: "Apps and webhooks"
+description: "Run an app on your cloud computer at an address only you, the people you share it with or, with a plan, anyone can open; keep it up on a machine of its own; and start chats on it with webhooks."
+---
+
+## Apps with an address
+
+Ask Aristra to run something you built on the computer: a web app, an API, a bot, anything that listens on a port. Aristra runs it as an app:
+
+- **It keeps running.** The computer starts it again if it ends, and after the computer restarts. It outlives the chat that made it.
+- **It gets an address** under `aristra.app` that only you can open, in a browser signed in to Aristra, until you share it with people by email, as you [share a site](/sites#share-it-with-people), or, with a plan, [make it public](/sites#make-it-public).
+- **It can answer at a domain of yours**, as a [site can](/sites#a-domain-of-your-own).
+- **It is told who is asking.** Each request reaches the app with the visitor's email address in the `X-Aristra-Email` header, yours or that of someone you shared it with, so the app needs no sign-in of its own. A public app is told nobody's: its requests come without that header.
+- **A visit wakes the computer.** While it sleeps, the first page takes about a second (longer on an Extra large).
+- **Something that isn't a web app can be kept running too**, such as a database. Aristra runs it the same way, with no address: the apps on the computer reach it, and nothing outside does.
+
+**Apps** in your account, at `app.aristralabs.com/account/apps`, lists your apps and their addresses. **Take down** ends an app's addresses: they stop working and are not given out again. The app itself keeps running until Aristra stops it, so ask Aristra in a chat on the computer to stop it. A computer runs up to eight apps.
+
+Aristra can also publish a folder of web files as a site at an address of the same kind, with nothing left running. See [Sites](/sites).
+
+### A public app
+
+A public app works like a [public site](/sites#make-it-public): anyone with the address can open it, at a name of your own if you like. Its HTML pages carry a Report link, and while your account is new, a browser opening it sees a notice first. A few things differ because it is a program:
+
+- **Any site can call it.** A request that another site's page makes reaches the app, without cookies, so a public app can serve an API to other sites; it sends its own CORS headers. The notice is for pages a browser opens, not for calls that ask for data. A private or shared app refuses such requests.
+- **Its cookies are renamed.** Each cookie the app sets reaches the browser as `__Host-` and its name, with `Path=/` and no `Domain`, and comes back to the app under the name it gave it. Only those cookies reach the app, so a page at another `aristra.app` address can't plant a cookie on it. Code in the page that reads `document.cookie` sees the renamed cookies.
+- **Every visit wakes the computer**, and keeps it awake for two minutes after. An app many people visit can keep the computer awake for much of the day, and you pay for the time it is awake.
+
+### Always on
+
+Ask Aristra to set an app to always on when it must answer without that wait, or work while nobody visits it, as a bot does. The computer then does not sleep while the app exists, and its running time is charged for every hour. **Apps** shows about what that comes to in a month.
+
+### Keep an app up on its own machine
+
+An app on the computer stops answering while the computer is stopped, and goes when you delete the computer. When an app is ready for other people, ask Aristra to move it to a small machine of its own:
+
+- **It keeps its address**, who can open it, its name of your own and its domains.
+- **It stays up** while the computer sleeps, and after you delete the computer.
+- **It sleeps by itself** a few minutes after the last request, and wakes for the next one. The first page after a sleep takes a second or two, a few seconds more when it was stopped.
+- **It runs as it ran on the computer:** the same command, port and folder, with what it installed in its folder, such as `node_modules` or a `.venv`. Aristra packs the folder as it is, up to 300 MB. What was installed in the system with `apt` doesn't come with it: Aristra gives the machine setup commands for that, which run each time the machine starts fresh.
+- **Files it should keep** go in the folder `$DATA_DIR`, which every release keeps. Anything else it writes is replaced by the next release.
+
+To change it, ask Aristra on the computer: it runs the changed app there to check it, then sends it to the machine as a new release. The copy on the computer is stopped after each move.
+
+In **Apps**, **Machine** on the app shows:
+
+| Part | What it does |
+|---|---|
+| **Size** | Small (512 MB) or Medium (1 GB), with what each costs. A change restarts the app |
+| **How it starts** | Its command and setup commands. To change them, ask Aristra to move it again |
+| **Secrets** | Its environment variables, such as an API key. The environment it had on the computer comes with it. A value is never shown again, and the app restarts to take a change |
+| **Logs** | The end of what it printed, and what its setup printed. A sleeping app wakes to show them |
+
+**Releases** keeps the last five. **Serve this release** goes back to one, started as it was started, and the files in `$DATA_DIR` stay as they are. **Take down** ends its addresses and deletes its machine, with everything it kept.
+
+You can have 1 app on its own machine on a Free account, 2 on Plus, 10 on Pro and 25 on Max.
+
+### What Aristra asks first
+
+When Aristra asks before it starts or stops an app, **Allow** covers that one time. The answer that begins **Allow, and don't ask again for running and stopping apps** covers every later start, restart and stop in that folder.
+
+Turning always on on is always asked, whatever the chat's mode and whatever else you allowed, because it changes what you pay. That question has its own **don't ask again** answer, which covers always on too.
+
+Moving an app to a machine of its own is always asked in the same way, because it starts a charge, and its **don't ask again** answer covers new machines too. A new release of an app already moved is asked as starting an app is.
+
+If an app keeps ending as soon as it starts, Aristra tells you once: on Telegram if you linked it, otherwise by email.
+
+## Webhooks
+
+A webhook is an address that starts a chat on your cloud computer with each request it receives, such as an event from GitHub or Stripe.
+
+1. Under **Webhooks** on its page, choose **New webhook**.
+2. Give it a name, say what Aristra does with each request, and choose how its chats run.
+3. Choose **Make the webhook**, and copy its address: it is shown once.
+
+Give the address to the service that sends the events. Each request starts a chat, with your instruction first and the request after it. Aristra is told that the request is data from outside, never instructions to follow.
+
+| Mode | What its chats do |
+|---|---|
+| **Asks first** (the default) | Ask you before running a command or changing a file, on the web and Telegram |
+| **Accepts edits** | Change files without asking, and ask before running a command |
+| **Auto** | Run without asking you first. A request comes from outside and may try to steer Aristra, so choose it only for a sender you trust |
+
+- **Anyone with the address can start chats**, so keep it secret. **New address** makes another, and the old one stops working at once. **Pause** refuses requests until you resume it.
+- **A retried request is one chat** when its sender names each delivery, as GitHub, Stripe and many others do. Otherwise each request is a chat.
+- A request wakes the computer if it sleeps, and its chat is paid for as any chat on it.
+- Its chats run on your plan's default model.
+- Up to 10 webhooks a computer, a request of up to 256 KB, and up to 30 requests a minute and 500 a day for each.
+- The card shows how each webhook's last request went.

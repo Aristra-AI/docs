@@ -1,0 +1,32 @@
+---
+title: "Utiliser votre ordinateur cloud"
+sidebarTitle: "L'utiliser"
+description: "Accédez à votre ordinateur cloud depuis le web, votre téléphone, Aristra Desktop, le terminal et Telegram, exécutez-y des tâches planifiées, répondez à ses approbations et faites-le tourner sur votre forfait ChatGPT."
+---
+
+## L'utiliser de partout
+
+- **Le web et votre téléphone :** sur un nouveau chat, **Where it runs**, sous la zone de message, liste Aristra Cloud, votre ordinateur cloud et vos autres ordinateurs. Choisissez votre ordinateur cloud, puis envoyez votre message : le chat démarre dessus, et le réveille s'il est en veille. **New chat on …** sur sa page ouvre un nouveau chat où il est déjà choisi. Le modèle choisi à côté de la zone de message est utilisé ; sinon, il utilise le modèle par défaut de votre forfait. Les fichiers et les images ne peuvent pas encore lui être envoyés ainsi. Avec **Saved to your account**, le chat s'ouvre sur la page de chat habituelle ; sinon, sur la page propre à l'ordinateur cloud, qui liste ses chats.
+- **Telegram** (avec un forfait) : activez **Telegram messages go to this computer** sur sa page. Votre chat privé avec Aristra s'exécute alors dessus. Envoyez `/new` pour y démarrer un nouveau chat.
+- **Les tâches planifiées** (avec un forfait) : une tâche réglée pour s'exécuter sur votre ordinateur cloud y démarre un chat avec son prompt à chaque exécution, en le réveillant s'il est en veille. L'historique de la tâche indique que chaque exécution a démarré ; la réponse se trouve dans le chat.
+- **Ses propres tâches planifiées :** sous **Scheduled tasks** sur sa page, donnez-lui un prompt à exécuter tous les jours, en semaine, un jour par semaine, toutes les heures ou une seule fois, à des heures de votre propre fuseau horaire. L'ordinateur les conserve, se réveille pour chacune et l'exécute dans un nouveau chat, que **Read it** ouvre. Elles ne nécessitent pas de forfait : chaque exécution est payée depuis votre solde, comme ses chats. Consulter la liste pendant sa veille le réveille un instant. L'ordinateur garde le fuseau horaire du navigateur qui a ouvert la liste en premier. Ouverte depuis un autre fuseau horaire, la carte indique sur quelle horloge sont les heures, et **Use … time** y fait passer toutes les tâches sur la vôtre.
+- **Aristra Desktop :** choisissez votre ordinateur cloud en haut de la barre latérale, ou dans **Runs on** sous la zone de message d'un nouveau chat. Ses dossiers, chats, modèles, clés et approbations lui sont propres : démarrez-y des chats, avec ou sans dossier, et joignez des fichiers, qui lui sont envoyés. Ses chats y sont listés, et non parmi les chats de vos autres appareils. Ce qui fonctionne sur les fichiers de votre Mac (la page Files, les panneaux de terminal, l'ouverture d'un fichier dans votre éditeur ou dans le Finder, le partage vers le téléphone et le web) n'y est pas disponible. Au départ, Aristra Desktop garde votre ordinateur cloud connecté tant qu'il est ouvert : il reste donc éveillé et son temps de fonctionnement est payé. Pour le laisser se mettre en veille quand vous ne l'utilisez pas, désactivez **Keep it awake while Aristra is open** dans **Settings › Where chats run**. Consultez [Aristra Desktop](/fr/surfaces/desktop).
+- **Le terminal :** `aristra --computer` relie l'Aristra CLI à votre ordinateur cloud, avec toutes les commandes. Consultez [Machines distantes](/fr/code/remote-machines).
+
+## Les approbations
+
+Quand Aristra, sur votre ordinateur cloud, vous demande avant une étape, la question s'affiche dans le chat, sur le web et sur votre téléphone. L'ordinateur reste éveillé tant qu'elle attend.
+
+- **Allow** vaut pour cette seule étape.
+- Une réponse qui commence par **Allow, and don't ask again** enregistre en plus ce qu'elle nomme sur l'ordinateur : Aristra ne le redemande donc plus.
+- Votre connexion suffit pour répondre, ou pour changer le mode du chat. Un chat sur [un ordinateur à vous](/fr/code/remote-control) demande une nouvelle vérification de connexion avant que vous autorisiez une étape depuis un autre appareil. Un ordinateur cloud ne la demande pas, parce que c'est sur le web que vous travaillez avec lui.
+
+## Son propre modèle
+
+Par défaut, un ordinateur cloud utilise les modèles d'Aristra, payés depuis votre solde. Il peut aussi fonctionner avec **votre forfait ChatGPT** :
+
+1. Sur la page de l'ordinateur cloud, sous **Your own model**, choisissez **Set up…**.
+2. L'ordinateur lance sa propre connexion et la page affiche un code. Ouvrez la page d'OpenAI et saisissez le code.
+3. L'ordinateur termine lui-même la connexion et la conserve sur son propre disque.
+
+Les serveurs d'Aristra transmettent le code et ne voient jamais la connexion. Les modèles d'Aristra restent disponibles sur votre solde.

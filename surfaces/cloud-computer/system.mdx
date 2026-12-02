@@ -1,0 +1,80 @@
+---
+title: "Its system, files and browser"
+sidebarTitle: "System, files and browser"
+description: "Your cloud computer's Ubuntu system, with checkpoints and security updates, its browser, and its files and terminal on its page."
+---
+
+## Its system
+
+A cloud computer runs Ubuntu 24.04, and the system is yours to change. You and Aristra work in it as `user`, with `sudo` and no password: install packages with `apt`, run servers, change its settings. Node 24 comes installed.
+
+Its disk keeps two things apart:
+
+- **Your home folder**, `/home/user`. Chats start in `/home/user/workspace`. Nothing below changes it.
+- **The system**: everything outside your home folder, such as the packages you install.
+
+**System** on its page looks after the second. While the computer sleeps, **Show its system** wakes it for a moment.
+
+| | What it does |
+|---|---|
+| **Save a checkpoint** | Saves the system as it is now, under a name if you give one. The newest three are kept. |
+| **Go back to this** | Puts the system back as it was at that checkpoint. What was installed or changed in the system since then is lost. |
+| **Security updates** | Ubuntu's security fixes install about once a week, while the computer is idle. With the switch off, the system gets none unless you install them yourself. |
+| **Download files** | Downloads your home folder and the lists of what is installed, as one archive. Keep code in git as well: a push is the quickest copy. |
+| **Reset the system** | Gives the computer a fresh system. Everything installed on it and every checkpoint is lost. |
+
+Saving a checkpoint, going back to one and a reset each restart the system, which stops every command running on the computer. None of them touches your home folder.
+
+Programs in the system reach the internet. They can't reach private networks or the ports mail servers use (25, 465, 587 and 2525), so send mail through a provider's API.
+
+### Its browser
+
+Every cloud computer has a browser of its own, a Chromium that runs in its system. Aristra uses it to test what it builds there: it opens the app at its `localhost` address, types into it, presses its buttons and looks at screenshots, so an app needs no address for that. It reads and acts on public pages the same way.
+
+- **It holds no sign-ins.** For a site that needs your account, or one that turns away automated browsers, run it on your own Browserbase or Browser Use account (below).
+- **It shares the computer's memory.** It starts when Aristra first uses it and stops after 10 minutes unused. On a Small it runs lean and keeps at most three tabs open, closing the oldest, it doesn't start when the system has less than about 250 MB free, and when memory runs out its pages close before your own programs do.
+- **Aristra asks before each use** in **Asks first** mode, as it does for a command, since one use can open any site and type into it. **Allow, and don't ask again** lets later uses in that folder through.
+
+#### On your own Browserbase or Browser Use account
+
+You can run this browser on your own [Browserbase](https://www.browserbase.com) or [Browser Use](https://cloud.browser-use.com) account instead, with that provider's stealth and proxies and no memory taken from the computer. The provider charges you for it. Aristra has no browser account of its own, so this is the only way the computer browses on a cloud browser.
+
+1. Copy your API key from the provider's settings.
+2. On the computer's page, under **Settings**, choose **Use your own key…** next to **Browser**.
+3. Choose **Browserbase** or **Browser Use**, paste the key and choose **Save**. Aristra checks the key with the provider first.
+
+The key is kept on the computer, never in your Aristra account, and the page only shows which one is set. A computer uses one provider at a time: saving a key for one removes the other's. Then:
+
+- Public pages open in a session on your account, one for the computer, shared by its chats. It ends after 10 minutes unused and when the computer goes to sleep.
+- Pages on the computer itself (its `localhost`) or on a private network still open in its own browser, which the provider can't reach.
+- If the provider doesn't start a session, for example because the key is wrong or your plan with it is at its limit, Aristra uses the computer's own browser and says why.
+
+To stop, choose **Remove key**.
+
+## Files and the terminal
+
+Two more cards on its page let you work on the computer yourself, without a chat. Both act as `user`, as Aristra does, and both wake a sleeping computer.
+
+### Files
+
+**Files** shows one folder at a time, starting at your home folder. Open a folder, download a file, upload files into the folder you're in, make a folder, rename or delete.
+
+- Up to 500 MB a file. An upload appears only once all of it has arrived, and replacing a file there asks first.
+- A folder your user can't read says so. For the system's own files, use the terminal and `sudo`.
+- Files pass through Aristra on their way, and are not kept there.
+- While the computer sleeps, **Show its files** wakes it for a moment.
+
+### Terminal
+
+**Open terminal** gives you a shell on the computer, as `user`; `sudo` makes you root. It suits what doesn't belong in a chat:
+
+- Signing in to a tool, such as `gh auth login`, or putting a key in a file without writing it in a chat.
+- Programs you drive yourself, such as `psql`, `htop`, `vim` or a log you follow.
+- A quick command, with no model's time spent on it.
+
+What you type goes to the computer and back, and Aristra keeps none of it. Only you can open it, from the website.
+
+- **One at a time.** Opening it in another tab closes the first.
+- **It keeps the computer awake** while it is open, and you pay for that time. It closes after 30 minutes with nothing typed or shown.
+- **Closing it ends what runs in it**, as closing a terminal window does. To keep something running, start it with `nohup` or in `tmux`, or ask Aristra to run it as an [app](/surfaces/cloud-computer/apps#apps-with-an-address).
+- A stopped computer has to be started first.
