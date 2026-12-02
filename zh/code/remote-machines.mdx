@@ -1,7 +1,21 @@
 ---
 title: "远程机器"
-description: "从你自己的终端，通过SSH在另一台机器上运行Aristra Code，使用那台机器的文件、沙箱和对话。"
+description: "从你自己的终端，在你的云电脑上，或通过SSH在另一台机器上运行Aristra Code，使用那台机器的文件、沙箱和对话。"
 ---
+
+## 你的云电脑
+
+```sh
+aristra --computer                             # Aristra Code，在你的云电脑上工作
+aristra --computer run "update the site's dependencies" -o json
+aristra --computer sessions --all
+```
+
+`--computer`适用于每个命令，放在命令之前或之后均可，它会把你的终端连接到你的[云电脑](/zh/surfaces/cloud-computer)：它的文件夹、对话、模型、密钥、定时任务和审批。处于休眠的云电脑会为此醒来，最多可能需要一分钟；只要你的终端还连着，它就保持唤醒。你的云电脑一直登录着你的账户，所以无需任何设置：终端用你在这台电脑上的登录连接到它。工作从云电脑的工作区开始，除非`--folder`指定了它的另一个文件夹。
+
+你粘贴或拖入对话的文件会发送到云电脑上。为云电脑登录或退出登录、停止它的运行时，请在网页版上它的页面中操作。
+
+## 通过SSH连接另一台机器
 
 ```sh
 aristra --remote dev-box                       # Aristra Code, working on dev-box
@@ -13,7 +27,7 @@ aristra --remote dev-box sessions --all
 
 `--remote <host>`和`ssh`一样接受SSH目标（主机名、`user@host`或`~/.ssh/config`中的别名），适用于使用运行时的命令：对话、`run`、`sessions`、`login`、`status`、`models`、`keys`、`tasks`、`doctor`以及用户级设置。`logs`、`install`、`update`、`serve`和`acp`作用于这台电脑，`runtime status`和`runtime stop`只能看到这个连接在那台机器上的运行时。对于项目级的`config`、`mcp`、`hooks`和`plugin`更改，以及`service`，请在那台机器上运行`aristra`。你的终端通过`ssh`连接，并与那台机器上的Aristra Code通信：使用它的文件、它的沙箱、它的设置、它的对话和它的登录。你的终端只是显示屏。两台机器都不会打开任何端口，它们之间也不会复制任何内容。
 
-## 设置
+### 设置
 
 1. **在远程机器上安装Aristra Code**：
 
@@ -31,9 +45,9 @@ aristra --remote dev-box sessions --all
 
 3. **开始工作**：`aristra --remote dev-box`。标题栏会显示机器的名称。
 
-## 注意事项
+### 注意事项
 
 - **文件夹**是SSH登录后所在的位置（通常是你的主文件夹），除非`--folder`指定了一个。相对的`--folder`从那里开始。请相对于SSH登录后的位置给出`--folder`，或者使用那台机器上的绝对路径：你自己的shell会把`~`展开为这台电脑上你的主文件夹。
-- **附加文件**：拖入或粘贴的文件会先在你的电脑上检查，然后在远程机器上读取，所以只有当两台机器上都存在相同路径时才会附加。粘贴的图片和只在你电脑上的文件，目前还无法发送到远程对话中。要使用远程机器上的文件，请在消息中写出它的路径。
+- **附加文件**：你拖入或粘贴的文件，以及粘贴的图片，都会发送到远程机器上。如果远程机器上运行的是旧版本的Aristra Code，只有两台机器上路径相同的文件才会附加；请在那台机器上用`aristra update`更新。
 - **连接承载着对话**。连接断开时，在那里运行的一轮会停止。如果想让工作在远程机器上继续运行，请改为在那台机器上的`tmux`或`screen`中运行`aristra`。
 - `ARISTRA_SSH`可以指定一个程序来代替`ssh`。

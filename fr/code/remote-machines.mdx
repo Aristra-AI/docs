@@ -1,7 +1,21 @@
 ---
 title: "Machines distantes"
-description: "Exécutez Aristra Code sur une autre machine par SSH, avec les fichiers, le bac à sable et les chats de cette machine, depuis votre propre terminal."
+description: "Exécutez Aristra Code sur votre ordinateur cloud, ou sur une autre machine par SSH, avec les fichiers, le bac à sable et les chats de cette machine, depuis votre propre terminal."
 ---
+
+## Votre ordinateur cloud
+
+```sh
+aristra --computer                             # Aristra Code, au travail sur votre ordinateur cloud
+aristra --computer run "update the site's dependencies" -o json
+aristra --computer sessions --all
+```
+
+`--computer` fonctionne avec toutes les commandes, avant ou après elles, et relie votre terminal à votre [ordinateur cloud](/fr/surfaces/cloud-computer) : ses dossiers, ses chats, ses modèles, ses clés, ses tâches planifiées et ses approbations. Un ordinateur en veille se réveille pour l'occasion, ce qui peut prendre jusqu'à une minute, et reste éveillé tant que votre terminal y est relié. Votre ordinateur cloud reste connecté à votre compte, il n'y a donc rien à configurer : le terminal l'atteint avec votre connexion sur cet ordinateur. Le travail commence dans l'espace de travail de l'ordinateur, sauf si `--folder` désigne un autre de ses dossiers.
+
+Les fichiers que vous collez ou déposez dans un chat sont envoyés à l'ordinateur. La connexion et la déconnexion de l'ordinateur, ainsi que l'arrêt de son runtime, se font depuis sa page sur le web.
+
+## Une autre machine par SSH
 
 ```sh
 aristra --remote dev-box                       # Aristra Code, working on dev-box
@@ -13,7 +27,7 @@ aristra --remote dev-box sessions --all
 
 `--remote <host>` accepte une destination SSH comme le fait `ssh` (un hôte, `user@host` ou un alias de `~/.ssh/config`) et fonctionne avec les commandes qui utilisent le runtime : les chats, `run`, `sessions`, `login`, `status`, `models`, `keys`, `tasks`, `doctor` et les paramètres au niveau de l'utilisateur. `logs`, `install`, `update`, `serve` et `acp` agissent sur cet ordinateur, et `runtime status` et `runtime stop` ne voient là-bas que le runtime de cette connexion. Pour les modifications de `config`, `mcp`, `hooks` et `plugin` au niveau du projet, et pour `service`, lancez `aristra` sur cette machine. Votre terminal se connecte avec `ssh` et parle à Aristra Code sur cette machine : ses fichiers, son bac à sable, ses paramètres, ses chats et sa connexion. Votre terminal n'est que l'écran. Aucun port ne s'ouvre sur l'une ou l'autre machine, et rien n'est copié entre elles.
 
-## Le configurer
+### Le configurer
 
 1. **Installez Aristra Code sur la machine distante :**
 
@@ -31,9 +45,9 @@ aristra --remote dev-box sessions --all
 
 3. **Commencez à travailler :** `aristra --remote dev-box`. L'en-tête indique le nom de la machine.
 
-## Bon à savoir
+### Bon à savoir
 
 - **Le dossier** est celui où SSH vous fait arriver (généralement votre dossier personnel), sauf si `--folder` en désigne un. Un `--folder` relatif part de là. Indiquez `--folder` relativement à l'endroit où SSH vous fait arriver, ou sous forme de chemin absolu sur cette machine : votre propre shell remplace `~` par votre dossier personnel local.
-- **Joindre un fichier.** Un fichier glissé ou collé est vérifié sur votre ordinateur puis lu sur la machine distante : il n'est donc joint que si le même chemin existe sur les deux. Les images collées, et les fichiers présents uniquement sur votre ordinateur, ne peuvent pas encore être envoyés à un chat distant. Pour utiliser un fichier de la machine distante, indiquez son chemin dans votre message.
+- **Joindre un fichier.** Un fichier que vous glissez ou collez, ainsi qu'une image collée, est envoyé à la machine distante. Si la machine distante utilise une ancienne version d'Aristra Code, seul un fichier présent au même chemin sur les deux machines est joint ; mettez-la à jour là-bas avec `aristra update`.
 - **La connexion porte le chat.** Quand elle tombe, un tour qui s'exécute là-bas s'arrête. Pour laisser du travail tourner sur la machine distante, lancez plutôt `aristra` sur place dans `tmux` ou `screen`.
 - `ARISTRA_SSH` désigne un autre programme à utiliser à la place de `ssh`.

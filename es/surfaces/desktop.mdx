@@ -1,22 +1,41 @@
 ---
 title: "Aristra Desktop"
-description: "La app de Aristra para Mac: una pestaña Chat para tus conversaciones en Aristra Cloud y una pestaña Code para Aristra Code, con Files, Craft, entrada rápida, dictado y tu cuenta."
+description: "La app de Aristra para Mac: una pestaña Chat para tus conversaciones y una pestaña Code para Aristra Code, en este Mac, Aristra Cloud o tu computadora en la nube, con Files, Craft, entrada rápida, dictado y tu cuenta."
 ---
 
 Aristra Desktop es la app de Aristra para Mac (Apple silicon e Intel). Descárgala desde la página **Downloads** de tu cuenta e inicia sesión, en tu navegador o con un código. Su barra lateral tiene dos pestañas:
 
-- **Chat**: tus [chats](/es/chats) sin carpeta, con Files y Craft. Estos chats se ejecutan en Aristra Cloud (un chat junto a un documento guardado en este Mac se ejecuta en este Mac) y se guardan en tu cuenta, así que son los mismos chats que en el sitio web y en tu teléfono. Se pagan con tu [saldo](/es/account/credits): el crédito inicial de una cuenta nueva, el uso mensual de tu plan y luego las recargas.
+- **Chat**: tus [chats](/es/chats) sin carpeta, con Files y Craft. Los chats en Aristra Cloud se guardan en tu cuenta, así que son los mismos chats que en el sitio web y en tu teléfono. Se pagan con tu [saldo](/es/account/credits): el crédito inicial de una cuenta nueva, el uso mensual de tu plan y luego las recargas.
 - **Code**: [Aristra Code](/es/code/desktop). Tus carpetas con sus chats, y todo lo que usas al programar junto al chat.
 
-Cambia entre ellas con el selector de la parte superior de la barra lateral, o con **⌥⌘←** y **⌥⌘→**. La pestaña en la que no estás muestra un punto cuando un chat de esa pestaña te está esperando (ámbar) o está trabajando (verde), o cuando la pestaña Code tiene ejecuciones programadas que no has leído (color de acento). Al abrir cualquier chat, desde la búsqueda, una notificación o el Dock, pasas a su pestaña.
+Cambia entre ellas en la barra lateral, o con **⌥⌘←** y **⌥⌘→**. La pestaña en la que no estás muestra un punto cuando un chat de esa pestaña te está esperando (ámbar) o está trabajando (verde), o cuando la pestaña Code tiene ejecuciones programadas que no has leído (color de acento). Al abrir cualquier chat, desde la búsqueda, una notificación o el Dock, pasas a su pestaña.
 
 Aristra Desktop incluye Aristra Code, así que no necesitas instalar la Aristra CLI por separado. Ambos usan el mismo runtime y la misma carpeta `~/.aristra`: un chat iniciado en la terminal aparece en la pestaña Code, y al revés.
 
+## Dónde se ejecutan los chats
+
+Un chat se ejecuta en uno de tres lugares y se queda allí:
+
+| Lugar | Qué es |
+|---|---|
+| **This Mac** | Aristra en este Mac: tus carpetas de aquí y cualquier modelo que hayas configurado. Sus chats se guardan solo en este Mac. Se pausa mientras este Mac está en reposo |
+| **Aristra Cloud** | El agente compartido de Aristra, sin nada que ejecutar ni administrar. Sus chats se guardan en tu cuenta, así que también están en la web y en tu teléfono. Sus modelos y herramientas se pagan con tu saldo. Necesitas tener la sesión iniciada |
+| Tu [computadora en la nube](/es/surfaces/cloud-computer), con su nombre | Tu propia máquina Linux en la nube de Aristra, con sus propias carpetas, chats, modelos y aprobaciones. Sigue trabajando mientras este Mac está en reposo. Su tiempo de funcionamiento se paga con tu saldo |
+
+La parte superior de la barra lateral indica el lugar cuyos chats se muestran. Elígela para mostrar otro lugar: su menú lista los tres, y **Where chats run…** abre los ajustes. Un chat nuevo se ejecuta en el lugar que muestra la barra lateral. **Runs on**, debajo del cuadro de mensaje de un chat nuevo en cualquiera de las dos pestañas, lo cambia, y la barra lateral lo sigue. Un chat de un proyecto y un chat de incógnito siempre se ejecutan en Aristra Cloud.
+
+Debajo del nombre de tu computadora en la nube, una línea dice cómo está: **Awake**, con lo que cuesta una hora; **Waking…**, que tarda hasta un minuto después de haber estado en reposo; **Asleep · wakes when you open it**; o **Can't reach it**, con **Try again** en el menú. Un mensaje que envías mientras despierta la espera. Los archivos que adjuntas a sus chats se le envían. Lo que funciona con los archivos de este Mac (la página Files, los paneles de terminal, abrir un archivo en tu editor o en Finder, compartir al teléfono y a la web) no está disponible allí.
+
+**Settings › Where chats run** tiene el lugar de los chats nuevos, el tamaño de tu computadora en la nube, **Manage**, que abre su página en el sitio web, y **Keep it awake while Aristra is open**. Ese interruptor está activado al principio: Aristra Desktop mantiene conectada tu computadora en la nube mientras está abierto, así que responde al instante y su tiempo de funcionamiento se paga. Si lo desactivas, Aristra Desktop se conecta a ella solo mientras se muestran sus chats o se ejecuta allí una respuesta, así que entra en reposo cuando está inactiva.
+
+Sin una computadora en la nube, el menú de la barra lateral tiene **Get a cloud computer…** y **Settings › Where chats run** tiene **Make one**. Los dos abren el sitio web, donde creas una. Después aparece en la barra lateral, en **Runs on** y en Settings.
+
 ## Iniciar un chat
 
-Un chat nuevo en la pestaña Chat se ejecuta en la nube, así que necesitas tener la sesión iniciada. En un chat nuevo:
+En un chat nuevo de la pestaña Chat:
 
-- **Project**: un [proyecto](/es/projects), cuyas instrucciones y memoria usa el chat.
+- **Runs on**: This Mac, Aristra Cloud o tu computadora en la nube, como se describe arriba.
+- **Project**: un [proyecto](/es/projects), cuyas instrucciones y memoria usa el chat. Se ejecuta en Aristra Cloud.
 - **Incognito** (el fantasma arriba a la derecha de un chat nuevo): un chat que no está en tu historial ni en tu memoria, y del que no se guarda nada en este Mac. Consulta [Chats de incógnito](/es/chats).
 - El botón del **micrófono**: dicta hasta 10 minutos, que se escriben por ti y se pagan con tu saldo.
 

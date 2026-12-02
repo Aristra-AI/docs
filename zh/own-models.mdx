@@ -12,8 +12,7 @@ description: "用你的ChatGPT套餐、你自己的服务商密钥，或通过Ol
 | 在哪里对话 | 模型 |
 |---|---|
 | 网站和手机 | Aristra的模型 |
-| Aristra Desktop，**Chat**标签页 | Aristra的模型。保存在这台Mac上的文档旁边的对话，如果设为**On this Mac**，也可以使用你自己的模型 |
-| Aristra Desktop，**Code**标签页 | Aristra的模型；在设置了文件夹并设为**On this Mac**的对话中，也可以使用你自己的模型 |
+| Aristra Desktop | Aristra的模型；在任一标签页中，把**Runs on**设为**This Mac**的对话也可以使用你自己的模型 |
 | 终端和编辑器（[Aristra Code](/zh/surfaces/aristra-code)） | 在你电脑上的对话中，可以使用Aristra的模型和你自己的模型。云端对话（`aristra --cloud`）只使用Aristra的模型 |
 | 你的[云电脑](/zh/surfaces/cloud-computer) | Aristra的模型，或你的ChatGPT套餐 |
 
@@ -93,7 +92,7 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
     **在Aristra Desktop中**
 
     1. 打开**Settings › Models**。在**On this Mac**下方，**Ollama**会显示**Connected**以及已安装的模型数量。如果显示**Not running**，请启动Ollama（如果还没有安装模型，就先拉取一个），然后选择**Check again**。
-    2. 在**Code**标签页中开始一个新对话，选择一个**Folder**，并把**Where it runs**设为**On this Mac**。
+    2. 开始一个新对话，并把**Runs on**设为**This Mac**。
     3. 在模型菜单中，选择**Ollama**下的模型。它会根据这台Mac的内存显示**Fits**、**Tight fit**或**Too big**。
 
     要把它设为默认模型，在**Settings › Models › Default model**中选择它。如果开始对话时Ollama没有运行，对话会使用第一个就绪的来源，所以请检查一下模型菜单。
@@ -128,7 +127,7 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
     **在Aristra Desktop中**
 
     1. 打开**Settings › Models**。在**On this Mac**下方，**LM Studio**会显示**Connected**。如果显示**Not running**，请启动服务器并选择**Check again**。
-    2. 在**Code**标签页中开始一个对话，设置好**Folder**，并把**Where it runs**设为**On this Mac**，然后选择**LM Studio**下的模型。
+    2. 开始一个把**Runs on**设为**This Mac**的对话，然后选择**LM Studio**下的模型。
 
     **在终端中**
 
