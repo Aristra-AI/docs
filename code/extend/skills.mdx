@@ -63,7 +63,7 @@ In the body, `$ARGUMENTS` is everything typed after `/name`, `$1` to `$9` are it
 | `/verify [what to check]` | Runs the changed app, checks that the change works, and reports PASS, FAIL, BLOCKED or SKIP | No |
 | `/commit [guidance]` | Commits the changes with a message in the repository's style, without skipping hooks, amending or committing secrets | No |
 | `/create-pr [--draft]` | Commits, pushes and opens a pull request | No |
-| `/loop [interval] [prompt]` (or `/proactive`) | Runs a prompt or command on an interval, or self-paced. See [Background work](/code/guides/background#repeat-a-prompt-loop) | Yes |
+| `/loop [interval] [prompt]` (or `/proactive`) | Runs a prompt or command on an interval, or self-paced. See [Background work](/code/guides/background#repeat-a-prompt-/loop) | Yes |
 | `/workflow-authoring` | The full reference for writing [workflow](/code/guides/subagents#workflows) scripts | Yes |
 
 `/code-review` takes a level: `low` (one quick pass), `medium` (the first default), `high`, `xhigh` and `max` (the most thorough). With none, it uses the level you gave last in this chat. `--fix` applies the findings, `--comment` posts them on the pull request, and `--max-findings <n>` (or `all`) sets how many it reports.
