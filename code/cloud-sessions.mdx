@@ -29,6 +29,21 @@ A public repository the App isn't installed on can still be used, read only: a s
 
 The session's machine sleeps while the session is idle, and wakes when you send a message. **Archive** deletes the machine: what the session pushed to its branch stays on GitHub, and anything not pushed is lost.
 
+## Start a session from a link
+
+A link can open the Code page with the task written and the repository chosen. Put one in a README, an issue or a message, and whoever opens it starts from the same task.
+
+```text
+https://app.aristralabs.com/code?q=Fix%20the%20failing%20test&repo=acme/payments
+```
+
+| Part | What it does |
+|---|---|
+| `q` | The task, written into the box. Encode spaces and other special characters for a URL (`%20` for a space). Text past 14,000 characters is cut. `prompt` works the same way. |
+| `repo` | The repository, as `owner/name`. It's chosen when your GitHub connection reaches it; otherwise choose one yourself. |
+
+Nothing starts until you send it. A note above the box says the task came from a link: read it before you start, since a malicious prompt could trick Aristra into harmful actions or into sharing your data.
+
 ## GitHub in a session
 
 The session works on a branch of its own, named `aristra/` and three words, made from the branch it started from. When a turn ends with new commits, Aristra pushes that branch to GitHub. It pushes only that branch, and never force-pushes. Changes that aren't committed aren't pushed to the branch. Before the machine sleeps, Aristra saves them in the repository on GitHub, outside any branch, so the session finds them again.
