@@ -100,6 +100,8 @@ Aristra Desktop では、ヘッダーの **PR #N** で同じプルリクエス�
 
 自動修正をオンにすると、Aristra Code は 1 分ごとに GitHub を確認し、チェックが失敗したとき、マージのコンフリクトが発生したとき、リポジトリにプッシュできる人（またはアプリ）が新しいレビューコメントを残したときに、チャットを再開します。再開のたびにチャットに 1 行が表示され、開くと GitHub の内容が表示されます。Aristra Code は修正してプッシュします。Aristra Desktop では、自分のプルリクエストの Pull request パネルで **Auto-fix CI & address comments** をオンにします。
 
+[クラウドセッション](/ja/code/cloud-sessions)には独自の Auto-fix があり、セッションのマシンがスリープしていても GitHub からの通知で起動します。
+
 <Note>
 `/pr`、フッター、自動修正は、自分の `gh` のログインで GitHub の API を呼び出します。まだの場合は、一度 `gh auth login` を実行してください。
 </Note>

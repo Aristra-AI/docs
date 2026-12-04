@@ -1,0 +1,108 @@
+---
+title: "云端会话"
+description: "在一台专属的云端机器上、针对你的某个GitHub仓库运行的Aristra Code会话：如何开始、在会话中使用GitHub、在你的电脑和云端之间移动会话，以及让Auto-fix处理拉取请求的检查和审查。"
+---
+
+云端会话是一个在专属云端机器上运行的Aristra Code会话，针对你的某个GitHub仓库。它在自己的分支上工作，由Aristra推送到GitHub；你的电脑关机时它也会继续运行。它的机器由一个[云端环境](/zh/code/cloud-environments)设置：网络访问、变量、机密和设置脚本。
+
+云端会话包含在Plus、Pro和Max[套餐](/zh/account/plans)中，使用Aristra的模型运行。开始一个会话需要余额大于零。
+
+<Note>
+云端会话不同于[云端对话](/zh/code/cloud-chats)，后者在Aristra共享的云端智能体上运行；也不同于你的[云电脑](/zh/surfaces/cloud-computer)，那是一台在对话之间保留你的文件和工具的机器。云端会话有一台专属的机器，只用于一个仓库。
+</Note>
+
+## 连接GitHub
+
+Aristra通过Aristra GitHub App克隆和推送，只作用于你选择的仓库。
+
+1. 在你的账户中打开**Aristra Code**，地址是`app.aristralabs.com/account/code`，然后选择**Connect GitHub**。在Aristra Desktop中，它位于**Settings › Aristra Code**；在终端中，运行`aristra github connect`。
+2. 在GitHub上登录，然后选择这个App可以访问的仓库。之后可以用**Choose repositories**回到那里。
+
+没有安装这个App的公开仓库也可以使用，但只读：会话可以克隆它，但Aristra无法推送它的分支。
+
+## 开始云端会话
+
+- **在网页版上**：打开Code页面，地址是`app.aristralabs.com/code`。描述任务，然后在输入框下方选择云端环境、仓库和起始分支。
+- **在Aristra Desktop中**：在Code标签页中，打开输入框下方的环境选项，在**Cloud**下选择**Auto**或某个云端环境。然后选择仓库和起始分支。
+- **在终端中**：运行`aristra --repo owner/name`，或者用`owner/name@branch`从另一个分支开始。加上`--environment <name>`可以选择云端环境。
+
+**Auto**使用该仓库上次用过的环境，没有的话就用**Default**。当你的套餐允许的所有云端机器都在工作时，新会话会排队等候，有机器空闲时再开始。
+
+会话空闲时，它的机器会休眠，你发送消息时再唤醒。**Archive**会删除这台机器：会话推送到其分支的内容会保留在GitHub上，没有推送的内容会丢失。
+
+## 在会话中使用GitHub
+
+会话在自己的分支上工作，分支名是`aristra/`加三个单词，从它开始时所在的分支创建。当一轮结束且有新的提交时，Aristra会把这个分支推送到GitHub。它只推送这个分支，从不强制推送。未提交的更改不会推送到分支上。在机器休眠之前，Aristra会把它们保存在GitHub上的仓库里，不属于任何分支，以便会话之后能重新找到。
+
+在会话内部运行`git push`不起作用，因为会话没有任何git凭据。提交之后，分支会在这一轮结束时推送。
+
+会话中已安装GitHub的CLI，即`gh`。`GH_TOKEN`和`GITHUB_TOKEN`的值是`proxy-injected`，而不是令牌；Aristra会在发往GitHub API（`api.github.com`）的每个请求中加上真实的令牌。这个令牌只适用于会话自己的仓库，并且不能修改仓库的代码。用它，`gh api`可以读取代码、拉取请求、issue、检查和Actions运行，打开和更新拉取请求，以及发表评论。对于没有安装这个App的公开仓库，请求不带令牌发送。
+
+GitHub的GraphQL API会被拒绝，拒绝消息中会给出应使用的REST路径。大多数`gh pr`和`gh issue`命令使用GraphQL，所以在会话中不起作用。请改用带REST路径的`gh api`：
+
+```sh
+gh api repos/OWNER/REPO/pulls                    # open pull requests
+gh api repos/OWNER/REPO/pulls/12                 # one pull request
+gh api repos/OWNER/REPO/issues/12/comments       # its conversation
+gh api repos/OWNER/REPO/commits/SHA/check-runs   # the checks on a commit
+```
+
+网络访问为**None**时，`gh`无法访问GitHub。参见[云端环境](/zh/code/cloud-environments)。
+
+会话标题栏中的**Create PR**会以你的名义打开一个拉取请求，从会话的分支合并到它开始时所在的分支。以其他方式从会话分支打开的拉取请求，也算作它的拉取请求。
+
+## 把会话移到云端
+
+你电脑上的会话可以作为云端会话继续，连同它的代码和完整历史。
+
+- **在Aristra Desktop中**：右键点击这台Mac上某个文件夹中的会话，选择**Continue in the cloud…**。
+- **在终端中**：在会话中输入`/move`，或者输入`/move <environment>`来选择云端环境。
+
+没有指定环境时，云端会话使用该仓库上次用过的环境，没有的话就用**Default**。
+
+| 移到云端 | 留在你的电脑上 |
+|---|---|
+| 文件夹的提交，包括尚未推送的提交，放在GitHub上一个属于该会话的新分支上 | 名称通常包含机密的新文件，例如`.env`文件和密钥。移动后Aristra会列出它们 |
+| 未提交的更改，到云端后仍是未提交状态 | git忽略的文件 |
+| 完整的对话 | 在你电脑上设置的变量和机密 |
+
+未提交的更改会经由GitHub上的仓库传送，不属于任何分支。你的文件夹保持原样：它的分支、已暂存的更改和文件都不变。你电脑上的会话会变为只读，并说明它去了哪里。云端会话的拉取请求会合并到你文件夹当时所在的分支（如果该分支在GitHub上），否则合并到默认分支。
+
+移动需要：
+
+- 文件夹是一个GitHub仓库的检出（它的`origin`在github.com上），并且没有正在进行的合并、变基或cherry-pick；
+- 会话中没有正在运行的一轮；
+- 会话使用Aristra的某个模型；
+- Aristra GitHub App能够推送到该仓库。代码由你自己的git推送，所以它也需要能推送到那里。
+
+你[云电脑](/zh/surfaces/cloud-computer)上的会话不能移动。
+
+## 在你的电脑上继续云端会话
+
+- **在Aristra Desktop中**：右键点击一个云端会话，选择**Continue on this Mac…**，然后选择它的仓库的一个检出。
+- **在终端中**：在它的仓库的一个检出中运行`aristra pull <session>`，或者加上`--folder <path>`指定检出的位置。
+- **在网页版上**：会话标题栏中的终端按钮会复制带有会话ID的`aristra pull`命令。
+
+这个检出必须属于同一个仓库，没有未提交的内容，也没有未跟踪的文件。云端会话不能正在运行一轮。
+
+会话的分支会在那个文件夹中检出，它未提交的更改会以未提交状态放回。你的电脑上会创建一个带有完整历史的会话：`aristra pull`会输出打开它的`aristra resume`命令。云端会话会被归档：它的机器被删除，它的分支保留在GitHub上。
+
+## Auto-fix
+
+Auto-fix会关注云端会话的拉取请求，并唤醒会话来修复GitHub报告的问题，即使它的机器正在休眠。
+
+在网页版的Code页面上，用会话拉取请求旁边的**Auto-fix**开关打开它。会话需要先有一个打开的拉取请求。
+
+以下情况会唤醒会话：
+
+- 会话分支上的GitHub Actions运行失败、超时、无法启动或等待批准；
+- 其他应用在该分支上的检查失败；
+- 有人提交了要求修改或带评论的审查、对更改中某一行的评论，或拉取请求对话中的评论，且来自能推送到该仓库的人（所有者、成员和协作者）、通过你连接的GitHub账户发表评论的你，或者某个机器人或应用。Aristra自己的回复永远不会唤醒它。
+
+接连到达的多个事件只会唤醒会话一次。它修复报告的问题并提交，Aristra在这一轮结束时推送分支。
+
+Auto-fix不处理合并冲突：请自己解决，或者让会话来解决。拉取请求被合并或关闭时，它会关闭；如果你重新打开拉取请求，请再次打开Auto-fix。
+
+会话的权限模式仍然有效。在**Accept edits**模式下，它在运行大多数命令之前会询问，所以修复可能要等你在会话中批准。在**Auto**模式下，由审查者代替你决定这些步骤。
+
+对于你电脑上的会话，Auto-fix改用你自己的`gh`登录来检查GitHub。参见[Git与拉取请求](/zh/code/guides/git)。
