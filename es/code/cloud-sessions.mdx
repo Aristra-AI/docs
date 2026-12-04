@@ -30,6 +30,21 @@ Un repositorio público en el que la app no está instalada también se puede us
 
 La máquina de la sesión se duerme mientras la sesión está inactiva y se despierta cuando envías un mensaje. **Archive** elimina la máquina: lo que la sesión subió a su rama se queda en GitHub, y lo que no se subió se pierde.
 
+## Iniciar una sesión desde un enlace
+
+Un enlace puede abrir la página Code con la tarea ya escrita y el repositorio elegido. Ponlo en un README, una issue o un mensaje, y quien lo abra empieza desde la misma tarea.
+
+```text
+https://app.aristralabs.com/code?q=Fix%20the%20failing%20test&repo=acme/payments
+```
+
+| Parte | Qué hace |
+|---|---|
+| `q` | La tarea, escrita en el cuadro. Codifica los espacios y otros caracteres especiales para una URL (`%20` para un espacio). El texto que pase de 14.000 caracteres se corta. `prompt` funciona igual. |
+| `repo` | El repositorio, como `owner/name`. Se elige si tu conexión con GitHub llega a él; si no, elígelo tú. |
+
+No se inicia nada hasta que lo envías. Una nota encima del cuadro indica que la tarea viene de un enlace: léela antes de empezar, porque un prompt malicioso podría engañar a Aristra para que haga acciones dañinas o comparta tus datos.
+
 ## GitHub en una sesión
 
 La sesión trabaja en una rama propia, llamada `aristra/` seguido de tres palabras, creada a partir de la rama de partida. Cuando un turno termina con commits nuevos, Aristra hace push de esa rama a GitHub. Solo hace push de esa rama, y nunca a la fuerza. Los cambios sin commit no se suben a la rama. Antes de que la máquina se duerma, Aristra los guarda en el repositorio de GitHub, fuera de cualquier rama, para que la sesión los vuelva a encontrar.
