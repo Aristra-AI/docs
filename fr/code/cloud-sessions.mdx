@@ -15,7 +15,7 @@ Une session cloud est différente d'un [chat cloud](/fr/code/cloud-chats), qui s
 
 Aristra clone et pousse par l'intermédiaire de l'app GitHub Aristra, uniquement sur les dépôts que vous choisissez.
 
-1. Ouvrez **Aristra Code** dans votre compte, à `app.aristralabs.com/account/code`, et choisissez **Connect GitHub**. Dans Aristra Desktop, c'est dans **Settings › Aristra Code** ; dans le terminal, lancez `aristra github connect`.
+1. Ouvrez **Aristra Code** dans votre compte, à `app.aristralabs.com/account/code`, et choisissez **Connect GitHub**. Dans le terminal, lancez `aristra github connect`.
 2. Connectez-vous sur GitHub, puis choisissez les dépôts auxquels l'app a accès. **Choose repositories** vous y ramène plus tard.
 
 Un dépôt public sur lequel l'app n'est pas installée reste utilisable, en lecture seule : une session le clone, mais Aristra ne peut pas pousser sa branche.
@@ -23,7 +23,6 @@ Un dépôt public sur lequel l'app n'est pas installée reste utilisable, en lec
 ## Démarrer une session cloud
 
 - **Sur le web :** ouvrez la page Code, à `app.aristralabs.com/code`. Décrivez la tâche, puis choisissez sous la zone de saisie l'environnement cloud, le dépôt et la branche de départ.
-- **Dans Aristra Desktop :** dans l'onglet Code, ouvrez la puce d'environnement sous la zone de message et choisissez **Auto** ou un environnement cloud sous **Cloud**. Choisissez ensuite le dépôt et la branche de départ.
 - **Dans le terminal :** lancez `aristra --repo owner/name`, ou `owner/name@branch` pour partir d'une autre branche. Ajoutez `--environment <name>` pour choisir un environnement cloud.
 
 **Auto** utilise l'environnement que le dépôt a utilisé en dernier, sinon **Default**. Quand toutes les machines cloud que permet votre forfait travaillent déjà, une nouvelle session attend son tour et démarre dès qu'une machine se libère.
@@ -55,7 +54,6 @@ Avec l'accès réseau **None**, `gh` ne peut pas joindre GitHub. Consultez [Envi
 
 Une session sur votre ordinateur peut continuer en session cloud, avec son code et tout son historique.
 
-- **Dans Aristra Desktop :** faites un clic droit sur une session d'un dossier de ce Mac et choisissez **Continue in the cloud…**.
 - **Dans le terminal :** tapez `/move` dans la session, ou `/move <environment>` pour choisir un environnement cloud.
 
 Sans environnement indiqué, la session cloud utilise celui que le dépôt a utilisé en dernier, sinon **Default**.
@@ -79,7 +77,6 @@ Les sessions sur votre [ordinateur cloud](/fr/surfaces/cloud-computer) ne se dé
 
 ## Continuer une session cloud sur votre ordinateur
 
-- **Dans Aristra Desktop :** faites un clic droit sur une session cloud, choisissez **Continue on this Mac…**, puis choisissez une copie de travail de son dépôt.
 - **Dans le terminal :** dans une copie de travail de son dépôt, lancez `aristra pull <session>`, ou ajoutez `--folder <path>` pour indiquer la copie de travail.
 - **Sur le web :** le bouton terminal de l'en-tête d'une session copie `aristra pull` avec l'identifiant de la session.
 

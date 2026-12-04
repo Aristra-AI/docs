@@ -8,8 +8,7 @@ Un entorno en la nube define cómo se prepara la máquina de una [sesión en la 
 ## Crear y editar entornos
 
 - **En la web:** abre **Aristra Code** en tu cuenta, en `app.aristralabs.com/account/code`. En **Cloud environments**, elige **New cloud environment**, o **Edit** junto a uno.
-- **En Aristra Desktop:** abre **Settings › Aristra Code**. En **Cloud environments**, elige **New cloud environment**, o **Edit** junto a uno. El chip de entorno de la pestaña Code también tiene **New cloud environment…**, y **Edit** para el que elegiste.
-- **En la terminal:** `aristra environments` los muestra. Créalos y edítalos en la web o en Aristra Desktop.
+- **En la terminal:** `aristra environments` los muestra. Créalos y edítalos en la web.
 
 Cada cuenta que tiene sesiones en la nube tiene un entorno llamado **Default**: acceso a la red Limited con los gestores de paquetes permitidos, sin variables, sin script de configuración y con una máquina Large. No se puede renombrar ni archivar. Cualquier otro entorno se puede archivar con **Archive…**; las sesiones que ya empezaron en él siguen funcionando.
 
@@ -80,7 +79,7 @@ Con **Allow package managers** activado, una sesión en Limited llega a estos ho
 
 ## Secretos
 
-Un secreto es un valor que no se puede volver a leer una vez guardado, ni en la web ni en Aristra Desktop. Para cambiar uno, elimínalo y añádelo de nuevo. Añade los secretos de un entorno después de crearlo.
+Un secreto es un valor que no se puede volver a leer una vez guardado. Para cambiar uno, elimínalo y añádelo de nuevo. Añade los secretos de un entorno después de crearlo.
 
 El nombre de un secreto lleva mayúsculas, dígitos y `_`, y no empieza por un dígito; los nombres que empiezan por `ARISTRA_` están reservados. Su valor tiene de 1 a 16.384 caracteres.
 
@@ -107,7 +106,7 @@ Para los hosts de un secreto de tipo cabecera, el proxy de Aristra hace la solic
 
 ### Añadir un secreto
 
-1. Abre el entorno con **Edit**: en la web, en **Aristra Code** de tu cuenta; en Aristra Desktop, en **Settings › Aristra Code**.
+1. Abre el entorno con **Edit** en **Aristra Code** de tu cuenta.
 2. En **Secrets**, escribe el **NAME** y el **Value**.
 3. Elige **Variable** o **Header**. Para **Header**, rellena los hosts, el nombre de la cabecera y el prefijo.
 4. Elige **Add**.

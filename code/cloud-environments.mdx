@@ -8,8 +8,7 @@ A cloud environment says how a [cloud session](/code/cloud-sessions)'s machine i
 ## Make and edit environments
 
 - **On the web:** open **Aristra Code** in your account, at `app.aristralabs.com/account/code`. Under **Cloud environments**, choose **New cloud environment**, or **Edit** beside one.
-- **In Aristra Desktop:** open **Settings › Aristra Code**. Under **Cloud environments**, choose **New cloud environment**, or **Edit** beside one. The Code tab's environment chip also has **New cloud environment…**, and **Edit** for the one you chose.
-- **In the terminal:** `aristra environments` lists them. Make and edit them on the web or in Aristra Desktop.
+- **In the terminal:** `aristra environments` lists them. Make and edit them on the web.
 
 Every account with cloud sessions has an environment called **Default**: Limited network access with package managers allowed, no variables, no setup script and a Large machine. It can't be renamed or archived. Any other environment can be archived with **Archive…**; sessions already started in it keep running.
 
@@ -80,7 +79,7 @@ With **Allow package managers** on, a session under Limited reaches these hosts.
 
 ## Secrets
 
-A secret is a value you can't read back once it's saved, on the web or in Aristra Desktop. To change one, delete it and add it again. Add secrets to an environment after you've created it.
+A secret is a value you can't read back once it's saved. To change one, delete it and add it again. Add secrets to an environment after you've created it.
 
 A secret's name is capital letters, digits and `_`, not starting with a digit; names starting with `ARISTRA_` are reserved. Its value is 1 to 16,384 characters.
 
@@ -107,7 +106,7 @@ For a header secret's hosts, Aristra's proxy makes the HTTPS request itself, wit
 
 ### Add a secret
 
-1. Open the environment with **Edit**: on the web, in **Aristra Code** in your account; in Aristra Desktop, in **Settings › Aristra Code**.
+1. Open the environment with **Edit** in **Aristra Code** in your account.
 2. Under **Secrets**, type the **NAME** and the **Value**.
 3. Choose **Variable** or **Header**. For **Header**, fill in the hosts, the header name and the prefix.
 4. Choose **Add**.

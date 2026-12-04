@@ -8,8 +8,7 @@ Un environnement cloud définit comment la machine d'une [session cloud](/fr/cod
 ## Créer et modifier des environnements
 
 - **Sur le web :** ouvrez **Aristra Code** dans votre compte, à `app.aristralabs.com/account/code`. Sous **Cloud environments**, choisissez **New cloud environment**, ou **Edit** à côté d'un environnement.
-- **Dans Aristra Desktop :** ouvrez **Settings › Aristra Code**. Sous **Cloud environments**, choisissez **New cloud environment**, ou **Edit** à côté d'un environnement. La puce d'environnement de l'onglet Code propose aussi **New cloud environment…**, et **Edit** pour celui que vous avez choisi.
-- **Dans le terminal :** `aristra environments` les liste. Créez-les et modifiez-les sur le web ou dans Aristra Desktop.
+- **Dans le terminal :** `aristra environments` les liste. Créez-les et modifiez-les sur le web.
 
 Chaque compte qui a les sessions cloud a un environnement appelé **Default** : accès réseau Limited avec les gestionnaires de paquets autorisés, sans variables, sans script d'installation, et une machine Large. Il ne peut être ni renommé ni archivé. Tout autre environnement peut être archivé avec **Archive…** ; les sessions déjà démarrées dans celui-ci continuent de tourner.
 
@@ -80,7 +79,7 @@ Avec **Allow package managers** activé, une session en Limited joint ces hôtes
 
 ## Secrets
 
-Un secret est une valeur qu'on ne peut plus relire une fois enregistrée, ni sur le web ni dans Aristra Desktop. Pour en changer un, supprimez-le et ajoutez-le de nouveau. Ajoutez les secrets d'un environnement après l'avoir créé.
+Un secret est une valeur qu'on ne peut plus relire une fois enregistrée. Pour en changer un, supprimez-le et ajoutez-le de nouveau. Ajoutez les secrets d'un environnement après l'avoir créé.
 
 Le nom d'un secret se compose de majuscules, de chiffres et de `_`, sans commencer par un chiffre ; les noms qui commencent par `ARISTRA_` sont réservés. Sa valeur fait de 1 à 16 384 caractères.
 
@@ -107,7 +106,7 @@ Pour les hôtes d'un secret de type en-tête, le proxy d'Aristra fait lui-même 
 
 ### Ajouter un secret
 
-1. Ouvrez l'environnement avec **Edit** : sur le web, dans **Aristra Code** de votre compte ; dans Aristra Desktop, dans **Settings › Aristra Code**.
+1. Ouvrez l'environnement avec **Edit** dans **Aristra Code** de votre compte.
 2. Sous **Secrets**, saisissez le **NAME** et la **Value**.
 3. Choisissez **Variable** ou **Header**. Pour **Header**, renseignez les hôtes, le nom de l'en-tête et le préfixe.
 4. Choisissez **Add**.
