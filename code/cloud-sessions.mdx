@@ -1,0 +1,105 @@
+---
+title: "Cloud sessions"
+description: "An Aristra Code session on a cloud machine of its own, on one of your GitHub repositories: start one, use GitHub inside it, move a session between your computer and the cloud, and let Auto-fix answer its pull request's checks and reviews."
+---
+
+A cloud session is an Aristra Code session that runs on a cloud machine of its own, on one of your GitHub repositories. It works on a branch of its own, which Aristra pushes to GitHub, and it keeps going while your computer is off. A [cloud environment](/code/cloud-environments) sets up its machine: its network access, variables, secrets and setup script.
+
+Cloud sessions come with the Plus, Pro and Max [plans](/account/plans), and run on Aristra's models. Starting one needs a balance above zero.
+
+<Note>
+A cloud session is different from a [cloud chat](/code/cloud-chats), which runs on Aristra's shared cloud agent, and from your [cloud computer](/surfaces/cloud-computer), a machine that keeps your files and tools between chats. A cloud session has a machine to itself, for one repository.
+</Note>
+
+## Connect GitHub
+
+Aristra clones and pushes through the Aristra GitHub App, only on the repositories you choose.
+
+1. Open **Aristra Code** in your account, at `app.aristralabs.com/account/code`, and choose **Connect GitHub**. In the terminal, run `aristra github connect`.
+2. Sign in on GitHub, then choose the repositories the App can reach. **Choose repositories** takes you back there later.
+
+A public repository the App isn't installed on can still be used, read only: a session clones it, but Aristra can't push its branch.
+
+## Start a cloud session
+
+- **On the web:** open the Code page, at `app.aristralabs.com/code`. Describe the task, then choose the cloud environment, the repository and the branch to start from under the box.
+- **In the terminal:** run `aristra --repo owner/name`, or `owner/name@branch` to start from another branch. Add `--environment <name>` to choose a cloud environment.
+
+**Auto** uses the environment the repository used last, else **Default**. When every cloud machine your plan allows is already working, a new session waits in line and starts when one is free.
+
+The session's machine sleeps while the session is idle, and wakes when you send a message. **Archive** deletes the machine: what the session pushed to its branch stays on GitHub, and anything not pushed is lost.
+
+## GitHub in a session
+
+The session works on a branch of its own, named `aristra/` and three words, made from the branch it started from. When a turn ends with new commits, Aristra pushes that branch to GitHub. It pushes only that branch, and never force-pushes. Changes that aren't committed aren't pushed to the branch. Before the machine sleeps, Aristra saves them in the repository on GitHub, outside any branch, so the session finds them again.
+
+`git push` from inside the session doesn't work, because the session holds no git credentials. Commit, and the branch is pushed when the turn ends.
+
+`gh`, GitHub's CLI, is installed. `GH_TOKEN` and `GITHUB_TOKEN` hold `proxy-injected` in place of a token, and Aristra adds a real token to each request sent to GitHub's API, `api.github.com`. That token works on the session's own repository only, and it can't change the repository's code. With it, `gh api` can read the code, pull requests, issues, checks and Actions runs, open and update pull requests, and comment. On a public repository the App isn't installed on, requests go without a token.
+
+GitHub's GraphQL API is refused, with a message that names the REST routes to use. Most `gh pr` and `gh issue` commands use GraphQL, so they don't work in a session. Use `gh api` with REST routes instead:
+
+```sh
+gh api repos/OWNER/REPO/pulls                    # open pull requests
+gh api repos/OWNER/REPO/pulls/12                 # one pull request
+gh api repos/OWNER/REPO/issues/12/comments       # its conversation
+gh api repos/OWNER/REPO/commits/SHA/check-runs   # the checks on a commit
+```
+
+Under **None** network access, `gh` can't reach GitHub. See [Network access](/code/cloud-environments#network-access).
+
+**Create PR** in the session's header opens a pull request in your name, from the session's branch onto the branch it started from. A pull request opened another way from the session's branch counts as its pull request too.
+
+## Move a session to the cloud
+
+A session on your computer can continue as a cloud session, with its code and its whole history.
+
+- **In the terminal:** type `/move` in the session, or `/move <environment>` to choose a cloud environment.
+
+Without an environment named, the cloud session uses the one the repository used last, else **Default**.
+
+| Goes to the cloud | Stays on your computer |
+|---|---|
+| The folder's commits, including ones not pushed yet, on a new branch of the session's own on GitHub | New files whose names usually hold secrets, such as `.env` files and keys. Aristra names them after the move |
+| Changes not committed, which arrive in the cloud still uncommitted | Files git ignores |
+| The whole conversation | Variables and secrets set on your computer |
+
+Changes not committed travel through the repository on GitHub, outside any branch. Your folder is left as it was: its branch, its staged changes and its files. The session on your computer becomes read-only and says where it went. The cloud session's pull request goes onto the branch your folder was on when that branch is on GitHub, else onto the default branch.
+
+A move needs:
+
+- a folder that is a checkout of a GitHub repository (its `origin` on github.com), with no merge, rebase or cherry-pick under way;
+- no turn running in the session;
+- the session on one of Aristra's models;
+- the Aristra GitHub App able to push to the repository. Your own git pushes the code, so it needs to be able to push there too.
+
+Sessions on your [cloud computer](/surfaces/cloud-computer) don't move.
+
+## Continue a cloud session on your computer
+
+- **In the terminal:** in a checkout of its repository, run `aristra pull <session>`, or add `--folder <path>` to name the checkout.
+- **On the web:** the terminal button in a session's header copies `aristra pull` with the session's id.
+
+The checkout must be of the same repository, with nothing uncommitted and no untracked files. The cloud session can't be running a turn.
+
+The session's branch is checked out in that folder, with the changes it hadn't committed put back uncommitted. A session on your computer is made with its whole history: `aristra pull` prints the `aristra resume` command that opens it. The cloud session is archived: its machine is deleted, and its branch stays on GitHub.
+
+## Auto-fix
+
+Auto-fix watches a cloud session's pull request and wakes the session to fix what GitHub reports, even while its machine sleeps.
+
+Turn it on with the **Auto-fix** switch beside the session's pull request, on the Code page on the web. The session needs an open pull request first.
+
+The session wakes for:
+
+- a GitHub Actions run on the session's branch that fails, times out, can't start or waits for approval;
+- another app's failed checks on the branch;
+- a review that requests changes or comments, a comment on a line of the changes, or a comment in the pull request's conversation, from someone who can push to the repository (its owner, members and collaborators), from you through the GitHub account you connected, or from a bot or app. Aristra's own replies never wake it.
+
+Events that arrive close together wake the session once. It fixes what was reported and commits, and Aristra pushes the branch when the turn ends.
+
+Auto-fix doesn't watch for merge conflicts: resolve them yourself, or ask the session to. It turns off when the pull request is merged or closed; if you reopen it, turn Auto-fix on again.
+
+The session's permission mode still applies. In **Accept edits**, it asks before most commands, so a fix can wait for your approval in the session. In **Auto**, a reviewer decides those steps instead of you.
+
+For a session on your computer, Auto-fix checks GitHub with your own `gh` login instead. See [Git and pull requests](/code/guides/git#auto-fix).

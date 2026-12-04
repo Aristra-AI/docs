@@ -51,6 +51,8 @@ aristra attach <id>
 | `--cloud` | A [cloud chat](/code/cloud-chats), run by Aristra's cloud agent |
 | `--incognito` | With `--cloud`: kept out of your account's lists |
 | `--project <name>` | With `--cloud`: start the chat in that project |
+| `--repo <owner/name[@branch]>` | A [cloud session](/code/cloud-sessions) on that GitHub repository, from its default branch or the one after `@`. Not with `--cloud`, `--folder`, `--source`, `--worktree`, `--resume` or `--continue` |
+| `--environment <name>` | With `--repo`: the [cloud environment](/code/cloud-environments) the session starts in. Without it, the one the repository used last, else Default |
 
 `aristra resume` with no id opens a picker. `aristra resume <id>` and `aristra attach <id>` open that chat, whether it is idle, running or waiting for an approval.
 
@@ -77,6 +79,25 @@ aristra sessions download <id> [<key>]
 | `sessions import <id>` | Copy a cloud chat into a new chat on this computer |
 | `sessions connect-folder <id>` | Give a cloud chat a folder on this computer |
 | `sessions download <id>` | Download the files a cloud chat's agent made |
+
+## Cloud sessions
+
+```text
+aristra --repo <owner/name[@branch]> [--environment <name>]
+aristra environments [--json]
+aristra github status | connect | disconnect
+aristra pull <session> [--folder <path>]
+```
+
+| Command | Does |
+|---|---|
+| `aristra environments` | Your [cloud environments](/code/cloud-environments). Make and edit them on the web |
+| `aristra github status` | Whether GitHub is connected, and as whom |
+| `aristra github connect` | Sign in on GitHub in your browser, then choose the repositories Aristra can reach |
+| `aristra github disconnect` | Forget the GitHub sign-in. Sessions already started keep their branch |
+| `aristra pull <session>` | Continue a cloud session in a clean checkout of its repository here: this folder, or `--folder <path>`. The cloud session is archived, and its branch stays on GitHub |
+
+See [Cloud sessions](/code/cloud-sessions).
 
 ## Your account
 

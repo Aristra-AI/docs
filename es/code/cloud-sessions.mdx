@@ -1,0 +1,105 @@
+---
+title: "Sesiones en la nube"
+description: "Una sesión de Aristra Code en una máquina en la nube propia, sobre uno de tus repositorios de GitHub: cómo iniciar una, usar GitHub dentro de ella, mover una sesión entre tu computadora y la nube, y dejar que Auto-fix responda a los checks y las revisiones de su pull request."
+---
+
+Una sesión en la nube es una sesión de Aristra Code que se ejecuta en una máquina en la nube propia, sobre uno de tus repositorios de GitHub. Trabaja en una rama propia, que Aristra sube a GitHub, y sigue adelante mientras tu computadora está apagada. Un [entorno en la nube](/es/code/cloud-environments) prepara su máquina: su acceso a la red, sus variables, sus secretos y su script de configuración.
+
+Las sesiones en la nube vienen con los [planes](/es/account/plans) Plus, Pro y Max, y se ejecutan con los modelos de Aristra. Para iniciar una, necesitas un saldo mayor que cero.
+
+<Note>
+Una sesión en la nube es distinta de un [chat en la nube](/es/code/cloud-chats), que se ejecuta en el agente en la nube compartido de Aristra, y de tu [computadora en la nube](/es/surfaces/cloud-computer), una máquina que conserva tus archivos y herramientas entre chats. Una sesión en la nube tiene una máquina solo para ella, para un único repositorio.
+</Note>
+
+## Conectar GitHub
+
+Aristra clona y hace push a través de la app de GitHub de Aristra, solo en los repositorios que elijas.
+
+1. Abre **Aristra Code** en tu cuenta, en `app.aristralabs.com/account/code`, y elige **Connect GitHub**. En la terminal, ejecuta `aristra github connect`.
+2. Inicia sesión en GitHub y elige los repositorios a los que puede acceder la app. **Choose repositories** te lleva de vuelta allí más tarde.
+
+Un repositorio público en el que la app no está instalada también se puede usar, en modo de solo lectura: una sesión lo clona, pero Aristra no puede hacer push de su rama.
+
+## Iniciar una sesión en la nube
+
+- **En la web:** abre la página Code, en `app.aristralabs.com/code`. Describe la tarea y, debajo del cuadro, elige el entorno en la nube, el repositorio y la rama de partida.
+- **En la terminal:** ejecuta `aristra --repo owner/name`, o `owner/name@branch` para partir de otra rama. Añade `--environment <name>` para elegir un entorno en la nube.
+
+**Auto** usa el entorno que el repositorio usó por última vez y, si no hay ninguno, **Default**. Cuando todas las máquinas en la nube que permite tu plan ya están trabajando, una sesión nueva espera su turno y empieza cuando una queda libre.
+
+La máquina de la sesión se duerme mientras la sesión está inactiva y se despierta cuando envías un mensaje. **Archive** elimina la máquina: lo que la sesión subió a su rama se queda en GitHub, y lo que no se subió se pierde.
+
+## GitHub en una sesión
+
+La sesión trabaja en una rama propia, llamada `aristra/` seguido de tres palabras, creada a partir de la rama de partida. Cuando un turno termina con commits nuevos, Aristra hace push de esa rama a GitHub. Solo hace push de esa rama, y nunca a la fuerza. Los cambios sin commit no se suben a la rama. Antes de que la máquina se duerma, Aristra los guarda en el repositorio de GitHub, fuera de cualquier rama, para que la sesión los vuelva a encontrar.
+
+`git push` no funciona desde dentro de la sesión, porque la sesión no tiene credenciales de git. Haz commit, y la rama se sube cuando termina el turno.
+
+`gh`, la CLI de GitHub, está instalada. `GH_TOKEN` y `GITHUB_TOKEN` contienen `proxy-injected` en lugar de un token, y Aristra añade un token real a cada solicitud enviada a la API de GitHub, `api.github.com`. Ese token solo sirve para el repositorio de la sesión y no puede cambiar su código. Con él, `gh api` puede leer el código, los pull requests, los issues, los checks y las ejecuciones de Actions, abrir y actualizar pull requests, y comentar. En un repositorio público en el que la app no está instalada, las solicitudes se envían sin token.
+
+La API GraphQL de GitHub se rechaza, con un mensaje que indica las rutas REST que hay que usar. La mayoría de los comandos `gh pr` y `gh issue` usan GraphQL, así que no funcionan en una sesión. Usa `gh api` con rutas REST:
+
+```sh
+gh api repos/OWNER/REPO/pulls                    # open pull requests
+gh api repos/OWNER/REPO/pulls/12                 # one pull request
+gh api repos/OWNER/REPO/issues/12/comments       # its conversation
+gh api repos/OWNER/REPO/commits/SHA/check-runs   # the checks on a commit
+```
+
+Con el acceso a la red en **None**, `gh` no puede llegar a GitHub. Consulta [Entornos en la nube](/es/code/cloud-environments).
+
+**Create PR**, en la cabecera de la sesión, abre un pull request en tu nombre, de la rama de la sesión a su rama de partida. Un pull request abierto de otra forma desde la rama de la sesión también cuenta como su pull request.
+
+## Mover una sesión a la nube
+
+Una sesión de tu computadora puede continuar como sesión en la nube, con su código y todo su historial.
+
+- **En la terminal:** escribe `/move` en la sesión, o `/move <environment>` para elegir un entorno en la nube.
+
+Si no indicas un entorno, la sesión en la nube usa el que el repositorio usó por última vez y, si no hay ninguno, **Default**.
+
+| Va a la nube | Se queda en tu computadora |
+|---|---|
+| Los commits de la carpeta, incluidos los que aún no se subieron, en una rama nueva propia de la sesión en GitHub | Los archivos nuevos cuyo nombre suele contener secretos, como los archivos `.env` y las claves. Aristra los nombra después del traslado |
+| Los cambios sin commit, que llegan a la nube todavía sin commit | Los archivos que git ignora |
+| Toda la conversación | Las variables y los secretos definidos en tu computadora |
+
+Los cambios sin commit viajan a través del repositorio en GitHub, fuera de cualquier rama. Tu carpeta queda como estaba: su rama, sus cambios preparados y sus archivos. La sesión de tu computadora pasa a ser de solo lectura e indica adónde fue. El pull request de la sesión en la nube va a la rama en la que estaba tu carpeta si esa rama está en GitHub y, si no, a la rama por defecto.
+
+Para mover una sesión hace falta:
+
+- una carpeta que sea una copia de trabajo de un repositorio de GitHub (su `origin` en github.com), sin un merge, un rebase ni un cherry-pick en curso;
+- ningún turno en curso en la sesión;
+- la sesión con uno de los modelos de Aristra;
+- que la app de GitHub de Aristra pueda hacer push al repositorio. Tu propio git sube el código, así que también tiene que poder hacer push allí.
+
+Las sesiones de tu [computadora en la nube](/es/surfaces/cloud-computer) no se mueven.
+
+## Continuar una sesión en la nube en tu computadora
+
+- **En la terminal:** en una copia de trabajo de su repositorio, ejecuta `aristra pull <session>`, o añade `--folder <path>` para indicar la copia de trabajo.
+- **En la web:** el botón de terminal de la cabecera de una sesión copia `aristra pull` con el id de la sesión.
+
+La copia de trabajo tiene que ser del mismo repositorio, sin nada sin commit ni archivos sin seguimiento. La sesión en la nube no puede estar ejecutando un turno.
+
+La rama de la sesión se extrae en esa carpeta, y los cambios que no tenían commit se restauran sin commit. Se crea una sesión en tu computadora con todo su historial: `aristra pull` muestra el comando `aristra resume` que la abre. La sesión en la nube se archiva: su máquina se elimina y su rama se queda en GitHub.
+
+## Auto-fix
+
+Auto-fix vigila el pull request de una sesión en la nube y despierta la sesión para corregir lo que informa GitHub, incluso mientras su máquina duerme.
+
+Actívalo con el interruptor **Auto-fix** junto al pull request de la sesión, en la página Code de la web. La sesión necesita antes un pull request abierto.
+
+La sesión se despierta por:
+
+- una ejecución de GitHub Actions en la rama de la sesión que falla, agota su tiempo, no puede empezar o espera una aprobación;
+- los checks de otra app que fallan en la rama;
+- una revisión que pide cambios o comenta, un comentario en una línea de los cambios o un comentario en la conversación del pull request, de alguien que puede hacer push al repositorio (su propietario, sus miembros y sus colaboradores), de ti a través de la cuenta de GitHub que conectaste, o de un bot o una app. Las respuestas de Aristra nunca la despiertan.
+
+Los eventos que llegan seguidos despiertan la sesión una sola vez. La sesión corrige lo que se informó y hace commit, y Aristra hace push de la rama cuando termina el turno.
+
+Auto-fix no vigila los conflictos de merge: resuélvelos tú o pídeselo a la sesión. Se desactiva cuando el pull request se fusiona o se cierra; si lo vuelves a abrir, activa Auto-fix de nuevo.
+
+El modo de permisos de la sesión sigue aplicándose. En **Accept edits**, pregunta antes de la mayoría de los comandos, así que una corrección puede esperar tu aprobación en la sesión. En **Auto**, un revisor decide esos pasos en tu lugar.
+
+Para una sesión en tu computadora, Auto-fix consulta GitHub con tu propio inicio de sesión de `gh`. Consulta [Git y pull requests](/es/code/guides/git).

@@ -16,6 +16,7 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 | `/search <words>` | 在这台电脑上所有对话的消息中查找文字。`/search #2`会打开第二个结果所在的对话 |
 | `/rename <title>` | 重命名这个对话 |
 | `/branch [name]` | 把这个对话按当前状态复制为一个新对话，并在副本中继续 |
+| `/move [environment]` | 把这个会话作为[云端会话](/zh/code/cloud-sessions)继续，连同它的代码和完整历史，使用你指定的云端环境，否则使用该仓库上次用过的环境，再否则使用Default。这个对话会变为只读 |
 | `/fork <directive>` | 启动一个带有这个对话完整上下文的后台智能体，让它执行指令并汇报结果 |
 | `/btw <question>` | 在不打断正在运行的一轮的情况下问一个附带问题；答案不会加入对话 |
 | `/queue <message>` | 在正在运行的一轮结束后发送这条消息 |

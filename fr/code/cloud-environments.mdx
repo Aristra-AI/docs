@@ -1,0 +1,145 @@
+---
+title: "Environnements cloud"
+description: "Comment la machine d'une session cloud est préparée : l'accès réseau (None, Limited ou Full), les variables, les secrets donnés comme variable ou envoyés comme en-tête, et un script d'installation dont le résultat est mis en cache."
+---
+
+Un environnement cloud définit comment la machine d'une [session cloud](/fr/code/cloud-sessions) est préparée : ce qu'elle peut joindre sur le réseau, ses variables et ses secrets, le script qui installe ce dont elle a besoin, et la taille de la machine. Vous en choisissez un quand vous démarrez une session.
+
+## Créer et modifier des environnements
+
+- **Sur le web :** ouvrez **Aristra Code** dans votre compte, à `app.aristralabs.com/account/code`. Sous **Cloud environments**, choisissez **New cloud environment**, ou **Edit** à côté d'un environnement.
+- **Dans le terminal :** `aristra environments` les liste. Créez-les et modifiez-les sur le web.
+
+Chaque compte qui a les sessions cloud a un environnement appelé **Default** : accès réseau Limited avec les gestionnaires de paquets autorisés, sans variables, sans script d'installation, et une machine Large. Il ne peut être ni renommé ni archivé. Tout autre environnement peut être archivé avec **Archive…** ; les sessions déjà démarrées dans celui-ci continuent de tourner.
+
+| Réglage | Ce que c'est |
+|---|---|
+| **Name** | De 1 à 80 caractères |
+| **Network access** | **None**, **Limited** ou **Full**. Voir plus bas |
+| **Environment variables** | Des lignes `KEY=value`, définies dans chaque commande. Pas pour les secrets : toute personne qui peut ouvrir une session les voit. Les noms qui commencent par `ARISTRA_` sont réservés |
+| **Secrets** | Des valeurs qu'on ne peut pas relire, données à la session comme variable ou envoyées comme en-tête. Voir plus bas |
+| **Setup script** | Un script qui installe ce dont les sessions ont besoin. Voir plus bas |
+| **Machine** | **Medium** (4 CPU partagés, 2 Go de mémoire), **Large** (8 CPU partagés, 4 Go) ou **Extra large** (8 CPU partagés, 8 Go). Votre forfait fixe la plus grande taille possible |
+
+## Accès réseau
+
+| Niveau | La boîte de dialogue indique | Une session joint |
+|---|---|---|
+| **None** | Sessions can't reach the internet | Rien |
+| **Limited** | Sessions reach only what you allow below | Seulement les hôtes listés plus bas |
+| **Full** | Sessions can reach any domain | N'importe quel hôte |
+
+Un nouvel environnement commence en **Limited**, avec **Allow package managers** activé.
+
+En **Limited**, une session joint :
+
+- les hôtes des gestionnaires de paquets de la liste plus bas, tant que **Allow package managers (npm, PyPI, crates.io, GitHub and other registries)** est activé ;
+- les domaines que vous ajoutez, un par ligne. `*.example.com` correspond à tout sous-domaine de `example.com`, mais jamais à `example.com` lui-même : listez les deux pour autoriser les deux. Jusqu'à 200 noms d'hôte, sans port ni chemin ;
+- chaque hôte auquel un secret de type en-tête est envoyé ;
+- l'API de GitHub, `api.github.com`, que `gh` utilise pour le dépôt de la session. Consultez [Sessions cloud](/fr/code/cloud-sessions).
+
+En **None**, rien dans la session ne joint le réseau : ni gestionnaires de paquets, ni API GitHub, ni secrets de type en-tête.
+
+Le travail d'Aristra pour la session se fait en dehors de celle-ci, et fonctionne donc à tous les niveaux : cloner le dépôt, pousser la branche de la session et les réponses du modèle.
+
+### Quand un hôte n'est pas autorisé
+
+En **Limited**, une session ne joint Internet qu'à travers le proxy d'Aristra. Une requête vers un hôte non autorisé reçoit de lui une réponse HTTP 403. Pour une requête HTTPS, la ligne de statut dit pourquoi :
+
+```text
+HTTP/1.1 403 Forbidden (this session's network access does not allow this host)
+```
+
+Les programmes trouvent le proxy grâce aux variables de proxy habituelles, avec lesquelles démarrent chaque commande, chaque terminal et le script d'installation : `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` et leurs formes en minuscules, celles que lisent npm et Yarn, `NODE_USE_ENV_PROXY` pour le `fetch` intégré de Node, et `JAVA_TOOL_OPTIONS` pour Java. `curl`, `git`, `pip`, `uv`, `npm`, `pnpm`, `yarn`, `bun`, Go, `cargo` et `apt` les lisent. `sudo` les conserve, donc `sudo apt-get` fonctionne aussi.
+
+En Limited, un programme qui ignore ces variables ne joint rien, et la session ne peut pas résoudre les noms d'hôte par elle-même.
+
+### Hôtes des gestionnaires de paquets
+
+Avec **Allow package managers** activé, une session en Limited joint ces hôtes. Un nom qui commence par `*.` correspond à tout sous-domaine, jamais au nom lui-même.
+
+| Groupe | Hôtes |
+|---|---|
+| Gestion de versions | `github.com`, `www.github.com`, `api.github.com`, `npm.pkg.github.com`, `raw.githubusercontent.com`, `pkg-npm.githubusercontent.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `codeload.github.com`, `avatars.githubusercontent.com`, `camo.githubusercontent.com`, `gist.github.com`, `gitlab.com`, `www.gitlab.com`, `registry.gitlab.com`, `bitbucket.org`, `www.bitbucket.org`, `api.bitbucket.org` |
+| Registres de conteneurs | `registry-1.docker.io`, `auth.docker.io`, `index.docker.io`, `hub.docker.com`, `www.docker.com`, `production.cloudflare.docker.com`, `production.cloudfront.docker.com`, `download.docker.com`, `gcr.io`, `*.gcr.io`, `ghcr.io`, `mcr.microsoft.com`, `*.data.mcr.microsoft.com`, `public.ecr.aws` |
+| Plateformes cloud | `cloud.google.com`, `accounts.google.com`, `gcloud.google.com`, `*.googleapis.com`, `storage.googleapis.com`, `compute.googleapis.com`, `container.googleapis.com`, `azure.com`, `portal.azure.com`, `microsoft.com`, `www.microsoft.com`, `*.microsoftonline.com`, `packages.microsoft.com`, `dotnet.microsoft.com`, `dot.net`, `visualstudio.com`, `dev.azure.com`, `*.amazonaws.com`, `*.api.aws`, `oracle.com`, `www.oracle.com`, `java.com`, `www.java.com`, `java.net`, `www.java.net`, `download.oracle.com`, `yum.oracle.com`, `*.r2.cloudflarestorage.com` |
+| JavaScript et Node | `registry.npmjs.org`, `www.npmjs.com`, `www.npmjs.org`, `npmjs.com`, `npmjs.org`, `yarnpkg.com`, `registry.yarnpkg.com`, `jsr.io`, `npm.jsr.io`, `bun.sh`, `nodejs.org`, `www.nodejs.org` |
+| Python | `pypi.org`, `www.pypi.org`, `files.pythonhosted.org`, `pythonhosted.org`, `test.pypi.org`, `pypi.python.org`, `pypa.io`, `www.pypa.io`, `astral.sh` |
+| Ruby | `rubygems.org`, `www.rubygems.org`, `api.rubygems.org`, `index.rubygems.org`, `ruby-lang.org`, `www.ruby-lang.org`, `rubyforge.org`, `www.rubyforge.org`, `rubyonrails.org`, `www.rubyonrails.org`, `rvm.io`, `get.rvm.io` |
+| Rust | `crates.io`, `www.crates.io`, `index.crates.io`, `static.crates.io`, `rustup.rs`, `static.rust-lang.org`, `www.rust-lang.org` |
+| Go | `proxy.golang.org`, `sum.golang.org`, `index.golang.org`, `golang.org`, `www.golang.org`, `goproxy.io`, `pkg.go.dev`, `go.dev`, `dl.google.com` |
+| JVM | `maven.org`, `repo.maven.org`, `central.maven.org`, `repo1.maven.org`, `repo.maven.apache.org`, `maven.google.com`, `jcenter.bintray.com`, `gradle.org`, `www.gradle.org`, `services.gradle.org`, `plugins.gradle.org`, `plugins-artifacts.gradle.org`, `kotlinlang.org`, `www.kotlinlang.org`, `spring.io`, `repo.spring.io` |
+| Autres gestionnaires de paquets | `packagist.org`, `www.packagist.org`, `repo.packagist.org`, `nuget.org`, `www.nuget.org`, `api.nuget.org`, `pub.dev`, `api.pub.dev`, `hex.pm`, `www.hex.pm`, `cpan.org`, `www.cpan.org`, `metacpan.org`, `www.metacpan.org`, `api.metacpan.org`, `cocoapods.org`, `www.cocoapods.org`, `cdn.cocoapods.org`, `haskell.org`, `www.haskell.org`, `hackage.haskell.org`, `swift.org`, `www.swift.org` |
+| Distributions Linux | `archive.ubuntu.com`, `security.ubuntu.com`, `ports.ubuntu.com`, `ubuntu.com`, `www.ubuntu.com`, `*.ubuntu.com`, `ppa.launchpad.net`, `launchpad.net`, `www.launchpad.net`, `*.nixos.org` |
+| Outils de développement | `dl.k8s.io`, `pkgs.k8s.io`, `k8s.io`, `www.k8s.io`, `releases.hashicorp.com`, `apt.releases.hashicorp.com`, `rpm.releases.hashicorp.com`, `archive.releases.hashicorp.com`, `hashicorp.com`, `www.hashicorp.com`, `repo.anaconda.com`, `conda.anaconda.org`, `anaconda.org`, `www.anaconda.com`, `anaconda.com`, `continuum.io`, `apache.org`, `www.apache.org`, `archive.apache.org`, `downloads.apache.org`, `eclipse.org`, `www.eclipse.org`, `download.eclipse.org`, `developer.apple.com`, `developer.android.com`, `pkg.stainless.com`, `binaries.prisma.sh` |
+| Supervision | `http-intake.logs.datadoghq.com`, `*.datadoghq.com`, `*.datadoghq.eu`, `api.honeycomb.io` |
+| Diffusion de contenu et miroirs | `sourceforge.net`, `*.sourceforge.net`, `packagecloud.io`, `*.packagecloud.io`, `fonts.googleapis.com`, `fonts.gstatic.com` |
+| Schémas et configuration | `json-schema.org`, `www.json-schema.org`, `json.schemastore.org`, `www.schemastore.org` |
+| Model Context Protocol | `*.modelcontextprotocol.io` |
+
+## Secrets
+
+Un secret est une valeur qu'on ne peut plus relire une fois enregistrée. Pour en changer un, supprimez-le et ajoutez-le de nouveau. Ajoutez les secrets d'un environnement après l'avoir créé.
+
+Le nom d'un secret se compose de majuscules, de chiffres et de `_`, sans commencer par un chiffre ; les noms qui commencent par `ARISTRA_` sont réservés. Sa valeur fait de 1 à 16 384 caractères.
+
+Chaque secret est transmis à la session de l'une de deux façons :
+
+| Envoyé comme | La session détient | À utiliser pour |
+|---|---|---|
+| **Variable** | La valeur, dans une variable de ce nom. Chaque commande peut la lire | Les valeurs qu'un programme doit lire lui-même |
+| **Header** | `proxy-injected`, dans une variable de ce nom. La vraie valeur est ajoutée aux requêtes HTTPS vers les hôtes du secret | Les clés d'API et les jetons qu'un service reçoit dans un en-tête de requête |
+
+Un secret **Header** demande :
+
+- **Hosts** : où le secret est envoyé, séparés par des espaces ou des virgules. `*.example.com` correspond à tout sous-domaine.
+- **Header name** : `Authorization`, sauf si vous le changez.
+- **Prefix** : `Bearer`, sauf si vous le changez. Videz-le pour envoyer la valeur seule.
+
+Par exemple, un secret `API_TOKEN` envoyé comme en-tête à `api.example.com` : dans la session, `API_TOKEN` vaut `proxy-injected`, donc un programme qui attend la variable démarre quand même. Chaque requête HTTPS vers `api.example.com` part avec `Authorization: Bearer <your token>`, à la place de tout en-tête `Authorization` envoyé par le programme.
+
+Un secret de type en-tête n'est ajouté qu'aux requêtes HTTPS vers ses hôtes sur le port 443. Il n'est jamais envoyé en HTTP simple. En Limited, ses hôtes sont autorisés même si vous ne les avez pas listés ; en None, il n'est jamais envoyé.
+
+<Note>
+Pour les hôtes d'un secret de type en-tête, le proxy d'Aristra fait lui-même la requête HTTPS, avec un certificat auquel le système de la session fait confiance. Les programmes qui gardent leur propre liste d'autorités de certification sont dirigés vers celle du système par `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE` et `NODE_EXTRA_CA_CERTS`. Un programme qui ne fait confiance qu'aux certificats qu'il apporte refuse ces requêtes.
+</Note>
+
+### Ajouter un secret
+
+1. Ouvrez l'environnement avec **Edit** dans **Aristra Code** de votre compte.
+2. Sous **Secrets**, saisissez le **NAME** et la **Value**.
+3. Choisissez **Variable** ou **Header**. Pour **Header**, renseignez les hôtes, le nom de l'en-tête et le préfixe.
+4. Choisissez **Add**.
+
+L'environnement liste chaque secret par son nom, avec les hôtes auxquels un secret de type en-tête est envoyé, et un bouton pour le supprimer.
+
+## Script d'installation
+
+Le script d'installation installe ce dont les sessions de l'environnement ont besoin. Il s'exécute en root quand la machine d'une session est préparée :
+
+- dans le dossier de travail, qui contient la copie de travail du dépôt dans un dossier qui porte le nom du dépôt ;
+- avec l'accès réseau de l'environnement ;
+- sans les variables ni les secrets de l'environnement ;
+- pendant 15 minutes au plus. Un script peut faire jusqu'à 64 Ko.
+
+Si le script échoue, la session démarre quand même.
+
+### Le cache d'installation
+
+La première session d'un environnement exécute son script d'installation. Aristra garde ce que le script a installé, et les sessions suivantes de l'environnement partent de là sans exécuter le script de nouveau.
+
+Le cache est refait, par la session suivante, quand :
+
+- vous modifiez le script d'installation ou les réglages d'accès réseau ;
+- Aristra met à jour ses machines cloud ;
+- il a 7 jours.
+
+Modifier les variables, les secrets ou la taille de la machine le conserve. Archiver l'environnement le supprime.
+
+Le cache garde ce que le script a installé dans le système, comme les paquets installés avec `apt-get` et les outils installés pour tous les utilisateurs. Il ne contient jamais le dossier personnel, où se trouvent le dossier de travail et le dépôt. Un script qui modifie quoi que ce soit dans le dossier de travail, par exemple `npm ci` ou `uv sync` dans le dépôt, n'est pas mis en cache du tout : il s'exécute au début de chaque session.
+
+Le cache n'est pas créé non plus quand le script échoue, ou quand autre chose tournait dans la session au moment où il s'est terminé. Si quelque chose se passe mal avec le cache, la session exécute le script comme d'habitude.
+
+<Tip>
+Gardez ce dont le système a besoin dans le script d'installation, où c'est mis en cache. N'y mettez pas les dépendances du projet : indiquez plutôt dans le [`AGENTS.md`](/fr/code/guides/memory) du dépôt comment les installer, pour qu'Aristra le fasse dans la session quand il en a besoin.
+</Tip>

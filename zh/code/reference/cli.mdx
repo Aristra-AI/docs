@@ -51,6 +51,8 @@ aristra attach <id>
 | `--cloud` | 由Aristra云端智能体运行的[云端对话](/zh/code/cloud-chats) |
 | `--incognito` | 与`--cloud`一起使用：不出现在你账户的列表中 |
 | `--project <name>` | 与`--cloud`一起使用：在该项目中开始对话 |
+| `--repo <owner/name[@branch]>` | 在该GitHub仓库上开始一个[云端会话](/zh/code/cloud-sessions)，从默认分支或`@`后面的分支开始。不能与`--cloud`、`--folder`、`--source`、`--worktree`、`--resume`或`--continue`一起使用 |
+| `--environment <name>` | 与`--repo`一起使用：会话开始时使用的[云端环境](/zh/code/cloud-environments)。不指定时，使用该仓库上次用过的环境，否则使用Default |
 
 不带ID的`aristra resume`会打开一个选择器。`aristra resume <id>`和`aristra attach <id>`会打开指定的对话，无论它是空闲、正在运行还是在等待审批。
 
@@ -77,6 +79,25 @@ aristra sessions download <id> [<key>]
 | `sessions import <id>` | 把云端对话复制为这台电脑上的一个新对话 |
 | `sessions connect-folder <id>` | 为云端对话指定这台电脑上的一个文件夹 |
 | `sessions download <id>` | 下载云端对话的智能体生成的文件 |
+
+## 云端会话
+
+```text
+aristra --repo <owner/name[@branch]> [--environment <name>]
+aristra environments [--json]
+aristra github status | connect | disconnect
+aristra pull <session> [--folder <path>]
+```
+
+| 命令 | 作用 |
+|---|---|
+| `aristra environments` | 你的[云端环境](/zh/code/cloud-environments)。请在网页版中创建和编辑 |
+| `aristra github status` | GitHub是否已连接，以及以谁的身份连接 |
+| `aristra github connect` | 在浏览器中登录GitHub，然后选择Aristra可以访问的仓库 |
+| `aristra github disconnect` | 忘记GitHub登录。已经开始的会话保留它们的分支 |
+| `aristra pull <session>` | 在这台电脑上该会话仓库的一个干净检出中继续云端会话：当前文件夹，或`--folder <path>`。云端会话会被归档，它的分支保留在GitHub上 |
+
+参见[云端会话](/zh/code/cloud-sessions)。
 
 ## 你的账户
 

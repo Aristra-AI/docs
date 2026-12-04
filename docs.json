@@ -103,6 +103,8 @@
                   "code/editors",
                   "code/remote-control",
                   "code/cloud-chats",
+                  "code/cloud-sessions",
+                  "code/cloud-environments",
                   "code/non-interactive",
                   "code/remote-machines"
                 ]
@@ -253,6 +255,8 @@
                   "zh/code/editors",
                   "zh/code/remote-control",
                   "zh/code/cloud-chats",
+                  "zh/code/cloud-sessions",
+                  "zh/code/cloud-environments",
                   "zh/code/non-interactive",
                   "zh/code/remote-machines"
                 ]
@@ -403,6 +407,8 @@
                   "ja/code/editors",
                   "ja/code/remote-control",
                   "ja/code/cloud-chats",
+                  "ja/code/cloud-sessions",
+                  "ja/code/cloud-environments",
                   "ja/code/non-interactive",
                   "ja/code/remote-machines"
                 ]
@@ -553,6 +559,8 @@
                   "fr/code/editors",
                   "fr/code/remote-control",
                   "fr/code/cloud-chats",
+                  "fr/code/cloud-sessions",
+                  "fr/code/cloud-environments",
                   "fr/code/non-interactive",
                   "fr/code/remote-machines"
                 ]
@@ -703,6 +711,8 @@
                   "es/code/editors",
                   "es/code/remote-control",
                   "es/code/cloud-chats",
+                  "es/code/cloud-sessions",
+                  "es/code/cloud-environments",
                   "es/code/non-interactive",
                   "es/code/remote-machines"
                 ]

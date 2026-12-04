@@ -100,6 +100,8 @@ Aristra Code会读取`git status`、diff、当前分支和最近的提交，按�
 
 开启Auto-fix后，Aristra Code每分钟检查一次GitHub，当检查失败、出现合并冲突，或者有权推送到该仓库的人（或应用）留下新的审查评论时，就会唤醒对话。每次唤醒都会在对话中显示为单独的一行，展开后可以看到GitHub给出的内容，然后Aristra Code会修复并推送。在Aristra Desktop中，在你自己拉取请求的拉取请求面板中开启**Auto-fix CI & address comments**。
 
+[云端会话](/zh/code/cloud-sessions)有自己的Auto-fix，即使会话的机器正在休眠，GitHub也会唤醒它。
+
 <Note>
 `/pr`、页脚和Auto-fix会用你的`gh`登录调用GitHub的API。如果你还没有登录，请运行一次`gh auth login`。
 </Note>

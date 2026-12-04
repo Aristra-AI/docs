@@ -1,0 +1,145 @@
+---
+title: "云端环境"
+description: "云端会话的机器如何设置：网络访问（None、Limited或Full）、变量、以变量或请求头方式发送的机密，以及结果会被缓存的设置脚本。"
+---
+
+云端环境决定[云端会话](/zh/code/cloud-sessions)的机器如何设置：它在网络上能访问什么、它的变量和机密、安装所需内容的脚本，以及机器的规格。你在开始会话时选择一个环境。
+
+## 创建和编辑环境
+
+- **在网页版上**：在你的账户中打开**Aristra Code**，地址是`app.aristralabs.com/account/code`。在**Cloud environments**下，选择**New cloud environment**，或者某个环境旁边的**Edit**。
+- **在终端中**：`aristra environments`会列出它们。请在网页版中创建和编辑。
+
+每个拥有云端会话的账户都有一个名为**Default**的环境：网络访问为Limited并允许包管理器，没有变量，没有设置脚本，机器为Large。它不能重命名，也不能归档。其他环境可以归档（**Archive…**）；已经在其中开始的会话会继续运行。
+
+| 设置 | 说明 |
+|---|---|
+| **Name** | 1到80个字符 |
+| **Network access** | **None**、**Limited**或**Full**。见下文 |
+| **Environment variables** | `KEY=value`形式的行，在每个命令中都会设置。不要用于机密：任何能打开会话的人都能看到它们。以`ARISTRA_`开头的名称是保留的 |
+| **Secrets** | 保存后无法读回的值，以变量的形式提供给会话，或作为请求头发送。见下文 |
+| **Setup script** | 安装会话所需内容的脚本。见下文 |
+| **Machine** | **Medium**（4个共享CPU，2 GB内存）、**Large**（8个共享CPU，4 GB）或**Extra large**（8个共享CPU，8 GB）。你的套餐决定你能选择的最大规格 |
+
+## 网络访问
+
+| 级别 | 对话框中的说明 | 会话能访问 |
+|---|---|---|
+| **None** | Sessions can't reach the internet | 什么都不能访问 |
+| **Limited** | Sessions reach only what you allow below | 只能访问下面列出的主机 |
+| **Full** | Sessions can reach any domain | 任何主机 |
+
+新环境开始时为**Limited**，并打开**Allow package managers**。
+
+在**Limited**下，会话可以访问：
+
+- 下面列表中的包管理器主机（需打开**Allow package managers (npm, PyPI, crates.io, GitHub and other registries)**）；
+- 你添加的域名，每行一个。`*.example.com`匹配`example.com`的任何子域名，但从不匹配`example.com`本身，所以两者都要允许时请都列出。最多200个主机名，不带端口或路径；
+- 每个请求头机密发送到的主机；
+- GitHub的API，即`api.github.com`，`gh`用它访问会话自己的仓库。参见[云端会话](/zh/code/cloud-sessions)。
+
+在**None**下，会话中的任何东西都无法访问网络：没有包管理器，没有GitHub API，也没有请求头机密。
+
+Aristra为会话所做的工作在会话之外进行，所以在每个级别下都能进行：克隆仓库、推送会话的分支，以及模型的回复。
+
+### 主机不被允许时
+
+在**Limited**下，会话只能通过Aristra的代理访问互联网。发往不被允许的主机的请求，会从代理收到HTTP 403响应。对于HTTPS请求，状态行会说明原因：
+
+```text
+HTTP/1.1 403 Forbidden (this session's network access does not allow this host)
+```
+
+程序通过常用的代理变量找到代理，每个命令、终端和设置脚本启动时都带有这些变量：`HTTPS_PROXY`、`HTTP_PROXY`、`NO_PROXY`及其小写形式、npm和Yarn读取的变量、用于Node自带`fetch`的`NODE_USE_ENV_PROXY`，以及用于Java的`JAVA_TOOL_OPTIONS`。`curl`、`git`、`pip`、`uv`、`npm`、`pnpm`、`yarn`、`bun`、Go、`cargo`和`apt`都会读取它们。`sudo`会保留它们，所以`sudo apt-get`也能用。
+
+在Limited下，忽略这些变量的程序什么都访问不到，会话本身也无法解析主机名。
+
+### 包管理器主机
+
+**Allow package managers**打开时，Limited下的会话可以访问这些主机。以`*.`开头的名称匹配任何子域名，但从不匹配名称本身。
+
+| 分组 | 主机 |
+|---|---|
+| 版本控制 | `github.com`, `www.github.com`, `api.github.com`, `npm.pkg.github.com`, `raw.githubusercontent.com`, `pkg-npm.githubusercontent.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `codeload.github.com`, `avatars.githubusercontent.com`, `camo.githubusercontent.com`, `gist.github.com`, `gitlab.com`, `www.gitlab.com`, `registry.gitlab.com`, `bitbucket.org`, `www.bitbucket.org`, `api.bitbucket.org` |
+| 容器镜像仓库 | `registry-1.docker.io`, `auth.docker.io`, `index.docker.io`, `hub.docker.com`, `www.docker.com`, `production.cloudflare.docker.com`, `production.cloudfront.docker.com`, `download.docker.com`, `gcr.io`, `*.gcr.io`, `ghcr.io`, `mcr.microsoft.com`, `*.data.mcr.microsoft.com`, `public.ecr.aws` |
+| 云平台 | `cloud.google.com`, `accounts.google.com`, `gcloud.google.com`, `*.googleapis.com`, `storage.googleapis.com`, `compute.googleapis.com`, `container.googleapis.com`, `azure.com`, `portal.azure.com`, `microsoft.com`, `www.microsoft.com`, `*.microsoftonline.com`, `packages.microsoft.com`, `dotnet.microsoft.com`, `dot.net`, `visualstudio.com`, `dev.azure.com`, `*.amazonaws.com`, `*.api.aws`, `oracle.com`, `www.oracle.com`, `java.com`, `www.java.com`, `java.net`, `www.java.net`, `download.oracle.com`, `yum.oracle.com`, `*.r2.cloudflarestorage.com` |
+| JavaScript和Node | `registry.npmjs.org`, `www.npmjs.com`, `www.npmjs.org`, `npmjs.com`, `npmjs.org`, `yarnpkg.com`, `registry.yarnpkg.com`, `jsr.io`, `npm.jsr.io`, `bun.sh`, `nodejs.org`, `www.nodejs.org` |
+| Python | `pypi.org`, `www.pypi.org`, `files.pythonhosted.org`, `pythonhosted.org`, `test.pypi.org`, `pypi.python.org`, `pypa.io`, `www.pypa.io`, `astral.sh` |
+| Ruby | `rubygems.org`, `www.rubygems.org`, `api.rubygems.org`, `index.rubygems.org`, `ruby-lang.org`, `www.ruby-lang.org`, `rubyforge.org`, `www.rubyforge.org`, `rubyonrails.org`, `www.rubyonrails.org`, `rvm.io`, `get.rvm.io` |
+| Rust | `crates.io`, `www.crates.io`, `index.crates.io`, `static.crates.io`, `rustup.rs`, `static.rust-lang.org`, `www.rust-lang.org` |
+| Go | `proxy.golang.org`, `sum.golang.org`, `index.golang.org`, `golang.org`, `www.golang.org`, `goproxy.io`, `pkg.go.dev`, `go.dev`, `dl.google.com` |
+| JVM | `maven.org`, `repo.maven.org`, `central.maven.org`, `repo1.maven.org`, `repo.maven.apache.org`, `maven.google.com`, `jcenter.bintray.com`, `gradle.org`, `www.gradle.org`, `services.gradle.org`, `plugins.gradle.org`, `plugins-artifacts.gradle.org`, `kotlinlang.org`, `www.kotlinlang.org`, `spring.io`, `repo.spring.io` |
+| 其他包管理器 | `packagist.org`, `www.packagist.org`, `repo.packagist.org`, `nuget.org`, `www.nuget.org`, `api.nuget.org`, `pub.dev`, `api.pub.dev`, `hex.pm`, `www.hex.pm`, `cpan.org`, `www.cpan.org`, `metacpan.org`, `www.metacpan.org`, `api.metacpan.org`, `cocoapods.org`, `www.cocoapods.org`, `cdn.cocoapods.org`, `haskell.org`, `www.haskell.org`, `hackage.haskell.org`, `swift.org`, `www.swift.org` |
+| Linux发行版 | `archive.ubuntu.com`, `security.ubuntu.com`, `ports.ubuntu.com`, `ubuntu.com`, `www.ubuntu.com`, `*.ubuntu.com`, `ppa.launchpad.net`, `launchpad.net`, `www.launchpad.net`, `*.nixos.org` |
+| 开发工具 | `dl.k8s.io`, `pkgs.k8s.io`, `k8s.io`, `www.k8s.io`, `releases.hashicorp.com`, `apt.releases.hashicorp.com`, `rpm.releases.hashicorp.com`, `archive.releases.hashicorp.com`, `hashicorp.com`, `www.hashicorp.com`, `repo.anaconda.com`, `conda.anaconda.org`, `anaconda.org`, `www.anaconda.com`, `anaconda.com`, `continuum.io`, `apache.org`, `www.apache.org`, `archive.apache.org`, `downloads.apache.org`, `eclipse.org`, `www.eclipse.org`, `download.eclipse.org`, `developer.apple.com`, `developer.android.com`, `pkg.stainless.com`, `binaries.prisma.sh` |
+| 监控 | `http-intake.logs.datadoghq.com`, `*.datadoghq.com`, `*.datadoghq.eu`, `api.honeycomb.io` |
+| 内容分发和镜像 | `sourceforge.net`, `*.sourceforge.net`, `packagecloud.io`, `*.packagecloud.io`, `fonts.googleapis.com`, `fonts.gstatic.com` |
+| 模式和配置 | `json-schema.org`, `www.json-schema.org`, `json.schemastore.org`, `www.schemastore.org` |
+| Model Context Protocol | `*.modelcontextprotocol.io` |
+
+## 机密
+
+机密是保存后就无法读回的值。要修改一个机密，请删除它再重新添加。请在创建环境之后再为它添加机密。
+
+机密的名称由大写字母、数字和`_`组成，不能以数字开头；以`ARISTRA_`开头的名称是保留的。它的值为1到16,384个字符。
+
+每个机密以下面两种方式之一提供给会话：
+
+| 发送方式 | 会话中保存的是 | 适用于 |
+|---|---|---|
+| **Variable** | 这个值，放在同名变量中。每个命令都能读取它 | 程序必须自己读取的值 |
+| **Header** | `proxy-injected`，放在同名变量中。真实的值会加到发往该机密主机的HTTPS请求上 | 服务通过请求头接收的API密钥和令牌 |
+
+**Header**机密需要：
+
+- **Hosts**：机密发送到哪里，用空格或逗号分隔。`*.example.com`匹配任何子域名。
+- **Header name**：默认为`Authorization`。
+- **Prefix**：默认为`Bearer`。清空它就只发送值本身。
+
+例如，一个以请求头方式发送到`api.example.com`的机密`API_TOKEN`：在会话中，`API_TOKEN`的值是`proxy-injected`，所以需要这个变量的程序仍然能启动。每个发往`api.example.com`的HTTPS请求在发出时都带有`Authorization: Bearer <your token>`，替换掉程序发送的任何`Authorization`请求头。
+
+请求头机密只会加到发往其主机443端口的HTTPS请求上，从不通过普通HTTP发送。在Limited下，即使你没有列出它的主机，这些主机也是允许的；在None下，它从不发送。
+
+<Note>
+对于请求头机密的主机，Aristra的代理会自己发出HTTPS请求，使用一个会话系统信任的证书。自带证书颁发机构列表的程序，会通过`SSL_CERT_FILE`、`REQUESTS_CA_BUNDLE`、`CURL_CA_BUNDLE`和`NODE_EXTRA_CA_CERTS`指向系统的列表。只信任自己附带证书的程序会拒绝这些请求。
+</Note>
+
+### 添加机密
+
+1. 在你账户中的**Aristra Code**里，用**Edit**打开环境。
+2. 在**Secrets**下，输入**NAME**和**Value**。
+3. 选择**Variable**或**Header**。如果选择**Header**，请填写主机、请求头名称和前缀。
+4. 选择**Add**。
+
+环境会按名称列出每个机密，显示请求头机密发送到的主机，并提供删除按钮。
+
+## 设置脚本
+
+设置脚本安装环境中的会话所需的内容。它在会话的机器设置时以root身份运行：
+
+- 在工作区文件夹中运行，工作区中有仓库的检出，放在以仓库命名的文件夹里；
+- 遵循环境的网络访问设置；
+- 不带环境的变量和机密；
+- 最多运行15分钟。脚本最大为64 KB。
+
+如果脚本失败，会话仍会启动。
+
+### 设置缓存
+
+环境中的第一个会话会运行它的设置脚本。Aristra会保留脚本安装的内容，环境中之后的会话会从这些内容开始，不再运行脚本。
+
+在以下情况下，缓存会由下一个会话重新生成：
+
+- 你修改了设置脚本或网络访问设置；
+- Aristra更新了它的云端机器；
+- 缓存已存在7天。
+
+修改变量、机密或机器规格不会影响缓存。归档环境会删除它的缓存。
+
+缓存保留的是脚本安装到系统中的内容，例如通过`apt-get`安装的软件包和为所有用户安装的工具。它从不包含主目录，而工作区和仓库就在主目录中。只要脚本修改了工作区中的任何内容，例如在仓库中运行`npm ci`或`uv sync`，它就完全不会被缓存：它会在每个会话开始时运行。
+
+脚本失败时，或者脚本结束时会话中还有其他内容在运行，也不会生成缓存。如果缓存出了任何问题，会话会像平常一样运行脚本。
+
+<Tip>
+把系统需要的内容放在设置脚本中，这样它们会被缓存。不要把项目自己的依赖放进去，而是在仓库的[`AGENTS.md`](/zh/code/guides/memory)中说明如何安装它们，这样Aristra会在需要时在会话中运行安装。
+</Tip>

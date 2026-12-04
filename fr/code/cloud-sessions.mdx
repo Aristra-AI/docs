@@ -1,0 +1,105 @@
+---
+title: "Sessions cloud"
+description: "Une session Aristra Code sur une machine cloud à elle, sur l'un de vos dépôts GitHub : en démarrer une, utiliser GitHub à l'intérieur, déplacer une session entre votre ordinateur et le cloud, et laisser Auto-fix répondre aux vérifications et aux revues de sa pull request."
+---
+
+Une session cloud est une session Aristra Code qui s'exécute sur une machine cloud à elle, sur l'un de vos dépôts GitHub. Elle travaille sur une branche à elle, qu'Aristra pousse sur GitHub, et elle continue pendant que votre ordinateur est éteint. Un [environnement cloud](/fr/code/cloud-environments) prépare sa machine : son accès réseau, ses variables, ses secrets et son script d'installation.
+
+Les sessions cloud sont incluses dans les [forfaits](/fr/account/plans) Plus, Pro et Max, et s'exécutent sur les modèles d'Aristra. Pour en démarrer une, il faut un solde supérieur à zéro.
+
+<Note>
+Une session cloud est différente d'un [chat cloud](/fr/code/cloud-chats), qui s'exécute sur l'agent cloud partagé d'Aristra, et de votre [ordinateur cloud](/fr/surfaces/cloud-computer), une machine qui conserve vos fichiers et vos outils d'un chat à l'autre. Une session cloud a une machine pour elle seule, pour un seul dépôt.
+</Note>
+
+## Connecter GitHub
+
+Aristra clone et pousse par l'intermédiaire de l'app GitHub Aristra, uniquement sur les dépôts que vous choisissez.
+
+1. Ouvrez **Aristra Code** dans votre compte, à `app.aristralabs.com/account/code`, et choisissez **Connect GitHub**. Dans le terminal, lancez `aristra github connect`.
+2. Connectez-vous sur GitHub, puis choisissez les dépôts auxquels l'app a accès. **Choose repositories** vous y ramène plus tard.
+
+Un dépôt public sur lequel l'app n'est pas installée reste utilisable, en lecture seule : une session le clone, mais Aristra ne peut pas pousser sa branche.
+
+## Démarrer une session cloud
+
+- **Sur le web :** ouvrez la page Code, à `app.aristralabs.com/code`. Décrivez la tâche, puis choisissez sous la zone de saisie l'environnement cloud, le dépôt et la branche de départ.
+- **Dans le terminal :** lancez `aristra --repo owner/name`, ou `owner/name@branch` pour partir d'une autre branche. Ajoutez `--environment <name>` pour choisir un environnement cloud.
+
+**Auto** utilise l'environnement que le dépôt a utilisé en dernier, sinon **Default**. Quand toutes les machines cloud que permet votre forfait travaillent déjà, une nouvelle session attend son tour et démarre dès qu'une machine se libère.
+
+La machine de la session se met en veille quand la session est inactive, et se réveille quand vous envoyez un message. **Archive** supprime la machine : ce que la session a poussé sur sa branche reste sur GitHub, et tout ce qui n'a pas été poussé est perdu.
+
+## GitHub dans une session
+
+La session travaille sur une branche à elle, nommée `aristra/` suivi de trois mots, créée à partir de la branche de départ. Quand un tour se termine avec de nouveaux commits, Aristra pousse cette branche sur GitHub. Il ne pousse que cette branche, et jamais en force. Les modifications non commitées ne sont pas poussées sur la branche. Avant que la machine se mette en veille, Aristra les enregistre dans le dépôt sur GitHub, hors de toute branche, pour que la session les retrouve.
+
+`git push` ne fonctionne pas depuis l'intérieur de la session, car la session ne détient aucun identifiant git. Commitez, et la branche est poussée à la fin du tour.
+
+`gh`, la CLI de GitHub, est installé. `GH_TOKEN` et `GITHUB_TOKEN` contiennent `proxy-injected` au lieu d'un jeton, et Aristra ajoute un vrai jeton à chaque requête envoyée à l'API de GitHub, `api.github.com`. Ce jeton ne fonctionne que sur le dépôt de la session et ne peut pas modifier son code. Avec lui, `gh api` peut lire le code, les pull requests, les issues, les vérifications et les exécutions Actions, ouvrir et mettre à jour des pull requests, et commenter. Sur un dépôt public où l'app n'est pas installée, les requêtes partent sans jeton.
+
+L'API GraphQL de GitHub est refusée, avec un message qui indique les routes REST à utiliser. La plupart des commandes `gh pr` et `gh issue` utilisent GraphQL : elles ne fonctionnent donc pas dans une session. Utilisez plutôt `gh api` avec des routes REST :
+
+```sh
+gh api repos/OWNER/REPO/pulls                    # open pull requests
+gh api repos/OWNER/REPO/pulls/12                 # one pull request
+gh api repos/OWNER/REPO/issues/12/comments       # its conversation
+gh api repos/OWNER/REPO/commits/SHA/check-runs   # the checks on a commit
+```
+
+Avec l'accès réseau **None**, `gh` ne peut pas joindre GitHub. Consultez [Environnements cloud](/fr/code/cloud-environments).
+
+**Create PR**, dans l'en-tête de la session, ouvre une pull request en votre nom, de la branche de la session vers sa branche de départ. Une pull request ouverte autrement depuis la branche de la session compte aussi comme sa pull request.
+
+## Déplacer une session vers le cloud
+
+Une session sur votre ordinateur peut continuer en session cloud, avec son code et tout son historique.
+
+- **Dans le terminal :** tapez `/move` dans la session, ou `/move <environment>` pour choisir un environnement cloud.
+
+Sans environnement indiqué, la session cloud utilise celui que le dépôt a utilisé en dernier, sinon **Default**.
+
+| Part dans le cloud | Reste sur votre ordinateur |
+|---|---|
+| Les commits du dossier, y compris ceux qui ne sont pas encore poussés, sur une nouvelle branche propre à la session sur GitHub | Les nouveaux fichiers dont le nom contient d'habitude des secrets, comme les fichiers `.env` et les clés. Aristra les nomme après le déplacement |
+| Les modifications non commitées, qui arrivent dans le cloud toujours non commitées | Les fichiers que git ignore |
+| Toute la conversation | Les variables et les secrets définis sur votre ordinateur |
+
+Les modifications non commitées transitent par le dépôt sur GitHub, hors de toute branche. Votre dossier reste tel quel : sa branche, ses modifications indexées et ses fichiers. La session sur votre ordinateur passe en lecture seule et indique où elle est partie. La pull request de la session cloud vise la branche sur laquelle était votre dossier si cette branche est sur GitHub, sinon la branche par défaut.
+
+Un déplacement demande :
+
+- un dossier qui est une copie de travail d'un dépôt GitHub (son `origin` sur github.com), sans fusion, rebase ni cherry-pick en cours ;
+- aucun tour en cours dans la session ;
+- la session sur l'un des modèles d'Aristra ;
+- l'app GitHub Aristra capable de pousser sur le dépôt. C'est votre propre git qui pousse le code : il doit donc pouvoir y pousser aussi.
+
+Les sessions sur votre [ordinateur cloud](/fr/surfaces/cloud-computer) ne se déplacent pas.
+
+## Continuer une session cloud sur votre ordinateur
+
+- **Dans le terminal :** dans une copie de travail de son dépôt, lancez `aristra pull <session>`, ou ajoutez `--folder <path>` pour indiquer la copie de travail.
+- **Sur le web :** le bouton terminal de l'en-tête d'une session copie `aristra pull` avec l'identifiant de la session.
+
+La copie de travail doit être du même dépôt, sans rien de non commité ni fichier non suivi. La session cloud ne doit pas être en train d'exécuter un tour.
+
+La branche de la session est extraite dans ce dossier, et les modifications qu'elle n'avait pas commitées y sont remises, non commitées. Une session est créée sur votre ordinateur avec tout son historique : `aristra pull` affiche la commande `aristra resume` qui l'ouvre. La session cloud est archivée : sa machine est supprimée, et sa branche reste sur GitHub.
+
+## Auto-fix
+
+Auto-fix surveille la pull request d'une session cloud et réveille la session pour corriger ce que GitHub signale, même pendant que sa machine est en veille.
+
+Activez-le avec l'interrupteur **Auto-fix** à côté de la pull request de la session, sur la page Code du web. La session doit d'abord avoir une pull request ouverte.
+
+La session se réveille pour :
+
+- une exécution GitHub Actions sur la branche de la session qui échoue, dépasse son délai, ne peut pas démarrer ou attend une approbation ;
+- les vérifications d'une autre app qui échouent sur la branche ;
+- une revue qui demande des modifications ou qui commente, un commentaire sur une ligne des modifications, ou un commentaire dans la conversation de la pull request, de la part d'une personne qui peut pousser sur le dépôt (son propriétaire, ses membres et ses collaborateurs), de vous-même par le compte GitHub que vous avez connecté, ou d'un bot ou d'une app. Les réponses d'Aristra ne la réveillent jamais.
+
+Des événements qui arrivent rapprochés ne réveillent la session qu'une fois. Elle corrige ce qui a été signalé et commite, et Aristra pousse la branche à la fin du tour.
+
+Auto-fix ne surveille pas les conflits de fusion : résolvez-les vous-même, ou demandez-le à la session. Il se désactive quand la pull request est fusionnée ou fermée ; si vous la rouvrez, réactivez Auto-fix.
+
+Le mode de permission de la session s'applique toujours. En **Accept edits**, elle demande avant la plupart des commandes : une correction peut donc attendre votre approbation dans la session. En **Auto**, un relecteur décide de ces étapes à votre place.
+
+Pour une session sur votre ordinateur, Auto-fix consulte plutôt GitHub avec votre propre connexion `gh`. Consultez [Git et pull requests](/fr/code/guides/git).

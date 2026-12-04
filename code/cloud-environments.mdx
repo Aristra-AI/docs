@@ -1,0 +1,145 @@
+---
+title: "Cloud environments"
+description: "How a cloud session's machine is set up: network access (None, Limited or Full), variables, secrets sent as a variable or a header, and a setup script whose result is cached."
+---
+
+A cloud environment says how a [cloud session](/code/cloud-sessions)'s machine is set up: what it can reach on the network, its variables and secrets, the script that installs what it needs, and the machine's size. You choose one when you start a session.
+
+## Make and edit environments
+
+- **On the web:** open **Aristra Code** in your account, at `app.aristralabs.com/account/code`. Under **Cloud environments**, choose **New cloud environment**, or **Edit** beside one.
+- **In the terminal:** `aristra environments` lists them. Make and edit them on the web.
+
+Every account with cloud sessions has an environment called **Default**: Limited network access with package managers allowed, no variables, no setup script and a Large machine. It can't be renamed or archived. Any other environment can be archived with **Archive…**; sessions already started in it keep running.
+
+| Setting | What it is |
+|---|---|
+| **Name** | 1 to 80 characters |
+| **Network access** | **None**, **Limited** or **Full**. See [Network access](#network-access) |
+| **Environment variables** | `KEY=value` lines, set in every command. Not for secrets: anyone who can open a session sees them. Names starting with `ARISTRA_` are reserved |
+| **Secrets** | Values you can't read back, given to the session as a variable or sent as a header. See [Secrets](#secrets) |
+| **Setup script** | A script that installs what sessions need. See [Setup script](#setup-script) |
+| **Machine** | **Medium** (4 shared CPUs, 2 GB memory), **Large** (8 shared CPUs, 4 GB) or **Extra large** (8 shared CPUs, 8 GB). Your plan sets the largest you can choose |
+
+## Network access
+
+| Level | The dialog says | A session reaches |
+|---|---|---|
+| **None** | Sessions can't reach the internet | Nothing |
+| **Limited** | Sessions reach only what you allow below | Only the hosts listed below |
+| **Full** | Sessions can reach any domain | Any host |
+
+A new environment starts at **Limited**, with **Allow package managers** on.
+
+Under **Limited**, a session reaches:
+
+- the package manager hosts in [the list below](#package-manager-hosts), while **Allow package managers (npm, PyPI, crates.io, GitHub and other registries)** is on;
+- the domains you add, one per line. `*.example.com` matches any subdomain of `example.com`, but never `example.com` itself, so list both to allow both. Up to 200 host names, without ports or paths;
+- every host a [header secret](#secrets) is sent to;
+- GitHub's API, `api.github.com`, which `gh` uses for the session's own repository. See [GitHub in a session](/code/cloud-sessions#github-in-a-session).
+
+Under **None**, nothing in the session reaches the network: no package managers, no GitHub API and no header secrets.
+
+Aristra's own work for the session happens outside it, so it works at every level: cloning the repository, pushing the session's branch and the model's replies.
+
+### When a host isn't allowed
+
+Under **Limited**, a session reaches the internet only through Aristra's proxy. A request to a host that isn't allowed gets an HTTP 403 answer from it. For an HTTPS request, the status line says why:
+
+```text
+HTTP/1.1 403 Forbidden (this session's network access does not allow this host)
+```
+
+Programs find the proxy through the usual proxy variables, which every command, terminal and the setup script start with: `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` and their lowercase forms, the ones npm and Yarn read, `NODE_USE_ENV_PROXY` for Node's own `fetch`, and `JAVA_TOOL_OPTIONS` for Java. `curl`, `git`, `pip`, `uv`, `npm`, `pnpm`, `yarn`, `bun`, Go, `cargo` and `apt` read them. `sudo` keeps them, so `sudo apt-get` works too.
+
+A program that ignores these variables reaches nothing under Limited, and the session can't look up host names by itself.
+
+### Package manager hosts
+
+With **Allow package managers** on, a session under Limited reaches these hosts. A name starting with `*.` matches any subdomain, never the name itself.
+
+| Group | Hosts |
+|---|---|
+| Version control | `github.com`, `www.github.com`, `api.github.com`, `npm.pkg.github.com`, `raw.githubusercontent.com`, `pkg-npm.githubusercontent.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `codeload.github.com`, `avatars.githubusercontent.com`, `camo.githubusercontent.com`, `gist.github.com`, `gitlab.com`, `www.gitlab.com`, `registry.gitlab.com`, `bitbucket.org`, `www.bitbucket.org`, `api.bitbucket.org` |
+| Container registries | `registry-1.docker.io`, `auth.docker.io`, `index.docker.io`, `hub.docker.com`, `www.docker.com`, `production.cloudflare.docker.com`, `production.cloudfront.docker.com`, `download.docker.com`, `gcr.io`, `*.gcr.io`, `ghcr.io`, `mcr.microsoft.com`, `*.data.mcr.microsoft.com`, `public.ecr.aws` |
+| Cloud platforms | `cloud.google.com`, `accounts.google.com`, `gcloud.google.com`, `*.googleapis.com`, `storage.googleapis.com`, `compute.googleapis.com`, `container.googleapis.com`, `azure.com`, `portal.azure.com`, `microsoft.com`, `www.microsoft.com`, `*.microsoftonline.com`, `packages.microsoft.com`, `dotnet.microsoft.com`, `dot.net`, `visualstudio.com`, `dev.azure.com`, `*.amazonaws.com`, `*.api.aws`, `oracle.com`, `www.oracle.com`, `java.com`, `www.java.com`, `java.net`, `www.java.net`, `download.oracle.com`, `yum.oracle.com`, `*.r2.cloudflarestorage.com` |
+| JavaScript and Node | `registry.npmjs.org`, `www.npmjs.com`, `www.npmjs.org`, `npmjs.com`, `npmjs.org`, `yarnpkg.com`, `registry.yarnpkg.com`, `jsr.io`, `npm.jsr.io`, `bun.sh`, `nodejs.org`, `www.nodejs.org` |
+| Python | `pypi.org`, `www.pypi.org`, `files.pythonhosted.org`, `pythonhosted.org`, `test.pypi.org`, `pypi.python.org`, `pypa.io`, `www.pypa.io`, `astral.sh` |
+| Ruby | `rubygems.org`, `www.rubygems.org`, `api.rubygems.org`, `index.rubygems.org`, `ruby-lang.org`, `www.ruby-lang.org`, `rubyforge.org`, `www.rubyforge.org`, `rubyonrails.org`, `www.rubyonrails.org`, `rvm.io`, `get.rvm.io` |
+| Rust | `crates.io`, `www.crates.io`, `index.crates.io`, `static.crates.io`, `rustup.rs`, `static.rust-lang.org`, `www.rust-lang.org` |
+| Go | `proxy.golang.org`, `sum.golang.org`, `index.golang.org`, `golang.org`, `www.golang.org`, `goproxy.io`, `pkg.go.dev`, `go.dev`, `dl.google.com` |
+| JVM | `maven.org`, `repo.maven.org`, `central.maven.org`, `repo1.maven.org`, `repo.maven.apache.org`, `maven.google.com`, `jcenter.bintray.com`, `gradle.org`, `www.gradle.org`, `services.gradle.org`, `plugins.gradle.org`, `plugins-artifacts.gradle.org`, `kotlinlang.org`, `www.kotlinlang.org`, `spring.io`, `repo.spring.io` |
+| Other package managers | `packagist.org`, `www.packagist.org`, `repo.packagist.org`, `nuget.org`, `www.nuget.org`, `api.nuget.org`, `pub.dev`, `api.pub.dev`, `hex.pm`, `www.hex.pm`, `cpan.org`, `www.cpan.org`, `metacpan.org`, `www.metacpan.org`, `api.metacpan.org`, `cocoapods.org`, `www.cocoapods.org`, `cdn.cocoapods.org`, `haskell.org`, `www.haskell.org`, `hackage.haskell.org`, `swift.org`, `www.swift.org` |
+| Linux distributions | `archive.ubuntu.com`, `security.ubuntu.com`, `ports.ubuntu.com`, `ubuntu.com`, `www.ubuntu.com`, `*.ubuntu.com`, `ppa.launchpad.net`, `launchpad.net`, `www.launchpad.net`, `*.nixos.org` |
+| Development tools | `dl.k8s.io`, `pkgs.k8s.io`, `k8s.io`, `www.k8s.io`, `releases.hashicorp.com`, `apt.releases.hashicorp.com`, `rpm.releases.hashicorp.com`, `archive.releases.hashicorp.com`, `hashicorp.com`, `www.hashicorp.com`, `repo.anaconda.com`, `conda.anaconda.org`, `anaconda.org`, `www.anaconda.com`, `anaconda.com`, `continuum.io`, `apache.org`, `www.apache.org`, `archive.apache.org`, `downloads.apache.org`, `eclipse.org`, `www.eclipse.org`, `download.eclipse.org`, `developer.apple.com`, `developer.android.com`, `pkg.stainless.com`, `binaries.prisma.sh` |
+| Monitoring | `http-intake.logs.datadoghq.com`, `*.datadoghq.com`, `*.datadoghq.eu`, `api.honeycomb.io` |
+| Content delivery and mirrors | `sourceforge.net`, `*.sourceforge.net`, `packagecloud.io`, `*.packagecloud.io`, `fonts.googleapis.com`, `fonts.gstatic.com` |
+| Schema and configuration | `json-schema.org`, `www.json-schema.org`, `json.schemastore.org`, `www.schemastore.org` |
+| Model Context Protocol | `*.modelcontextprotocol.io` |
+
+## Secrets
+
+A secret is a value you can't read back once it's saved. To change one, delete it and add it again. Add secrets to an environment after you've created it.
+
+A secret's name is capital letters, digits and `_`, not starting with a digit; names starting with `ARISTRA_` are reserved. Its value is 1 to 16,384 characters.
+
+Each secret is sent to the session one of two ways:
+
+| Sent as | The session holds | Use it for |
+|---|---|---|
+| **Variable** | The value, in a variable of that name. Every command can read it | Values a program must read itself |
+| **Header** | `proxy-injected`, in a variable of that name. The real value is added to HTTPS requests to the secret's hosts | API keys and tokens a service takes in a request header |
+
+A **Header** secret takes:
+
+- **Hosts**: where the secret is sent, separated by spaces or commas. `*.example.com` matches any subdomain.
+- **Header name**: `Authorization` unless you change it.
+- **Prefix**: `Bearer` unless you change it. Clear it to send the value alone.
+
+For example, a secret `API_TOKEN` sent as a header to `api.example.com`: in the session, `API_TOKEN` reads `proxy-injected`, so a program that expects the variable still starts. Each HTTPS request to `api.example.com` leaves with `Authorization: Bearer <your token>`, in place of any `Authorization` header the program sent.
+
+A header secret is added only to HTTPS requests to its hosts on port 443. It is never sent over plain HTTP. Under Limited, its hosts are allowed even when you didn't list them; under None, it is never sent.
+
+<Note>
+For a header secret's hosts, Aristra's proxy makes the HTTPS request itself, with a certificate the session's system trusts. Programs that keep their own list of certificate authorities are pointed at the system's by `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE` and `NODE_EXTRA_CA_CERTS`. A program that trusts only certificates it brought with it refuses those requests.
+</Note>
+
+### Add a secret
+
+1. Open the environment with **Edit** in **Aristra Code** in your account.
+2. Under **Secrets**, type the **NAME** and the **Value**.
+3. Choose **Variable** or **Header**. For **Header**, fill in the hosts, the header name and the prefix.
+4. Choose **Add**.
+
+The environment lists each secret by name, with the hosts a header secret is sent to, and a button to delete it.
+
+## Setup script
+
+The setup script installs what sessions in the environment need. It runs as root when a session's machine is set up:
+
+- in the workspace folder, which holds the repository's checkout in a folder named after the repository;
+- under the environment's network access;
+- without the environment's variables or secrets;
+- for at most 15 minutes. A script can be up to 64 KB.
+
+If the script fails, the session starts anyway.
+
+### The setup cache
+
+The first session in an environment runs its setup script. Aristra keeps what the script installed, and later sessions in the environment start from it without running the script again.
+
+The cache is made again, by the next session, when:
+
+- you change the setup script or the network access settings;
+- Aristra updates its cloud machines;
+- it is 7 days old.
+
+Changing the variables, the secrets or the machine size keeps it. Archiving the environment deletes it.
+
+What the cache keeps is what the script installed in the system, such as packages from `apt-get` and tools installed for every user. It never holds the home folder, which is where the workspace and the repository are. A script that changes anything in the workspace, for example `npm ci` or `uv sync` in the repository, isn't cached at all: it runs at the start of every session.
+
+The cache also isn't made when the script fails, or when something else was running in the session as it finished. If anything goes wrong with the cache, the session runs the script as usual.
+
+<Tip>
+Keep what the system needs in the setup script, where it is cached. Leave the project's own dependencies out of it, and say in the repository's [`AGENTS.md`](/code/guides/memory) how to install them, so Aristra runs that in the session when it needs to.
+</Tip>
