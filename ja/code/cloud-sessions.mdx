@@ -15,7 +15,7 @@ description: "専用のクラウドマシンで、GitHub リポジトリを対�
 
 Aristra は Aristra GitHub App を通じてクローンとプッシュを行います。対象は選んだリポジトリだけです。
 
-1. アカウントの **Aristra Code**（`app.aristralabs.com/account/code`）を開き、**Connect GitHub** を選びます。ターミナルでは `aristra github connect` を実行します。
+1. アカウントの **Aristra Code**（`app.aristralabs.com/account/code`）を開き、**Connect GitHub** を選びます。Aristra Desktop では **Settings › Aristra Code** にあります。ターミナルでは `aristra github connect` を実行します。
 2. GitHub でサインインし、App がアクセスできるリポジトリを選びます。あとから **Choose repositories** で同じ画面に戻れます。
 
 App がインストールされていない公開リポジトリも、読み取り専用で使えます。セッションはクローンできますが、Aristra はそのブランチをプッシュできません。
@@ -23,6 +23,7 @@ App がインストールされていない公開リポジトリも、読み取�
 ## クラウドセッションを始める
 
 - **ウェブで**：Code ページ（`app.aristralabs.com/code`）を開きます。タスクを書き、入力欄の下でクラウド環境、リポジトリ、開始するブランチを選びます。
+- **Aristra Desktop で**：Code タブで、メッセージ欄の下の環境チップを開き、**Cloud** の下の **Auto** かクラウド環境を選びます。次に、リポジトリと開始するブランチを選びます。
 - **ターミナルで**：`aristra --repo owner/name` を実行します。別のブランチから始めるには `owner/name@branch` とします。クラウド環境を選ぶには `--environment <name>` を付けます。
 
 **Auto** は、そのリポジトリが最後に使った環境を使い、なければ **Default** を使います。プランで使えるクラウドマシンがすべて稼働中のときは、新しいセッションは順番を待ち、マシンが空くと始まります。
@@ -54,6 +55,7 @@ gh api repos/OWNER/REPO/commits/SHA/check-runs   # the checks on a commit
 
 コンピューター上のセッションは、コードと履歴のすべてを持ったまま、クラウドセッションとして続けられます。
 
+- **Aristra Desktop で**：この Mac のフォルダーにあるセッションを右クリックし、**Continue in the cloud…** を選びます。
 - **ターミナルで**：セッションで `/move` と入力します。クラウド環境を選ぶには `/move <environment>` とします。
 
 環境を指定しない場合、クラウドセッションはそのリポジトリが最後に使った環境を使い、なければ **Default** を使います。
@@ -77,6 +79,7 @@ gh api repos/OWNER/REPO/commits/SHA/check-runs   # the checks on a commit
 
 ## クラウドセッションをコンピューターで続ける
 
+- **Aristra Desktop で**：クラウドセッションを右クリックして **Continue on this Mac…** を選び、そのリポジトリのチェックアウトを選びます。
 - **ターミナルで**：そのリポジトリのチェックアウトで `aristra pull <session>` を実行します。チェックアウトを指定するには `--folder <path>` を付けます。
 - **ウェブで**：セッションのヘッダーにあるターミナルのボタンで、セッションの ID 付きの `aristra pull` をコピーできます。
 

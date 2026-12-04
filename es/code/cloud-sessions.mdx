@@ -15,7 +15,7 @@ Una sesión en la nube es distinta de un [chat en la nube](/es/code/cloud-chats)
 
 Aristra clona y hace push a través de la app de GitHub de Aristra, solo en los repositorios que elijas.
 
-1. Abre **Aristra Code** en tu cuenta, en `app.aristralabs.com/account/code`, y elige **Connect GitHub**. En la terminal, ejecuta `aristra github connect`.
+1. Abre **Aristra Code** en tu cuenta, en `app.aristralabs.com/account/code`, y elige **Connect GitHub**. En Aristra Desktop está en **Settings › Aristra Code**; en la terminal, ejecuta `aristra github connect`.
 2. Inicia sesión en GitHub y elige los repositorios a los que puede acceder la app. **Choose repositories** te lleva de vuelta allí más tarde.
 
 Un repositorio público en el que la app no está instalada también se puede usar, en modo de solo lectura: una sesión lo clona, pero Aristra no puede hacer push de su rama.
@@ -23,6 +23,7 @@ Un repositorio público en el que la app no está instalada también se puede us
 ## Iniciar una sesión en la nube
 
 - **En la web:** abre la página Code, en `app.aristralabs.com/code`. Describe la tarea y, debajo del cuadro, elige el entorno en la nube, el repositorio y la rama de partida.
+- **En Aristra Desktop:** en la pestaña Code, abre el chip de entorno debajo del cuadro de mensaje y elige **Auto** o un entorno en la nube bajo **Cloud**. Después elige el repositorio y la rama de partida.
 - **En la terminal:** ejecuta `aristra --repo owner/name`, o `owner/name@branch` para partir de otra rama. Añade `--environment <name>` para elegir un entorno en la nube.
 
 **Auto** usa el entorno que el repositorio usó por última vez y, si no hay ninguno, **Default**. Cuando todas las máquinas en la nube que permite tu plan ya están trabajando, una sesión nueva espera su turno y empieza cuando una queda libre.
@@ -54,6 +55,7 @@ Con el acceso a la red en **None**, `gh` no puede llegar a GitHub. Consulta [Ent
 
 Una sesión de tu computadora puede continuar como sesión en la nube, con su código y todo su historial.
 
+- **En Aristra Desktop:** haz clic derecho en una sesión de una carpeta de este Mac y elige **Continue in the cloud…**.
 - **En la terminal:** escribe `/move` en la sesión, o `/move <environment>` para elegir un entorno en la nube.
 
 Si no indicas un entorno, la sesión en la nube usa el que el repositorio usó por última vez y, si no hay ninguno, **Default**.
@@ -77,6 +79,7 @@ Las sesiones de tu [computadora en la nube](/es/surfaces/cloud-computer) no se m
 
 ## Continuar una sesión en la nube en tu computadora
 
+- **En Aristra Desktop:** haz clic derecho en una sesión en la nube, elige **Continue on this Mac…** y después una copia de trabajo de su repositorio.
 - **En la terminal:** en una copia de trabajo de su repositorio, ejecuta `aristra pull <session>`, o añade `--folder <path>` para indicar la copia de trabajo.
 - **En la web:** el botón de terminal de la cabecera de una sesión copia `aristra pull` con el id de la sesión.
 
