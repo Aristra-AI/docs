@@ -15,7 +15,7 @@ description: "在一台专属的云端机器上、针对你的某个GitHub仓库
 
 Aristra通过Aristra GitHub App克隆和推送，只作用于你选择的仓库。
 
-1. 在你的账户中打开**Aristra Code**，地址是`app.aristralabs.com/account/code`，然后选择**Connect GitHub**。在终端中，运行`aristra github connect`。
+1. 在你的账户中打开**Aristra Code**，地址是`app.aristralabs.com/account/code`，然后选择**Connect GitHub**。在Aristra Desktop中，它位于**Settings › Aristra Code**；在终端中，运行`aristra github connect`。
 2. 在GitHub上登录，然后选择这个App可以访问的仓库。之后可以用**Choose repositories**回到那里。
 
 没有安装这个App的公开仓库也可以使用，但只读：会话可以克隆它，但Aristra无法推送它的分支。
@@ -23,6 +23,7 @@ Aristra通过Aristra GitHub App克隆和推送，只作用于你选择的仓库�
 ## 开始云端会话
 
 - **在网页版上**：打开Code页面，地址是`app.aristralabs.com/code`。描述任务，然后在输入框下方选择云端环境、仓库和起始分支。
+- **在Aristra Desktop中**：在Code标签页中，打开输入框下方的环境选项，在**Cloud**下选择**Auto**或某个云端环境。然后选择仓库和起始分支。
 - **在终端中**：运行`aristra --repo owner/name`，或者用`owner/name@branch`从另一个分支开始。加上`--environment <name>`可以选择云端环境。
 
 **Auto**使用该仓库上次用过的环境，没有的话就用**Default**。当你的套餐允许的所有云端机器都在工作时，新会话会排队等候，有机器空闲时再开始。
@@ -69,6 +70,7 @@ gh api repos/OWNER/REPO/commits/SHA/check-runs   # the checks on a commit
 
 你电脑上的会话可以作为云端会话继续，连同它的代码和完整历史。
 
+- **在Aristra Desktop中**：右键点击这台Mac上某个文件夹中的会话，选择**Continue in the cloud…**。
 - **在终端中**：在会话中输入`/move`，或者输入`/move <environment>`来选择云端环境。
 
 没有指定环境时，云端会话使用该仓库上次用过的环境，没有的话就用**Default**。
@@ -92,6 +94,7 @@ gh api repos/OWNER/REPO/commits/SHA/check-runs   # the checks on a commit
 
 ## 在你的电脑上继续云端会话
 
+- **在Aristra Desktop中**：右键点击一个云端会话，选择**Continue on this Mac…**，然后选择它的仓库的一个检出。
 - **在终端中**：在它的仓库的一个检出中运行`aristra pull <session>`，或者加上`--folder <path>`指定检出的位置。
 - **在网页版上**：会话标题栏中的终端按钮会复制带有会话ID的`aristra pull`命令。
 

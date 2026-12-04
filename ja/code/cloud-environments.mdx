@@ -8,7 +8,8 @@ description: "クラウドセッションのマシンの設定方法。ネット
 ## 環境を作成、編集する
 
 - **ウェブで**：アカウントの **Aristra Code**（`app.aristralabs.com/account/code`）を開きます。**Cloud environments** の下で **New cloud environment** を選ぶか、環境の横の **Edit** を選びます。
-- **ターミナルで**：`aristra environments` で一覧を表示します。作成と編集はウェブで行います。
+- **Aristra Desktop で**：**Settings › Aristra Code** を開きます。**Cloud environments** の下で **New cloud environment** を選ぶか、環境の横の **Edit** を選びます。Code タブの環境チップにも **New cloud environment…** と、選んだ環境の **Edit** があります。
+- **ターミナルで**：`aristra environments` で一覧を表示します。作成と編集はウェブか Aristra Desktop で行います。
 
 クラウドセッションを使えるアカウントにはすべて、**Default** という環境があります。ネットワークアクセスは Limited でパッケージマネージャーを許可し、変数とセットアップスクリプトはなく、マシンは Large です。名前の変更もアーカイブもできません。それ以外の環境は **Archive…** でアーカイブできます。その環境ですでに始まったセッションは動き続けます。
 
@@ -79,7 +80,7 @@ Limited では、これらの変数を無視するプログラムはどこにも
 
 ## シークレット
 
-シークレットは、保存したあとは読み戻せない値です。変更するには、削除してから追加し直します。シークレットは環境を作成したあとで追加します。
+シークレットは、保存したあとはウェブでも Aristra Desktop でも読み戻せない値です。変更するには、削除してから追加し直します。シークレットは環境を作成したあとで追加します。
 
 シークレットの名前は大文字、数字、`_` からなり、数字で始めることはできません。`ARISTRA_` で始まる名前は予約されています。値は 1 から 16,384 文字です。
 
@@ -106,7 +107,7 @@ Limited では、これらの変数を無視するプログラムはどこにも
 
 ### シークレットを追加する
 
-1. アカウントの **Aristra Code** で、**Edit** から環境を開きます。
+1. **Edit** で環境を開きます。ウェブではアカウントの **Aristra Code**、Aristra Desktop では **Settings › Aristra Code** にあります。
 2. **Secrets** の下で、**NAME** と **Value** を入力します。
 3. **Variable** か **Header** を選びます。**Header** の場合は、ホスト、ヘッダー名、プレフィックスを入力します。
 4. **Add** を選びます。

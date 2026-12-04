@@ -15,7 +15,7 @@ A cloud session is different from a [cloud chat](/code/cloud-chats), which runs 
 
 Aristra clones and pushes through the Aristra GitHub App, only on the repositories you choose.
 
-1. Open **Aristra Code** in your account, at `app.aristralabs.com/account/code`, and choose **Connect GitHub**. In the terminal, run `aristra github connect`.
+1. Open **Aristra Code** in your account, at `app.aristralabs.com/account/code`, and choose **Connect GitHub**. In Aristra Desktop it is in **Settings › Aristra Code**; in the terminal, run `aristra github connect`.
 2. Sign in on GitHub, then choose the repositories the App can reach. **Choose repositories** takes you back there later.
 
 A public repository the App isn't installed on can still be used, read only: a session clones it, but Aristra can't push its branch.
@@ -23,6 +23,7 @@ A public repository the App isn't installed on can still be used, read only: a s
 ## Start a cloud session
 
 - **On the web:** open the Code page, at `app.aristralabs.com/code`. Describe the task, then choose the cloud environment, the repository and the branch to start from under the box.
+- **In Aristra Desktop:** in the Code tab, open the environment chip under the message box and choose **Auto** or a cloud environment under **Cloud**. Then choose the repository and the branch to start from.
 - **In the terminal:** run `aristra --repo owner/name`, or `owner/name@branch` to start from another branch. Add `--environment <name>` to choose a cloud environment.
 
 **Auto** uses the environment the repository used last, else **Default**. When every cloud machine your plan allows is already working, a new session waits in line and starts when one is free.
@@ -69,6 +70,7 @@ Under **None** network access, `gh` can't reach GitHub. See [Network access](/co
 
 A session on your computer can continue as a cloud session, with its code and its whole history.
 
+- **In Aristra Desktop:** right-click a session in a folder on this Mac and choose **Continue in the cloud…**.
 - **In the terminal:** type `/move` in the session, or `/move <environment>` to choose a cloud environment.
 
 Without an environment named, the cloud session uses the one the repository used last, else **Default**.
@@ -92,6 +94,7 @@ Sessions on your [cloud computer](/surfaces/cloud-computer) don't move.
 
 ## Continue a cloud session on your computer
 
+- **In Aristra Desktop:** right-click a cloud session, choose **Continue on this Mac…**, then choose a checkout of its repository.
 - **In the terminal:** in a checkout of its repository, run `aristra pull <session>`, or add `--folder <path>` to name the checkout.
 - **On the web:** the terminal button in a session's header copies `aristra pull` with the session's id.
 
