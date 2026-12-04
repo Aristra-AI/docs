@@ -100,6 +100,8 @@ En Aristra Desktop, **PR #N** en la cabecera abre el mismo pull request junto al
 
 Con Auto-fix activado, Aristra Code consulta GitHub cada minuto y despierta el chat cuando fallan los checks, aparecen conflictos de merge o las personas que pueden hacer push al repositorio (o las apps) dejan comentarios de revisión nuevos. Cada vez que se despierta aparece en el chat como una línea propia, que se despliega para mostrar lo que dijo GitHub, y Aristra Code corrige y hace push. En Aristra Desktop, activa **Auto-fix CI & address comments** en el panel del pull request de tu propio pull request.
 
+Una [sesión en la nube](/es/code/cloud-sessions) tiene su propio Auto-fix, que GitHub despierta incluso mientras la máquina de la sesión duerme.
+
 <Note>
 `/pr`, el pie y Auto-fix llaman a la API de GitHub con tu inicio de sesión de `gh`. Ejecuta `gh auth login` una vez si no lo has hecho.
 </Note>

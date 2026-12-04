@@ -51,6 +51,8 @@ aristra attach <id>
 | `--cloud` | Un [chat en la nube](/es/code/cloud-chats), que ejecuta el agente en la nube de Aristra |
 | `--incognito` | Con `--cloud`: se deja fuera de las listas de tu cuenta |
 | `--project <name>` | Con `--cloud`: iniciar el chat en ese proyecto |
+| `--repo <owner/name[@branch]>` | Una [sesión en la nube](/es/code/cloud-sessions) sobre ese repositorio de GitHub, desde su rama por defecto o la que va después de `@`. No con `--cloud`, `--folder`, `--source`, `--worktree`, `--resume` ni `--continue` |
+| `--environment <name>` | Con `--repo`: el [entorno en la nube](/es/code/cloud-environments) en el que empieza la sesión. Sin él, el que el repositorio usó por última vez o, si no, Default |
 
 `aristra resume` sin id abre un selector. `aristra resume <id>` y `aristra attach <id>` abren ese chat, tanto si está inactivo como si se está ejecutando o esperando una aprobación.
 
@@ -77,6 +79,25 @@ aristra sessions download <id> [<key>]
 | `sessions import <id>` | Copiar un chat en la nube en un chat nuevo de esta computadora |
 | `sessions connect-folder <id>` | Darle a un chat en la nube una carpeta de esta computadora |
 | `sessions download <id>` | Descargar los archivos que creó el agente de un chat en la nube |
+
+## Sesiones en la nube
+
+```text
+aristra --repo <owner/name[@branch]> [--environment <name>]
+aristra environments [--json]
+aristra github status | connect | disconnect
+aristra pull <session> [--folder <path>]
+```
+
+| Comando | Hace |
+|---|---|
+| `aristra environments` | Tus [entornos en la nube](/es/code/cloud-environments). Créalos y edítalos en la web o en Aristra Desktop |
+| `aristra github status` | Si GitHub está conectado, y con qué cuenta |
+| `aristra github connect` | Iniciar sesión en GitHub en tu navegador y elegir los repositorios a los que puede acceder Aristra |
+| `aristra github disconnect` | Olvidar el inicio de sesión de GitHub. Las sesiones que ya empezaron conservan su rama |
+| `aristra pull <session>` | Continuar una sesión en la nube en una copia de trabajo limpia de su repositorio aquí: esta carpeta, o `--folder <path>`. La sesión en la nube se archiva y su rama se queda en GitHub |
+
+Consulta [Sesiones en la nube](/es/code/cloud-sessions).
 
 ## Tu cuenta
 

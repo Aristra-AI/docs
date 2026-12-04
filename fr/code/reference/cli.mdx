@@ -51,6 +51,8 @@ aristra attach <id>
 | `--cloud` | Un [chat cloud](/fr/code/cloud-chats), exécuté par l'agent cloud d'Aristra |
 | `--incognito` | Avec `--cloud` : tenu à l'écart des listes de votre compte |
 | `--project <name>` | Avec `--cloud` : démarrer le chat dans ce projet |
+| `--repo <owner/name[@branch]>` | Une [session cloud](/fr/code/cloud-sessions) sur ce dépôt GitHub, à partir de sa branche par défaut ou de celle qui suit `@`. Pas avec `--cloud`, `--folder`, `--source`, `--worktree`, `--resume` ni `--continue` |
+| `--environment <name>` | Avec `--repo` : l'[environnement cloud](/fr/code/cloud-environments) dans lequel la session démarre. Sans lui, celui que le dépôt a utilisé en dernier, sinon Default |
 
 `aristra resume` sans identifiant ouvre un sélecteur. `aristra resume <id>` et `aristra attach <id>` ouvrent ce chat, qu'il soit inactif, en cours ou en attente d'une approbation.
 
@@ -77,6 +79,25 @@ aristra sessions download <id> [<key>]
 | `sessions import <id>` | Copier un chat cloud dans un nouveau chat sur cet ordinateur |
 | `sessions connect-folder <id>` | Donner à un chat cloud un dossier sur cet ordinateur |
 | `sessions download <id>` | Télécharger les fichiers produits par l'agent d'un chat cloud |
+
+## Sessions cloud
+
+```text
+aristra --repo <owner/name[@branch]> [--environment <name>]
+aristra environments [--json]
+aristra github status | connect | disconnect
+aristra pull <session> [--folder <path>]
+```
+
+| Commande | Effet |
+|---|---|
+| `aristra environments` | Vos [environnements cloud](/fr/code/cloud-environments). Créez-les et modifiez-les sur le web ou dans Aristra Desktop |
+| `aristra github status` | Si GitHub est connecté, et sous quel compte |
+| `aristra github connect` | Se connecter à GitHub dans votre navigateur, puis choisir les dépôts auxquels Aristra a accès |
+| `aristra github disconnect` | Oublier la connexion GitHub. Les sessions déjà démarrées gardent leur branche |
+| `aristra pull <session>` | Continuer une session cloud dans une copie de travail propre de son dépôt ici : ce dossier, ou `--folder <path>`. La session cloud est archivée, et sa branche reste sur GitHub |
+
+Consultez [Sessions cloud](/fr/code/cloud-sessions).
 
 ## Votre compte
 

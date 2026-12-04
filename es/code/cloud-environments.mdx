@@ -1,0 +1,146 @@
+---
+title: "Entornos en la nube"
+description: "Cómo se prepara la máquina de una sesión en la nube: el acceso a la red (None, Limited o Full), las variables, los secretos que se dan como variable o se envían como cabecera, y un script de configuración cuyo resultado se guarda en caché."
+---
+
+Un entorno en la nube define cómo se prepara la máquina de una [sesión en la nube](/es/code/cloud-sessions): a qué puede llegar en la red, sus variables y secretos, el script que instala lo que necesita y el tamaño de la máquina. Eliges uno cuando inicias una sesión.
+
+## Crear y editar entornos
+
+- **En la web:** abre **Aristra Code** en tu cuenta, en `app.aristralabs.com/account/code`. En **Cloud environments**, elige **New cloud environment**, o **Edit** junto a uno.
+- **En Aristra Desktop:** abre **Settings › Aristra Code**. En **Cloud environments**, elige **New cloud environment**, o **Edit** junto a uno. El chip de entorno de la pestaña Code también tiene **New cloud environment…**, y **Edit** para el que elegiste.
+- **En la terminal:** `aristra environments` los muestra. Créalos y edítalos en la web o en Aristra Desktop.
+
+Cada cuenta que tiene sesiones en la nube tiene un entorno llamado **Default**: acceso a la red Limited con los gestores de paquetes permitidos, sin variables, sin script de configuración y con una máquina Large. No se puede renombrar ni archivar. Cualquier otro entorno se puede archivar con **Archive…**; las sesiones que ya empezaron en él siguen funcionando.
+
+| Ajuste | Qué es |
+|---|---|
+| **Name** | De 1 a 80 caracteres |
+| **Network access** | **None**, **Limited** o **Full**. Consulta más abajo |
+| **Environment variables** | Líneas `KEY=value`, definidas en cada comando. No son para secretos: cualquiera que pueda abrir una sesión las ve. Los nombres que empiezan por `ARISTRA_` están reservados |
+| **Secrets** | Valores que no se pueden volver a leer, que se dan a la sesión como variable o se envían como cabecera. Consulta más abajo |
+| **Setup script** | Un script que instala lo que necesitan las sesiones. Consulta más abajo |
+| **Machine** | **Medium** (4 CPU compartidas, 2 GB de memoria), **Large** (8 CPU compartidas, 4 GB) o **Extra large** (8 CPU compartidas, 8 GB). Tu plan fija el tamaño máximo que puedes elegir |
+
+## Acceso a la red
+
+| Nivel | El cuadro de diálogo dice | Una sesión llega a |
+|---|---|---|
+| **None** | Sessions can't reach the internet | Nada |
+| **Limited** | Sessions reach only what you allow below | Solo los hosts que se indican más abajo |
+| **Full** | Sessions can reach any domain | Cualquier host |
+
+Un entorno nuevo empieza en **Limited**, con **Allow package managers** activado.
+
+En **Limited**, una sesión llega a:
+
+- los hosts de los gestores de paquetes de la lista de más abajo, mientras **Allow package managers (npm, PyPI, crates.io, GitHub and other registries)** está activado;
+- los dominios que añadas, uno por línea. `*.example.com` coincide con cualquier subdominio de `example.com`, pero nunca con `example.com`; incluye los dos para permitir los dos. Hasta 200 nombres de host, sin puertos ni rutas;
+- cada host al que se envía un secreto de tipo cabecera;
+- la API de GitHub, `api.github.com`, que `gh` usa para el repositorio de la sesión. Consulta [Sesiones en la nube](/es/code/cloud-sessions).
+
+En **None**, nada en la sesión llega a la red: ni gestores de paquetes, ni la API de GitHub, ni secretos de tipo cabecera.
+
+El trabajo propio de Aristra para la sesión ocurre fuera de ella, así que funciona en cualquier nivel: clonar el repositorio, subir la rama de la sesión y las respuestas del modelo.
+
+### Cuando un host no está permitido
+
+En **Limited**, una sesión llega a Internet solo a través del proxy de Aristra. Una solicitud a un host no permitido recibe de él una respuesta HTTP 403. En una solicitud HTTPS, la línea de estado dice por qué:
+
+```text
+HTTP/1.1 403 Forbidden (this session's network access does not allow this host)
+```
+
+Los programas encuentran el proxy con las variables de proxy habituales, con las que empiezan cada comando, cada terminal y el script de configuración: `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY` y sus formas en minúsculas, las que leen npm y Yarn, `NODE_USE_ENV_PROXY` para el `fetch` propio de Node, y `JAVA_TOOL_OPTIONS` para Java. `curl`, `git`, `pip`, `uv`, `npm`, `pnpm`, `yarn`, `bun`, Go, `cargo` y `apt` las leen. `sudo` las conserva, así que `sudo apt-get` también funciona.
+
+En Limited, un programa que ignora estas variables no llega a nada, y la sesión no puede resolver nombres de host por sí misma.
+
+### Hosts de los gestores de paquetes
+
+Con **Allow package managers** activado, una sesión en Limited llega a estos hosts. Un nombre que empieza por `*.` coincide con cualquier subdominio, nunca con el nombre mismo.
+
+| Grupo | Hosts |
+|---|---|
+| Control de versiones | `github.com`, `www.github.com`, `api.github.com`, `npm.pkg.github.com`, `raw.githubusercontent.com`, `pkg-npm.githubusercontent.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `codeload.github.com`, `avatars.githubusercontent.com`, `camo.githubusercontent.com`, `gist.github.com`, `gitlab.com`, `www.gitlab.com`, `registry.gitlab.com`, `bitbucket.org`, `www.bitbucket.org`, `api.bitbucket.org` |
+| Registros de contenedores | `registry-1.docker.io`, `auth.docker.io`, `index.docker.io`, `hub.docker.com`, `www.docker.com`, `production.cloudflare.docker.com`, `production.cloudfront.docker.com`, `download.docker.com`, `gcr.io`, `*.gcr.io`, `ghcr.io`, `mcr.microsoft.com`, `*.data.mcr.microsoft.com`, `public.ecr.aws` |
+| Plataformas en la nube | `cloud.google.com`, `accounts.google.com`, `gcloud.google.com`, `*.googleapis.com`, `storage.googleapis.com`, `compute.googleapis.com`, `container.googleapis.com`, `azure.com`, `portal.azure.com`, `microsoft.com`, `www.microsoft.com`, `*.microsoftonline.com`, `packages.microsoft.com`, `dotnet.microsoft.com`, `dot.net`, `visualstudio.com`, `dev.azure.com`, `*.amazonaws.com`, `*.api.aws`, `oracle.com`, `www.oracle.com`, `java.com`, `www.java.com`, `java.net`, `www.java.net`, `download.oracle.com`, `yum.oracle.com`, `*.r2.cloudflarestorage.com` |
+| JavaScript y Node | `registry.npmjs.org`, `www.npmjs.com`, `www.npmjs.org`, `npmjs.com`, `npmjs.org`, `yarnpkg.com`, `registry.yarnpkg.com`, `jsr.io`, `npm.jsr.io`, `bun.sh`, `nodejs.org`, `www.nodejs.org` |
+| Python | `pypi.org`, `www.pypi.org`, `files.pythonhosted.org`, `pythonhosted.org`, `test.pypi.org`, `pypi.python.org`, `pypa.io`, `www.pypa.io`, `astral.sh` |
+| Ruby | `rubygems.org`, `www.rubygems.org`, `api.rubygems.org`, `index.rubygems.org`, `ruby-lang.org`, `www.ruby-lang.org`, `rubyforge.org`, `www.rubyforge.org`, `rubyonrails.org`, `www.rubyonrails.org`, `rvm.io`, `get.rvm.io` |
+| Rust | `crates.io`, `www.crates.io`, `index.crates.io`, `static.crates.io`, `rustup.rs`, `static.rust-lang.org`, `www.rust-lang.org` |
+| Go | `proxy.golang.org`, `sum.golang.org`, `index.golang.org`, `golang.org`, `www.golang.org`, `goproxy.io`, `pkg.go.dev`, `go.dev`, `dl.google.com` |
+| JVM | `maven.org`, `repo.maven.org`, `central.maven.org`, `repo1.maven.org`, `repo.maven.apache.org`, `maven.google.com`, `jcenter.bintray.com`, `gradle.org`, `www.gradle.org`, `services.gradle.org`, `plugins.gradle.org`, `plugins-artifacts.gradle.org`, `kotlinlang.org`, `www.kotlinlang.org`, `spring.io`, `repo.spring.io` |
+| Otros gestores de paquetes | `packagist.org`, `www.packagist.org`, `repo.packagist.org`, `nuget.org`, `www.nuget.org`, `api.nuget.org`, `pub.dev`, `api.pub.dev`, `hex.pm`, `www.hex.pm`, `cpan.org`, `www.cpan.org`, `metacpan.org`, `www.metacpan.org`, `api.metacpan.org`, `cocoapods.org`, `www.cocoapods.org`, `cdn.cocoapods.org`, `haskell.org`, `www.haskell.org`, `hackage.haskell.org`, `swift.org`, `www.swift.org` |
+| Distribuciones de Linux | `archive.ubuntu.com`, `security.ubuntu.com`, `ports.ubuntu.com`, `ubuntu.com`, `www.ubuntu.com`, `*.ubuntu.com`, `ppa.launchpad.net`, `launchpad.net`, `www.launchpad.net`, `*.nixos.org` |
+| Herramientas de desarrollo | `dl.k8s.io`, `pkgs.k8s.io`, `k8s.io`, `www.k8s.io`, `releases.hashicorp.com`, `apt.releases.hashicorp.com`, `rpm.releases.hashicorp.com`, `archive.releases.hashicorp.com`, `hashicorp.com`, `www.hashicorp.com`, `repo.anaconda.com`, `conda.anaconda.org`, `anaconda.org`, `www.anaconda.com`, `anaconda.com`, `continuum.io`, `apache.org`, `www.apache.org`, `archive.apache.org`, `downloads.apache.org`, `eclipse.org`, `www.eclipse.org`, `download.eclipse.org`, `developer.apple.com`, `developer.android.com`, `pkg.stainless.com`, `binaries.prisma.sh` |
+| Monitorización | `http-intake.logs.datadoghq.com`, `*.datadoghq.com`, `*.datadoghq.eu`, `api.honeycomb.io` |
+| Distribución de contenido y espejos | `sourceforge.net`, `*.sourceforge.net`, `packagecloud.io`, `*.packagecloud.io`, `fonts.googleapis.com`, `fonts.gstatic.com` |
+| Esquemas y configuración | `json-schema.org`, `www.json-schema.org`, `json.schemastore.org`, `www.schemastore.org` |
+| Model Context Protocol | `*.modelcontextprotocol.io` |
+
+## Secretos
+
+Un secreto es un valor que no se puede volver a leer una vez guardado, ni en la web ni en Aristra Desktop. Para cambiar uno, elimínalo y añádelo de nuevo. Añade los secretos de un entorno después de crearlo.
+
+El nombre de un secreto lleva mayúsculas, dígitos y `_`, y no empieza por un dígito; los nombres que empiezan por `ARISTRA_` están reservados. Su valor tiene de 1 a 16.384 caracteres.
+
+Cada secreto llega a la sesión de una de dos formas:
+
+| Enviado como | La sesión tiene | Para qué sirve |
+|---|---|---|
+| **Variable** | El valor, en una variable con ese nombre. Cualquier comando puede leerla | Valores que un programa tiene que leer por sí mismo |
+| **Header** | `proxy-injected`, en una variable con ese nombre. El valor real se añade a las solicitudes HTTPS a los hosts del secreto | Claves de API y tokens que un servicio recibe en una cabecera de la solicitud |
+
+Un secreto **Header** pide:
+
+- **Hosts**: adónde se envía el secreto, separados por espacios o comas. `*.example.com` coincide con cualquier subdominio.
+- **Header name**: `Authorization`, salvo que lo cambies.
+- **Prefix**: `Bearer`, salvo que lo cambies. Déjalo vacío para enviar solo el valor.
+
+Por ejemplo, un secreto `API_TOKEN` enviado como cabecera a `api.example.com`: en la sesión, `API_TOKEN` vale `proxy-injected`, así que un programa que espera la variable arranca igual. Cada solicitud HTTPS a `api.example.com` sale con `Authorization: Bearer <your token>`, en lugar de cualquier cabecera `Authorization` que haya enviado el programa.
+
+Un secreto de tipo cabecera solo se añade a las solicitudes HTTPS a sus hosts en el puerto 443. Nunca se envía por HTTP simple. En Limited, sus hosts están permitidos aunque no los hayas añadido; en None, nunca se envía.
+
+<Note>
+Para los hosts de un secreto de tipo cabecera, el proxy de Aristra hace la solicitud HTTPS por sí mismo, con un certificado en el que confía el sistema de la sesión. Los programas que tienen su propia lista de autoridades de certificación se dirigen a la del sistema con `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE` y `NODE_EXTRA_CA_CERTS`. Un programa que solo confía en los certificados que trae consigo rechaza esas solicitudes.
+</Note>
+
+### Añadir un secreto
+
+1. Abre el entorno con **Edit**: en la web, en **Aristra Code** de tu cuenta; en Aristra Desktop, en **Settings › Aristra Code**.
+2. En **Secrets**, escribe el **NAME** y el **Value**.
+3. Elige **Variable** o **Header**. Para **Header**, rellena los hosts, el nombre de la cabecera y el prefijo.
+4. Elige **Add**.
+
+El entorno muestra cada secreto por su nombre, con los hosts a los que se envía un secreto de tipo cabecera y un botón para eliminarlo.
+
+## Script de configuración
+
+El script de configuración instala lo que necesitan las sesiones del entorno. Se ejecuta como root cuando se prepara la máquina de una sesión:
+
+- en la carpeta de trabajo, que contiene la copia de trabajo del repositorio en una carpeta con el nombre del repositorio;
+- con el acceso a la red del entorno;
+- sin las variables ni los secretos del entorno;
+- durante 15 minutos como máximo. Un script puede ocupar hasta 64 KB.
+
+Si el script falla, la sesión empieza igual.
+
+### La caché de configuración
+
+La primera sesión de un entorno ejecuta su script de configuración. Aristra conserva lo que instaló el script, y las sesiones siguientes del entorno parten de ahí sin volver a ejecutarlo.
+
+La caché se vuelve a crear, en la sesión siguiente, cuando:
+
+- cambias el script de configuración o los ajustes de acceso a la red;
+- Aristra actualiza sus máquinas en la nube;
+- tiene 7 días.
+
+Cambiar las variables, los secretos o el tamaño de la máquina la conserva. Archivar el entorno la elimina.
+
+La caché guarda lo que el script instaló en el sistema, como los paquetes de `apt-get` y las herramientas instaladas para todos los usuarios. Nunca incluye la carpeta personal, que es donde están la carpeta de trabajo y el repositorio. Un script que cambia cualquier cosa en la carpeta de trabajo, por ejemplo `npm ci` o `uv sync` en el repositorio, no se guarda en caché en absoluto: se ejecuta al principio de cada sesión.
+
+La caché tampoco se crea cuando el script falla, o cuando otra cosa se estaba ejecutando en la sesión en el momento en que terminó. Si algo sale mal con la caché, la sesión ejecuta el script como siempre.
+
+<Tip>
+Pon en el script de configuración lo que necesita el sistema, donde se guarda en caché. Deja fuera las dependencias del propio proyecto e indica en el [`AGENTS.md`](/es/code/guides/memory) del repositorio cómo instalarlas, para que Aristra lo haga en la sesión cuando lo necesite.
+</Tip>

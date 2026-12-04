@@ -51,6 +51,8 @@ aristra attach <id>
 | `--cloud` | Aristra のクラウドエージェントが実行する[クラウドチャット](/ja/code/cloud-chats) |
 | `--incognito` | `--cloud` と一緒に使うと、アカウントの一覧に含めません |
 | `--project <name>` | `--cloud` と一緒に使うと、そのプロジェクトでチャットを始めます |
+| `--repo <owner/name[@branch]>` | その GitHub リポジトリで[クラウドセッション](/ja/code/cloud-sessions)を始めます。デフォルトブランチか、`@` のあとのブランチから始まります。`--cloud`、`--folder`、`--source`、`--worktree`、`--resume`、`--continue` とは一緒に使えません |
+| `--environment <name>` | `--repo` と一緒に使うと、セッションが始まる[クラウド環境](/ja/code/cloud-environments)を指定します。指定しなければ、リポジトリが最後に使った環境、それもなければ Default を使います |
 
 ID を指定せずに `aristra resume` を実行すると、選択画面が開きます。`aristra resume <id>` と `aristra attach <id>` は、チャットがアイドル状態、実行中、承認待ちのいずれであっても、そのチャットを開きます。
 
@@ -77,6 +79,25 @@ aristra sessions download <id> [<key>]
 | `sessions import <id>` | クラウドチャットを、このコンピューター上の新しいチャットにコピーします |
 | `sessions connect-folder <id>` | クラウドチャットに、このコンピューター上のフォルダーを割り当てます |
 | `sessions download <id>` | クラウドチャットのエージェントが作成したファイルをダウンロードします |
+
+## クラウドセッション
+
+```text
+aristra --repo <owner/name[@branch]> [--environment <name>]
+aristra environments [--json]
+aristra github status | connect | disconnect
+aristra pull <session> [--folder <path>]
+```
+
+| コマンド | 動作 |
+|---|---|
+| `aristra environments` | [クラウド環境](/ja/code/cloud-environments)の一覧。作成と編集はウェブか Aristra Desktop で行います |
+| `aristra github status` | GitHub が接続されているか、どのアカウントで接続されているか |
+| `aristra github connect` | ブラウザーで GitHub にサインインし、Aristra がアクセスできるリポジトリを選びます |
+| `aristra github disconnect` | GitHub のサインインを解除します。すでに始まったセッションはブランチを保ちます |
+| `aristra pull <session>` | クラウドセッションを、このコンピューター上のそのリポジトリのクリーンなチェックアウト（このフォルダーか `--folder <path>`）で続けます。クラウドセッションはアーカイブされ、ブランチは GitHub に残ります |
+
+[クラウドセッション](/ja/code/cloud-sessions)を参照してください。
 
 ## アカウント
 

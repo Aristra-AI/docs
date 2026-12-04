@@ -100,6 +100,8 @@ In Aristra Desktop, the header's **PR #N** opens the same pull request beside th
 
 With Auto-fix on, Aristra Code checks GitHub every minute and wakes the chat when checks fail, merge conflicts appear, or people who can push to the repository (or apps) leave new review comments. Each wake shows in the chat as its own line, which opens to what GitHub said, and Aristra Code fixes and pushes. In Aristra Desktop, turn on **Auto-fix CI & address comments** in the pull request panel of your own pull request.
 
+A [cloud session](/code/cloud-sessions#auto-fix) has an Auto-fix of its own, which GitHub wakes even while the session's machine sleeps.
+
 <Note>
 `/pr`, the footer and Auto-fix call GitHub's API with your `gh` login. Run `gh auth login` once if you haven't.
 </Note>

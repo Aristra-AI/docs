@@ -1,0 +1,146 @@
+---
+title: "クラウド環境"
+description: "クラウドセッションのマシンの設定方法。ネットワークアクセス（None、Limited、Full）、変数、変数またはヘッダーとして送るシークレット、結果がキャッシュされるセットアップスクリプトを説明します。"
+---
+
+クラウド環境は、[クラウドセッション](/ja/code/cloud-sessions)のマシンをどう設定するかを決めます。ネットワークで接続できる範囲、変数とシークレット、必要なものをインストールするスクリプト、マシンのサイズです。セッションを始めるときに環境を 1 つ選びます。
+
+## 環境を作成、編集する
+
+- **ウェブで**：アカウントの **Aristra Code**（`app.aristralabs.com/account/code`）を開きます。**Cloud environments** の下で **New cloud environment** を選ぶか、環境の横の **Edit** を選びます。
+- **Aristra Desktop で**：**Settings › Aristra Code** を開きます。**Cloud environments** の下で **New cloud environment** を選ぶか、環境の横の **Edit** を選びます。Code タブの環境チップにも **New cloud environment…** と、選んだ環境の **Edit** があります。
+- **ターミナルで**：`aristra environments` で一覧を表示します。作成と編集はウェブか Aristra Desktop で行います。
+
+クラウドセッションを使えるアカウントにはすべて、**Default** という環境があります。ネットワークアクセスは Limited でパッケージマネージャーを許可し、変数とセットアップスクリプトはなく、マシンは Large です。名前の変更もアーカイブもできません。それ以外の環境は **Archive…** でアーカイブできます。その環境ですでに始まったセッションは動き続けます。
+
+| 設定 | 内容 |
+|---|---|
+| **Name** | 1 から 80 文字 |
+| **Network access** | **None**、**Limited**、**Full** のいずれか。下記を参照してください |
+| **Environment variables** | `KEY=value` の行で、すべてのコマンドに設定されます。シークレットには使いません。セッションを開ける人なら誰でも見られます。`ARISTRA_` で始まる名前は予約されています |
+| **Secrets** | 保存したあとは読み戻せない値で、変数としてセッションに渡すか、ヘッダーとして送ります。下記を参照してください |
+| **Setup script** | セッションに必要なものをインストールするスクリプト。下記を参照してください |
+| **Machine** | **Medium**（共有 CPU 4 個、メモリ 2 GB）、**Large**（共有 CPU 8 個、4 GB）、**Extra large**（共有 CPU 8 個、8 GB）。選べる最大のサイズはプランで決まります |
+
+## ネットワークアクセス
+
+| レベル | ダイアログの表示 | セッションが接続できる範囲 |
+|---|---|---|
+| **None** | Sessions can't reach the internet | どこにも接続できません |
+| **Limited** | Sessions reach only what you allow below | 下記のホストだけ |
+| **Full** | Sessions can reach any domain | すべてのホスト |
+
+新しい環境は **Limited** で、**Allow package managers** がオンの状態で始まります。
+
+**Limited** では、セッションは次に接続できます。
+
+- 下の一覧にあるパッケージマネージャーのホスト（**Allow package managers (npm, PyPI, crates.io, GitHub and other registries)** がオンの間）
+- 追加したドメイン（1 行に 1 つ）。`*.example.com` は `example.com` のすべてのサブドメインに一致しますが、`example.com` 自体には一致しません。両方を許可するには両方を書きます。ホスト名で最大 200 個まで、ポートやパスは付けません
+- ヘッダーとして送るシークレットの送信先のホストすべて
+- GitHub の API である `api.github.com`。`gh` がセッション自身のリポジトリに使います。[クラウドセッション](/ja/code/cloud-sessions)を参照してください
+
+**None** では、セッション内の何もネットワークに接続できません。パッケージマネージャーも、GitHub の API も、ヘッダーとして送るシークレットも使えません。
+
+セッションのための Aristra 自身の作業はセッションの外で行われるので、どのレベルでも動きます。リポジトリのクローン、セッションのブランチのプッシュ、モデルの返答です。
+
+### ホストが許可されていないとき
+
+**Limited** では、セッションは Aristra のプロキシを通じてだけインターネットに接続します。許可されていないホストへのリクエストには、プロキシから HTTP 403 が返ります。HTTPS のリクエストでは、ステータス行に理由が示されます。
+
+```text
+HTTP/1.1 403 Forbidden (this session's network access does not allow this host)
+```
+
+プログラムは通常のプロキシ変数でプロキシを見つけます。すべてのコマンド、ターミナル、セットアップスクリプトはこれらの変数を持って始まります。`HTTPS_PROXY`、`HTTP_PROXY`、`NO_PROXY` とその小文字の形、npm と Yarn が読む変数、Node 自身の `fetch` 用の `NODE_USE_ENV_PROXY`、Java 用の `JAVA_TOOL_OPTIONS` です。`curl`、`git`、`pip`、`uv`、`npm`、`pnpm`、`yarn`、`bun`、Go、`cargo`、`apt` はこれらを読みます。`sudo` はこれらを引き継ぐので、`sudo apt-get` も動きます。
+
+Limited では、これらの変数を無視するプログラムはどこにも接続できず、セッション自体でホスト名を解決することもできません。
+
+### パッケージマネージャーのホスト
+
+**Allow package managers** がオンのとき、Limited のセッションは次のホストに接続できます。`*.` で始まる名前はすべてのサブドメインに一致しますが、その名前自体には一致しません。
+
+| グループ | ホスト |
+|---|---|
+| バージョン管理 | `github.com`, `www.github.com`, `api.github.com`, `npm.pkg.github.com`, `raw.githubusercontent.com`, `pkg-npm.githubusercontent.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `codeload.github.com`, `avatars.githubusercontent.com`, `camo.githubusercontent.com`, `gist.github.com`, `gitlab.com`, `www.gitlab.com`, `registry.gitlab.com`, `bitbucket.org`, `www.bitbucket.org`, `api.bitbucket.org` |
+| コンテナレジストリ | `registry-1.docker.io`, `auth.docker.io`, `index.docker.io`, `hub.docker.com`, `www.docker.com`, `production.cloudflare.docker.com`, `production.cloudfront.docker.com`, `download.docker.com`, `gcr.io`, `*.gcr.io`, `ghcr.io`, `mcr.microsoft.com`, `*.data.mcr.microsoft.com`, `public.ecr.aws` |
+| クラウドプラットフォーム | `cloud.google.com`, `accounts.google.com`, `gcloud.google.com`, `*.googleapis.com`, `storage.googleapis.com`, `compute.googleapis.com`, `container.googleapis.com`, `azure.com`, `portal.azure.com`, `microsoft.com`, `www.microsoft.com`, `*.microsoftonline.com`, `packages.microsoft.com`, `dotnet.microsoft.com`, `dot.net`, `visualstudio.com`, `dev.azure.com`, `*.amazonaws.com`, `*.api.aws`, `oracle.com`, `www.oracle.com`, `java.com`, `www.java.com`, `java.net`, `www.java.net`, `download.oracle.com`, `yum.oracle.com`, `*.r2.cloudflarestorage.com` |
+| JavaScript と Node | `registry.npmjs.org`, `www.npmjs.com`, `www.npmjs.org`, `npmjs.com`, `npmjs.org`, `yarnpkg.com`, `registry.yarnpkg.com`, `jsr.io`, `npm.jsr.io`, `bun.sh`, `nodejs.org`, `www.nodejs.org` |
+| Python | `pypi.org`, `www.pypi.org`, `files.pythonhosted.org`, `pythonhosted.org`, `test.pypi.org`, `pypi.python.org`, `pypa.io`, `www.pypa.io`, `astral.sh` |
+| Ruby | `rubygems.org`, `www.rubygems.org`, `api.rubygems.org`, `index.rubygems.org`, `ruby-lang.org`, `www.ruby-lang.org`, `rubyforge.org`, `www.rubyforge.org`, `rubyonrails.org`, `www.rubyonrails.org`, `rvm.io`, `get.rvm.io` |
+| Rust | `crates.io`, `www.crates.io`, `index.crates.io`, `static.crates.io`, `rustup.rs`, `static.rust-lang.org`, `www.rust-lang.org` |
+| Go | `proxy.golang.org`, `sum.golang.org`, `index.golang.org`, `golang.org`, `www.golang.org`, `goproxy.io`, `pkg.go.dev`, `go.dev`, `dl.google.com` |
+| JVM | `maven.org`, `repo.maven.org`, `central.maven.org`, `repo1.maven.org`, `repo.maven.apache.org`, `maven.google.com`, `jcenter.bintray.com`, `gradle.org`, `www.gradle.org`, `services.gradle.org`, `plugins.gradle.org`, `plugins-artifacts.gradle.org`, `kotlinlang.org`, `www.kotlinlang.org`, `spring.io`, `repo.spring.io` |
+| その他のパッケージマネージャー | `packagist.org`, `www.packagist.org`, `repo.packagist.org`, `nuget.org`, `www.nuget.org`, `api.nuget.org`, `pub.dev`, `api.pub.dev`, `hex.pm`, `www.hex.pm`, `cpan.org`, `www.cpan.org`, `metacpan.org`, `www.metacpan.org`, `api.metacpan.org`, `cocoapods.org`, `www.cocoapods.org`, `cdn.cocoapods.org`, `haskell.org`, `www.haskell.org`, `hackage.haskell.org`, `swift.org`, `www.swift.org` |
+| Linux ディストリビューション | `archive.ubuntu.com`, `security.ubuntu.com`, `ports.ubuntu.com`, `ubuntu.com`, `www.ubuntu.com`, `*.ubuntu.com`, `ppa.launchpad.net`, `launchpad.net`, `www.launchpad.net`, `*.nixos.org` |
+| 開発ツール | `dl.k8s.io`, `pkgs.k8s.io`, `k8s.io`, `www.k8s.io`, `releases.hashicorp.com`, `apt.releases.hashicorp.com`, `rpm.releases.hashicorp.com`, `archive.releases.hashicorp.com`, `hashicorp.com`, `www.hashicorp.com`, `repo.anaconda.com`, `conda.anaconda.org`, `anaconda.org`, `www.anaconda.com`, `anaconda.com`, `continuum.io`, `apache.org`, `www.apache.org`, `archive.apache.org`, `downloads.apache.org`, `eclipse.org`, `www.eclipse.org`, `download.eclipse.org`, `developer.apple.com`, `developer.android.com`, `pkg.stainless.com`, `binaries.prisma.sh` |
+| モニタリング | `http-intake.logs.datadoghq.com`, `*.datadoghq.com`, `*.datadoghq.eu`, `api.honeycomb.io` |
+| コンテンツ配信とミラー | `sourceforge.net`, `*.sourceforge.net`, `packagecloud.io`, `*.packagecloud.io`, `fonts.googleapis.com`, `fonts.gstatic.com` |
+| スキーマと設定 | `json-schema.org`, `www.json-schema.org`, `json.schemastore.org`, `www.schemastore.org` |
+| Model Context Protocol | `*.modelcontextprotocol.io` |
+
+## シークレット
+
+シークレットは、保存したあとはウェブでも Aristra Desktop でも読み戻せない値です。変更するには、削除してから追加し直します。シークレットは環境を作成したあとで追加します。
+
+シークレットの名前は大文字、数字、`_` からなり、数字で始めることはできません。`ARISTRA_` で始まる名前は予約されています。値は 1 から 16,384 文字です。
+
+各シークレットは、次の 2 つの方法のどちらかでセッションに渡されます。
+
+| 送り方 | セッションが持つもの | 用途 |
+|---|---|---|
+| **Variable** | 値そのもの。同じ名前の変数に入り、すべてのコマンドが読めます | プログラム自身が読む必要がある値 |
+| **Header** | 同じ名前の変数に入った `proxy-injected`。本物の値は、シークレットのホストへの HTTPS リクエストに付けられます | サービスがリクエストヘッダーで受け取る API キーやトークン |
+
+**Header** のシークレットには次を指定します。
+
+- **Hosts**：シークレットの送信先。スペースかカンマで区切ります。`*.example.com` はすべてのサブドメインに一致します。
+- **Header name**：変更しなければ `Authorization` です。
+- **Prefix**：変更しなければ `Bearer` です。空にすると値だけを送ります。
+
+たとえば、ヘッダーとして `api.example.com` に送るシークレット `API_TOKEN` の場合、セッションでは `API_TOKEN` が `proxy-injected` になっているので、この変数を必要とするプログラムも起動できます。`api.example.com` への HTTPS リクエストはそれぞれ `Authorization: Bearer <your token>` を付けて送られ、プログラムが送った `Authorization` ヘッダーは置き換えられます。
+
+ヘッダーとして送るシークレットは、そのホストの 443 番ポートへの HTTPS リクエストにだけ付けられます。通常の HTTP で送られることはありません。Limited では、そのホストを書いていなくても許可されます。None では一切送られません。
+
+<Note>
+ヘッダーとして送るシークレットのホストについては、Aristra のプロキシ自身が HTTPS リクエストを行い、セッションのシステムが信頼する証明書を使います。独自の認証局の一覧を持つプログラムは、`SSL_CERT_FILE`、`REQUESTS_CA_BUNDLE`、`CURL_CA_BUNDLE`、`NODE_EXTRA_CA_CERTS` によってシステムの一覧を使うように設定されています。自分で持ち込んだ証明書しか信頼しないプログラムは、これらのリクエストを拒否します。
+</Note>
+
+### シークレットを追加する
+
+1. **Edit** で環境を開きます。ウェブではアカウントの **Aristra Code**、Aristra Desktop では **Settings › Aristra Code** にあります。
+2. **Secrets** の下で、**NAME** と **Value** を入力します。
+3. **Variable** か **Header** を選びます。**Header** の場合は、ホスト、ヘッダー名、プレフィックスを入力します。
+4. **Add** を選びます。
+
+環境にはシークレットが名前で一覧表示され、ヘッダーとして送るシークレットには送信先のホストが示されます。削除するボタンもあります。
+
+## セットアップスクリプト
+
+セットアップスクリプトは、環境のセッションに必要なものをインストールします。セッションのマシンが準備されるときに root として実行されます。
+
+- 作業フォルダーで実行されます。作業フォルダーには、リポジトリの名前のフォルダーにリポジトリのチェックアウトがあります
+- 環境のネットワークアクセスの設定に従います
+- 環境の変数とシークレットは使いません
+- 実行は最長 15 分です。スクリプトは 64 KB まで書けます
+
+スクリプトが失敗しても、セッションは始まります。
+
+### セットアップのキャッシュ
+
+環境で最初のセッションがセットアップスクリプトを実行します。Aristra はスクリプトがインストールしたものを保持し、その環境のあとのセッションはそこから始まり、スクリプトをもう一度実行しません。
+
+次のとき、キャッシュは次のセッションで作り直されます。
+
+- セットアップスクリプトかネットワークアクセスの設定を変更したとき
+- Aristra がクラウドマシンを更新したとき
+- 作成から 7 日たったとき
+
+変数、シークレット、マシンのサイズを変えてもキャッシュは保たれます。環境をアーカイブするとキャッシュは削除されます。
+
+キャッシュに残るのは、スクリプトがシステムにインストールしたものです。たとえば `apt-get` で入れたパッケージや、すべてのユーザー向けにインストールしたツールです。ホームフォルダーは含まれません。作業フォルダーとリポジトリはホームフォルダーの中にあります。作業フォルダー内の何かを変更するスクリプト（たとえばリポジトリでの `npm ci` や `uv sync`）は、まったくキャッシュされず、セッションの開始ごとに実行されます。
+
+スクリプトが失敗したとき、またはスクリプトが終わった時点でセッションで別の何かが動いていたときも、キャッシュは作られません。キャッシュで何か問題が起きた場合、セッションは通常どおりスクリプトを実行します。
+
+<Tip>
+システムに必要なものはセットアップスクリプトに入れておくと、キャッシュされます。プロジェクト自身の依存関係はスクリプトに入れず、リポジトリの [`AGENTS.md`](/ja/code/guides/memory) にインストール方法を書いておくと、Aristra が必要なときにセッションでそれを実行します。
+</Tip>
