@@ -105,6 +105,7 @@
                   "code/cloud-chats",
                   "code/cloud-sessions",
                   "code/cloud-environments",
+                  "code/scheduled-coding-tasks",
                   "code/non-interactive",
                   "code/remote-machines"
                 ]
@@ -257,6 +258,7 @@
                   "zh/code/cloud-chats",
                   "zh/code/cloud-sessions",
                   "zh/code/cloud-environments",
+                  "zh/code/scheduled-coding-tasks",
                   "zh/code/non-interactive",
                   "zh/code/remote-machines"
                 ]
@@ -409,6 +411,7 @@
                   "ja/code/cloud-chats",
                   "ja/code/cloud-sessions",
                   "ja/code/cloud-environments",
+                  "ja/code/scheduled-coding-tasks",
                   "ja/code/non-interactive",
                   "ja/code/remote-machines"
                 ]
@@ -561,6 +564,7 @@
                   "fr/code/cloud-chats",
                   "fr/code/cloud-sessions",
                   "fr/code/cloud-environments",
+                  "fr/code/scheduled-coding-tasks",
                   "fr/code/non-interactive",
                   "fr/code/remote-machines"
                 ]
@@ -713,6 +717,7 @@
                   "es/code/cloud-chats",
                   "es/code/cloud-sessions",
                   "es/code/cloud-environments",
+                  "es/code/scheduled-coding-tasks",
                   "es/code/non-interactive",
                   "es/code/remote-machines"
                 ]
