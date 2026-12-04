@@ -29,6 +29,21 @@ Un dépôt public sur lequel l'app n'est pas installée reste utilisable, en lec
 
 La machine de la session se met en veille quand la session est inactive, et se réveille quand vous envoyez un message. **Archive** supprime la machine : ce que la session a poussé sur sa branche reste sur GitHub, et tout ce qui n'a pas été poussé est perdu.
 
+## Démarrer une session depuis un lien
+
+Un lien peut ouvrir la page Code avec la tâche déjà écrite et le dépôt choisi. Mettez-en un dans un README, une issue ou un message : la personne qui l'ouvre part de la même tâche.
+
+```text
+https://app.aristralabs.com/code?q=Fix%20the%20failing%20test&repo=acme/payments
+```
+
+| Partie | Ce qu'elle fait |
+|---|---|
+| `q` | La tâche, écrite dans la zone de saisie. Encodez les espaces et les autres caractères spéciaux pour une URL (`%20` pour une espace). Le texte au-delà de 14 000 caractères est coupé. `prompt` fonctionne de la même façon. |
+| `repo` | Le dépôt, sous la forme `owner/name`. Il est choisi si votre connexion GitHub y a accès ; sinon, choisissez-le vous-même. |
+
+Rien ne démarre tant que vous ne l'envoyez pas. Une note au-dessus de la zone de saisie indique que la tâche vient d'un lien : lisez-la avant de commencer, car un prompt malveillant pourrait pousser Aristra à des actions nuisibles ou au partage de vos données.
+
 ## GitHub dans une session
 
 La session travaille sur une branche à elle, nommée `aristra/` suivi de trois mots, créée à partir de la branche de départ. Quand un tour se termine avec de nouveaux commits, Aristra pousse cette branche sur GitHub. Il ne pousse que cette branche, et jamais en force. Les modifications non commitées ne sont pas poussées sur la branche. Avant que la machine se mette en veille, Aristra les enregistre dans le dépôt sur GitHub, hors de toute branche, pour que la session les retrouve.
