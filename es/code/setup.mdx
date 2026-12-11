@@ -15,26 +15,9 @@ Cada compilación lleva todo lo que necesita, incluidos su propio Node y su prop
 
 ## Instalar
 
-```sh
-curl -fsSL https://aristralabs.com/install.sh | sh              # the latest release
-curl -fsSL https://aristralabs.com/install.sh | sh -s stable    # the stable channel
-curl -fsSL https://aristralabs.com/install.sh | sh -s 1.2.1     # one version
-```
-
-El script:
-
-1. Elige la compilación para tu máquina.
-2. La descarga y comprueba su suma SHA-256 con el manifiesto de la versión.
-3. La instala en `~/.local/share/aristra/versions/<version>/` y hace que `~/.local/bin/aristra` apunte a ella.
-4. Añade `~/.local/bin` al perfil de tu shell cuando no está en tu `PATH` o cuando otro `aristra` va primero (con fish, muestra el comando `fish_add_path` que debes ejecutar).
-5. Ofrece eliminar un `aristra` anterior instalado con npm o bun que iría primero en tu `PATH`.
-6. Ofrece iniciar `aristra`.
-
-Las preguntas se hacen en la terminal, así que funcionan con `curl | sh`. Sin terminal, o con `ARISTRA_NON_INTERACTIVE=1`, no pregunta nada y elige la respuesta segura.
-
-<Warning>
-El instalador se niega a ejecutarse con `sudo` desde tu propio shell, porque se instalaría en la carpeta personal de root. Para instalarlo para root mediante sudo a propósito, define `ARISTRA_INSTALL_ALLOW_SUDO=1`. En un contenedor o en CI que se ejecuta como root, se instala para root como de costumbre.
-</Warning>
+<Note>
+La Aristra CLI aún no está disponible para descargar. Las cuentas nuevas se abren por tandas: [pide acceso anticipado](https://app.aristralabs.com/sign-up).
+</Note>
 
 ## Canales de versiones
 

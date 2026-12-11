@@ -15,26 +15,9 @@ Chaque version embarque tout ce dont elle a besoin, y compris ses propres Node e
 
 ## Installer
 
-```sh
-curl -fsSL https://aristralabs.com/install.sh | sh              # the latest release
-curl -fsSL https://aristralabs.com/install.sh | sh -s stable    # the stable channel
-curl -fsSL https://aristralabs.com/install.sh | sh -s 1.2.1     # one version
-```
-
-Le script :
-
-1. Choisit la version adaptée à votre machine.
-2. La télécharge et vérifie sa somme de contrôle SHA-256 par rapport au manifeste de la version.
-3. L'installe dans `~/.local/share/aristra/versions/<version>/` et fait pointer `~/.local/bin/aristra` vers elle.
-4. Ajoute `~/.local/bin` au profil de votre shell quand ce dossier n'est pas dans votre `PATH`, ou quand un autre `aristra` passe en premier (pour fish, il affiche la commande `fish_add_path` à lancer).
-5. Propose de supprimer un ancien `aristra` installé avec npm ou bun qui passerait en premier dans votre `PATH`.
-6. Propose de lancer `aristra`.
-
-Les questions sont posées dans le terminal : elles fonctionnent donc avec `curl | sh`. Sans terminal, ou avec `ARISTRA_NON_INTERACTIVE=1`, il ne demande rien et prend la réponse sûre.
-
-<Warning>
-L'installateur refuse de s'exécuter sous `sudo` depuis votre propre shell, car il installerait dans le dossier personnel de root. Pour installer volontairement pour root via sudo, définissez `ARISTRA_INSTALL_ALLOW_SUDO=1`. Dans un conteneur ou une CI qui tourne en root, il installe pour root comme d'habitude.
-</Warning>
+<Note>
+L'Aristra CLI n'est pas encore disponible au téléchargement. Les nouveaux comptes ouvrent par vagues : [demandez un accès anticipé](https://app.aristralabs.com/sign-up).
+</Note>
 
 ## Canaux de publication
 
