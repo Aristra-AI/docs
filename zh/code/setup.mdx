@@ -15,26 +15,9 @@ description: "在macOS、Linux以及通过WSL在Windows上安装、更新、切�
 
 ## 安装
 
-```sh
-curl -fsSL https://aristralabs.com/install.sh | sh              # the latest release
-curl -fsSL https://aristralabs.com/install.sh | sh -s stable    # the stable channel
-curl -fsSL https://aristralabs.com/install.sh | sh -s 1.2.1     # one version
-```
-
-该脚本会：
-
-1. 选择适合你机器的版本。
-2. 下载它，并根据该版本的清单校验其SHA-256校验和。
-3. 把它安装到`~/.local/share/aristra/versions/<version>/`，并让`~/.local/bin/aristra`指向它。
-4. 当`~/.local/bin`不在你的`PATH`中，或者有另一个`aristra`排在它前面时，把它添加到你的shell配置文件中（对于fish，它会打印需要运行的`fish_add_path`命令）。
-5. 如果有用npm或bun安装的旧版`aristra`会在你的`PATH`中排在前面，它会提出将其删除。
-6. 提出启动`aristra`。
-
-问题会在终端上询问，所以通过`curl | sh`运行时也能正常工作。没有终端时，或设置了`ARISTRA_NON_INTERACTIVE=1`时，它不会询问任何问题，而是采用安全的答复。
-
-<Warning>
-安装程序拒绝在你自己的shell中通过`sudo`运行，因为那样会安装到root的主文件夹中。如果你确实要通过sudo为root安装，请设置`ARISTRA_INSTALL_ALLOW_SUDO=1`。在以root身份运行的容器或CI中，它会照常为root安装。
-</Warning>
+<Note>
+Aristra CLI暂时还不能下载。新账户分批开放：[申请抢先体验](https://app.aristralabs.com/sign-up)。
+</Note>
 
 ## 发布通道
 
