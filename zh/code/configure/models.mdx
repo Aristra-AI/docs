@@ -53,8 +53,8 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
     - **Ollama**：在`OLLAMA_HOST`指定的位置查找（与Ollama自己读取该变量的方式相同），否则在`localhost:11434`查找。请在运行时启动之前设置`OLLAMA_HOST`；修改之后，运行`aristra runtime stop`。
     - **LM Studio**：只在`localhost:1234`查找。
     - **工具**：Aristra Code通过工具工作，所以请选择能够调用工具的模型。不能调用工具的模型会以其服务器的错误失败。
-    - **上下文窗口**：至少16,384个token。Ollama默认给的通常更少；这时这一轮会停止，并说明如何调大它（Ollama应用中的Context length，或`OLLAMA_CONTEXT_LENGTH=16384`）。LM Studio会在模型加载后检查；请以16K或更大的上下文加载它。在Ollama上的每一轮之前，Aristra会等待模型加载。
-    - **适配**：`aristra models`会说明每个模型是**fits this computer**、**tight on memory**还是**too big for this computer**（`/model`中为**fits**、**tight on memory**、**too big for this computer**，并显示内存；Aristra Desktop中为**Fits**、**Tight fit**、**Too big**）。估算值是模型加上它在16K或更大窗口下的工作内存，与你电脑的总内存相比：不超过75%为fits，不超过90%为tight。这只是建议；任何模型仍然都可以选择。
+    - **上下文窗口**：至少16,384个token。Ollama默认给的通常更少；这时这一轮会停止，并说明如何调大它（Ollama应用中的Context length，或`OLLAMA_CONTEXT_LENGTH=16384`）。LM Studio会在模型加载后检查；请以16K或更大的上下文加载它。llama.cpp的服务器和vLLM也会在每一轮之前检查（`--ctx-size`、`--max-model-len`）。在Ollama上的每一轮之前，Aristra会等待模型加载。
+    - **适配**：`aristra models`会说明每个模型是**fits this computer**、**tight on memory**还是**too big for this computer**（`/model`中为**fits**、**tight on memory**、**too big for this computer**，并显示内存；Aristra Desktop中为**Fits**、**Tight fit**、**Too big**）。估算值是模型加上它在64K窗口下（如果模型训练时支持的上限更小，则按该上限）的对话所占内存，与你电脑的显卡能容纳的内存相比：参见[本地模型的硬件](/zh/hardware)。只有这台电脑上、会报告每个模型大小的服务器才会显示标签。这只是建议；任何模型仍然都可以选择。
     - **在哪里使用**：本地模型在这台电脑上的对话中运行。云端对话使用Aristra的模型。在Aristra Desktop中，任一标签页里把**Runs on**设为**This Mac**的对话都可以使用它们。
     - **限制**：对于不接受图片的模型，图片会被排除；本地模型没有推理级别，所以`/effort`不适用。
     - `aristra doctor`会向每个本地服务器请求5秒，并把有响应的列为就绪。没有响应的本地服务器，只有当它是你默认模型（终端的默认模型）的来源时，才会被标记为`fix`。
@@ -63,11 +63,11 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
     任何支持Chat Completions、Responses或Anthropic Messages的服务器都可以：vLLM、llama.cpp的服务器、公司网关、代理。一次只能设置一个。
 
     - **Aristra Desktop**：在**Settings › Models**中的**On this Mac**下，选择**Custom endpoint › Set up**：填写名称、API、**Base URL**，需要时再填写密钥和模型ID。
-    - **终端**：`aristra keys add custom`会询问地址、它支持的API、它的模型、一个名称和一个密钥。或者用`--url`、`--wire chat_completions|responses|anthropic`、`--name`和`--model`（每个模型重复一次）给出，对于不需要密钥的服务器加上`--no-key`。`aristra keys remove custom`会删除该端点。
+    - **终端**：`aristra keys add custom`会询问地址、它支持的API、它的模型、一个名称和一个密钥。或者用`--url`、`--wire chat_completions|responses|anthropic`、`--name`、`--model`（每个模型重复一次）和`--context-window <tokens>`给出，对于不需要密钥的服务器加上`--no-key`。`aristra keys remove custom`会删除该端点。
 
     对于Chat Completions和Responses，地址要包含API的路径，通常是`/v1`；对于Anthropic Messages，请不要加`/v1`。地址必须是`https://`；`http://`只适用于`localhost`、`127.0.0.1`或`::1`。模型来自服务器的列表；当无法读取该列表时，会使用你提供的名称，对于Anthropic Messages则总是使用这些名称。
 
-    它保存在`~/.aristra/sources.json`中，它的密钥保存在凭据存储中，并与地址绑定：新地址需要重新提供密钥。当它的地址位于你的电脑或网络中时，付费方为“this computer”，否则为“your key”。Aristra假定它的窗口为128K，并且不做检查；如果服务器表示对话太长，会先进行总结再重试。
+    它保存在`~/.aristra/sources.json`中，它的密钥保存在凭据存储中，并与地址绑定：新地址需要重新提供密钥。当它的地址位于你的电脑或网络中时，付费方为“this computer”，否则为“your key”。在你的电脑或网络上，Aristra会根据服务器的应答分辨llama.cpp的服务器、vLLM、Ollama和LM Studio，从它们读取每个模型的窗口，并在每一轮之前检查。其他服务器的窗口以其模型列表为准；列表中没有时，用`--context-window`给出（Aristra Desktop中为**Context window**）。没有给出时，对于你的电脑或网络上的服务器，Aristra假定为32,000个token，其他地方的服务器为128,000个。如果服务器表示对话太长，会先进行总结再重试。
   </Accordion>
 </AccordionGroup>
 

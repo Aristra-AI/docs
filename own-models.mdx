@@ -93,7 +93,7 @@ Aristra Desktop is for Mac. The terminal runs on macOS, Linux, and Windows throu
 
     1. Open **Settings › Models**. Under **On this Mac**, **Ollama** shows **Connected** and how many models are installed. If it says **Not running**, start Ollama (or pull a model, if none is installed) and choose **Check again**.
     2. Start a new chat and set **Runs on** to **This Mac**.
-    3. In the model menu, choose your model under **Ollama**. It shows **Fits**, **Tight fit** or **Too big** for this Mac's memory.
+    3. In the model menu, choose your model under **Ollama**. It shows **Fits**, **Tight fit** or **Too big** for this Mac's memory: see [Hardware for local models](/hardware).
 
     To make it the default, choose it in **Settings › Models › Default model**. If Ollama isn't running when you start a chat, the chat starts on the first source that is ready, so check the model menu.
 
@@ -105,7 +105,7 @@ Aristra Desktop is for Mac. The terminal runs on macOS, Linux, and Windows throu
        aristra models --source ollama
        ```
 
-       It lists your models under **Ollama (ollama): runs on this computer**. Each says whether it **fits this computer**, is **tight on memory**, or is **too big for this computer**, with the memory it needs at a 16K window. Pick one that fits.
+       It lists your models under **Ollama (ollama): runs on this computer**. Each says whether it **fits this computer**, is **tight on memory**, or is **too big for this computer**, with the memory it needs at a 64K window, or at the most the model was trained for if that is less. Pick one that fits.
     2. In a chat, run `/model` and choose the model under **Ollama**. It becomes the default for new chats, and the footer shows **this computer** as who pays. For one chat only, start with `aristra --source ollama -m qwen3:8b`.
 
     The first message can take a while: Aristra waits for Ollama to load the model.
@@ -140,10 +140,12 @@ Aristra Desktop is for Mac. The terminal runs on macOS, Linux, and Windows throu
   <Tab title="Another server">
     Any server that speaks Chat Completions, Responses or Anthropic's Messages: vLLM, llama.cpp's server, MLX, a company gateway or a proxy. You can set up one at a time.
 
+    On your computer or network, Aristra tells llama.cpp's server, vLLM, Ollama and LM Studio apart by what they answer, and reads the window each model runs with. For any other server, give the window yourself. See [Connect a server](/hardware#connect-a-server).
+
     **In Aristra Desktop**
 
     1. Open **Settings › Models**. Under **On this Mac**, on **Custom endpoint**, choose **Set up**.
-    2. Fill in a **Name**, the API it speaks (**Chat Completions**, **Responses** or **Anthropic Messages**), the **Base URL**, and, if needed, the API key and the model ids.
+    2. Fill in a **Name**, the API it speaks (**Chat Completions**, **Responses** or **Anthropic Messages**), the **Base URL**, and, if needed, the API key, the model ids and the **Context window** (for a server that doesn't say its own).
     3. Choose **Save**. The row shows the name and **Connected**.
     4. Choose its model in the model menu of a chat on this Mac.
 
@@ -155,7 +157,7 @@ Aristra Desktop is for Mac. The terminal runs on macOS, Linux, and Windows throu
        aristra keys add custom --url http://localhost:8000/v1 --wire chat_completions --name "My server" --model qwen3-coder --no-key
        ```
 
-       Or run `aristra keys add custom` and answer each question: the address, the API it speaks (`chat_completions`, `responses` or `anthropic`), its model names, a name and its key. A flag you leave out is asked; press Enter for its default.
+       Or run `aristra keys add custom` and answer each question: the address, the API it speaks (`chat_completions`, `responses` or `anthropic`), its model names, a name and its key. A flag you leave out is asked; press Enter for its default. For a server that doesn't say its window, add `--context-window` with the window in tokens, such as `32k`.
     2. It says **Saved** with the name and address. Check its models with `aristra models --source custom`.
     3. In a chat, run `/model` and choose the model under your server's name.
 
@@ -184,7 +186,7 @@ Signing in with a Claude subscription isn't offered: use Claude models through A
     Download one with `ollama pull`, then choose **Check again** in Aristra Desktop or run `/model` again.
   </Accordion>
   <Accordion title="The context window is too small">
-    The chat stops and says the model's window is under 16,384 tokens. In Ollama, set **Context length** to 16k or more in the app's settings, or start it with `OLLAMA_CONTEXT_LENGTH=16384`. In LM Studio, load the model again with a context length of 16k or more.
+    The chat stops and says the model's window is under 16,384 tokens. In Ollama, set **Context length** to 16k or more in the app's settings, or start it with `OLLAMA_CONTEXT_LENGTH=16384`. In LM Studio, load the model again with a context length of 16k or more. Start llama.cpp's server with `--ctx-size 16384` or more, and vLLM with `--max-model-len 16384` or more.
   </Accordion>
   <Accordion title="The server returns an error on the first message">
     Often the model can't call tools. Choose a model that can, and check the server's own log.
@@ -197,4 +199,4 @@ Signing in with a Claude subscription isn't offered: use Claude models through A
   </Accordion>
 </AccordionGroup>
 
-For every detail (fallbacks, side models, the fit estimate, usage), see [Models](/code/configure/models).
+For how the fit is judged, see [Hardware for local models](/hardware). For every other detail (fallbacks, side models, usage), see [Models](/code/configure/models).

@@ -1,0 +1,77 @@
+---
+title: "Le matériel pour les modèles locaux"
+description: "Les modèles que votre ordinateur peut faire tourner, comment Aristra estime si un modèle tient, et comment connecter llama.cpp, vLLM, MLX et d'autres serveurs."
+---
+
+Un modèle sur votre ordinateur a besoin de place pour deux choses : ses poids, à peu près la taille de son fichier, et sa conversation, qui grandit avec chaque token qu'il garde. Aristra additionne les deux pour chaque modèle local et lui donne une mention selon la mémoire de votre ordinateur.
+
+## Ce que signifient les mentions
+
+| Aristra Desktop | Terminal | Signification |
+|---|---|---|
+| **Fits** | fits this computer | Il tourne entièrement sur la partie graphique, à pleine vitesse. |
+| **Tight fit** | tight on memory | Il tourne, mais en partie sur le CPU, ou votre ordinateur utilise le swap. Il sera lent. |
+| **Too big** | too big for this computer | Il ne tient pas en mémoire. |
+
+Une mention est un conseil : vous pouvez toujours choisir n'importe quel modèle.
+
+## Comment la taille est estimée
+
+Aristra compte les poids du modèle plus sa conversation pour une fenêtre de 64K tokens, ou pour le maximum appris par le modèle s'il est plus petit. C'est la place dont une session de travail a besoin avant qu'Aristra la résume. Une couche à fenêtre glissante ou récurrente garde moins de la conversation qu'une couche à attention complète, et chaque type est compté tel qu'il est.
+
+Ce qui compte comme place dépend de la partie graphique :
+
+| Votre ordinateur | Fits | Tight fit |
+|---|---|---|
+| Mac avec puce Apple | Dans la mémoire que macOS laisse à la partie graphique : environ les trois quarts, ou ce que vous réglez avec `iogpu.wired_limit_mb` | Dans les neuf dixièmes de sa mémoire |
+| Un ordinateur avec une carte graphique NVIDIA | Dans la mémoire propre de la carte, moins 2 Go ou 9 %, le plus grand des deux, pour le bureau et les autres programmes. Plusieurs cartes s'additionnent | Dans celle-ci, plus les quatre cinquièmes de la mémoire de l'ordinateur |
+| NVIDIA à mémoire partagée (DGX Spark, Jetson), graphique AMD ou Intel, ou sans partie graphique | Dans les quatre cinquièmes de sa mémoire | Dans les neuf dixièmes de sa mémoire |
+
+Par exemple, sur un Mac avec 16 Go de mémoire, `qwen3:1.7b` dans Ollama a besoin d'environ 6,1 Go pour sa fenêtre de 40 960 tokens, et tient.
+
+Aristra n'estime la taille que pour un serveur sur cet ordinateur qui indique la taille de chaque modèle : Ollama, LM Studio et le serveur de llama.cpp. Un serveur sur une autre machine a sa propre mémoire, donc ses modèles n'ont pas de mention. Ceux de vLLM non plus : vLLM réserve sa mémoire au démarrage et ne démarre pas sans place.
+
+## Voir les mentions
+
+- **Aristra Desktop** : dans un chat dont **Runs on** est réglé sur **This Mac**, le menu des modèles affiche **Fits**, **Tight fit** ou **Too big** à côté de chaque modèle local. Survolez la mention pour voir la mémoire nécessaire.
+- **Terminal** : `aristra models --source ollama` (ou `lmstudio`, ou `custom`) liste chaque modèle avec sa mention, la mémoire nécessaire et la fenêtre utilisée pour l'estimation. `/model` affiche la même chose dans un chat.
+
+## Faire tenir un modèle
+
+- Choisissez un modèle plus petit, ou une quantification plus petite du même modèle, par exemple Q4 au lieu de Q8.
+- Fermez les autres programmes qui utilisent la partie graphique.
+- Sur un Mac, vous pouvez laisser plus de mémoire à la partie graphique avec `sudo sysctl iogpu.wired_limit_mb=<mégaoctets>`. Le réglage dure jusqu'au redémarrage, et Aristra le lit. Laissez assez de mémoire pour macOS et vos apps.
+
+## Connecter un serveur
+
+Ollama et LM Studio sont trouvés tout seuls : voir [Utiliser votre propre modèle](/fr/own-models). Tout autre serveur est un endpoint personnalisé. Aristra reconnaît le serveur à ce qu'il répond, et lit ce que ce serveur dit de ses modèles.
+
+| Serveur | Le démarrer, par exemple | Ce qu'Aristra lit |
+|---|---|---|
+| llama.cpp (`llama-server`) | `llama-server -m model.gguf --ctx-size 65536 --jinja --port 8080` | La fenêtre avec laquelle chaque modèle tourne et, sur cet ordinateur, la taille, d'après le fichier du modèle |
+| vLLM | `vllm serve Qwen/Qwen3-8B --max-model-len 65536 --enable-auto-tool-choice --tool-call-parser hermes` | La fenêtre avec laquelle chaque modèle tourne. Pas de mention de taille |
+| Ollama ou LM Studio à une autre adresse | Comme d'habitude | Ce qu'Aristra lit quand il les trouve tout seul |
+| Un autre serveur, comme celui de MLX (`mlx_lm.server`) | Comme l'indique sa documentation | Sa liste de modèles seulement : indiquez la fenêtre vous-même |
+
+Ajoutez-le ensuite comme endpoint personnalisé, avec l'adresse sur laquelle il écoute :
+
+```sh
+aristra keys add custom --url http://localhost:8080/v1 --name "llama.cpp" --no-key
+```
+
+Dans Aristra Desktop, ouvrez **Settings › Models** et, sous **On this Mac**, sur **Custom endpoint**, choisissez **Set up**, avec `http://localhost:8080/v1` comme **Base URL**.
+
+- Aristra travaille avec des outils, donc le serveur doit laisser le modèle les appeler : le serveur de llama.cpp a besoin de `--jinja`, et vLLM de `--enable-auto-tool-choice` avec le `--tool-call-parser` du modèle.
+- Une fenêtre de moins de 16 384 tokens arrête le chat, qui indique comment l'augmenter : `--ctx-size` pour llama.cpp, `--max-model-len` pour vLLM. Avec `--parallel` de llama.cpp, chaque requête reçoit sa part de la fenêtre.
+
+### Un serveur qui n'indique pas sa fenêtre
+
+Aristra affiche sa fenêtre comme inconnue. Tant que vous ne l'indiquez pas, Aristra résume une conversation avec un tel serveur, sur votre ordinateur ou votre réseau, quand elle approche de 32 000 tokens. Indiquez la fenêtre en tokens, par exemple `32768` ou `32k` : **Context window** dans les réglages de l'endpoint personnalisé dans Aristra Desktop, ou `--context-window` dans le terminal :
+
+```sh
+aristra keys add custom --url http://localhost:8081/v1 --name "MLX" --context-window 32k --no-key
+```
+
+### Un serveur sur une autre machine
+
+Il lui faut une adresse `https://`. La fenêtre de chaque modèle s'affiche quand le serveur l'indique, mais sans mention de taille, et son payeur est **this computer** quand il est sur votre réseau.

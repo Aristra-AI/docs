@@ -53,8 +53,8 @@ description: "Aristra Code が使うモデルと支払い元を選びます。Ar
     - **Ollama** は、`OLLAMA_HOST` で指定された場所（Ollama と同じ方法で読み取ります）、なければ `localhost:11434` で見つけます。`OLLAMA_HOST` はランタイムが起動する前に設定してください。変更したあとは `aristra runtime stop` を実行します。
     - **LM Studio** は、`localhost:1234` でのみ見つけます。
     - **ツール**：Aristra Code はツールを通じて作業するため、ツールを呼び出せるモデルを選んでください。呼び出せないモデルは、サーバーのエラーで失敗します。
-    - **コンテキストウィンドウ**：16,384 トークン以上が必要です。Ollama の既定値はこれより小さいことが多く、その場合はターンが停止し、増やす方法（Ollama アプリの Context length、または `OLLAMA_CONTEXT_LENGTH=16384`）が表示されます。LM Studio はモデルの読み込み後に確認されるので、16K 以上で読み込んでください。Ollama では、各ターンの前に、Aristra はモデルの読み込みを待ちます。
-    - **収まり具合**：`aristra models` は、各モデルについて **fits this computer**、**tight on memory**、**too big for this computer** のいずれかを表示します（`/model` では **fits**、**tight on memory**、**too big for this computer** とメモリ量、Aristra Desktop では **Fits**、**Tight fit**、**Too big**）。見積もりは、モデルと 16K 以上のウィンドウでの作業用メモリの合計を、コンピューターの総メモリと比べたものです。75% までなら fits、90% までなら tight です。あくまで目安で、どのモデルでも選べます。
+    - **コンテキストウィンドウ**：16,384 トークン以上が必要です。Ollama の既定値はこれより小さいことが多く、その場合はターンが停止し、増やす方法（Ollama アプリの Context length、または `OLLAMA_CONTEXT_LENGTH=16384`）が表示されます。LM Studio はモデルの読み込み後に確認されるので、16K 以上で読み込んでください。llama.cpp のサーバーと vLLM も各ターンの前に確認されます（`--ctx-size`、`--max-model-len`）。Ollama では、各ターンの前に、Aristra はモデルの読み込みを待ちます。
+    - **収まり具合**：`aristra models` は、各モデルについて **fits this computer**、**tight on memory**、**too big for this computer** のいずれかを表示します（`/model` では **fits**、**tight on memory**、**too big for this computer** とメモリ量、Aristra Desktop では **Fits**、**Tight fit**、**Too big**）。見積もりは、モデルと 64K のウィンドウ（モデルの学習時の上限がそれより小さい場合はその上限）での会話が使うメモリの合計を、コンピューターのグラフィックスが使えるメモリと比べたものです。[ローカルモデルのハードウェア](/ja/hardware)を参照してください。ラベルが付くのは、このコンピューター上で、各モデルのサイズを伝えるサーバーだけです。あくまで目安で、どのモデルでも選べます。
     - **使える場所**：ローカルモデルは、このコンピューター上のチャットで動きます。クラウドチャットでは Aristra のモデルが使われます。Aristra Desktop では、どちらのタブでも **Runs on** を **This Mac** に設定したチャットで使えます。
     - **制限**：画像を受け付けないモデルでは画像が除外されます。また、ローカルモデルには推論のレベルがないため、`/effort` は適用されません。
     - `aristra doctor` は、各ローカルサーバーに 5 秒間問い合わせ、応答したものを準備完了として一覧表示します。応答しないローカルサーバーが `fix` と表示されるのは、それが既定のモデル（ターミナルの既定）のソースである場合だけです。
@@ -63,11 +63,11 @@ description: "Aristra Code が使うモデルと支払い元を選びます。Ar
     Chat Completions、Responses、Anthropic の Messages に対応したサーバーなら何でも使えます。vLLM、llama.cpp のサーバー、社内ゲートウェイ、プロキシなどです。設定できるのは一度に 1 つです。
 
     - **Aristra Desktop**：**Settings › Models** の **On this Mac** の下で、**Custom endpoint › Set up** を選び、名前、API、**Base URL**、必要に応じてキーとモデル ID を入力します。
-    - **ターミナル**：`aristra keys add custom` を実行すると、アドレス、対応する API、モデル、名前、キーを尋ねられます。または、`--url`、`--wire chat_completions|responses|anthropic`、`--name`、`--model`（モデルごとに繰り返す）で指定し、キーが不要なサーバーには `--no-key` を付けます。`aristra keys remove custom` でエンドポイントを削除します。
+    - **ターミナル**：`aristra keys add custom` を実行すると、アドレス、対応する API、モデル、名前、キーを尋ねられます。または、`--url`、`--wire chat_completions|responses|anthropic`、`--name`、`--model`（モデルごとに繰り返す）、`--context-window <tokens>` で指定し、キーが不要なサーバーには `--no-key` を付けます。`aristra keys remove custom` でエンドポイントを削除します。
 
     Chat Completions と Responses では、アドレスに API のパス（通常は `/v1`）を含めます。Anthropic Messages では `/v1` を含めません。アドレスは `https://` である必要があり、`http://` が使えるのは `localhost`、`127.0.0.1`、`::1` だけです。モデルはサーバーの一覧から取得されます。指定した名前は、その一覧を読み取れない場合に使われ、Anthropic Messages では常に使われます。
 
-    エンドポイントは `~/.aristra/sources.json` に保存され、そのキーはアドレスに結び付けて認証情報ストアに保存されます。アドレスを変えると、キーをもう一度入力する必要があります。アドレスがコンピューター上かネットワーク内にあれば支払い元は「this computer」に、それ以外は「your key」になります。Aristra はウィンドウを 128K と想定し、確認は行いません。会話が長すぎるとサーバーが返した場合は、要約して再試行します。
+    エンドポイントは `~/.aristra/sources.json` に保存され、そのキーはアドレスに結び付けて認証情報ストアに保存されます。アドレスを変えると、キーをもう一度入力する必要があります。アドレスがコンピューター上かネットワーク内にあれば支払い元は「this computer」に、それ以外は「your key」になります。お使いのコンピューターやネットワーク上では、Aristra はサーバーの応答から llama.cpp のサーバー、vLLM、Ollama、LM Studio を見分け、各モデルのウィンドウを読み取って各ターンの前に確認します。ほかのサーバーのウィンドウは、そのモデル一覧に書かれているものです。書かれていない場合は `--context-window`（Aristra Desktop では **Context window**）で指定します。指定がなければ、コンピューター上かネットワーク内のサーバーでは 32,000 トークン、それ以外では 128,000 トークンと想定します。会話が長すぎるとサーバーが返した場合は、要約して再試行します。
   </Accordion>
 </AccordionGroup>
 

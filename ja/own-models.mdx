@@ -93,7 +93,7 @@ Aristra Desktop は Mac 用です。ターミナルは macOS、Linux、WSL2 経�
 
     1. **Settings › Models** を開きます。**On this Mac** の下で、**Ollama** に **Connected** とインストール済みのモデル数が表示されます。**Not running** と表示されている場合は、Ollama を起動して（モデルがない場合は pull して）、**Check again** を選択します。
     2. 新しいチャットを始め、**Runs on** を **This Mac** に設定します。
-    3. モデルメニューの **Ollama** の下でモデルを選択します。この Mac のメモリに対して **Fits**、**Tight fit**、**Too big** のいずれかが表示されます。
+    3. モデルメニューの **Ollama** の下でモデルを選択します。この Mac のメモリに対して **Fits**、**Tight fit**、**Too big** のいずれかが表示されます。[ローカルモデルのハードウェア](/ja/hardware)を参照してください。
 
     既定のモデルにするには、**Settings › Models › Default model** で選択します。チャットを始めるときに Ollama が起動していないと、準備のできている最初のソースでチャットが始まるため、モデルメニューを確認してください。
 
@@ -105,7 +105,7 @@ Aristra Desktop は Mac 用です。ターミナルは macOS、Linux、WSL2 経�
        aristra models --source ollama
        ```
 
-       **Ollama (ollama): runs on this computer** の下にモデルが一覧表示されます。それぞれに、**fits this computer**、**tight on memory**、**too big for this computer** のいずれかと、16K のウィンドウで必要なメモリが表示されます。収まるものを選んでください。
+       **Ollama (ollama): runs on this computer** の下にモデルが一覧表示されます。それぞれに、**fits this computer**、**tight on memory**、**too big for this computer** のいずれかと、64K のウィンドウ（モデルの学習時の上限がそれより小さい場合はその上限）で必要なメモリが表示されます。収まるものを選んでください。
     2. チャットで `/model` を実行し、**Ollama** の下にあるモデルを選択します。これが新しいチャットの既定になり、フッターには支払い元として **this computer** が表示されます。1 つのチャットだけで使う場合は、`aristra --source ollama -m qwen3:8b` で始めます。
 
     最初のメッセージには時間がかかることがあります。Aristra は Ollama がモデルを読み込むまで待つためです。
@@ -140,10 +140,12 @@ Aristra Desktop は Mac 用です。ターミナルは macOS、Linux、WSL2 経�
   <Tab title="その他のサーバー">
     Chat Completions、Responses、Anthropic の Messages に対応したサーバーなら何でも使えます。vLLM、llama.cpp のサーバー、MLX、社内ゲートウェイ、プロキシなどです。設定できるのは一度に 1 つです。
 
+    お使いのコンピューターやネットワーク上では、Aristra はサーバーの応答から llama.cpp のサーバー、vLLM、Ollama、LM Studio を見分け、各モデルが実際に使うウィンドウを読み取ります。ほかのサーバーでは、ウィンドウを自分で指定します。[サーバーをつなぐ](/ja/hardware)を参照してください。
+
     **Aristra Desktop で設定する**
 
     1. **Settings › Models** を開きます。**On this Mac** の下にある **Custom endpoint** で **Set up** を選択します。
-    2. **Name**、サーバーが対応する API（**Chat Completions**、**Responses**、**Anthropic Messages**）、**Base URL** を入力し、必要に応じて API キーとモデル ID も入力します。
+    2. **Name**、サーバーが対応する API（**Chat Completions**、**Responses**、**Anthropic Messages**）、**Base URL** を入力し、必要に応じて API キー、モデル ID、**Context window**（自分のウィンドウを伝えないサーバーの場合）も入力します。
     3. **Save** を選択します。行に名前と **Connected** が表示されます。
     4. この Mac 上のチャットのモデルメニューで、そのサーバーのモデルを選択します。
 
@@ -155,7 +157,7 @@ Aristra Desktop は Mac 用です。ターミナルは macOS、Linux、WSL2 経�
        aristra keys add custom --url http://localhost:8000/v1 --wire chat_completions --name "My server" --model qwen3-coder --no-key
        ```
 
-       または、`aristra keys add custom` を実行して、アドレス、対応する API（`chat_completions`、`responses`、`anthropic`）、モデル名、名前、キーの質問に順に答えます。指定しなかったフラグは質問されます。Enter キーを押すと既定値になります。
+       または、`aristra keys add custom` を実行して、アドレス、対応する API（`chat_completions`、`responses`、`anthropic`）、モデル名、名前、キーの質問に順に答えます。指定しなかったフラグは質問されます。Enter キーを押すと既定値になります。自分のウィンドウを伝えないサーバーには、`--context-window` にトークン数のウィンドウ（`32k` など）を付けます。
     2. 名前とアドレスとともに **Saved** と表示されます。`aristra models --source custom` でモデルを確認します。
     3. チャットで `/model` を実行し、サーバーの名前の下にあるモデルを選択します。
 
@@ -184,7 +186,7 @@ Claude のサブスクリプションでのサインインには対応してい�
     `ollama pull` でモデルをダウンロードしてから、Aristra Desktop で **Check again** を選択するか、もう一度 `/model` を実行します。
   </Accordion>
   <Accordion title="コンテキストウィンドウが小さすぎる">
-    チャットが停止し、モデルのウィンドウが 16,384 トークン未満であると表示されます。Ollama では、アプリの設定で **Context length** を 16k 以上にするか、`OLLAMA_CONTEXT_LENGTH=16384` を付けて起動します。LM Studio では、コンテキスト長を 16k 以上にしてモデルを読み込み直します。
+    チャットが停止し、モデルのウィンドウが 16,384 トークン未満であると表示されます。Ollama では、アプリの設定で **Context length** を 16k 以上にするか、`OLLAMA_CONTEXT_LENGTH=16384` を付けて起動します。LM Studio では、コンテキスト長を 16k 以上にしてモデルを読み込み直します。llama.cpp のサーバーは `--ctx-size 16384` 以上で、vLLM は `--max-model-len 16384` 以上で起動します。
   </Accordion>
   <Accordion title="最初のメッセージでサーバーがエラーを返す">
     多くの場合、モデルがツールを呼び出せないことが原因です。ツールを呼び出せるモデルを選び、サーバー自体のログを確認してください。
@@ -197,4 +199,4 @@ Claude のサブスクリプションでのサインインには対応してい�
   </Accordion>
 </AccordionGroup>
 
-フォールバック、サイドモデル、収まり具合の見積もり、使用量など、すべての詳細は[モデル](/ja/code/configure/models)を参照してください。
+収まり具合の判断方法は[ローカルモデルのハードウェア](/ja/hardware)を参照してください。フォールバック、サイドモデル、使用量など、そのほかの詳細は[モデル](/ja/code/configure/models)を参照してください。

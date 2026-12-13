@@ -1,0 +1,77 @@
+---
+title: "El hardware para modelos locales"
+description: "Qué modelos puede ejecutar tu computadora, cómo estima Aristra si un modelo cabe y cómo conectar llama.cpp, vLLM, MLX y otros servidores."
+---
+
+Un modelo en tu computadora necesita espacio para dos cosas: sus pesos, más o menos el tamaño de su archivo, y su conversación, que crece con cada token que guarda. Aristra suma las dos para cada modelo local y le pone una etiqueta según la memoria de tu computadora.
+
+## Qué significan las etiquetas
+
+| Aristra Desktop | Terminal | Significado |
+|---|---|---|
+| **Fits** | fits this computer | Funciona por completo en la parte gráfica, a toda velocidad. |
+| **Tight fit** | tight on memory | Funciona, pero en parte en la CPU, o tu computadora usa el swap. Irá lento. |
+| **Too big** | too big for this computer | No cabe en la memoria. |
+
+Una etiqueta es una recomendación: puedes elegir cualquier modelo igualmente.
+
+## Cómo se estima el ajuste
+
+Aristra cuenta los pesos del modelo más su conversación con una ventana de 64K tokens, o con el máximo para el que se entrenó el modelo si es menor. Es el espacio que necesita una sesión de trabajo antes de que Aristra la resuma. Una capa de ventana deslizante o recurrente guarda menos de la conversación que una capa de atención completa, y cada tipo se cuenta como es.
+
+Lo que cuenta como espacio depende de la parte gráfica:
+
+| Tu computadora | Fits | Tight fit |
+|---|---|---|
+| Mac con chip de Apple | Dentro de la memoria que macOS deja usar a la parte gráfica: unas tres cuartas partes, o lo que fijes con `iogpu.wired_limit_mb` | Dentro de nueve décimas partes de su memoria |
+| Una computadora con tarjeta gráfica NVIDIA | Dentro de la memoria propia de la tarjeta, menos 2 GB o el 9 %, lo que sea mayor, para el escritorio y otros programas. Varias tarjetas se suman | Dentro de esa, más cuatro quintas partes de la memoria de la computadora |
+| NVIDIA con memoria compartida (DGX Spark, Jetson), gráficos AMD o Intel, o sin parte gráfica | Dentro de cuatro quintas partes de su memoria | Dentro de nueve décimas partes de su memoria |
+
+Por ejemplo, en un Mac con 16 GB de memoria, `qwen3:1.7b` en Ollama necesita unos 6.1 GB con su ventana de 40,960 tokens, y cabe.
+
+Aristra estima el ajuste solo para un servidor en esta computadora que indica el tamaño de cada modelo: Ollama, LM Studio y el servidor de llama.cpp. Un servidor en otra máquina tiene su propia memoria, así que sus modelos no reciben etiqueta. Tampoco los de vLLM: vLLM reserva su memoria al arrancar y no arranca si no hay espacio.
+
+## Ver las etiquetas
+
+- **Aristra Desktop**: en un chat con **Runs on** en **This Mac**, el menú de modelos muestra **Fits**, **Tight fit** o **Too big** junto a cada modelo local. Pasa el puntero sobre la etiqueta para ver la memoria que necesita.
+- **Terminal**: `aristra models --source ollama` (o `lmstudio`, o `custom`) muestra cada modelo con su etiqueta, la memoria que necesita y la ventana con la que se estimó. `/model` muestra lo mismo en un chat.
+
+## Hacer que un modelo quepa
+
+- Elige un modelo más pequeño, o una cuantización más pequeña del mismo, como Q4 en lugar de Q8.
+- Cierra otros programas que usen la parte gráfica.
+- En un Mac, puedes dejar más memoria a la parte gráfica con `sudo sysctl iogpu.wired_limit_mb=<megabytes>`. El ajuste dura hasta que reinicias, y Aristra lo lee. Deja suficiente memoria para macOS y tus apps.
+
+## Conectar un servidor
+
+Ollama y LM Studio se encuentran solos: consulta [Usar tu propio modelo](/es/own-models). Cualquier otro servidor es un endpoint personalizado. Aristra reconoce qué servidor es por lo que responde, y lee lo que ese servidor dice de sus modelos.
+
+| Servidor | Inícialo, por ejemplo | Lo que lee Aristra |
+|---|---|---|
+| llama.cpp (`llama-server`) | `llama-server -m model.gguf --ctx-size 65536 --jinja --port 8080` | La ventana con la que funciona cada modelo y, en esta computadora, el ajuste, a partir del archivo del modelo |
+| vLLM | `vllm serve Qwen/Qwen3-8B --max-model-len 65536 --enable-auto-tool-choice --tool-call-parser hermes` | La ventana con la que funciona cada modelo. Sin etiqueta de ajuste |
+| Ollama o LM Studio en otra dirección | Como siempre | Lo que Aristra lee cuando los encuentra solo |
+| Otro servidor, como el de MLX (`mlx_lm.server`) | Como indica su propia documentación | Solo su lista de modelos: indica tú la ventana |
+
+Luego añádelo como endpoint personalizado, con la dirección en la que escucha:
+
+```sh
+aristra keys add custom --url http://localhost:8080/v1 --name "llama.cpp" --no-key
+```
+
+En Aristra Desktop, abre **Settings › Models** y, en **On this Mac**, en **Custom endpoint**, elige **Set up**, con `http://localhost:8080/v1` como **Base URL**.
+
+- Aristra trabaja con herramientas, así que el servidor debe dejar que el modelo las llame: el servidor de llama.cpp necesita `--jinja`, y vLLM necesita `--enable-auto-tool-choice` con el `--tool-call-parser` del modelo.
+- Una ventana de menos de 16,384 tokens detiene el chat, que indica cómo aumentarla: `--ctx-size` para llama.cpp, `--max-model-len` para vLLM. Con `--parallel` de llama.cpp, cada solicitud recibe su parte de la ventana.
+
+### Un servidor que no indica su ventana
+
+Aristra muestra su ventana como desconocida. Hasta que la indiques, Aristra resume una conversación con ese servidor, en tu computadora o tu red, cuando se acerca a 32,000 tokens. Indica la ventana en tokens, como `32768` o `32k`: **Context window** en la configuración del endpoint personalizado en Aristra Desktop, o `--context-window` en la terminal:
+
+```sh
+aristra keys add custom --url http://localhost:8081/v1 --name "MLX" --context-window 32k --no-key
+```
+
+### Un servidor en otra máquina
+
+Necesita una dirección `https://`. Muestra la ventana de cada modelo cuando el servidor la indica, pero sin etiqueta de ajuste, y paga como **this computer** cuando está en tu red.

@@ -1,0 +1,77 @@
+---
+title: "本地模型的硬件"
+description: "你的电脑能运行哪些模型，Aristra如何判断一个模型是否放得下，以及如何连接llama.cpp、vLLM、MLX和其他服务器。"
+---
+
+在你电脑上运行的模型需要为两样东西留出空间：它的权重，大约等于模型文件的大小；以及它的对话，每保留一个token就会增长一点。Aristra会为每个本地模型把这两部分加起来，并根据你电脑的内存给它加上标签。
+
+## 标签的含义
+
+| Aristra Desktop | 终端 | 含义 |
+|---|---|---|
+| **Fits** | fits this computer | 它完全在显卡上运行，速度最快。 |
+| **Tight fit** | tight on memory | 它能运行，但有一部分在CPU上运行，或者你的电脑会使用交换空间。速度会比较慢。 |
+| **Too big** | too big for this computer | 内存放不下它。 |
+
+标签只是建议：你仍然可以选择任何模型。
+
+## 如何判断是否适配
+
+Aristra计算的是模型的权重，加上它在64K token窗口下的对话；如果模型训练时支持的上限更小，则按该上限计算。这是Aristra对一段工作进行总结之前所需的空间。滑动窗口层或循环层保留的对话比全注意力层少，每种层都按它实际的方式计算。
+
+什么算作可用空间，取决于显卡：
+
+| 你的电脑 | Fits | Tight fit |
+|---|---|---|
+| 搭载Apple芯片的Mac | 在macOS允许显卡使用的内存之内：大约是内存的四分之三，或者你用`iogpu.wired_limit_mb`设置的值 | 在内存的十分之九之内 |
+| 装有NVIDIA显卡的电脑 | 在显卡自身的显存之内，减去2 GB和9%中较大的一个，留给桌面和其他程序。多块显卡的显存会加在一起 | 在显存之内，再加上电脑内存的五分之四 |
+| 共享内存的NVIDIA设备（DGX Spark、Jetson）、AMD或Intel显卡，或没有显卡 | 在内存的五分之四之内 | 在内存的十分之九之内 |
+
+例如，在一台16 GB内存的Mac上，Ollama中的`qwen3:1.7b`在它40,960个token的窗口下大约需要6.1 GB，可以放得下。
+
+Aristra只会为这台电脑上、会报告每个模型大小的服务器判断适配：Ollama、LM Studio和llama.cpp的服务器。另一台机器上的服务器有它自己的内存，所以它的模型不会有标签。vLLM的模型也没有：vLLM在启动时就会预留内存，空间不够就不会启动。
+
+## 查看标签
+
+- **Aristra Desktop**：在**Runs on**设为**This Mac**的对话中，模型菜单会在每个本地模型旁边显示**Fits**、**Tight fit**或**Too big**。把指针移到标签上，可以看到它需要的内存。
+- **终端**：`aristra models --source ollama`（或`lmstudio`、`custom`）会列出每个模型的标签、所需内存，以及判断时使用的窗口。在对话中，`/model`会显示同样的信息。
+
+## 让模型放得下
+
+- 选择更小的模型，或同一个模型更小的量化版本，例如用Q4代替Q8。
+- 关闭其他使用显卡的程序。
+- 在Mac上，你可以用`sudo sysctl iogpu.wired_limit_mb=<兆字节>`让显卡使用更多内存。这个设置在重启前一直有效，Aristra会读取它。请给macOS和你的应用留出足够的内存。
+
+## 连接服务器
+
+Ollama和LM Studio会被自动找到：参见[使用你自己的模型](/zh/own-models)。其他任何服务器都是自定义端点。Aristra会根据服务器的应答判断它是哪种服务器，并读取该服务器关于其模型的信息。
+
+| 服务器 | 启动方式示例 | Aristra读取的内容 |
+|---|---|---|
+| llama.cpp（`llama-server`） | `llama-server -m model.gguf --ctx-size 65536 --jinja --port 8080` | 每个模型实际使用的窗口；在这台电脑上，还会根据模型文件判断适配 |
+| vLLM | `vllm serve Qwen/Qwen3-8B --max-model-len 65536 --enable-auto-tool-choice --tool-call-parser hermes` | 每个模型实际使用的窗口。没有适配标签 |
+| 其他地址上的Ollama或LM Studio | 照常启动 | 与Aristra自动找到它们时读取的内容相同 |
+| 其他服务器，例如MLX的服务器（`mlx_lm.server`） | 按它自己的文档 | 只有它的模型列表：窗口需要你自己填写 |
+
+然后用它监听的地址把它添加为自定义端点：
+
+```sh
+aristra keys add custom --url http://localhost:8080/v1 --name "llama.cpp" --no-key
+```
+
+在Aristra Desktop中，打开**Settings › Models**，在**On this Mac**下的**Custom endpoint**上选择**Set up**，并把**Base URL**设为`http://localhost:8080/v1`。
+
+- Aristra通过工具工作，所以服务器必须允许模型调用工具：llama.cpp的服务器需要`--jinja`，vLLM需要`--enable-auto-tool-choice`以及与模型对应的`--tool-call-parser`。
+- 窗口小于16,384个token时，对话会停止，并说明如何调大：llama.cpp用`--ctx-size`，vLLM用`--max-model-len`。使用llama.cpp的`--parallel`时，每个请求只得到窗口的一部分。
+
+### 不报告窗口的服务器
+
+Aristra会把它的窗口显示为未知。在你填写之前，对于你电脑或网络上的这类服务器，Aristra会在对话接近32,000个token时进行总结。请以token为单位填写窗口，例如`32768`或`32k`：在Aristra Desktop的自定义端点设置中填写**Context window**，或在终端中使用`--context-window`：
+
+```sh
+aristra keys add custom --url http://localhost:8081/v1 --name "MLX" --context-window 32k --no-key
+```
+
+### 另一台机器上的服务器
+
+它需要`https://`地址。服务器报告窗口时，会显示每个模型的窗口，但没有适配标签；当它位于你的网络中时，付费方为**this computer**。

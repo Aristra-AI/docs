@@ -93,7 +93,7 @@ Aristra Desktop est pour Mac. Le terminal fonctionne sous macOS, Linux et Window
 
     1. Ouvrez **Settings › Models**. Sous **On this Mac**, **Ollama** affiche **Connected** et le nombre de modèles installés. S'il affiche **Not running**, démarrez Ollama (ou téléchargez un modèle, si aucun n'est installé) et choisissez **Check again**.
     2. Démarrez un nouveau chat et réglez **Runs on** sur **This Mac**.
-    3. Dans le menu des modèles, choisissez votre modèle sous **Ollama**. Il indique **Fits**, **Tight fit** ou **Too big** selon la mémoire de ce Mac.
+    3. Dans le menu des modèles, choisissez votre modèle sous **Ollama**. Il indique **Fits**, **Tight fit** ou **Too big** selon la mémoire de ce Mac : voir [Le matériel pour les modèles locaux](/fr/hardware).
 
     Pour en faire le modèle par défaut, choisissez-le dans **Settings › Models › Default model**. Si Ollama ne tourne pas quand vous démarrez un chat, le chat démarre sur la première source prête : vérifiez donc le menu des modèles.
 
@@ -105,7 +105,7 @@ Aristra Desktop est pour Mac. Le terminal fonctionne sous macOS, Linux et Window
        aristra models --source ollama
        ```
 
-       La liste affiche vos modèles sous **Ollama (ollama): runs on this computer**. Chacun porte la mention **fits this computer**, **tight on memory** ou **too big for this computer**, avec la mémoire dont il a besoin pour une fenêtre de 16K. Choisissez-en un qui tient.
+       La liste affiche vos modèles sous **Ollama (ollama): runs on this computer**. Chacun porte la mention **fits this computer**, **tight on memory** ou **too big for this computer**, avec la mémoire dont il a besoin pour une fenêtre de 64K, ou pour le maximum appris par le modèle s'il est plus petit. Choisissez-en un qui tient.
     2. Dans un chat, lancez `/model` et choisissez le modèle sous **Ollama**. Il devient le modèle par défaut des nouveaux chats, et le pied de page indique **this computer** comme payeur. Pour un seul chat, démarrez avec `aristra --source ollama -m qwen3:8b`.
 
     Le premier message peut prendre un moment : Aristra attend qu'Ollama charge le modèle.
@@ -140,10 +140,12 @@ Aristra Desktop est pour Mac. Le terminal fonctionne sous macOS, Linux et Window
   <Tab title="Un autre serveur">
     Tout serveur qui parle Chat Completions, Responses ou Messages d'Anthropic : vLLM, le serveur de llama.cpp, MLX, une passerelle d'entreprise ou un proxy. Vous pouvez en configurer un à la fois.
 
+    Sur votre ordinateur ou votre réseau, Aristra reconnaît le serveur de llama.cpp, vLLM, Ollama et LM Studio à ce qu'ils répondent, et lit la fenêtre avec laquelle chaque modèle tourne. Pour tout autre serveur, indiquez la fenêtre vous-même. Voir [Connecter un serveur](/fr/hardware).
+
     **Dans Aristra Desktop**
 
     1. Ouvrez **Settings › Models**. Sous **On this Mac**, sur **Custom endpoint**, choisissez **Set up**.
-    2. Renseignez un **Name**, l'API qu'il parle (**Chat Completions**, **Responses** ou **Anthropic Messages**), la **Base URL** et, si besoin, la clé API et les identifiants des modèles.
+    2. Renseignez un **Name**, l'API qu'il parle (**Chat Completions**, **Responses** ou **Anthropic Messages**), la **Base URL** et, si besoin, la clé API, les identifiants des modèles et la **Context window** (pour un serveur qui n'indique pas la sienne).
     3. Choisissez **Save**. La ligne affiche le nom et **Connected**.
     4. Choisissez son modèle dans le menu des modèles d'un chat sur ce Mac.
 
@@ -155,7 +157,7 @@ Aristra Desktop est pour Mac. Le terminal fonctionne sous macOS, Linux et Window
        aristra keys add custom --url http://localhost:8000/v1 --wire chat_completions --name "My server" --model qwen3-coder --no-key
        ```
 
-       Ou lancez `aristra keys add custom` et répondez à chaque question : l'adresse, l'API qu'il parle (`chat_completions`, `responses` ou `anthropic`), les noms de ses modèles, un nom et sa clé. Une option que vous omettez vous est demandée ; appuyez sur Enter pour sa valeur par défaut.
+       Ou lancez `aristra keys add custom` et répondez à chaque question : l'adresse, l'API qu'il parle (`chat_completions`, `responses` ou `anthropic`), les noms de ses modèles, un nom et sa clé. Une option que vous omettez vous est demandée ; appuyez sur Enter pour sa valeur par défaut. Pour un serveur qui n'indique pas sa fenêtre, ajoutez `--context-window` avec la fenêtre en tokens, par exemple `32k`.
     2. Le terminal affiche **Saved** avec le nom et l'adresse. Vérifiez ses modèles avec `aristra models --source custom`.
     3. Dans un chat, lancez `/model` et choisissez le modèle sous le nom de votre serveur.
 
@@ -184,7 +186,7 @@ La connexion avec un abonnement Claude n'est pas proposée : utilisez les modèl
     Téléchargez-en un avec `ollama pull`, puis choisissez **Check again** dans Aristra Desktop ou relancez `/model`.
   </Accordion>
   <Accordion title="La fenêtre de contexte est trop petite">
-    Le chat s'arrête et indique que la fenêtre du modèle fait moins de 16 384 tokens. Dans Ollama, réglez **Context length** sur 16k ou plus dans les réglages de l'app, ou démarrez-le avec `OLLAMA_CONTEXT_LENGTH=16384`. Dans LM Studio, rechargez le modèle avec une longueur de contexte de 16k ou plus.
+    Le chat s'arrête et indique que la fenêtre du modèle fait moins de 16 384 tokens. Dans Ollama, réglez **Context length** sur 16k ou plus dans les réglages de l'app, ou démarrez-le avec `OLLAMA_CONTEXT_LENGTH=16384`. Dans LM Studio, rechargez le modèle avec une longueur de contexte de 16k ou plus. Démarrez le serveur de llama.cpp avec `--ctx-size 16384` ou plus, et vLLM avec `--max-model-len 16384` ou plus.
   </Accordion>
   <Accordion title="Le serveur renvoie une erreur au premier message">
     Souvent, le modèle ne sait pas appeler d'outils. Choisissez un modèle qui le sait, et consultez le journal du serveur lui-même.
@@ -197,4 +199,4 @@ La connexion avec un abonnement Claude n'est pas proposée : utilisez les modèl
   </Accordion>
 </AccordionGroup>
 
-Pour tous les détails (modèles de repli, modèles annexes, estimation de la taille, consommation), consultez [Modèles](/fr/code/configure/models).
+Pour savoir comment la taille est estimée, consultez [Le matériel pour les modèles locaux](/fr/hardware). Pour tous les autres détails (modèles de repli, modèles annexes, consommation), consultez [Modèles](/fr/code/configure/models).
