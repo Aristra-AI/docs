@@ -27,7 +27,7 @@ Lo que cuenta como espacio depende de la parte gráfica:
 | Una computadora con tarjeta gráfica NVIDIA | Dentro de la memoria propia de la tarjeta, menos 2 GB o el 9 %, lo que sea mayor, para el escritorio y otros programas. Varias tarjetas se suman | Dentro de esa, más cuatro quintas partes de la memoria de la computadora |
 | NVIDIA con memoria compartida (DGX Spark, Jetson), gráficos AMD o Intel, o sin parte gráfica | Dentro de cuatro quintas partes de su memoria | Dentro de nueve décimas partes de su memoria |
 
-Por ejemplo, en un Mac con 16 GB de memoria, `qwen3:1.7b` en Ollama necesita unos 6.1 GB con su ventana de 40,960 tokens, y cabe.
+Por ejemplo, en un Mac con 16 GB de memoria, `qwen3:4b` en Ollama necesita unos 12.2 GB con una ventana de 64K, y cabe.
 
 Aristra estima el ajuste solo para un servidor en esta computadora que indica el tamaño de cada modelo: Ollama, LM Studio y el servidor de llama.cpp. Un servidor en otra máquina tiene su propia memoria, así que sus modelos no reciben etiqueta. Tampoco los de vLLM: vLLM reserva su memoria al arrancar y no arranca si no hay espacio.
 
@@ -62,7 +62,7 @@ aristra keys add custom --url http://localhost:8080/v1 --name "llama.cpp" --no-k
 En Aristra Desktop, abre **Settings › Models** y, en **On this Mac**, en **Custom endpoint**, elige **Set up**, con `http://localhost:8080/v1` como **Base URL**.
 
 - Aristra trabaja con herramientas, así que el servidor debe dejar que el modelo las llame: el servidor de llama.cpp necesita `--jinja`, y vLLM necesita `--enable-auto-tool-choice` con el `--tool-call-parser` del modelo.
-- Una ventana de menos de 16,384 tokens detiene el chat, que indica cómo aumentarla: `--ctx-size` para llama.cpp, `--max-model-len` para vLLM. Con `--parallel` de llama.cpp, cada solicitud recibe su parte de la ventana.
+- Una ventana de menos de 64,000 tokens detiene el chat, que indica cómo aumentarla: `--ctx-size` para llama.cpp, `--max-model-len` para vLLM. Con `--parallel` de llama.cpp, cada solicitud recibe su parte de la ventana.
 
 ### Un servidor que no indica su ventana
 

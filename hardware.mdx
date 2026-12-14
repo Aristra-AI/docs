@@ -27,7 +27,7 @@ What counts as room depends on the graphics:
 | A computer with an NVIDIA graphics card | Within the card's own memory, less the larger of 2 GB and 9% for the desktop and other programs. Several cards are added together | Within that, plus four fifths of the computer's memory |
 | NVIDIA with shared memory (DGX Spark, Jetson), AMD or Intel graphics, or no graphics | Within four fifths of its memory | Within nine tenths of its memory |
 
-For example, on a Mac with 16 GB of memory, `qwen3:1.7b` in Ollama needs about 6.1 GB at its 40,960-token window, and fits.
+For example, on a Mac with 16 GB of memory, `qwen3:4b` in Ollama needs about 12.2 GB at a 64K window, and fits.
 
 Aristra judges the fit only for a server on this computer that says how big each model is: Ollama, LM Studio and llama.cpp's server. A server on another machine has its own memory, so its models get no label. Neither do vLLM's: vLLM sets its memory aside when it starts and doesn't start without room.
 
@@ -62,7 +62,7 @@ aristra keys add custom --url http://localhost:8080/v1 --name "llama.cpp" --no-k
 In Aristra Desktop, open **Settings › Models**, and under **On this Mac**, on **Custom endpoint**, choose **Set up**, with `http://localhost:8080/v1` as the **Base URL**.
 
 - Aristra works through tools, so the server must let the model call them: llama.cpp's server needs `--jinja`, and vLLM needs `--enable-auto-tool-choice` with the model's `--tool-call-parser`.
-- A window under 16,384 tokens stops the chat, which says how to raise it: `--ctx-size` for llama.cpp, `--max-model-len` for vLLM. With llama.cpp's `--parallel`, each request gets its own share of the window.
+- A window under 64,000 tokens stops the chat, which says how to raise it: `--ctx-size` for llama.cpp, `--max-model-len` for vLLM. With llama.cpp's `--parallel`, each request gets its own share of the window.
 
 ### A server that doesn't say its window
 

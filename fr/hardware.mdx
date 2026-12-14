@@ -27,7 +27,7 @@ Ce qui compte comme place dépend de la partie graphique :
 | Un ordinateur avec une carte graphique NVIDIA | Dans la mémoire propre de la carte, moins 2 Go ou 9 %, le plus grand des deux, pour le bureau et les autres programmes. Plusieurs cartes s'additionnent | Dans celle-ci, plus les quatre cinquièmes de la mémoire de l'ordinateur |
 | NVIDIA à mémoire partagée (DGX Spark, Jetson), graphique AMD ou Intel, ou sans partie graphique | Dans les quatre cinquièmes de sa mémoire | Dans les neuf dixièmes de sa mémoire |
 
-Par exemple, sur un Mac avec 16 Go de mémoire, `qwen3:1.7b` dans Ollama a besoin d'environ 6,1 Go pour sa fenêtre de 40 960 tokens, et tient.
+Par exemple, sur un Mac avec 16 Go de mémoire, `qwen3:4b` dans Ollama a besoin d'environ 12,2 Go pour une fenêtre de 64K, et tient.
 
 Aristra n'estime la taille que pour un serveur sur cet ordinateur qui indique la taille de chaque modèle : Ollama, LM Studio et le serveur de llama.cpp. Un serveur sur une autre machine a sa propre mémoire, donc ses modèles n'ont pas de mention. Ceux de vLLM non plus : vLLM réserve sa mémoire au démarrage et ne démarre pas sans place.
 
@@ -62,7 +62,7 @@ aristra keys add custom --url http://localhost:8080/v1 --name "llama.cpp" --no-k
 Dans Aristra Desktop, ouvrez **Settings › Models** et, sous **On this Mac**, sur **Custom endpoint**, choisissez **Set up**, avec `http://localhost:8080/v1` comme **Base URL**.
 
 - Aristra travaille avec des outils, donc le serveur doit laisser le modèle les appeler : le serveur de llama.cpp a besoin de `--jinja`, et vLLM de `--enable-auto-tool-choice` avec le `--tool-call-parser` du modèle.
-- Une fenêtre de moins de 16 384 tokens arrête le chat, qui indique comment l'augmenter : `--ctx-size` pour llama.cpp, `--max-model-len` pour vLLM. Avec `--parallel` de llama.cpp, chaque requête reçoit sa part de la fenêtre.
+- Une fenêtre de moins de 64 000 tokens arrête le chat, qui indique comment l'augmenter : `--ctx-size` pour llama.cpp, `--max-model-len` pour vLLM. Avec `--parallel` de llama.cpp, chaque requête reçoit sa part de la fenêtre.
 
 ### Un serveur qui n'indique pas sa fenêtre
 

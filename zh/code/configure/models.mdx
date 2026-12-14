@@ -53,7 +53,7 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
     - **Ollama**：在`OLLAMA_HOST`指定的位置查找（与Ollama自己读取该变量的方式相同），否则在`localhost:11434`查找。请在运行时启动之前设置`OLLAMA_HOST`；修改之后，运行`aristra runtime stop`。
     - **LM Studio**：只在`localhost:1234`查找。
     - **工具**：Aristra Code通过工具工作，所以请选择能够调用工具的模型。不能调用工具的模型会以其服务器的错误失败。
-    - **上下文窗口**：至少16,384个token。Ollama默认给的通常更少；这时这一轮会停止，并说明如何调大它（Ollama应用中的Context length，或`OLLAMA_CONTEXT_LENGTH=16384`）。LM Studio会在模型加载后检查；请以16K或更大的上下文加载它。llama.cpp的服务器和vLLM也会在每一轮之前检查（`--ctx-size`、`--max-model-len`）。在Ollama上的每一轮之前，Aristra会等待模型加载。
+    - **上下文窗口**：至少64,000个token。Ollama默认给的通常更少；这时这一轮会停止，并说明如何调大它（Ollama应用中的Context length，或`OLLAMA_CONTEXT_LENGTH=65536`）。LM Studio会在模型加载后检查；请以64K或更大的上下文加载它。llama.cpp的服务器和vLLM也会在每一轮之前检查（`--ctx-size`、`--max-model-len`）。在Ollama上的每一轮之前，Aristra会等待模型加载。
     - **适配**：`aristra models`会说明每个模型是**fits this computer**、**tight on memory**还是**too big for this computer**（`/model`中为**fits**、**tight on memory**、**too big for this computer**，并显示内存；Aristra Desktop中为**Fits**、**Tight fit**、**Too big**）。估算值是模型加上它在64K窗口下（如果模型训练时支持的上限更小，则按该上限）的对话所占内存，与你电脑的显卡能容纳的内存相比：参见[本地模型的硬件](/zh/hardware)。只有这台电脑上、会报告每个模型大小的服务器才会显示标签。这只是建议；任何模型仍然都可以选择。
     - **在哪里使用**：本地模型在这台电脑上的对话中运行。云端对话使用Aristra的模型。在Aristra Desktop中，任一标签页里把**Runs on**设为**This Mac**的对话都可以使用它们。
     - **限制**：对于不接受图片的模型，图片会被排除；本地模型没有推理级别，所以`/effort`不适用。

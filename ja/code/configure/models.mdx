@@ -53,7 +53,7 @@ description: "Aristra Code が使うモデルと支払い元を選びます。Ar
     - **Ollama** は、`OLLAMA_HOST` で指定された場所（Ollama と同じ方法で読み取ります）、なければ `localhost:11434` で見つけます。`OLLAMA_HOST` はランタイムが起動する前に設定してください。変更したあとは `aristra runtime stop` を実行します。
     - **LM Studio** は、`localhost:1234` でのみ見つけます。
     - **ツール**：Aristra Code はツールを通じて作業するため、ツールを呼び出せるモデルを選んでください。呼び出せないモデルは、サーバーのエラーで失敗します。
-    - **コンテキストウィンドウ**：16,384 トークン以上が必要です。Ollama の既定値はこれより小さいことが多く、その場合はターンが停止し、増やす方法（Ollama アプリの Context length、または `OLLAMA_CONTEXT_LENGTH=16384`）が表示されます。LM Studio はモデルの読み込み後に確認されるので、16K 以上で読み込んでください。llama.cpp のサーバーと vLLM も各ターンの前に確認されます（`--ctx-size`、`--max-model-len`）。Ollama では、各ターンの前に、Aristra はモデルの読み込みを待ちます。
+    - **コンテキストウィンドウ**：64,000 トークン以上が必要です。Ollama の既定値はこれより小さいことが多く、その場合はターンが停止し、増やす方法（Ollama アプリの Context length、または `OLLAMA_CONTEXT_LENGTH=65536`）が表示されます。LM Studio はモデルの読み込み後に確認されるので、64K 以上で読み込んでください。llama.cpp のサーバーと vLLM も各ターンの前に確認されます（`--ctx-size`、`--max-model-len`）。Ollama では、各ターンの前に、Aristra はモデルの読み込みを待ちます。
     - **収まり具合**：`aristra models` は、各モデルについて **fits this computer**、**tight on memory**、**too big for this computer** のいずれかを表示します（`/model` では **fits**、**tight on memory**、**too big for this computer** とメモリ量、Aristra Desktop では **Fits**、**Tight fit**、**Too big**）。見積もりは、モデルと 64K のウィンドウ（モデルの学習時の上限がそれより小さい場合はその上限）での会話が使うメモリの合計を、コンピューターのグラフィックスが使えるメモリと比べたものです。[ローカルモデルのハードウェア](/ja/hardware)を参照してください。ラベルが付くのは、このコンピューター上で、各モデルのサイズを伝えるサーバーだけです。あくまで目安で、どのモデルでも選べます。
     - **使える場所**：ローカルモデルは、このコンピューター上のチャットで動きます。クラウドチャットでは Aristra のモデルが使われます。Aristra Desktop では、どちらのタブでも **Runs on** を **This Mac** に設定したチャットで使えます。
     - **制限**：画像を受け付けないモデルでは画像が除外されます。また、ローカルモデルには推論のレベルがないため、`/effort` は適用されません。

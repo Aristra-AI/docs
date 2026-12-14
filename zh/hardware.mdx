@@ -27,7 +27,7 @@ Aristra计算的是模型的权重，加上它在64K token窗口下的对话；�
 | 装有NVIDIA显卡的电脑 | 在显卡自身的显存之内，减去2 GB和9%中较大的一个，留给桌面和其他程序。多块显卡的显存会加在一起 | 在显存之内，再加上电脑内存的五分之四 |
 | 共享内存的NVIDIA设备（DGX Spark、Jetson）、AMD或Intel显卡，或没有显卡 | 在内存的五分之四之内 | 在内存的十分之九之内 |
 
-例如，在一台16 GB内存的Mac上，Ollama中的`qwen3:1.7b`在它40,960个token的窗口下大约需要6.1 GB，可以放得下。
+例如，在一台16 GB内存的Mac上，Ollama中的`qwen3:4b`在64K的窗口下大约需要12.2 GB，可以放得下。
 
 Aristra只会为这台电脑上、会报告每个模型大小的服务器判断适配：Ollama、LM Studio和llama.cpp的服务器。另一台机器上的服务器有它自己的内存，所以它的模型不会有标签。vLLM的模型也没有：vLLM在启动时就会预留内存，空间不够就不会启动。
 
@@ -62,7 +62,7 @@ aristra keys add custom --url http://localhost:8080/v1 --name "llama.cpp" --no-k
 在Aristra Desktop中，打开**Settings › Models**，在**On this Mac**下的**Custom endpoint**上选择**Set up**，并把**Base URL**设为`http://localhost:8080/v1`。
 
 - Aristra通过工具工作，所以服务器必须允许模型调用工具：llama.cpp的服务器需要`--jinja`，vLLM需要`--enable-auto-tool-choice`以及与模型对应的`--tool-call-parser`。
-- 窗口小于16,384个token时，对话会停止，并说明如何调大：llama.cpp用`--ctx-size`，vLLM用`--max-model-len`。使用llama.cpp的`--parallel`时，每个请求只得到窗口的一部分。
+- 窗口小于64,000个token时，对话会停止，并说明如何调大：llama.cpp用`--ctx-size`，vLLM用`--max-model-len`。使用llama.cpp的`--parallel`时，每个请求只得到窗口的一部分。
 
 ### 不报告窗口的服务器
 

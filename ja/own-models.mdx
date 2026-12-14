@@ -72,7 +72,7 @@ Aristra Desktop は Mac 用です。ターミナルは macOS、Linux、WSL2 経�
     **始める前に**
 
     - **ツールを呼び出せる**モデルを選んでください。Aristra はツールを通じて作業するため、ツールを使えないモデルでは失敗します。
-    - Aristra には **16,384 トークン**以上のコンテキストウィンドウが必要です。Ollama の既定値はこれより小さいことがよくあります。
+    - Aristra には **64,000 トークン**以上のコンテキストウィンドウが必要です。Ollama の既定値はこれより小さいことがよくあります。
 
     **Ollama とモデルをインストールする**
 
@@ -80,13 +80,13 @@ Aristra Desktop は Mac 用です。ターミナルは macOS、Linux、WSL2 経�
     2. ツールを呼び出せるモデルをダウンロードします。例：
 
        ```sh
-       ollama pull qwen3:8b
+       ollama pull qwen3:4b
        ```
 
-    3. コンテキストを 16K 以上にします。Ollama アプリの設定で **Context length** を 16k 以上にするか、次のように Ollama を起動します。
+    3. コンテキストを 64K 以上にします。Ollama アプリの設定で **Context length** を 64k 以上にするか、次のように Ollama を起動します。
 
        ```sh
-       OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+       OLLAMA_CONTEXT_LENGTH=65536 ollama serve
        ```
 
     **Aristra Desktop で設定する**
@@ -106,7 +106,7 @@ Aristra Desktop は Mac 用です。ターミナルは macOS、Linux、WSL2 経�
        ```
 
        **Ollama (ollama): runs on this computer** の下にモデルが一覧表示されます。それぞれに、**fits this computer**、**tight on memory**、**too big for this computer** のいずれかと、64K のウィンドウ（モデルの学習時の上限がそれより小さい場合はその上限）で必要なメモリが表示されます。収まるものを選んでください。
-    2. チャットで `/model` を実行し、**Ollama** の下にあるモデルを選択します。これが新しいチャットの既定になり、フッターには支払い元として **this computer** が表示されます。1 つのチャットだけで使う場合は、`aristra --source ollama -m qwen3:8b` で始めます。
+    2. チャットで `/model` を実行し、**Ollama** の下にあるモデルを選択します。これが新しいチャットの既定になり、フッターには支払い元として **this computer** が表示されます。1 つのチャットだけで使う場合は、`aristra --source ollama -m qwen3:4b` で始めます。
 
     最初のメッセージには時間がかかることがあります。Aristra は Ollama がモデルを読み込むまで待つためです。
 
@@ -116,12 +116,12 @@ Aristra Desktop は Mac 用です。ターミナルは macOS、Linux、WSL2 経�
   </Tab>
 
   <Tab title="LM Studio">
-    [LM Studio](https://lmstudio.ai) のモデルはコンピューター上で動くため、呼び出しに料金はかかりません。Ollama と同じく、**ツールを呼び出せる**モデルを、**16,384 トークン**以上のコンテキストで使ってください。
+    [LM Studio](https://lmstudio.ai) のモデルはコンピューター上で動くため、呼び出しに料金はかかりません。Ollama と同じく、**ツールを呼び出せる**モデルを、**64,000 トークン**以上のコンテキストで使ってください。
 
     **LM Studio とモデルをインストールする**
 
     1. [lmstudio.ai](https://lmstudio.ai) から LM Studio をインストールし、ツールを呼び出せるモデルをダウンロードします。
-    2. **コンテキスト長を 16,384 以上**にしてモデルを読み込みます。Aristra は読み込み済みのモデルのウィンドウを確認します。初めて使うときに Aristra が読み込むモデルには、LM Studio 自体の設定が使われます。
+    2. **コンテキスト長を 64,000 以上**にしてモデルを読み込みます。Aristra は読み込み済みのモデルのウィンドウを確認します。初めて使うときに Aristra が読み込むモデルには、LM Studio 自体の設定が使われます。
     3. LM Studio のサーバーを通常のポート 1234 で起動します。アプリから起動するか、`lms server start` を実行します。Aristra が探すのは `localhost:1234` だけです。
 
     **Aristra Desktop で設定する**
@@ -186,7 +186,7 @@ Claude のサブスクリプションでのサインインには対応してい�
     `ollama pull` でモデルをダウンロードしてから、Aristra Desktop で **Check again** を選択するか、もう一度 `/model` を実行します。
   </Accordion>
   <Accordion title="コンテキストウィンドウが小さすぎる">
-    チャットが停止し、モデルのウィンドウが 16,384 トークン未満であると表示されます。Ollama では、アプリの設定で **Context length** を 16k 以上にするか、`OLLAMA_CONTEXT_LENGTH=16384` を付けて起動します。LM Studio では、コンテキスト長を 16k 以上にしてモデルを読み込み直します。llama.cpp のサーバーは `--ctx-size 16384` 以上で、vLLM は `--max-model-len 16384` 以上で起動します。
+    チャットが停止し、モデルのウィンドウが 64,000 トークン未満であると表示されます。Ollama では、アプリの設定で **Context length** を 64k 以上にするか、`OLLAMA_CONTEXT_LENGTH=65536` を付けて起動します。LM Studio では、コンテキスト長を 64k 以上にしてモデルを読み込み直します。llama.cpp のサーバーは `--ctx-size 65536` 以上で、vLLM は `--max-model-len 65536` 以上で起動します。
   </Accordion>
   <Accordion title="最初のメッセージでサーバーがエラーを返す">
     多くの場合、モデルがツールを呼び出せないことが原因です。ツールを呼び出せるモデルを選び、サーバー自体のログを確認してください。

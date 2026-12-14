@@ -27,7 +27,7 @@ Aristra は、モデルの重みに、64K トークンのウィンドウでの�
 | NVIDIA のグラフィックスカードを搭載したコンピューター | カード自身のメモリから、デスクトップやほかのプログラムのために 2 GB と 9% の大きいほうを引いた範囲内。複数のカードは合計します | その範囲に、コンピューターのメモリの 5 分の 4 を加えた範囲内 |
 | メモリを共有する NVIDIA（DGX Spark、Jetson）、AMD や Intel のグラフィックス、またはグラフィックスなし | メモリの 5 分の 4 の範囲内 | メモリの 10 分の 9 の範囲内 |
 
-たとえば、メモリが 16 GB の Mac では、Ollama の `qwen3:1.7b` は 40,960 トークンのウィンドウで約 6.1 GB を使い、収まります。
+たとえば、メモリが 16 GB の Mac では、Ollama の `qwen3:4b` は 64K のウィンドウで約 12.2 GB を使い、収まります。
 
 Aristra が収まり具合を判断するのは、このコンピューター上で、各モデルの大きさを伝えるサーバーだけです。Ollama、LM Studio、llama.cpp のサーバーがこれにあたります。別のマシンのサーバーにはそのマシンのメモリがあるため、そのモデルにはラベルが付きません。vLLM のモデルにも付きません。vLLM は起動時にメモリを確保し、空きがなければ起動しないからです。
 
@@ -62,7 +62,7 @@ aristra keys add custom --url http://localhost:8080/v1 --name "llama.cpp" --no-k
 Aristra Desktop では、**Settings › Models** を開き、**On this Mac** の **Custom endpoint** で **Set up** を選び、**Base URL** に `http://localhost:8080/v1` を入力します。
 
 - Aristra はツールを使って作業するため、サーバーはモデルにツールの呼び出しを許可している必要があります。llama.cpp のサーバーには `--jinja` が、vLLM には `--enable-auto-tool-choice` とモデルに合った `--tool-call-parser` が必要です。
-- ウィンドウが 16,384 トークン未満だとチャットが停止し、増やす方法が表示されます。llama.cpp は `--ctx-size`、vLLM は `--max-model-len` です。llama.cpp の `--parallel` を使うと、各リクエストはウィンドウの一部を受け取ります。
+- ウィンドウが 64,000 トークン未満だとチャットが停止し、増やす方法が表示されます。llama.cpp は `--ctx-size`、vLLM は `--max-model-len` です。llama.cpp の `--parallel` を使うと、各リクエストはウィンドウの一部を受け取ります。
 
 ### ウィンドウを伝えないサーバー
 
