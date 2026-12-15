@@ -1,9 +1,11 @@
 ---
 title: "自分のモデルを使う"
-description: "ChatGPT のプラン、自分のプロバイダーキー、または Ollama、LM Studio などのサーバーで動かすコンピューター上のモデルで Aristra を使う方法です。それぞれが使える場所と、Aristra Desktop とターミナルでの設定手順を説明します。"
+description: "ChatGPT のプラン、自分のプロバイダーキー、またはコンピューター上のモデル（Aristra 独自のモデル、または Ollama、LM Studio などのサーバーで動かすモデル）で Aristra を使う方法です。それぞれが使える場所と、Aristra Desktop とターミナルでの設定手順を説明します。"
 ---
 
 Aristra のモデルは、サインインするとすぐに使え、料金は残高から支払われます。自分のモデルを持ち込むこともできます。使えるのは **ChatGPT のプラン**、プロバイダーの **API キー**、**コンピューター上のモデル**です。自分のモデルには Aristra での料金はかかりません。その場合も Aristra にはサインインします。メモリと設定は Aristra が保持します。
+
+コンピューター上のモデルには、Aristra がダウンロードして動かす **Aristra 独自のモデル**と、Ollama、LM Studio などのサーバーで自分で動かすモデルがあります。
 
 ## 自分のモデルを使える場所
 
@@ -21,6 +23,47 @@ Aristra Desktop は Mac 用です。ターミナルは macOS、Linux、WSL2 経�
 ## 設定する
 
 <Tabs>
+  <Tab title="Aristra 独自のモデル">
+    Aristra は独自のカタログからモデルをダウンロードし、[llama.cpp](https://github.com/ggml-org/llama.cpp) を使ってコンピューター上で動かします。呼び出しに料金はかかりません。Apple シリコン搭載の Mac ではほかにインストールするものはなく、Linux でも動きます。Linux では `libgomp1` ライブラリが必要です（グラフィックカードを使う場合は、`libvulkan1` とその Vulkan ドライバーも必要です）。
+
+    モデルを求めるまでは、何もダウンロードも実行もされません。カタログのモデルはどれもツールを呼び出せ、64K トークン以上のコンテキストウィンドウを持ち、オープンなライセンス（Apache 2.0、MIT、OpenMDW）で公開されています。ダウンロードする前に、コンピューターのメモリに収まるかどうかと必要なメモリ量が表示され、そのコンピューターで快適に動くモデルがあれば推奨されます。
+
+    **Aristra Desktop で設定する**
+
+    1. **Settings › Models** を開きます。**Aristra’s own model** の下の **Run a model on this Mac** に、この Mac に合ったモデル（快適に動くものがある場合）、ダウンロードサイズ、動作時のメモリが表示されます。
+    2. **Download and use** を選択します。ダウンロードの進行状況が表示され、Settings を閉じてもダウンロードは続きます。終わると、この Mac の新しいチャットがそのモデルで動きます。
+    3. 別のモデルにするには、その下のカタログを使います（モデルを設定するまでは **Choose another model** の中にあります）。各モデルに **Fits**、**Tight fit**、**Too big** のいずれかと、サイズとライセンスが表示されます。**Download** を選択してから **Use** を選択します。**Pause** でダウンロード済みの部分を残し、**Resume** でそこから再開します。
+
+    使用中のモデルには状態が表示され、**Stop**（メモリをすぐに解放します）と **Use for new chats** があります。チャットでは、**Runs on** を **This Mac** に設定し、モデルメニューの **This Mac** の下でそのモデルを選択します。
+
+    **ターミナルで設定する**
+
+    1. カタログを表示します。
+
+       ```sh
+       aristra engine
+       ```
+
+       各モデルのサイズ、このコンピューターに **fits** かどうか、必要なメモリが表示されます。★ は、そのコンピューターに Aristra が推奨するモデルです。
+    2. モデルをダウンロードし、新しいチャットで使うようにします。
+
+       ```sh
+       aristra engine download qwen3.5-9b --for-new-chats
+       ```
+
+       進行状況は 1 行で表示されます。Ctrl+C で一時停止し、ダウンロード済みの部分は残ります。同じコマンドで再開します。
+    3. チャットでは、`/model` の **This Mac**（Linux では **This computer**）の下に表示され、フッターには支払い元として **this computer** が表示されます。
+
+    `aristra engine use <model>` でダウンロード済みの別のモデルに切り替え、`aristra engine stop` でメモリをすぐに解放し、`aristra engine remove <model>` でモデルを削除します。詳しくは [CLI リファレンス](/ja/code/reference/cli)を参照してください。
+
+    **動作のしくみ**
+
+    - そのモデルを使う最初のメッセージで起動するため、そのメッセージはモデルの読み込みを待ちます。小さなモデルなら数秒、大きなモデルやグラフィックカードのないコンピューターではもっとかかります。
+    - メッセージがないまま 15 分たつとスリープし、メモリを解放します。次のメッセージで数秒のうちに再開します。
+    - モデルは Hugging Face から、llama.cpp は初回に GitHub のリリースからダウンロードされます。どのファイルも、動かす前に Aristra が固定したコピーと照合されます。
+    - あなた専用に動きます。同じコンピューターの別のアカウントからは使えません。
+  </Tab>
+
   <Tab title="ChatGPT のプラン">
     ChatGPT のサブスクリプションがモデルを提供し、Aristra は独自のツールと承認の仕組みでチャットを実行します。
 
@@ -177,6 +220,15 @@ Claude のサブスクリプションでのサインインには対応してい�
 ## ローカルモデルが動かない場合
 
 <AccordionGroup>
+  <Accordion title="This Mac's model stopped while answering">
+    Aristra 独自のモデルが、メモリ不足などの理由で返信の途中で止まりました。自動的に再起動するので、1 分ほどたってからメッセージを送り直してください。何度も止まる場合は、**fits** のモデルを選んでください。Linux では、メッセージの名前が **This computer** になります。
+  </Accordion>
+  <Accordion title="Install the library it needs first: libgomp1.">
+    Linux では、Aristra 独自のモデルにシステムのパッケージの `libgomp1` が必要です。Ubuntu なら `sudo apt install libgomp1` を実行します。グラフィックカードがある場合は Vulkan で動くため、`libvulkan1` とそのカードの Vulkan ドライバー（AMD と Intel では `mesa-vulkan-drivers`）も必要です。インストールしてから、メッセージを送り直してください。
+  </Accordion>
+  <Accordion title="Aristra's own model needs a Mac with Apple silicon">
+    Aristra 独自のモデルは、Apple シリコン搭載の Mac か Linux で動きます。Intel Mac では使えません。クラウドコンピューターでも使えず、Aristra のモデルを使います。
+  </Accordion>
   <Accordion title="Ollama is not running on this computer">
     Ollama を起動して（アプリか `ollama serve`）、もう一度試してください。Aristra Desktop では **Check again** を選択します。LM Studio の場合は、そのサーバーを起動します。Ollama が別のアドレスで動いている場合は、`OLLAMA_HOST` を設定して Aristra を再起動します（`aristra runtime stop`）。
   </Accordion>

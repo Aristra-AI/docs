@@ -1,9 +1,11 @@
 ---
 title: "Utiliser votre propre modèle"
-description: "Faites fonctionner Aristra avec votre forfait ChatGPT, votre propre clé de fournisseur, ou un modèle sur votre ordinateur avec Ollama, LM Studio ou un autre serveur : où chaque option fonctionne, et la configuration pas à pas dans Aristra Desktop et le terminal."
+description: "Faites fonctionner Aristra avec votre forfait ChatGPT, votre propre clé de fournisseur, ou un modèle sur votre ordinateur : le propre modèle d'Aristra, ou un modèle dans Ollama, LM Studio ou un autre serveur. Où chaque option fonctionne, et la configuration pas à pas dans Aristra Desktop et le terminal."
 ---
 
 Les modèles d'Aristra sont prêts dès que vous vous connectez, payés depuis votre solde. Vous pouvez aussi apporter votre propre modèle : votre **forfait ChatGPT**, une **clé API** d'un fournisseur ou un **modèle sur votre ordinateur**. Un modèle à vous ne coûte rien sur Aristra, et vous vous connectez quand même à Aristra, qui conserve votre mémoire et vos paramètres.
+
+Un modèle sur votre ordinateur peut être **le propre modèle d'Aristra**, qu'Aristra télécharge et fait tourner pour vous, ou un modèle que vous faites tourner dans Ollama, LM Studio ou un autre serveur.
 
 ## Où fonctionne votre propre modèle
 
@@ -21,6 +23,47 @@ Aristra Desktop est pour Mac. Le terminal fonctionne sous macOS, Linux et Window
 ## Le configurer
 
 <Tabs>
+  <Tab title="Le propre modèle d'Aristra">
+    Aristra télécharge un modèle de son propre catalogue et le fait tourner sur votre ordinateur avec [llama.cpp](https://github.com/ggml-org/llama.cpp). Personne ne paie ses appels. Il fonctionne sur un Mac Apple silicon, sans rien d'autre à installer, et sur Linux, qui a besoin de la bibliothèque `libgomp1` (et avec une carte graphique, de `libvulkan1` et de son pilote Vulkan).
+
+    Rien n'est téléchargé ni lancé tant que vous ne demandez pas de modèle. Chaque modèle du catalogue sait appeler des outils, a une fenêtre de contexte d'au moins 64K tokens et une licence ouverte (Apache 2.0, MIT ou OpenMDW). Avant le téléchargement, Aristra indique s'il tient dans la mémoire de votre ordinateur et combien il en prend, et vous en recommande un quand l'un tourne bien sur votre ordinateur.
+
+    **Dans Aristra Desktop**
+
+    1. Ouvrez **Settings › Models**. Sous **Aristra’s own model**, **Run a model on this Mac** indique le modèle qui convient à ce Mac (quand l'un y tourne bien), sa taille de téléchargement et la mémoire qu'il prend.
+    2. Choisissez **Download and use**. Le téléchargement affiche sa progression et continue si vous fermez Settings. Une fois terminé, les nouveaux chats sur ce Mac tournent sur ce modèle.
+    3. Pour un autre modèle, utilisez le catalogue en dessous (derrière **Choose another model** tant qu'aucun modèle n'est configuré). Chacun indique **Fits**, **Tight fit** ou **Too big**, sa taille et sa licence. Choisissez **Download**, puis **Use**. **Pause** garde ce qui a été téléchargé, et **Resume** reprend à partir de là.
+
+    Le modèle utilisé affiche son état, avec **Stop** pour libérer sa mémoire tout de suite et **Use for new chats**. Dans un chat, réglez **Runs on** sur **This Mac** et choisissez-le sous **This Mac** dans le menu des modèles.
+
+    **Dans le terminal**
+
+    1. Affichez le catalogue :
+
+       ```sh
+       aristra engine
+       ```
+
+       Chaque modèle indique sa taille, s'il **fits** cet ordinateur et la mémoire qu'il prend. ★ marque le choix d'Aristra pour votre ordinateur.
+    2. Téléchargez-en un et démarrez les nouveaux chats dessus :
+
+       ```sh
+       aristra engine download qwen3.5-9b --for-new-chats
+       ```
+
+       La progression s'affiche sur une ligne. Ctrl+C met le téléchargement en pause et garde ce qu'il a récupéré ; la même commande le reprend.
+    3. Dans un chat, `/model` le liste sous **This Mac** (**This computer** sur Linux), et le pied de page indique **this computer** comme payeur.
+
+    `aristra engine use <model>` passe à un autre modèle téléchargé, `aristra engine stop` libère sa mémoire tout de suite et `aristra engine remove <model>` en supprime un. Voir la [référence de la CLI](/fr/code/reference/cli).
+
+    **Comment il tourne**
+
+    - Il démarre avec le premier message qui l'utilise : ce message attend que le modèle se charge : quelques secondes pour un petit modèle, plus longtemps pour un grand ou sur un ordinateur sans carte graphique.
+    - Après 15 minutes sans message, il se met en veille et libère sa mémoire. Le message suivant le réveille en quelques secondes.
+    - Les modèles se téléchargent depuis Hugging Face, et llama.cpp depuis ses versions GitHub la première fois. Chaque fichier est vérifié par rapport à la copie qu'Aristra a fixée avant de tourner.
+    - Il ne tourne que pour vous : un autre compte sur le même ordinateur ne peut pas l'atteindre.
+  </Tab>
+
   <Tab title="Forfait ChatGPT">
     Votre abonnement ChatGPT fournit le modèle, et Aristra mène le chat avec ses propres outils et approbations.
 
@@ -177,6 +220,15 @@ La connexion avec un abonnement Claude n'est pas proposée : utilisez les modèl
 ## Si un modèle local ne fonctionne pas
 
 <AccordionGroup>
+  <Accordion title="This Mac's model stopped while answering">
+    Le propre modèle d'Aristra s'est arrêté pendant une réponse, par exemple parce que l'ordinateur manquait de mémoire. Il redémarre tout seul : renvoyez votre message dans une minute. S'il s'arrête encore, choisissez un modèle qui **fits**. Sur Linux, le message nomme **This computer**.
+  </Accordion>
+  <Accordion title="Install the library it needs first: libgomp1.">
+    Sur Linux, le propre modèle d'Aristra a besoin de `libgomp1` dans les paquets de votre système, par exemple `sudo apt install libgomp1` sur Ubuntu. Avec une carte graphique, il tourne sur Vulkan, qui a aussi besoin de `libvulkan1` et du pilote Vulkan de la carte (`mesa-vulkan-drivers` pour AMD et Intel). Installez-les, puis renvoyez votre message.
+  </Accordion>
+  <Accordion title="Aristra's own model needs a Mac with Apple silicon">
+    Le propre modèle d'Aristra fonctionne sur un Mac Apple silicon, ou sur Linux. Il n'est pas proposé sur un Mac Intel, ni sur votre ordinateur cloud, qui utilise les modèles d'Aristra.
+  </Accordion>
   <Accordion title="Ollama is not running on this computer">
     Démarrez Ollama (l'app, ou `ollama serve`), puis réessayez ; dans Aristra Desktop, choisissez **Check again**. Pour LM Studio, démarrez son serveur. Si Ollama tourne à une autre adresse, définissez `OLLAMA_HOST` et redémarrez Aristra (`aristra runtime stop`).
   </Accordion>

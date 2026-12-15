@@ -1,6 +1,6 @@
 ---
 title: "モデル"
-description: "Aristra Code が使うモデルと支払い元を選びます。Aristra の残高から支払う Aristra のモデル、ChatGPT のプラン、自分のプロバイダーキー、コンピューター上のモデル、カスタムエンドポイントから選べます。フォールバックと使用量についても説明します。"
+description: "Aristra Code が使うモデルと支払い元を選びます。Aristra の残高から支払う Aristra のモデル、ChatGPT のプラン、自分のプロバイダーキー、Aristra 独自のモデルやコンピューター上のその他のモデル、カスタムエンドポイントから選べます。フォールバックと使用量についても説明します。"
 ---
 
 すべてのチャットは、ある**ソース**のモデルで実行され、すべてのソースには**支払い元**があります。Aristra Code は、ターンを実行する前に、フッター、`/model`、`aristra status`、`aristra models` で支払い元を表示します。
@@ -10,7 +10,7 @@ description: "Aristra Code が使うモデルと支払い元を選びます。Ar
 | Aristra | Aristra の残高（各モデルのプロバイダー価格） | `aristra` |
 | ChatGPT のプラン | your plan | `chatgpt` |
 | 自分（自分のキー） | your key | 追加したプロバイダーキー、カスタムエンドポイント |
-| なし | this computer（Aristra Desktop では **This Mac**） | Ollama、LM Studio、コンピューター上またはネットワーク内のカスタムエンドポイント |
+| なし | this computer（Aristra Desktop では **This Mac**） | Aristra 独自のモデル、Ollama、LM Studio、コンピューター上またはネットワーク内のカスタムエンドポイント |
 
 ソースにかかわらず、すべてのチャットで Aristra へのサインインが必要です。アカウントがデバイスをまたいでメモリと設定を保持します。各ソースの設定手順は[自分のモデルを使う](/ja/own-models)にあります。
 
@@ -46,6 +46,25 @@ description: "Aristra Code が使うモデルと支払い元を選びます。Ar
     | `minimax` | MiniMax |
 
     キーは Aristra の認証情報ストアに保存され、設定ファイルには書き込まれません。キーを変更すると、チャットは次のターンから新しいキーを使います。
+  </Accordion>
+  <Accordion title="Aristra 独自のモデル">
+    Aristra はカタログからモデルをダウンロードし、llama.cpp を使ってコンピューター上で動かします。Apple シリコン搭載の Mac か Linux（`libgomp1` ライブラリが必要）で動きます。モデルを選ぶと、それがソース `engine` になり、**This Mac**（Linux では **This computer**）として最初に表示され、支払い元は「this computer」になります。
+
+    ```sh
+    aristra engine                                  # カタログ: 各モデルのサイズ、収まり具合、★ は Aristra の推奨
+    aristra engine download qwen3.5-9b --use        # ダウンロードして動かす。Ctrl+C で一時停止、同じコマンドで再開
+    aristra engine use qwen3.5-9b --for-new-chats   # ダウンロード済みのモデルを動かし、新しいチャットでも使う
+    aristra engine remove qwen3.5-9b                # 削除する
+    ```
+
+    - **求めるまではオフ**: モデルを求めるまでは何もダウンロードも実行もされません。新しいチャットは、`/model` でこのモデルを選ぶか `--for-new-chats` を使うまで、既定のモデルのままです。それまでは、`/model` と `aristra models` に入手方法が表示されます。
+    - **収まり具合**: ダウンロードする前に、`aristra engine` が **fits**、**tight on memory**、**too big** のいずれかと、動作するときのコンテキストウィンドウで必要なメモリを表示します。
+    - **照合**: どのファイルも、ダウンロード後と起動のたびに、Aristra が固定したコピーと照合されます。モデルは Hugging Face から、llama.cpp は初回に GitHub のリリースから取得されます。
+    - **動くとき**: そのモデルを使う最初のメッセージで起動し、メッセージがないまま 15 分たつとスリープしてメモリを解放します。次のメッセージで再開します。`aristra engine stop` ですぐに解放できます。
+    - **返信の途中で止まった場合**は、そのターンにその旨が表示されます。自動的に再起動するので、メッセージを送り直してください。
+    - **使用中のモデルを削除する**と、Aristra 独自のモデルはオフになります。新しいチャットがそのモデルで始まる設定だった場合は、Aristra の既定のモデルに戻ります。
+    - **使える場所**: コンピューター上のチャット。クラウドチャットとクラウドコンピューターでは Aristra のモデルを使います。
+    - **あなた専用**: ネットワークのポートではなく、専用のソケットで待ち受けるため、同じコンピューターの別のアカウントからは使えません。
   </Accordion>
   <Accordion title="コンピューター上のモデル">
     Ollama と LM Studio にはキーは不要です。それらのサーバーが応答するまでは、ターミナルには動いていないことが表示され、Aristra Desktop の Settings には **Not running** が表示され（Ollama でモデルがない場合も同様）、モデルメニューには表示されません。

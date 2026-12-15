@@ -1,9 +1,11 @@
 ---
 title: "Usar tu propio modelo"
-description: "Usa Aristra con tu plan de ChatGPT, tu propia clave de un proveedor o un modelo en tu computadora con Ollama, LM Studio u otro servidor: dónde funciona cada uno y cómo configurarlo paso a paso en Aristra Desktop y en la terminal."
+description: "Usa Aristra con tu plan de ChatGPT, tu propia clave de un proveedor o un modelo en tu computadora: el modelo propio de Aristra, o uno en Ollama, LM Studio u otro servidor. Dónde funciona cada uno y cómo configurarlo paso a paso en Aristra Desktop y en la terminal."
 ---
 
 Los modelos de Aristra están listos en cuanto inicias sesión y se pagan con tu saldo. También puedes traer tu propio modelo: tu **plan de ChatGPT**, una **clave de API** de un proveedor o un **modelo en tu computadora**. Un modelo propio no cuesta nada en Aristra, y sigues iniciando sesión en Aristra, que guarda tu memoria y tu configuración.
+
+Un modelo en tu computadora puede ser **el modelo propio de Aristra**, que Aristra descarga y ejecuta por ti, o uno que ejecutas en Ollama, LM Studio u otro servidor.
 
 ## Dónde funciona tu propio modelo
 
@@ -21,6 +23,47 @@ Aristra Desktop es para Mac. La terminal funciona en macOS, Linux y Windows medi
 ## Configúralo
 
 <Tabs>
+  <Tab title="El modelo propio de Aristra">
+    Aristra descarga un modelo de su propio catálogo y lo ejecuta en tu computadora con [llama.cpp](https://github.com/ggml-org/llama.cpp). Nadie paga sus llamadas. Funciona en un Mac con Apple silicon, sin nada más que instalar, y en Linux, que necesita la biblioteca `libgomp1` (y con una tarjeta gráfica, `libvulkan1` y su controlador Vulkan).
+
+    No se descarga ni se ejecuta nada hasta que pides un modelo. Todos los modelos del catálogo pueden llamar herramientas, tienen una ventana de contexto de al menos 64K tokens y una licencia abierta (Apache 2.0, MIT u OpenMDW). Antes de descargarlo, Aristra muestra si cabe en la memoria de tu computadora y cuánta ocupa, y te recomienda uno cuando alguno funciona bien en tu computadora.
+
+    **En Aristra Desktop**
+
+    1. Abre **Settings › Models**. En **Aristra’s own model**, **Run a model on this Mac** muestra el modelo que le va bien a este Mac (cuando alguno funciona bien en él), su tamaño de descarga y la memoria que ocupa.
+    2. Elige **Download and use**. La descarga muestra su progreso y sigue aunque cierres Settings. Cuando termina, los chats nuevos en este Mac usan ese modelo.
+    3. Para otro modelo, usa el catálogo de abajo (detrás de **Choose another model** hasta que configuras un modelo). Cada uno muestra **Fits**, **Tight fit** o **Too big**, su tamaño y su licencia. Elige **Download** y luego **Use**. **Pause** conserva lo descargado, y **Resume** sigue desde ahí.
+
+    El modelo en uso muestra su estado, con **Stop** para liberar su memoria al momento y **Use for new chats**. En un chat, pon **Runs on** en **This Mac** y elígelo en **This Mac** del menú de modelos.
+
+    **En la terminal**
+
+    1. Mira el catálogo:
+
+       ```sh
+       aristra engine
+       ```
+
+       Cada modelo muestra su tamaño, si **fits** en esta computadora y la memoria que ocupa. ★ marca la elección de Aristra para tu computadora.
+    2. Descarga uno y empieza los chats nuevos con él:
+
+       ```sh
+       aristra engine download qwen3.5-9b --for-new-chats
+       ```
+
+       El progreso se muestra en una línea. Ctrl+C pausa la descarga y conserva lo que trajo; el mismo comando la reanuda.
+    3. En un chat, `/model` lo muestra en **This Mac** (**This computer** en Linux), y el pie muestra **this computer** como quién paga.
+
+    `aristra engine use <model>` cambia a otro modelo descargado, `aristra engine stop` libera su memoria al momento y `aristra engine remove <model>` borra uno. Consulta la [referencia de la CLI](/es/code/reference/cli).
+
+    **Cómo se ejecuta**
+
+    - Arranca con el primer mensaje que lo usa, así que ese mensaje espera mientras se carga el modelo: unos segundos con un modelo pequeño, más con uno grande o en una computadora sin tarjeta gráfica.
+    - Tras 15 minutos sin mensajes, se suspende y libera su memoria. El siguiente mensaje lo despierta en unos segundos.
+    - Los modelos se descargan de Hugging Face, y llama.cpp de sus versiones en GitHub la primera vez. Cada archivo se comprueba con la copia que Aristra fijó antes de ejecutarse.
+    - Se ejecuta solo para ti: otra cuenta en la misma computadora no puede acceder a él.
+  </Tab>
+
   <Tab title="Plan de ChatGPT">
     Tu suscripción de ChatGPT aporta el modelo, y Aristra ejecuta el chat con sus propias herramientas y aprobaciones.
 
@@ -177,6 +220,15 @@ No se ofrece iniciar sesión con una suscripción de Claude: usa los modelos de 
 ## Si un modelo local no funciona
 
 <AccordionGroup>
+  <Accordion title="This Mac's model stopped while answering">
+    El modelo propio de Aristra se detuvo durante una respuesta, por ejemplo porque a la computadora le faltó memoria. Vuelve a arrancar solo: envía tu mensaje de nuevo en un minuto. Si se sigue deteniendo, elige un modelo que **fits**. En Linux, el mensaje dice **This computer**.
+  </Accordion>
+  <Accordion title="Install the library it needs first: libgomp1.">
+    En Linux, el modelo propio de Aristra necesita `libgomp1` de los paquetes de tu sistema, por ejemplo `sudo apt install libgomp1` en Ubuntu. Con una tarjeta gráfica se ejecuta con Vulkan, que además necesita `libvulkan1` y el controlador Vulkan de la tarjeta (`mesa-vulkan-drivers` para AMD e Intel). Instálalos y vuelve a enviar tu mensaje.
+  </Accordion>
+  <Accordion title="Aristra's own model needs a Mac with Apple silicon">
+    El modelo propio de Aristra funciona en un Mac con Apple silicon o en Linux. No se ofrece en un Mac con Intel, ni en tu computadora en la nube, que usa los modelos de Aristra.
+  </Accordion>
   <Accordion title="Ollama is not running on this computer">
     Inicia Ollama (la app o `ollama serve`) y vuelve a intentarlo; en Aristra Desktop, elige **Check again**. Con LM Studio, inicia su servidor. Si Ollama se ejecuta en otra dirección, define `OLLAMA_HOST` y reinicia Aristra (`aristra runtime stop`).
   </Accordion>

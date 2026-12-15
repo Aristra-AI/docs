@@ -1,6 +1,6 @@
 ---
 title: "Modèles"
-description: "Choisissez le modèle sur lequel fonctionne Aristra Code et qui le paie : les modèles d'Aristra sur votre solde Aristra, votre forfait ChatGPT, vos propres clés de fournisseur, un modèle sur votre ordinateur ou un endpoint personnalisé. Modèles de repli et consommation."
+description: "Choisissez le modèle sur lequel fonctionne Aristra Code et qui le paie : les modèles d'Aristra sur votre solde Aristra, votre forfait ChatGPT, vos propres clés de fournisseur, le propre modèle d'Aristra ou un autre modèle sur votre ordinateur, ou un endpoint personnalisé. Modèles de repli et consommation."
 ---
 
 Chaque chat fonctionne sur un modèle provenant d'une **source**, et chaque source a un **payeur**. Aristra Code indique qui paie dans le pied de page, dans `/model`, dans `aristra status` et dans `aristra models`, avant l'exécution d'un tour.
@@ -10,7 +10,7 @@ Chaque chat fonctionne sur un modèle provenant d'une **source**, et chaque sour
 | Aristra | Votre solde Aristra, au prix du fournisseur de chaque modèle | `aristra` |
 | Votre forfait ChatGPT | your plan | `chatgpt` |
 | Vous, avec votre propre clé | your key | Une clé de fournisseur que vous avez ajoutée, un endpoint personnalisé |
-| Personne | this computer (**This Mac** dans Aristra Desktop) | Ollama, LM Studio, un endpoint personnalisé sur votre ordinateur ou votre réseau |
+| Personne | this computer (**This Mac** dans Aristra Desktop) | Le propre modèle d'Aristra, Ollama, LM Studio, un endpoint personnalisé sur votre ordinateur ou votre réseau |
 
 Chaque chat nécessite une connexion à Aristra, quelle que soit sa source : votre compte conserve votre mémoire et vos paramètres d'un appareil à l'autre. La configuration pas à pas de chaque source se trouve dans [Utiliser votre propre modèle](/fr/own-models).
 
@@ -46,6 +46,25 @@ Chaque chat nécessite une connexion à Aristra, quelle que soit sa source : vot
     | `minimax` | MiniMax |
 
     Les clés vont dans le magasin d'identifiants d'Aristra, jamais dans un fichier de paramètres. Un chat prend en compte une clé modifiée à son tour suivant.
+  </Accordion>
+  <Accordion title="Le propre modèle d'Aristra">
+    Aristra télécharge un modèle de son catalogue et le fait tourner sur votre ordinateur avec llama.cpp, sur un Mac Apple silicon ou sur Linux (qui a besoin de la bibliothèque `libgomp1`). Une fois un modèle choisi, c'est la source `engine`, listée en premier sous le nom **This Mac** (**This computer** sur Linux), et elle paie comme « this computer ».
+
+    ```sh
+    aristra engine                                  # le catalogue : la taille de chaque modèle, s'il tient, et ★ sur le choix d'Aristra
+    aristra engine download qwen3.5-9b --use        # le télécharger, puis le lancer ; Ctrl+C met en pause, la même commande reprend
+    aristra engine use qwen3.5-9b --for-new-chats   # lancer un modèle téléchargé, et démarrer les nouveaux chats dessus
+    aristra engine remove qwen3.5-9b                # le supprimer
+    ```
+
+    - **Éteint tant que vous ne demandez pas** : rien n'est téléchargé ni lancé avant que vous demandiez un modèle, et les nouveaux chats gardent votre modèle par défaut jusqu'à ce que vous choisissiez celui-ci dans `/model` ou utilisiez `--for-new-chats`. D'ici là, `/model` et `aristra models` indiquent où en obtenir un.
+    - **Tenue en mémoire** : avant le téléchargement, `aristra engine` indique s'il **fits**, s'il est **tight on memory** ou **too big**, avec la mémoire qu'il prend à la fenêtre de contexte avec laquelle il tournerait.
+    - **Vérifié** : chaque fichier est vérifié par rapport à la copie qu'Aristra a fixée, une fois téléchargé et avant chaque démarrage. Les modèles viennent de Hugging Face, et llama.cpp de ses versions GitHub la première fois.
+    - **Quand il tourne** : il démarre avec le premier message qui l'utilise et se met en veille après 15 minutes sans message, en libérant sa mémoire ; le message suivant le réveille. `aristra engine stop` la libère tout de suite.
+    - **S'il s'arrête pendant une réponse**, le tour le dit. Il redémarre tout seul : renvoyez le message.
+    - **Supprimer le modèle utilisé** éteint le propre modèle d'Aristra. Si les nouveaux chats démarraient dessus, ils repartent sur le modèle par défaut d'Aristra.
+    - **Où** : les chats sur votre ordinateur. Les chats cloud et votre ordinateur cloud utilisent les modèles d'Aristra.
+    - **Rien qu'à vous** : il écoute sur un socket privé, jamais sur un port réseau, donc un autre compte sur l'ordinateur ne peut pas l'atteindre.
   </Accordion>
   <Accordion title="Les modèles sur votre ordinateur">
     Ollama et LM Studio ne nécessitent pas de clé. Tant que leur serveur ne répond pas, le terminal indique qu'il ne tourne pas, les Settings d'Aristra Desktop affichent **Not running** (y compris pour Ollama sans modèle), et son menu des modèles les omet.
