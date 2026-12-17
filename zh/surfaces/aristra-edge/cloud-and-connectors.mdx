@@ -61,23 +61,31 @@ sudo aristra-edge search show
 ```
 
 - **搜索密钥**：主机按Brave、Tavily、Exa的顺序，使用第一个持有密钥的服务商，通过密钥服务进行搜索。`search remove <provider>`会删除一个密钥。
-- **SearXNG服务器**：给出它的地址（不带查询参数），并开启它的JSON输出。`search searxng off`会移除它。同时设置了密钥和SearXNG服务器时，使用密钥。
-- **个人自己的**：`sudo aristra-edge search own-keys on`允许大家用自己的密钥或SearXNG服务器搜索，优先于你所在组织的设置。个人在**Settings › Tools & keys**中添加密钥。
+- **SearXNG服务器**：给出它的地址（不带查询参数），并开启它的JSON输出。`search searxng off`会移除它。
+- **个人自己的**：`sudo aristra-edge search own-keys on`允许大家用自己的密钥搜索（在**Settings › Tools & keys**中添加），或者用自己的SearXNG服务器搜索。
+
+搜索会交给下面第一个已经设置好的方式：
+
+1. 个人自己的搜索密钥，前提是你允许使用个人自己的。
+2. 你所在组织的搜索密钥。
+3. SearXNG服务器：用你设置的；如果你没有设置，就用个人自己的，前提是你允许使用个人自己的。
 
 如果这些都没有设置，搜索时会提示这个人向你索取搜索密钥或SearXNG服务器。
 
 ## 办公室网络中的网页
 
-Aristra从主机读取网页，默认只读取公开网页。要让它读取你办公室网络中的网页（例如你的内网），请列出它们的地址：
+Aristra用`web_fetch`工具把网页读成文本，这个工具默认只读取公开网页。要让它读取你办公室网络中的网页（例如你的内网），请列出它们的地址：
 
 ```sh
 sudo aristra-edge office set intranet.acme.lan '*.corp.lan' 10.1.0.0/16
 sudo aristra-edge office show
 ```
 
-- **名称**让Aristra可以读取该名称在办公室地址上的网页。`*.corp.lan`涵盖`corp.lan`及其下的每个名称。
+- **名称**让`web_fetch`可以读取该名称在办公室地址上的网页。`*.corp.lan`涵盖`corp.lan`及其下的每个名称。
 - **网络**让它可以读取直接写成该网络内地址的网址，例如`http://10.1.2.3/`。
 - **限制**：不能是包含所有地址的网络，最多200个条目。`office set`后面什么都不跟时会清空列表。
+
+这个列表只限制`web_fetch`。主机的浏览器`browser_exec`，以及Aristra在主机上运行的命令，能访问你的网络允许主机访问的一切，包括办公室地址。要让它们无法访问网络的某一部分，请使用你的防火墙。
 
 ## MCP服务器
 

@@ -61,7 +61,7 @@ Once you're connected, the box is the app's only place, and everything you do ru
 | The shared folder | `/srv/aristra/shared`, which everyone on the box can read and write. Choose it as a folder to work on shared files |
 | Commands | Run on the box, as your own user there |
 | Models | The box's own model, and the cloud models your organisation allows. A model whose calls leave the box says **Leaves this box** |
-| Memory | Kept on the box, in your home folder there. **Settings › Memory** turns it on or off, unless your admin set it for everyone |
+| Memory | Kept on the box, in your home folder there. **Settings › Memory** turns it on or off |
 | Scheduled tasks | Run on the box on their schedule, whether or not your Mac is on |
 | Web search | On your organisation's search key or search server, if your admin set one up |
 | Connectors | Your organisation's MCP servers, started for everyone. You can add one of your own only if your admin allows that server |
@@ -95,8 +95,11 @@ The terminal and the app share your runtime on the box, so a chat you start in o
   <Accordion title="That name and password do not match an account on this box">
     Check them with your admin. Names on the box are in lowercase.
   </Accordion>
-  <Accordion title="Too many tries from this Mac">
-    The box limits sign-ins from one address. Wait a minute and try again.
+  <Accordion title="Too many sign-ins from this computer; wait a minute">
+    The box takes at most 10 sign-ins a minute from one address, right or wrong. Wait a minute and try again.
+  </Accordion>
+  <Accordion title="Too many wrong tries from this computer; wait a few minutes">
+    After 10 wrong passwords from one address within 10 minutes, the box refuses sign-ins from that address until the first of them is 10 minutes old. Wait up to 10 minutes, and check your name and password with your admin.
   </Accordion>
   <Accordion title="This box's licence is for … people; ask your admin">
     Your account is past the number of people the box's licence covers. Your admin can free a seat, or ask Aristra for a licence with more.
@@ -108,7 +111,7 @@ The terminal and the app share your runtime on the box, so a chat you start in o
     Your Mac's Keychain was locked when Aristra opened. Unlock it and open Aristra again. Your sign-in is kept until then.
   </Accordion>
   <Accordion title="Your box has no model ready. Ask your admin">
-    The box's model isn't running. Your admin sees why in the status view.
+    Quick entry found no model ready for you: the box's own model isn't ready, and no cloud model is open to you. Your admin can check that the box's engine is running, on the **Services** line of the status view.
   </Accordion>
   <Accordion title="Your organisation does not allow … on this box">
     Your admin hasn't allowed that cloud model provider. Choose the box's own model, or ask your admin. A message that says your organisation holds no key for it means the provider is allowed, but no key was added.

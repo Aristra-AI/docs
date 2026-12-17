@@ -54,7 +54,7 @@ sudo aristra-edge account remove alice     # keeps the home; --delete-home delet
 ```
 
 - **An account is three things, made together:** a user on the box with its own home folder, the account Aristra Desktop signs in with, and the person's runtime. One password serves both Aristra Desktop and ssh.
-- **A name** is lowercase letters, digits, `-` and `_`, starting with a letter, and at most 32 characters. **A password** has at least 10 characters. `--password-stdin` reads it from standard input instead, for a script.
+- **A name** is lowercase letters, digits, `-` and `_`, starting with a letter or `_`, and at most 32 characters. **A password** has at least 10 characters. `--password-stdin` reads it from standard input instead, for a script.
 - **What's refused:** a name the box uses itself, the box's admins, system accounts, the name of a group on the box, and a new account once every seat is taken. Nothing is made when an account is refused.
 - **Removing an account** stops the person's runtime, which ends their open connections at once, ends their sign-ins, and locks their login. Their home is kept unless you add `--delete-home`, which also works later, once the account is gone.
 
@@ -93,15 +93,15 @@ Aristra sends updates over the internet. Each night the box checks for one, and 
 
 Each is `sudo aristra-edge` and the command. A feature release brings new features or a new model, and any release that changes the major or minor version counts as one. Approve one with `sudo aristra-edge update approve <version>`: it installs in the next window.
 
-- **`update now`** checks and installs now, outside the window, still once no one is mid-turn. It keeps running if your ssh connection drops.
+- **`update now`** checks and installs now, outside the window, once no one is mid-turn. It waits up to an hour for that. If someone's work still runs after the hour, that counts as a night held back, as below: on the third, it installs at once, ending what still runs. It keeps running if your ssh connection drops.
 - **`update postpone`** holds every update for 7 days, or the number of days you give, or `--until 2027-01-31`, for up to 90 days. `update resume` ends it.
 - **`update rollback`** goes back to a kept version that worked on this box: the one before the version in use, or the version you name. The version you left isn't installed again until you approve it. The box keeps the version in use and the two before it.
 
-**How an update installs.** Before switching, a test turn runs on the new version. In the window, once no one is busy, the box switches, and each person's runtime restarts on the new version once its work is done. Open apps reconnect by themselves, without a password. If someone's work holds an update back three nights running, it installs at the end of the third night's window anyway, ending what still runs: the status warns of it beforehand. After the switch, the box checks that each runtime, the gate and the engine came back. If not, it goes back to the version before by itself, and won't try the failed version again unless you approve it.
+**How an update installs.** Before switching, a test turn runs on the new version. In the window, once no one is busy, the box switches, and each person's runtime restarts on the new version once its work is done. Open apps reconnect by themselves, without a password. The box waits for people's work until the window closes, or for at most 3 hours. If someone's work holds the same update back on three nights, on the third it installs when that wait ends, ending what still runs: with a window of 22:00 to 06:00, at about 01:00. The status warns of it beforehand. After the switch, the box checks that each runtime, the gate and the engine came back. If not, it goes back to the version before by itself, and won't try the failed version again unless you approve it.
 
 **A new model** comes with a feature release. The box downloads it first, over as many nights as it takes, and installs the release once the model is whole.
 
-**Ubuntu's security updates** install by themselves half an hour before the window, and what they leave to restart waits for the window. The kernel, its firmware and the graphics driver are held: Ubuntu's updates leave them as they are. The box never restarts by itself. Moving the window moves Ubuntu's updates, and the nightly backup, with it.
+**Ubuntu's security updates** install by themselves half an hour before the window. Ubuntu restarts the services they touch straight away, except the box's own Aristra services: those restart in the window, once no one is busy. The kernel, its firmware and the graphics driver are held: Ubuntu's updates leave them as they are. The box never restarts by itself. Moving the window moves Ubuntu's updates, and the nightly backup, with it.
 
 What **Updates** in the status view can say:
 
@@ -118,7 +118,8 @@ What **Updates** in the status view can say:
 | **refused** | A release failed its check before installing. The box stays on its version, and doesn't try that release again unless you approve it |
 | **needs an update pack** | A release came out after your licence's updates ended. See [the licence](#the-licence-and-its-seats) |
 | **checks off** | You turned the nightly check off |
-| **failed** | The last run stopped, and says why. The box stays on its version, and tries again the next night |
+| **never checked** | The updater hasn't run yet |
+| **failed** | The last run stopped, and says why. The box stays on the version it had, and tries again the next night. A first install that fails its check has no earlier version to go back to, and the status says so |
 
 ## The licence and its seats
 

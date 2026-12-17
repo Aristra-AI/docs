@@ -61,7 +61,7 @@ description: "組織の Aristra Edge のボックスを Aristra Desktop に追�
 | 共有フォルダー | `/srv/aristra/shared` です。ボックスの全員が読み書きできます。共有ファイルで作業するには、このフォルダーを選びます |
 | コマンド | ボックス上で、自分のユーザーとして実行されます |
 | モデル | ボックス自身のモデルと、組織が許可したクラウドモデルです。呼び出しがボックスの外に出るモデルには **Leaves this box** と表示されます |
-| メモリ | ボックス上の自分のホームフォルダーに保存されます。管理者が全員分を設定していない限り、**Settings › Memory** でオンとオフを切り替えられます |
+| メモリ | ボックス上の自分のホームフォルダーに保存されます。**Settings › Memory** でオンとオフを切り替えられます |
 | スケジュールタスク | Mac の電源が入っているかどうかにかかわらず、スケジュールどおりにボックスで実行されます |
 | ウェブ検索 | 管理者が設定していれば、組織の検索キーまたは検索サーバーを使います |
 | コネクター | 組織の MCP サーバーで、全員のために起動されます。自分のサーバーを追加できるのは、管理者がそのサーバーを許可している場合だけです |
@@ -95,8 +95,11 @@ aristra
   <Accordion title="That name and password do not match an account on this box">
     名前とパスワードを管理者に確認してください。ボックス上の名前は小文字です。
   </Accordion>
-  <Accordion title="Too many tries from this Mac">
-    ボックスは、1 つのアドレスからのサインインを制限しています。1 分待ってから、もう一度試してください。
+  <Accordion title="Too many sign-ins from this computer; wait a minute">
+    ボックスが受け付けるサインインは、正しいかどうかにかかわらず、1 つのアドレスから 1 分あたり 10 回までです。1 分待ってから、もう一度試してください。
+  </Accordion>
+  <Accordion title="Too many wrong tries from this computer; wait a few minutes">
+    1 つのアドレスから 10 分以内に 10 回パスワードを間違えると、そのうち最初の 1 回から 10 分たつまで、ボックスはそのアドレスからのサインインを拒否します。最大 10 分待ち、名前とパスワードを管理者に確認してください。
   </Accordion>
   <Accordion title="This box's licence is for … people; ask your admin">
     あなたのアカウントは、ボックスのライセンスが対象とする人数を超えています。管理者は、シートを空けるか、より多くの人数に対応したライセンスを Aristra に依頼できます。
@@ -108,7 +111,7 @@ aristra
     Aristra を開いたときに、Mac のキーチェーンがロックされていました。ロックを解除して、Aristra をもう一度開いてください。それまでサインインは保持されます。
   </Accordion>
   <Accordion title="Your box has no model ready. Ask your admin">
-    ボックスのモデルが動いていません。管理者は、ステータス表示でその理由を確認できます。
+    クイック入力で、使えるモデルが見つかりませんでした。ボックス自身のモデルの準備ができておらず、使えるクラウドモデルもありません。管理者は、ステータス表示の **Services** の行で、ボックスのエンジンが動いているかを確認できます。
   </Accordion>
   <Accordion title="Your organisation does not allow … on this box">
     管理者がそのクラウドモデルのプロバイダーを許可していません。ボックス自身のモデルを選ぶか、管理者に問い合わせてください。組織がそのプロバイダーのキーを持っていないというメッセージの場合は、プロバイダーは許可されていますが、キーが追加されていません。

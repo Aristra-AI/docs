@@ -61,7 +61,7 @@ Una vez que te conectas, el equipo es el único lugar de la app, y todo lo que h
 | La carpeta compartida | `/srv/aristra/shared`, que todos los que usan el equipo pueden leer y escribir. Elígela como carpeta para trabajar con archivos compartidos |
 | Comandos | Se ejecutan en el equipo, como tu propio usuario de allí |
 | Modelos | El propio modelo del equipo y los modelos en la nube que permite tu organización. Un modelo cuyas llamadas salen del equipo dice **Leaves this box** |
-| Memoria | Se guarda en el equipo, en tu carpeta personal de allí. **Settings › Memory** la activa o la desactiva, salvo que tu administrador la haya fijado para todos |
+| Memoria | Se guarda en el equipo, en tu carpeta personal de allí. **Settings › Memory** la activa o la desactiva |
 | Tareas programadas | Se ejecutan en el equipo según su programación, esté o no encendido tu Mac |
 | Búsqueda web | Con la clave de búsqueda o el servidor de búsqueda de tu organización, si tu administrador configuró uno |
 | Conectores | Los servidores MCP de tu organización, iniciados para todos. Solo puedes añadir uno propio si tu administrador permite ese servidor |
@@ -95,8 +95,11 @@ La terminal y la app comparten tu runtime en el equipo, así que un chat que ini
   <Accordion title="That name and password do not match an account on this box">
     Compruébalos con tu administrador. Los nombres en el equipo van en minúsculas.
   </Accordion>
-  <Accordion title="Too many tries from this Mac">
-    El equipo limita los inicios de sesión desde una misma dirección. Espera un minuto y vuelve a intentarlo.
+  <Accordion title="Too many sign-ins from this computer; wait a minute">
+    El equipo acepta como máximo 10 inicios de sesión por minuto desde una misma dirección, correctos o no. Espera un minuto y vuelve a intentarlo.
+  </Accordion>
+  <Accordion title="Too many wrong tries from this computer; wait a few minutes">
+    Después de 10 contraseñas incorrectas desde una misma dirección en 10 minutos, el equipo rechaza los inicios de sesión desde esa dirección hasta que la primera de ellas tenga 10 minutos. Espera hasta 10 minutos y comprueba tu nombre y tu contraseña con tu administrador.
   </Accordion>
   <Accordion title="This box's licence is for … people; ask your admin">
     Tu cuenta supera el número de personas que cubre la licencia del equipo. Tu administrador puede liberar un puesto, o pedir a Aristra una licencia con más puestos.
@@ -108,7 +111,7 @@ La terminal y la app comparten tu runtime en el equipo, así que un chat que ini
     El llavero de tu Mac estaba bloqueado cuando se abrió Aristra. Desbloquéalo y vuelve a abrir Aristra. Tu inicio de sesión se conserva hasta entonces.
   </Accordion>
   <Accordion title="Your box has no model ready. Ask your admin">
-    El modelo del equipo no se está ejecutando. Tu administrador ve el motivo en la vista de estado.
+    La entrada rápida no encontró ningún modelo listo para ti: el modelo propio del equipo no está listo, y no tienes abierto ningún modelo en la nube. Tu administrador puede comprobar que el motor del equipo está en ejecución, en la línea **Services** de la vista de estado.
   </Accordion>
   <Accordion title="Your organisation does not allow … on this box">
     Tu administrador no ha permitido ese proveedor de modelos en la nube. Elige el propio modelo del equipo, o pregunta a tu administrador. Un mensaje que dice que tu organización no tiene ninguna clave para él significa que el proveedor está permitido, pero no se añadió ninguna clave.

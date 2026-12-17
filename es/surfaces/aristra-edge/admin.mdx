@@ -54,7 +54,7 @@ sudo aristra-edge account remove alice     # keeps the home; --delete-home delet
 ```
 
 - **Una cuenta son tres cosas, creadas a la vez:** un usuario en el equipo con su propia carpeta personal, la cuenta con la que inicia sesión Aristra Desktop y el runtime de la persona. Una sola contraseña sirve para Aristra Desktop y para ssh.
-- **Un nombre** se compone de letras minúsculas, dígitos, `-` y `_`, empieza por una letra y tiene como máximo 32 caracteres. **Una contraseña** tiene al menos 10 caracteres. `--password-stdin` la lee de la entrada estándar en lugar de pedirla, para un script.
+- **Un nombre** se compone de letras minúsculas, dígitos, `-` y `_`, empieza por una letra o por `_` y tiene como máximo 32 caracteres. **Una contraseña** tiene al menos 10 caracteres. `--password-stdin` la lee de la entrada estándar en lugar de pedirla, para un script.
 - **Lo que se rechaza:** un nombre que usa el propio equipo, los administradores del equipo, las cuentas del sistema, el nombre de un grupo del equipo y una cuenta nueva cuando ya están ocupados todos los puestos. Cuando se rechaza una cuenta, no se crea nada.
 - **Eliminar una cuenta** detiene el runtime de la persona, lo que cierra de inmediato sus conexiones abiertas, pone fin a sus inicios de sesión y bloquea su acceso. Su carpeta personal se conserva salvo que añadas `--delete-home`, que también funciona más tarde, cuando la cuenta ya no existe.
 
@@ -93,15 +93,15 @@ Aristra envía las actualizaciones por internet. Cada noche, el equipo busca una
 
 Cada uno se ejecuta como `sudo aristra-edge` seguido del comando. Una versión de funciones trae funciones nuevas o un modelo nuevo, y cuenta como tal cualquier versión que cambie el número de versión mayor o menor. Aprueba una con `sudo aristra-edge update approve <version>`: se instala en la siguiente franja.
 
-- **`update now`** busca e instala ahora, fuera de la franja, aunque sigue esperando a que nadie esté a mitad de un turno. Sigue ejecutándose si se corta tu conexión ssh.
+- **`update now`** busca e instala ahora, fuera de la franja, aunque sigue esperando a que nadie esté a mitad de un turno. Espera eso como máximo una hora. Si el trabajo de alguien sigue en marcha pasada la hora, cuenta como una noche retenida, como se explica abajo: a la tercera, instala de inmediato y termina lo que siga ejecutándose. Sigue ejecutándose si se corta tu conexión ssh.
 - **`update postpone`** retiene todas las actualizaciones durante 7 días, o el número de días que indiques, o `--until 2027-01-31`, hasta 90 días como máximo. `update resume` pone fin al aplazamiento.
 - **`update rollback`** vuelve a una versión guardada que funcionó en este equipo: la anterior a la versión en uso, o la versión que indiques. La versión que dejaste no se vuelve a instalar hasta que la apruebes. El equipo guarda la versión en uso y las dos anteriores.
 
-**Cómo se instala una actualización.** Antes del cambio, se ejecuta un turno de prueba en la versión nueva. En la franja, cuando nadie está ocupado, el equipo cambia de versión, y el runtime de cada persona se reinicia en la versión nueva cuando termina su trabajo. Las apps abiertas se vuelven a conectar solas, sin contraseña. Si el trabajo de alguien retiene una actualización tres noches seguidas, se instala igualmente al final de la franja de la tercera noche, y termina lo que siga ejecutándose: la vista de estado avisa de ello con antelación. Después del cambio, el equipo comprueba que cada runtime, la puerta de enlace y el motor volvieron a funcionar. Si no, vuelve por sí solo a la versión anterior, y no vuelve a intentar la versión que falló salvo que la apruebes.
+**Cómo se instala una actualización.** Antes del cambio, se ejecuta un turno de prueba en la versión nueva. En la franja, cuando nadie está ocupado, el equipo cambia de versión, y el runtime de cada persona se reinicia en la versión nueva cuando termina su trabajo. Las apps abiertas se vuelven a conectar solas, sin contraseña. El equipo espera a que termine el trabajo de las personas hasta que se cierra la franja, o como máximo 3 horas. Si el trabajo de alguien retiene la misma actualización tres noches, la tercera se instala igualmente cuando termina esa espera, y termina lo que siga ejecutándose: con una franja de 22:00 a 06:00, hacia la 01:00. La vista de estado avisa de ello con antelación. Después del cambio, el equipo comprueba que cada runtime, la puerta de enlace y el motor volvieron a funcionar. Si no, vuelve por sí solo a la versión anterior, y no vuelve a intentar la versión que falló salvo que la apruebes.
 
 **Un modelo nuevo** llega con una versión de funciones. El equipo lo descarga primero, durante tantas noches como haga falta, e instala la versión cuando el modelo está completo.
 
-**Las actualizaciones de seguridad de Ubuntu** se instalan solas media hora antes de la franja, y lo que dejan pendiente de reiniciar espera a la franja. El kernel, su firmware y el controlador gráfico están retenidos: las actualizaciones de Ubuntu los dejan como están. El equipo nunca se reinicia solo. Mover la franja mueve con ella las actualizaciones de Ubuntu y la copia de seguridad nocturna.
+**Las actualizaciones de seguridad de Ubuntu** se instalan solas media hora antes de la franja. Ubuntu reinicia de inmediato los servicios que tocan, salvo los servicios de Aristra del propio equipo: esos se reinician en la franja, cuando nadie está ocupado. El kernel, su firmware y el controlador gráfico están retenidos: las actualizaciones de Ubuntu los dejan como están. El equipo nunca se reinicia solo. Mover la franja mueve con ella las actualizaciones de Ubuntu y la copia de seguridad nocturna.
 
 Lo que puede decir **Updates** en la vista de estado:
 
@@ -118,7 +118,8 @@ Lo que puede decir **Updates** en la vista de estado:
 | **refused** | Una versión no pasó su comprobación antes de instalarse. El equipo se queda en su versión, y no vuelve a intentar esa versión salvo que la apruebes |
 | **needs an update pack** | Salió una versión después de que terminaran las actualizaciones de tu licencia. Consulta «La licencia y sus puestos» más abajo |
 | **checks off** | Desactivaste la comprobación nocturna |
-| **failed** | La última ejecución se detuvo, e indica por qué. El equipo se queda en su versión, y lo vuelve a intentar la noche siguiente |
+| **never checked** | El actualizador todavía no se ha ejecutado |
+| **failed** | La última ejecución se detuvo, e indica por qué. El equipo se queda en la versión que tenía, y lo vuelve a intentar la noche siguiente. Una primera instalación que no pasa su comprobación no tiene una versión anterior a la que volver, y el estado lo indica |
 
 ## La licencia y sus puestos
 

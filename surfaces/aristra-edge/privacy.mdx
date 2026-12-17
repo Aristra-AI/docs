@@ -13,7 +13,7 @@ An Aristra Edge box keeps your organisation's work in your office. People's chat
 | **Aristra's update check** | Aristra's release host, `downloads.aristralabs.com`, each night | The box's public key, its licence's id, its version and platform, and a hash that tells one machine from another. Nothing about people or their work. Updates, new models and a newer licence come back the same way. The admin can turn the check off |
 | **Ubuntu's updates and the time** | Ubuntu's mirrors and time servers | Requests for security updates, and for the time |
 | **Cloud models** | The providers your organisation allows | A chat on a model marked **Leaves this box**: the chat and what Aristra reads for it |
-| **Web search** | The search provider or SearXNG server your organisation set up | The searches |
+| **Web search** | The search provider or SearXNG server your organisation set up, and people's own if the admin allows them | The searches |
 | **MCP servers** | The servers your organisation added or allows | What a chat gives the server's tools |
 | **The work itself** | The sites people's work reaches | Pages Aristra reads or browses, and what commands fetch, such as code from a git host or packages from a registry. Your firewall decides which sites the box reaches |
 
@@ -23,7 +23,7 @@ Cloud models, web search and MCP servers are off until your organisation's admin
 
 - **Chats, memory and files.** Each person is their own user on the box. Their chats, memory and files are in their home folder there, which other people on the box can't open. The shared folder, `/srv/aristra/shared`, is the one place everyone reads and writes.
 - **The model.** The box's own model runs on the box. A chat on it sends nothing to a model provider.
-- **Your organisation's keys.** The box's keys service holds them, and sends each only to its own provider. No one on the box can read one. A person's own keys are kept in their home on the box, and also go only to their own provider.
+- **Your organisation's keys.** The box's keys service holds them, and sends each only to its own provider. People use a key without holding it, and no command Aristra runs on the box can show one. Only root can read them. A person's own keys are kept in their home on the box, and also go only to their own provider.
 
 ## What goes to Aristra
 

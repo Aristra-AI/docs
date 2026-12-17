@@ -61,23 +61,31 @@ sudo aristra-edge search show
 ```
 
 - **Una clave de búsqueda.** El equipo busca con el primero de Brave, Tavily y Exa para el que tenga una clave, a través del servicio de claves. `search remove <provider>` elimina una clave.
-- **Un servidor SearXNG.** Indica su dirección, sin cadena de consulta, y activa su salida JSON. `search searxng off` lo quita. Si están configurados una clave y un servidor SearXNG, se usa la clave.
-- **Los propios de las personas.** `sudo aristra-edge search own-keys on` permite que las personas busquen con su propia clave o su propio servidor SearXNG, antes que con los de tu organización. Una persona añade una clave en **Settings › Tools & keys**.
+- **Un servidor SearXNG.** Indica su dirección, sin cadena de consulta, y activa su salida JSON. `search searxng off` lo quita.
+- **Los propios de las personas.** `sudo aristra-edge search own-keys on` permite que las personas busquen con su propia clave, que añaden en **Settings › Tools & keys**, o con su propio servidor SearXNG.
+
+Una búsqueda va a la primera de estas opciones que esté configurada:
+
+1. La clave de búsqueda propia de la persona, si permites las de las personas.
+2. La clave de búsqueda de tu organización.
+3. Un servidor SearXNG: el tuyo o, si no configuraste ninguno, el de la persona, si permites los de las personas.
 
 Sin ninguno de estos, una búsqueda le indica a la persona que te pida una clave de búsqueda o un servidor SearXNG.
 
 ## Páginas en la red de tu oficina
 
-Aristra lee páginas web desde el equipo, y de forma predeterminada solo las públicas. Para que pueda leer páginas de la red de tu oficina, como tu intranet, enumera sus direcciones:
+Aristra lee una página web como texto con su herramienta `web_fetch`, que de forma predeterminada solo lee páginas públicas. Para que pueda leer páginas de la red de tu oficina, como tu intranet, enumera sus direcciones:
 
 ```sh
 sudo aristra-edge office set intranet.acme.lan '*.corp.lan' 10.1.0.0/16
 sudo aristra-edge office show
 ```
 
-- **Un nombre** permite que Aristra lea ese nombre en una dirección de la oficina. `*.corp.lan` cubre `corp.lan` y todos los nombres que hay bajo él.
+- **Un nombre** permite que `web_fetch` lea ese nombre en una dirección de la oficina. `*.corp.lan` cubre `corp.lan` y todos los nombres que hay bajo él.
 - **Una red** le permite leer una dirección escrita como una dirección de esa red, como `http://10.1.2.3/`.
 - **Límites.** Nunca una red que abarque todas las direcciones, y como máximo 200 entradas. `office set` sin nada detrás vacía la lista.
+
+La lista solo limita `web_fetch`. El navegador del equipo, `browser_exec`, y los comandos que Aristra ejecuta en el equipo llegan a todo lo que tu red le deja alcanzar al equipo, incluidas las direcciones de la oficina. Para mantenerlos fuera de una parte de tu red, usa tu firewall.
 
 ## Servidores MCP
 

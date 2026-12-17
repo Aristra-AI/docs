@@ -54,7 +54,7 @@ sudo aristra-edge account remove alice     # keeps the home; --delete-home delet
 ```
 
 - **Un compte réunit trois choses, créées ensemble :** un utilisateur sur le boîtier avec son propre dossier personnel, le compte avec lequel Aristra Desktop se connecte, et le runtime de la personne. Un seul mot de passe sert à la fois pour Aristra Desktop et pour ssh.
-- **Un nom** se compose de lettres minuscules, de chiffres, de `-` et de `_`, commence par une lettre et fait au plus 32 caractères. **Un mot de passe** fait au moins 10 caractères. `--password-stdin` le lit plutôt depuis l'entrée standard, pour un script.
+- **Un nom** se compose de lettres minuscules, de chiffres, de `-` et de `_`, commence par une lettre ou par `_` et fait au plus 32 caractères. **Un mot de passe** fait au moins 10 caractères. `--password-stdin` le lit plutôt depuis l'entrée standard, pour un script.
 - **Ce qui est refusé :** un nom que le boîtier utilise lui-même, les administrateurs du boîtier, les comptes système, le nom d'un groupe sur le boîtier, et un nouveau compte une fois toutes les places prises. Rien n'est créé quand un compte est refusé.
 - **Supprimer un compte** arrête le runtime de la personne, ce qui coupe aussitôt ses connexions ouvertes, la déconnecte et verrouille son login. Son dossier personnel est conservé, sauf si vous ajoutez `--delete-home`, qui fonctionne aussi plus tard, une fois le compte supprimé.
 
@@ -93,15 +93,15 @@ Aristra envoie les mises à jour par Internet. Chaque nuit, le boîtier vérifie
 
 Chaque commande se lance précédée de `sudo aristra-edge`. Une version de fonctionnalités apporte de nouvelles fonctionnalités ou un nouveau modèle, et toute version qui change le numéro de version majeur ou mineur compte comme telle. Approuvez-en une avec `sudo aristra-edge update approve <version>` : elle s'installe dans la plage suivante.
 
-- **`update now`** vérifie et installe tout de suite, hors de la plage, toujours une fois que personne n'est en plein tour. La commande continue de s'exécuter si votre connexion ssh tombe.
+- **`update now`** vérifie et installe tout de suite, hors de la plage, une fois que personne n'est en plein tour. Elle attend cela une heure au plus. Si le travail de quelqu'un tourne encore au bout de l'heure, cela compte comme une nuit de report, comme ci-dessous : à la troisième, elle installe aussitôt, en arrêtant ce qui tourne encore. La commande continue de s'exécuter si votre connexion ssh tombe.
 - **`update postpone`** suspend toutes les mises à jour pendant 7 jours, ou le nombre de jours que vous indiquez, ou `--until 2027-01-31`, dans la limite de 90 jours. `update resume` y met fin.
 - **`update rollback`** revient à une version conservée qui a fonctionné sur ce boîtier : celle d'avant la version utilisée, ou la version que vous indiquez. La version que vous avez quittée n'est pas réinstallée tant que vous ne l'approuvez pas. Le boîtier conserve la version utilisée et les deux précédentes.
 
-**Comment une mise à jour s'installe.** Avant la bascule, un tour de test s'exécute sur la nouvelle version. Dans la plage, une fois que personne n'est occupé, le boîtier bascule, et le runtime de chaque personne redémarre sur la nouvelle version une fois son travail terminé. Les apps ouvertes se reconnectent d'elles-mêmes, sans mot de passe. Si le travail de quelqu'un retient une mise à jour trois nuits de suite, elle s'installe quand même à la fin de la plage de la troisième nuit, en arrêtant ce qui tourne encore : la vue d'état le signale à l'avance. Après la bascule, le boîtier vérifie que chaque runtime, la passerelle et le moteur sont revenus. Sinon, il revient de lui-même à la version précédente, et ne retente la version en échec que si vous l'approuvez.
+**Comment une mise à jour s'installe.** Avant la bascule, un tour de test s'exécute sur la nouvelle version. Dans la plage, une fois que personne n'est occupé, le boîtier bascule, et le runtime de chaque personne redémarre sur la nouvelle version une fois son travail terminé. Les apps ouvertes se reconnectent d'elles-mêmes, sans mot de passe. Le boîtier attend la fin du travail des personnes jusqu'à la fin de la plage, ou 3 heures au plus. Si le travail de quelqu'un retient la même mise à jour trois nuits, la troisième nuit elle s'installe quand même à la fin de cette attente, en arrêtant ce qui tourne encore : avec une plage de 22 h à 6 h, vers 1 h. La vue d'état le signale à l'avance. Après la bascule, le boîtier vérifie que chaque runtime, la passerelle et le moteur sont revenus. Sinon, il revient de lui-même à la version précédente, et ne retente la version en échec que si vous l'approuvez.
 
 **Un nouveau modèle** arrive avec une version de fonctionnalités. Le boîtier le télécharge d'abord, sur autant de nuits qu'il le faut, et installe la version une fois le modèle complet.
 
-**Les mises à jour de sécurité d'Ubuntu** s'installent d'elles-mêmes une demi-heure avant la plage, et ce qu'elles laissent à redémarrer attend la plage. Le noyau, son firmware et le pilote graphique sont bloqués : les mises à jour d'Ubuntu les laissent tels quels. Le boîtier ne redémarre jamais de lui-même. Déplacer la plage déplace avec elle les mises à jour d'Ubuntu, et la sauvegarde nocturne.
+**Les mises à jour de sécurité d'Ubuntu** s'installent d'elles-mêmes une demi-heure avant la plage. Ubuntu redémarre aussitôt les services qu'elles touchent, sauf les services Aristra du boîtier : ceux-là redémarrent dans la plage, une fois que personne n'est occupé. Le noyau, son firmware et le pilote graphique sont bloqués : les mises à jour d'Ubuntu les laissent tels quels. Le boîtier ne redémarre jamais de lui-même. Déplacer la plage déplace avec elle les mises à jour d'Ubuntu, et la sauvegarde nocturne.
 
 Ce que peut indiquer **Updates** dans la vue d'état :
 
@@ -118,7 +118,8 @@ Ce que peut indiquer **Updates** dans la vue d'état :
 | **refused** | Une version a échoué à sa vérification avant l'installation. Le boîtier reste sur sa version, et ne retente cette version que si vous l'approuvez |
 | **needs an update pack** | Une version est sortie après la fin des mises à jour de votre licence. Consultez la section « La licence et ses places » |
 | **checks off** | Vous avez désactivé la vérification nocturne |
-| **failed** | La dernière exécution s'est arrêtée, et indique pourquoi. Le boîtier reste sur sa version, et réessaie la nuit suivante |
+| **never checked** | Le service de mise à jour n'a encore jamais tourné |
+| **failed** | La dernière exécution s'est arrêtée, et indique pourquoi. Le boîtier reste sur la version qu'il avait, et réessaie la nuit suivante. Une première installation qui échoue à sa vérification n'a pas de version antérieure où revenir, et l'état l'indique |
 
 ## La licence et ses places
 

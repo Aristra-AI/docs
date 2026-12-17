@@ -61,7 +61,7 @@ description: "在Aristra Desktop中添加你所在组织的Aristra Edge主机，
 | 共享文件夹 | `/srv/aristra/shared`，主机上的每个人都可以读写。把它选作文件夹，就可以处理共享文件 |
 | 命令 | 在主机上以你自己的用户身份运行 |
 | 模型 | 主机自己的模型，以及你所在组织允许的云端模型。调用会离开主机的模型会显示**Leaves this box** |
-| 记忆 | 保存在主机上你的主文件夹中。**Settings › Memory**可以开启或关闭它，除非管理员已经为所有人统一设置 |
+| 记忆 | 保存在主机上你的主文件夹中。**Settings › Memory**可以开启或关闭它 |
 | 定时任务 | 按各自的计划在主机上运行，无论你的Mac是否开着 |
 | 网页搜索 | 使用你所在组织的搜索密钥或搜索服务器，前提是管理员已经设置 |
 | 连接器 | 你所在组织的MCP服务器，为所有人启动。只有管理员允许某个服务器时，你才能自己添加它 |
@@ -95,8 +95,11 @@ aristra
   <Accordion title="That name and password do not match an account on this box">
     请与管理员核对它们。主机上的用户名都是小写的。
   </Accordion>
-  <Accordion title="Too many tries from this Mac">
-    主机会限制来自同一地址的登录。请等一分钟后再试。
+  <Accordion title="Too many sign-ins from this computer; wait a minute">
+    无论密码对错，主机每分钟最多接受来自同一地址的10次登录。请等一分钟后再试。
+  </Accordion>
+  <Accordion title="Too many wrong tries from this computer; wait a few minutes">
+    同一地址在10分钟内输错10次密码后，主机会拒绝来自该地址的登录，直到其中第一次输错已过去10分钟。请最多等10分钟，并向管理员核对你的用户名和密码。
   </Accordion>
   <Accordion title="This box's licence is for … people; ask your admin">
     你的账户超出了主机许可证涵盖的人数。管理员可以腾出一个席位，或者向Aristra申请席位更多的许可证。
@@ -108,7 +111,7 @@ aristra
     Aristra打开时，你Mac的钥匙串处于锁定状态。请解锁它，然后重新打开Aristra。在此之前，你的登录状态会一直保留。
   </Accordion>
   <Accordion title="Your box has no model ready. Ask your admin">
-    主机的模型没有在运行。管理员可以在状态视图中看到原因。
+    Quick entry没有找到可供你使用的模型：主机自己的模型还没有就绪，也没有向你开放的云端模型。管理员可以在状态视图的**Services**行中，检查主机的引擎是否在运行。
   </Accordion>
   <Accordion title="Your organisation does not allow … on this box">
     管理员没有允许那个云端模型服务商。请选择主机自己的模型，或者询问管理员。如果消息说你所在组织没有它的密钥，说明这个服务商已被允许，但还没有添加密钥。

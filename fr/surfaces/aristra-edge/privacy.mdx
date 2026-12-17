@@ -13,7 +13,7 @@ Un boîtier Aristra Edge garde le travail de votre organisation dans vos locaux.
 | **La vérification des mises à jour d'Aristra** | L'hôte de publication d'Aristra, `downloads.aristralabs.com`, chaque nuit | La clé publique du boîtier, l'identifiant de sa licence, sa version et sa plateforme, et une valeur de hachage qui distingue une machine d'une autre. Rien sur les personnes ni sur leur travail. Les mises à jour, les nouveaux modèles et une licence plus récente reviennent par le même chemin. L'administrateur peut désactiver la vérification |
 | **Les mises à jour d'Ubuntu et l'heure** | Les miroirs et les serveurs de temps d'Ubuntu | Des requêtes pour les mises à jour de sécurité, et pour l'heure |
 | **Les modèles cloud** | Les fournisseurs que votre organisation autorise | Un chat sur un modèle marqué **Leaves this box** : le chat et ce qu'Aristra lit pour lui |
-| **La recherche web** | Le fournisseur de recherche ou le serveur SearXNG que votre organisation a configuré | Les recherches |
+| **La recherche web** | Le fournisseur de recherche ou le serveur SearXNG que votre organisation a configuré, et ceux des personnes si l'administrateur les autorise | Les recherches |
 | **Les serveurs MCP** | Les serveurs que votre organisation a ajoutés ou autorise | Ce qu'un chat transmet aux outils du serveur |
 | **Le travail lui-même** | Les sites qu'atteint le travail des personnes | Les pages qu'Aristra lit ou parcourt, et ce que récupèrent les commandes, comme du code depuis un hôte git ou des paquets depuis un registre. Votre pare-feu décide des sites que le boîtier peut joindre |
 
@@ -23,7 +23,7 @@ Les modèles cloud, la recherche web et les serveurs MCP sont désactivés tant 
 
 - **Les chats, la mémoire et les fichiers.** Chaque personne est un utilisateur distinct sur le boîtier. Ses chats, sa mémoire et ses fichiers se trouvent dans son dossier personnel, que les autres personnes sur le boîtier ne peuvent pas ouvrir. Le dossier partagé, `/srv/aristra/shared`, est le seul endroit où tout le monde lit et écrit.
 - **Le modèle.** Le modèle propre au boîtier tourne sur le boîtier. Un chat qui l'utilise n'envoie rien à un fournisseur de modèles.
-- **Les clés de votre organisation.** Le service de clés du boîtier les détient, et n'envoie chacune qu'à son propre fournisseur. Personne sur le boîtier ne peut en lire une. Les clés propres à une personne sont conservées dans son dossier personnel sur le boîtier, et ne vont elles aussi qu'à leur propre fournisseur.
+- **Les clés de votre organisation.** Le service de clés du boîtier les détient, et n'envoie chacune qu'à son propre fournisseur. Les personnes utilisent une clé sans la détenir, et aucune commande qu'Aristra exécute sur le boîtier ne peut en afficher une. Seul root peut les lire. Les clés propres à une personne sont conservées dans son dossier personnel sur le boîtier, et ne vont elles aussi qu'à leur propre fournisseur.
 
 ## Ce qui va à Aristra
 

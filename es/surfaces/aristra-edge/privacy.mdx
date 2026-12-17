@@ -13,7 +13,7 @@ Un equipo Aristra Edge mantiene el trabajo de tu organización en tu oficina. Lo
 | **La comprobación de actualizaciones de Aristra** | El servidor de versiones de Aristra, `downloads.aristralabs.com`, cada noche | La clave pública del equipo, el identificador de su licencia, su versión y su plataforma, y un hash que distingue una máquina de otra. Nada sobre las personas ni su trabajo. Las actualizaciones, los modelos nuevos y una licencia más reciente vuelven por el mismo camino. El administrador puede desactivar la comprobación |
 | **Las actualizaciones de Ubuntu y la hora** | Los servidores espejo y de hora de Ubuntu | Solicitudes de actualizaciones de seguridad y de la hora |
 | **Modelos en la nube** | Los proveedores que permite tu organización | Un chat con un modelo marcado como **Leaves this box**: el chat y lo que Aristra lee para él |
-| **Búsqueda web** | El proveedor de búsqueda o el servidor SearXNG que configuró tu organización | Las búsquedas |
+| **Búsqueda web** | El proveedor de búsqueda o el servidor SearXNG que configuró tu organización, y los de las personas si el administrador los permite | Las búsquedas |
 | **Servidores MCP** | Los servidores que añadió o permite tu organización | Lo que un chat les da a las herramientas del servidor |
 | **El propio trabajo** | Los sitios a los que llega el trabajo de las personas | Las páginas que Aristra lee o por las que navega, y lo que descargan los comandos, como código de un host de git o paquetes de un registro. Tu firewall decide a qué sitios llega el equipo |
 
@@ -23,7 +23,7 @@ Los modelos en la nube, la búsqueda web y los servidores MCP están desactivado
 
 - **Chats, memoria y archivos.** Cada persona tiene su propio usuario en el equipo. Sus chats, su memoria y sus archivos están en su carpeta personal de allí, que las demás personas que usan el equipo no pueden abrir. La carpeta compartida, `/srv/aristra/shared`, es el único lugar donde todos leen y escriben.
 - **El modelo.** El propio modelo del equipo se ejecuta en el equipo. Un chat con él no envía nada a ningún proveedor de modelos.
-- **Las claves de tu organización.** El servicio de claves del equipo las guarda, y envía cada una solo a su propio proveedor. Ningún usuario del equipo puede leer ninguna. Las claves propias de una persona se guardan en su carpeta personal del equipo, y también van solo a su propio proveedor.
+- **Las claves de tu organización.** El servicio de claves del equipo las guarda, y envía cada una solo a su propio proveedor. Las personas usan una clave sin tenerla, y ningún comando que Aristra ejecute en el equipo puede mostrar una. Solo root puede leerlas. Las claves propias de una persona se guardan en su carpeta personal del equipo, y también van solo a su propio proveedor.
 
 ## Qué llega a Aristra
 

@@ -61,7 +61,7 @@ Une fois connecté, le boîtier est le seul endroit de l'app, et tout ce que vou
 | Le dossier partagé | `/srv/aristra/shared`, accessible en lecture et en écriture à tout le monde sur le boîtier. Choisissez-le comme dossier pour travailler sur des fichiers partagés |
 | Commandes | Exécutées sur le boîtier, sous votre propre utilisateur |
 | Modèles | Le modèle propre au boîtier, et les modèles cloud qu'autorise votre organisation. Un modèle dont les appels sortent du boîtier affiche **Leaves this box** |
-| Mémoire | Conservée sur le boîtier, dans votre dossier personnel. **Settings › Memory** l'active ou la désactive, sauf si votre administrateur l'a réglée pour tout le monde |
+| Mémoire | Conservée sur le boîtier, dans votre dossier personnel. **Settings › Memory** l'active ou la désactive |
 | Tâches planifiées | Exécutées sur le boîtier selon leur planification, que votre Mac soit allumé ou non |
 | Recherche web | Avec la clé de recherche ou le serveur de recherche de votre organisation, si votre administrateur en a configuré un |
 | Connecteurs | Les serveurs MCP de votre organisation, démarrés pour tout le monde. Vous ne pouvez en ajouter un à vous que si votre administrateur autorise ce serveur |
@@ -95,8 +95,11 @@ Le terminal et l'app partagent votre runtime sur le boîtier : un chat démarré
   <Accordion title="That name and password do not match an account on this box">
     Vérifiez-les avec votre administrateur. Les noms sur le boîtier sont en minuscules.
   </Accordion>
-  <Accordion title="Too many tries from this Mac">
-    Le boîtier limite les connexions depuis une même adresse. Attendez une minute et réessayez.
+  <Accordion title="Too many sign-ins from this computer; wait a minute">
+    Le boîtier accepte au plus 10 connexions par minute depuis une même adresse, réussies ou non. Attendez une minute et réessayez.
+  </Accordion>
+  <Accordion title="Too many wrong tries from this computer; wait a few minutes">
+    Après 10 mots de passe erronés depuis une même adresse en 10 minutes, le boîtier refuse les connexions depuis cette adresse jusqu'à ce que le premier d'entre eux date de 10 minutes. Attendez jusqu'à 10 minutes, et vérifiez votre nom et votre mot de passe auprès de votre administrateur.
   </Accordion>
   <Accordion title="This box's licence is for … people; ask your admin">
     Votre compte dépasse le nombre de personnes que couvre la licence du boîtier. Votre administrateur peut libérer une place, ou demander à Aristra une licence pour plus de places.
@@ -108,7 +111,7 @@ Le terminal et l'app partagent votre runtime sur le boîtier : un chat démarré
     Le trousseau de votre Mac était verrouillé à l'ouverture d'Aristra. Déverrouillez-le et rouvrez Aristra. Votre connexion est conservée d'ici là.
   </Accordion>
   <Accordion title="Your box has no model ready. Ask your admin">
-    Le modèle du boîtier ne tourne pas. Votre administrateur en voit la raison dans la vue d'état.
+    La saisie rapide n'a trouvé aucun modèle prêt pour vous : le modèle du boîtier n'est pas prêt, et aucun modèle cloud ne vous est ouvert. Votre administrateur peut vérifier que le moteur du boîtier tourne, sur la ligne **Services** de la vue d'état.
   </Accordion>
   <Accordion title="Your organisation does not allow … on this box">
     Votre administrateur n'a pas autorisé ce fournisseur de modèles cloud. Choisissez le modèle propre au boîtier, ou demandez à votre administrateur. Un message indiquant que votre organisation ne détient aucune clé pour ce fournisseur signifie que le fournisseur est autorisé, mais qu'aucune clé n'a été ajoutée.
