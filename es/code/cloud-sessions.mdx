@@ -44,6 +44,17 @@ https://app.aristralabs.com/code?q=Fix%20the%20failing%20test&repo=acme/payments
 
 No se inicia nada hasta que lo envías. Una nota encima del cuadro indica que la tarea viene de un enlace: léela antes de empezar, porque un prompt malicioso podría engañar a Aristra para que haga acciones dañinas o comparta tus datos.
 
+## Trabajar en una sesión desde la terminal
+
+Con `aristra --repo`, tu terminal trabaja en la máquina de la sesión, como en una [máquina remota](/es/code/remote-machines):
+
+- **Las rutas que indicas son de esa máquina.** En `/add-dir`, `/plugin validate` y `/files save`, una ruta relativa parte de la copia de trabajo de la sesión. Un `~` es la carpeta personal de esa máquina. `/files open` indica dónde está un archivo en esa máquina, y no se abre nada en tu computadora.
+- **Los archivos que arrastras o pegas** se envían a la máquina de la sesión.
+- **Las carpetas y los plugins** no se pueden indicar al empezar: `--add-dir` y `--plugin-dir` se rechazan con `--repo`. Una vez abierta la sesión, `/add-dir` añade una carpeta de su máquina.
+- **Archivos de instrucciones:** `/memory` se rechaza allí. Pídele a Aristra que los edite.
+- **El renderizador** es el mismo con el que empezó la sesión. `/tui` no puede cambiarlo, porque empezar de nuevo iniciaría una sesión nueva. Para elegirlo, inicia una sesión con `--fullscreen` para el renderizador a pantalla completa, o con `ARISTRA_NO_FLICKER=0` definido para el clásico. El renderizador que guardaste con `/tui` en tu computadora no se aplica.
+- **Al salir**, se indica dónde continuar la sesión: la pestaña Code de Aristra Desktop, la página Code de la web o tu computadora. En tu computadora, ejecuta `aristra pull <session>` en una copia de trabajo del repositorio, cuando no haya ningún turno en curso.
+
 ## GitHub en una sesión
 
 La sesión trabaja en una rama propia, llamada `aristra/` seguido de tres palabras, creada a partir de la rama de partida. Cuando un turno termina con commits nuevos, Aristra hace push de esa rama a GitHub. Solo hace push de esa rama, y nunca a la fuerza. Los cambios sin commit no se suben a la rama. Antes de que la máquina se duerma, Aristra los guarda en el repositorio de GitHub, fuera de cualquier rama, para que la sesión los vuelva a encontrar.

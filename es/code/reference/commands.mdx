@@ -23,7 +23,7 @@ El menú `/` de Aristra Desktop tiene su propia lista breve; consulta [La pesta�
 | `/rewind` (o `/checkpoint`) | Restaurar el código, la conversación o ambos a antes de uno de tus mensajes |
 | `/export [md\|json]` | Guardar este chat en un archivo en `~/.aristra/exports/` |
 | `/copy [N]` | Copiar al portapapeles la respuesta más reciente (o la N-ésima más reciente) |
-| `/files [words \| find WORDS \| open N \| save PATH \| update N]` | Los archivos que tus chats compartieron, crearon o cambiaron, los archivos que adjuntaste y, con la sesión iniciada, los archivos de tu cuenta, del más reciente al más antiguo; las palabras buscan en los nombres, las carpetas y los títulos de los chats, `find WORDS` busca dentro de los archivos (con la página de un PDF), `open N` abre uno en su app (un archivo de tu cuenta se descarga primero), `save PATH` guarda en tu cuenta una copia de un archivo de aquí, y `update N [replace\|keep-both]` sustituye la copia de un archivo guardado después de que cambiara |
+| `/files [words \| find WORDS \| open N \| save PATH \| update N]` | Los archivos que tus chats compartieron, crearon o cambiaron, los archivos que adjuntaste y, con la sesión iniciada, los archivos de tu cuenta, del más reciente al más antiguo; las palabras buscan en los nombres, las carpetas y los títulos de los chats, `find WORDS` busca dentro de los archivos (con la página de un PDF), `open N` abre uno en su app (un archivo de tu cuenta se descarga primero), `save PATH` guarda en tu cuenta una copia de un archivo de aquí, y `update N [replace\|keep-both]` sustituye la copia de un archivo guardado después de que cambiara. Con `--remote`, `--computer` o `--repo`, `open N` indica dónde está el archivo en esa máquina en lugar de abrirlo, y `save PATH` acepta una ruta de esa máquina, a partir de la carpeta del chat |
 | `/recap` | Un resumen de una línea del chat en ese momento |
 | `/exit` (`/quit`) | Salir; un turno en curso puede seguir adelante |
 
@@ -34,7 +34,7 @@ El menú `/` de Aristra Desktop tiene su propia lista breve; consulta [La pesta�
 | `/context [all]` | Lo que ocupa el contexto del modelo, como una cuadrícula, con sugerencias |
 | `/compact [instructions]` | Resumir la conversación hasta ahora, conservando lo que digan las instrucciones |
 | `/autocompact [auto\|<tokens>]` | Fijar cuánto se llena el contexto antes de resumirlo, para este modelo |
-| `/memory` | Editar tus archivos de instrucciones (`AGENTS.md`) o abrir las notas del repositorio |
+| `/memory` | Editar tus archivos de instrucciones (`AGENTS.md`) o abrir las notas del repositorio. No con `--remote` ni `--computer`: edita los archivos en esa máquina. En una [sesión en la nube](/es/code/cloud-sessions), pídele a Aristra que los edite |
 | `/init` | Escribir el `AGENTS.md` de esta carpeta a partir del código |
 | `/goal [<condition> \| clear]` | Fijar una condición que Aristra Code comprueba antes de detenerse. Consulta [Objetivos](/es/code/guides/goals) |
 
@@ -47,7 +47,7 @@ El menú `/` de Aristra Desktop tiene su propia lista breve; consulta [La pesta�
 | `/mode [mode]` | Fijar el modo de permisos: `manual` (o `default`), `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` (si iniciaste `aristra` con `--dangerously-skip-permissions` o `--allow-dangerously-skip-permissions`), `read_only`. Sin modo, el siguiente. Un chat en la nube tiene `manual` y `auto` |
 | `/permissions` | Las reglas por origen, las carpetas del chat y los pasos que el modo Auto bloqueó recientemente |
 | `/sandbox [exclude <pattern>]` | Ejecutar los comandos en el [sandbox](/es/code/configure/sandbox) (desactivado de forma predeterminada): con permiso automático, con los permisos normales o sin sandbox. `exclude` añade un comando que siempre se ejecuta fuera de él |
-| `/add-dir <path>` | Permitir que este chat trabaje en otra carpeta |
+| `/add-dir <path>` | Permitir que este chat trabaje en otra carpeta. Una ruta relativa parte de la carpeta del chat. Con `--remote`, `--computer` o `--repo`, es una carpeta de esa máquina |
 | `/retry` | Dejar que los pasos que acaba de bloquear el revisor del modo Auto se ejecuten una vez, tal como estaban |
 | `/folder` | La carpeta de este chat y si es de confianza |
 
@@ -102,7 +102,7 @@ Consulta [Trabajo en segundo plano](/es/code/guides/background).
 
 | Comando | Hace |
 |---|---|
-| `/tui [default\|fullscreen]` | Elegir el renderizador: el clásico o el de pantalla completa |
+| `/tui [default\|fullscreen]` | Elegir el renderizador: el clásico o el de pantalla completa. No en una [sesión en la nube](/es/code/cloud-sessions), que conserva el renderizador con el que empezó |
 | `/keybindings` | Abrir tu archivo de atajos de teclado |
 | `/terminal-setup` | Configurar una tecla para las líneas nuevas en tu terminal (Shift+Enter u Option+Enter) |
 

@@ -15,6 +15,8 @@ aristra --computer sessions --all
 
 Los archivos que pegas o arrastras a un chat se envían a la computadora. Iniciar o cerrar la sesión de la computadora, y detener su runtime, se hace desde su página en la web.
 
+Como en otra máquina por SSH (más abajo), las rutas que indicas son de la computadora, y los comandos que trabajan en un proyecto usan su espacio de trabajo. `config edit`, `mcp add-from-claude-desktop` y `/memory` también se rechazan allí. Al salir, Aristra Code muestra el comando que te trae de vuelta: `aristra --computer resume <id>`. Usa el mismo comando para abrir un chat que trajiste allí con `pull`.
+
 ## Otra máquina por SSH
 
 ```sh
@@ -25,7 +27,7 @@ aristra --remote dev-box login                 # sign the remote machine in, wit
 aristra --remote dev-box sessions --all
 ```
 
-`--remote <host>` acepta un destino SSH igual que `ssh` (un host, `user@host` o un alias de `~/.ssh/config`) y funciona con los comandos que usan el runtime: los chats, `run`, `sessions`, `login`, `status`, `models`, `keys`, `tasks`, `doctor` y la configuración a nivel de usuario. `logs`, `install`, `update`, `serve` y `acp` actúan sobre esta computadora, y `runtime status` y `runtime stop` solo ven allí el runtime de esta conexión. Para los cambios de `config`, `mcp`, `hooks` y `plugin` a nivel de proyecto, y para `service`, ejecuta `aristra` en esa máquina. Tu terminal se conecta con `ssh` y habla con Aristra Code en esa máquina: sus archivos, su sandbox, su configuración, sus chats y su inicio de sesión. Tu terminal es solo la pantalla. No se abre ningún puerto en ninguna de las dos máquinas, y no se copia nada entre ellas.
+`--remote <host>` acepta un destino SSH igual que `ssh` (un host, `user@host` o un alias de `~/.ssh/config`) y funciona con los comandos que usan el runtime: los chats, `run`, `sessions`, `login`, `status`, `models`, `keys`, `tasks`, `doctor`, `config`, `mcp`, `hooks`, `plugin`, `import` y `pull`. `logs`, `install`, `update`, `serve` y `acp` actúan sobre esta computadora, y `runtime status` y `runtime stop` solo ven allí el runtime de esta conexión. Para `service`, ejecuta `aristra` en esa máquina. Tu terminal se conecta con `ssh` y habla con Aristra Code en esa máquina: sus archivos, su sandbox, su configuración, sus chats y su inicio de sesión. Tu terminal es solo la pantalla. No se abre ningún puerto en ninguna de las dos máquinas, y no se copia nada entre ellas.
 
 ### Configurarla
 
@@ -43,7 +45,12 @@ aristra --remote dev-box sessions --all
 
 ### Conviene saber
 
-- **La carpeta** es donde llega SSH (normalmente tu carpeta personal), salvo que `--folder` indique otra. Un `--folder` relativo parte de ahí. Indica `--folder` de forma relativa a donde llega SSH, o como la ruta absoluta de esa máquina: tu propio shell expande `~` a tu carpeta personal de aquí.
+- **La carpeta** es donde llega SSH (normalmente tu carpeta personal), salvo que `--folder` indique otra. Un `--folder` relativo parte de ahí. Indica `--folder` de forma relativa a donde llega SSH, o como la ruta absoluta de esa máquina. Tu propio shell expande un `~` sin comillas a tu carpeta personal de aquí: ponlo entre comillas, como en `--folder '~/code/api'`, para que sea la de esa máquina.
+- **Las rutas que indicas son de esa máquina.** En `--add-dir`, `--plugin-dir` y `aristra plugin validate`, una ruta relativa parte de donde llega SSH. En `/add-dir`, `/plugin validate` y `/files save`, parte de la carpeta del chat. Un `~` que tu shell deja tal cual, entre comillas o escrito en la app, es la carpeta personal de esa máquina. `/files open` indica dónde está el archivo en esa máquina en lugar de abrirlo aquí.
+- **Los archivos que lee o escribe el propio `aristra run` se quedan en tu computadora:** `--settings`, `--mcp-config`, los archivos del prompt del sistema y `--usage-file`.
+- **Los comandos que trabajan en un proyecto** (`config`, `mcp`, `hooks`, `plugin` y `pull`) usan la carpeta donde llega SSH, nunca la de tu terminal. `pull` también acepta `--folder`. Donde llega SSH suele ser tu carpeta personal, que guarda tu propia configuración y no tiene configuración de proyecto. Para la configuración de un proyecto, ejecuta `aristra` en ese proyecto, en esa máquina. `import` trae la propia configuración de Claude Code o Codex de esa máquina, y no la de ninguna carpeta.
+- **Se rechazan en otra máquina:** `config edit` y `/memory`, porque los archivos están allí: usa `config set` o edita los archivos en esa máquina. `mcp add-from-claude-desktop` también se rechaza, porque los servidores de Claude Desktop son programas de tu computadora: añade allí un servidor con `mcp add`.
 - **Adjuntar un archivo.** Un archivo que arrastras o pegas, y una imagen pegada, se envían a la máquina remota. Si la máquina remota usa una versión anterior de Aristra Code, solo se adjunta un archivo que esté en la misma ruta en ambas máquinas; actualízala allí con `aristra update`.
 - **La conexión lleva el chat.** Cuando se corta, se detiene el turno que se esté ejecutando allí. Para dejar trabajo ejecutándose en la máquina remota, ejecuta `aristra` allí dentro de `tmux` o `screen`.
+- **Al salir**, se muestra el comando que te trae de vuelta, con la opción que lleva a la máquina: `aristra --remote dev-box resume <id>`. Usa el mismo comando para abrir un chat que trajiste allí con `pull`.
 - `ARISTRA_SSH` indica otro programa que usar en lugar de `ssh`.

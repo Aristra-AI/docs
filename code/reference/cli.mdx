@@ -51,7 +51,7 @@ aristra attach <id>
 | `--cloud` | A [cloud chat](/code/cloud-chats), run by Aristra's cloud agent |
 | `--incognito` | With `--cloud`: kept out of your account's lists |
 | `--project <name>` | With `--cloud`: start the chat in that project |
-| `--repo <owner/name[@branch]>` | A [cloud session](/code/cloud-sessions) on that GitHub repository, from its default branch or the one after `@`. Not with `--cloud`, `--folder`, `--source`, `--worktree`, `--resume` or `--continue` |
+| `--repo <owner/name[@branch]>` | A [cloud session](/code/cloud-sessions) on that GitHub repository, from its default branch or the one after `@`. Not with `--cloud`, `--folder`, `--source`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--remote` or `--computer` |
 | `--environment <name>` | With `--repo`: the [cloud environment](/code/cloud-environments) the session starts in. Without it, the one the repository used last, else Default |
 
 `aristra resume` with no id opens a picker. `aristra resume <id>` and `aristra attach <id>` open that chat, whether it is idle, running or waiting for an approval.
@@ -95,7 +95,7 @@ aristra pull <session> [--folder <path>]
 | `aristra github status` | Whether GitHub is connected, and as whom |
 | `aristra github connect` | Sign in on GitHub in your browser, then choose the repositories Aristra can reach |
 | `aristra github disconnect` | Forget the GitHub sign-in. Sessions already started keep their branch |
-| `aristra pull <session>` | Continue a cloud session in a clean checkout of its repository here: this folder, or `--folder <path>`. The cloud session is archived, and its branch stays on GitHub |
+| `aristra pull <session>` | Continue a cloud session in a clean checkout of its repository here: this folder, or `--folder <path>`. The cloud session is archived, and its branch stays on GitHub. Refused while the session is running a turn: pull once it ends |
 
 See [Cloud sessions](/code/cloud-sessions).
 
@@ -125,7 +125,7 @@ See [Cloud sessions](/code/cloud-sessions).
 | `aristra mcp add [-s scope] <name> [--env K=V]... [--secret K=V]... [--cwd <folder>] [--writable <folder>]... [--sandbox] -- <command> [args]` | Add an MCP server that runs as a program; `-s` is `local` (default), `project` or `user`. `--secret` keeps the value in your credential store, `--sandbox` runs it in the sandbox, with the network, writing only its own folder (`--cwd`, or the project), the `--writable` folders and package launcher caches |
 | `aristra mcp add [-s scope] <name> --url <url> [--header K=V]... [--client-id <id>] [--client-secret <secret>]` | Add an MCP server at an address |
 | `aristra mcp add-json [-s scope] <name> <json> [--client-secret <secret>]` | Add one from JSON |
-| `aristra mcp add-from-claude-desktop [-s scope] [name...]` | Bring Claude Desktop's program (stdio) servers over (macOS) |
+| `aristra mcp add-from-claude-desktop [-s scope] [name...]` | Bring Claude Desktop's program (stdio) servers over (macOS). Not with `--remote` or `--computer` |
 | `aristra mcp list [--json]`, `get <name>`, `test <name>`, `remove [-s scope] <name>` | List, inspect, try or remove servers |
 | `aristra mcp reset-project-choices` | Forget your approvals of this project's `.mcp.json` servers |
 | `aristra mcp trust <name>`, `untrust <name>` | Let a server's tools run without asking (a local or project server's in this project only), or not |
@@ -145,8 +145,8 @@ See [MCP servers](/code/extend/mcp), [Hooks](/code/extend/hooks) and [Plugins](/
 | Command | Does |
 |---|---|
 | `aristra config get [key] [--json]` | Settings in effect, and where each comes from |
-| `aristra config set <key> <value> [--project \| --local]` | Change a setting, in your file or the project's |
-| `aristra config edit [--project \| --local]` | Open a settings file in your editor |
+| `aristra config set <key> <value> [--project \| --local]` | Change a setting, in your file or the project's. Your home folder has no project settings, so `--project` is refused there |
+| `aristra config edit [--project \| --local]` | Open a settings file in your editor. Not with `--remote` or `--computer`: use `aristra config set` there |
 | `aristra import <claude-code\|codex>` | Bring your instructions, MCP servers, permission rules, default mode, hooks, skills, agents and commands over from Claude Code or Codex. Shows a preview first. `--yes=<digest>` applies the checked items (yours, not skills), `--only <id>` picks items, including skills and the folder's own, `--dry-run` shows the result, and `--json` prints it as JSON |
 
 ## Support

@@ -44,6 +44,17 @@ https://app.aristralabs.com/code?q=Fix%20the%20failing%20test&repo=acme/payments
 
 Nothing starts until you send it. A note above the box says the task came from a link: read it before you start, since a malicious prompt could trick Aristra into harmful actions or into sharing your data.
 
+## Work in a session from the terminal
+
+With `aristra --repo`, your terminal works on the session's machine, as it does on a [remote machine](/code/remote-machines):
+
+- **Paths you name are that machine's.** `/add-dir`, `/plugin validate` and `/files save` take a relative path from the session's checkout. A `~` is that machine's home. `/files open` says where a file is on that machine, and nothing opens on your computer.
+- **Files you drag or paste** are sent to the session's machine.
+- **Folders and plugins** can't be named when you start: `--add-dir` and `--plugin-dir` are refused with `--repo`. Once the session is open, `/add-dir` adds a folder on its machine.
+- **Instruction files:** `/memory` is refused there. Ask Aristra to edit them instead.
+- **The renderer** is the one the session started in. `/tui` can't switch it, since starting again would start a new session. To choose, start a session with `--fullscreen` for the fullscreen renderer, or with `ARISTRA_NO_FLICKER=0` set for the classic one. A renderer you saved with `/tui` on your computer doesn't apply.
+- **Leaving** says where the session goes on: Aristra Desktop's Code tab, the website's Code page, or your computer. On your computer, run `aristra pull <session>` in a checkout of the repository, once no turn is running.
+
 ## GitHub in a session
 
 The session works on a branch of its own, named `aristra/` and three words, made from the branch it started from. When a turn ends with new commits, Aristra pushes that branch to GitHub. It pushes only that branch, and never force-pushes. Changes that aren't committed aren't pushed to the branch. Before the machine sleeps, Aristra saves them in the repository on GitHub, outside any branch, so the session finds them again.

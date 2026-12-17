@@ -15,6 +15,8 @@ aristra --computer sessions --all
 
 你粘贴或拖入对话的文件会发送到云电脑上。为云电脑登录或退出登录、停止它的运行时，请在网页版上它的页面中操作。
 
+与下文通过SSH连接的另一台机器一样，你指定的路径是云电脑上的路径，作用于项目的命令使用它的工作区。`config edit`、`mcp add-from-claude-desktop`和`/memory`在那里也会被拒绝。你离开时，Aristra Code会打印让你回到对话的命令：`aristra --computer resume <id>`。用同一个命令也可以打开你拉取到那里的对话。
+
 ## 通过SSH连接另一台机器
 
 ```sh
@@ -25,7 +27,7 @@ aristra --remote dev-box login                 # sign the remote machine in, wit
 aristra --remote dev-box sessions --all
 ```
 
-`--remote <host>`和`ssh`一样接受SSH目标（主机名、`user@host`或`~/.ssh/config`中的别名），适用于使用运行时的命令：对话、`run`、`sessions`、`login`、`status`、`models`、`keys`、`tasks`、`doctor`以及用户级设置。`logs`、`install`、`update`、`serve`和`acp`作用于这台电脑，`runtime status`和`runtime stop`只能看到这个连接在那台机器上的运行时。对于项目级的`config`、`mcp`、`hooks`和`plugin`更改，以及`service`，请在那台机器上运行`aristra`。你的终端通过`ssh`连接，并与那台机器上的Aristra Code通信：使用它的文件、它的沙箱、它的设置、它的对话和它的登录。你的终端只是显示屏。两台机器都不会打开任何端口，它们之间也不会复制任何内容。
+`--remote <host>`和`ssh`一样接受SSH目标（主机名、`user@host`或`~/.ssh/config`中的别名），适用于使用运行时的命令：对话、`run`、`sessions`、`login`、`status`、`models`、`keys`、`tasks`、`doctor`、`config`、`mcp`、`hooks`、`plugin`、`import`和`pull`。`logs`、`install`、`update`、`serve`和`acp`作用于这台电脑，`runtime status`和`runtime stop`只能看到这个连接在那台机器上的运行时。对于`service`，请在那台机器上运行`aristra`。你的终端通过`ssh`连接，并与那台机器上的Aristra Code通信：使用它的文件、它的沙箱、它的设置、它的对话和它的登录。你的终端只是显示屏。两台机器都不会打开任何端口，它们之间也不会复制任何内容。
 
 ### 设置
 
@@ -43,7 +45,12 @@ aristra --remote dev-box sessions --all
 
 ### 注意事项
 
-- **文件夹**是SSH登录后所在的位置（通常是你的主文件夹），除非`--folder`指定了一个。相对的`--folder`从那里开始。请相对于SSH登录后的位置给出`--folder`，或者使用那台机器上的绝对路径：你自己的shell会把`~`展开为这台电脑上你的主文件夹。
+- **文件夹**是SSH登录后所在的位置（通常是你的主文件夹），除非`--folder`指定了一个。相对的`--folder`从那里开始。请相对于SSH登录后的位置给出`--folder`，或者使用那台机器上的绝对路径。你自己的shell会把没有加引号的`~`展开为这台电脑上你的主文件夹：要表示那台机器的主文件夹，请给它加上引号，例如`--folder '~/code/api'`。
+- **你指定的路径是那台机器上的路径**。`--add-dir`、`--plugin-dir`和`aristra plugin validate`中的相对路径从SSH登录后所在的位置开始。`/add-dir`、`/plugin validate`和`/files save`中的相对路径从对话的文件夹开始。你的shell没有展开的`~`（加了引号，或在应用中输入）表示那台机器的主文件夹。`/files open`会说明文件在那台机器上的位置，而不是在这里打开它。
+- **`aristra run`自己读取或写入的文件留在你的电脑上**：`--settings`、`--mcp-config`、系统提示词文件和`--usage-file`。
+- **作用于项目的命令**（`config`、`mcp`、`hooks`、`plugin`和`pull`）使用SSH登录后所在的文件夹，从不使用你终端所在的文件夹。`pull`还接受`--folder`。SSH登录后所在的位置通常是你的主文件夹，那里存放的是你自己的设置，没有项目设置。对于某个项目的设置，请在那台机器上的该项目中运行`aristra`。`import`导入的是那台机器自己的Claude Code或Codex配置，不导入任何文件夹的配置。
+- **在另一台机器上会被拒绝**：`config edit`和`/memory`，因为这些文件在那台机器上。请使用`config set`，或者在那台机器上编辑这些文件。`mcp add-from-claude-desktop`也会被拒绝，因为Claude Desktop的服务器是你电脑上的程序。请在那台机器上用`mcp add`添加服务器。
 - **附加文件**：你拖入或粘贴的文件，以及粘贴的图片，都会发送到远程机器上。如果远程机器上运行的是旧版本的Aristra Code，只有两台机器上路径相同的文件才会附加；请在那台机器上用`aristra update`更新。
 - **连接承载着对话**。连接断开时，在那里运行的一轮会停止。如果想让工作在远程机器上继续运行，请改为在那台机器上的`tmux`或`screen`中运行`aristra`。
+- **离开**时会打印让你回到对话的命令，其中带有连接到那台机器的参数：`aristra --remote dev-box resume <id>`。用同一个命令也可以打开你拉取到那里的对话。
 - `ARISTRA_SSH`可以指定一个程序来代替`ssh`。
