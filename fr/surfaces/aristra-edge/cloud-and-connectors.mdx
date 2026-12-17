@@ -61,14 +61,8 @@ sudo aristra-edge search show
 ```
 
 - **Une clé de recherche.** Le boîtier cherche avec le premier de Brave, Tavily et Exa pour lequel il détient une clé, via le service de clés. `search remove <provider>` supprime une clé.
-- **Un serveur SearXNG.** Indiquez son adresse, sans requête, et activez sa sortie JSON. `search searxng off` le retire.
-- **Les clés et serveurs des personnes.** `sudo aristra-edge search own-keys on` permet aux personnes de chercher avec leur propre clé, qu'elles ajoutent dans **Settings › Tools & keys**, ou avec leur propre serveur SearXNG.
-
-Une recherche va au premier de ces moyens qui est configuré :
-
-1. La clé de recherche de la personne, si vous autorisez celles des personnes.
-2. La clé de recherche de votre organisation.
-3. Un serveur SearXNG : le vôtre, ou si vous n'en avez configuré aucun, celui de la personne, si vous autorisez ceux des personnes.
+- **Un serveur SearXNG.** Indiquez son adresse, sans requête, et activez sa sortie JSON. `search searxng off` le retire. Si une clé et un serveur SearXNG sont tous deux configurés, c'est la clé qui est utilisée.
+- **Les clés et serveurs des personnes.** `sudo aristra-edge search own-keys on` permet aux personnes de chercher avec leur propre clé ou leur propre serveur SearXNG, avant ceux de votre organisation. Une personne ajoute une clé dans **Settings › Tools & keys**.
 
 Sans aucun d'eux, une recherche invite la personne à vous demander une clé de recherche ou un serveur SearXNG.
 

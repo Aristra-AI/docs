@@ -61,14 +61,8 @@ sudo aristra-edge search show
 ```
 
 - **搜索密钥**：主机按Brave、Tavily、Exa的顺序，使用第一个持有密钥的服务商，通过密钥服务进行搜索。`search remove <provider>`会删除一个密钥。
-- **SearXNG服务器**：给出它的地址（不带查询参数），并开启它的JSON输出。`search searxng off`会移除它。
-- **个人自己的**：`sudo aristra-edge search own-keys on`允许大家用自己的密钥搜索（在**Settings › Tools & keys**中添加），或者用自己的SearXNG服务器搜索。
-
-搜索会交给下面第一个已经设置好的方式：
-
-1. 个人自己的搜索密钥，前提是你允许使用个人自己的。
-2. 你所在组织的搜索密钥。
-3. SearXNG服务器：用你设置的；如果你没有设置，就用个人自己的，前提是你允许使用个人自己的。
+- **SearXNG服务器**：给出它的地址（不带查询参数），并开启它的JSON输出。`search searxng off`会移除它。同时设置了密钥和SearXNG服务器时，使用密钥。
+- **个人自己的**：`sudo aristra-edge search own-keys on`允许大家用自己的密钥或SearXNG服务器搜索，优先于你所在组织的设置。个人在**Settings › Tools & keys**中添加密钥。
 
 如果这些都没有设置，搜索时会提示这个人向你索取搜索密钥或SearXNG服务器。
 

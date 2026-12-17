@@ -61,14 +61,8 @@ sudo aristra-edge search show
 ```
 
 - **A search key.** The box searches with the first of Brave, Tavily and Exa it holds a key for, through the keys service. `search remove <provider>` deletes a key.
-- **A SearXNG server.** Give its address, without a query, and turn its JSON output on. `search searxng off` takes it away.
-- **People's own.** `sudo aristra-edge search own-keys on` lets people search with a key of their own, which they add in **Settings › Tools & keys**, or with a SearXNG server of their own.
-
-A search goes to the first of these that is set up:
-
-1. The person's own search key, if you allow people's own.
-2. Your organisation's search key.
-3. A SearXNG server: yours, or if you set none, the person's own, if you allow people's own.
+- **A SearXNG server.** Give its address, without a query, and turn its JSON output on. `search searxng off` takes it away. With a key and a SearXNG server both set up, the key is used.
+- **People's own.** `sudo aristra-edge search own-keys on` lets people search with their own key or SearXNG server, before your organisation's. A person adds a key in **Settings › Tools & keys**.
 
 With none of these, a search tells the person to ask you for a search key or a SearXNG server.
 
