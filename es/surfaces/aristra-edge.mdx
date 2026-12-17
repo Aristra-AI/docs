@@ -1,0 +1,64 @@
+---
+title: "Aristra Edge"
+sidebarTitle: "Descripción general"
+description: "Una computadora que Aristra fabrica por encargo para tu organización y que ejecuta Aristra y su propio modelo en tu oficina. Tu gente la usa desde Aristra Desktop o una terminal, sin cuenta de Aristra. Bajo consulta."
+---
+
+Aristra Edge es una computadora que Aristra suministra a tu organización, con Aristra configurado en ella para tu gente. Está en tu oficina, en tu propia red. Cada persona inicia sesión en ella desde Aristra Desktop en su Mac, o desde una terminal. Entonces Aristra trabaja para esa persona en esa computadora: su modelo se ejecuta allí, y sus chats, su memoria y sus archivos se quedan allí.
+
+Aristra Desktop y el comando de administración llaman "the box" a una computadora Aristra Edge. Estas páginas la llaman "el equipo".
+
+<Note>
+Aristra Edge se fabrica por encargo. Aristra define cada equipo para su organización: la máquina, cuántas personas lo usan y su modelo. Para consultar por uno, escribe a [company@aristralabs.com](mailto:company@aristralabs.com).
+</Note>
+
+## En qué se diferencia de una cuenta de Aristra
+
+| | Una cuenta de Aristra | Aristra Edge |
+|---|---|---|
+| Dónde se ejecuta Aristra | Aristra Cloud, tu propia computadora o una computadora en la nube | El equipo, en tu oficina |
+| Inicio de sesión | La cuenta de Aristra de cada persona | La cuenta de cada persona en el equipo, creada por tu administrador |
+| Modelos | Los modelos de Aristra con tu saldo, o un modelo propio | El propio modelo del equipo. Modelos en la nube solo si tu administrador los permite |
+| Chats, memoria y archivos | En tu cuenta o en tu computadora | En el equipo |
+| Búsqueda web y conectores | La búsqueda de Aristra, y conectores con un plan | La propia clave de búsqueda y los servidores MCP de tu organización, si tu administrador los añade |
+| Cómo se obtiene | Registro, y luego un plan o recargas | Bajo consulta: cada equipo se define y se cotiza para su organización |
+
+Craft, los chats en la nube, Telegram, Remote Control y las páginas de tu cuenta necesitan una cuenta de Aristra, así que no están en el equipo.
+
+## Qué se ejecuta en el equipo
+
+- **El propio Aristra de cada persona.** Cada persona tiene su propio runtime, con su propio usuario en el equipo, y sus propios chats, memoria, carpetas y tareas programadas. Quienes usan el equipo no pueden leer los de los demás.
+- **El modelo del equipo.** Su motor ejecuta, para todos, el modelo que Aristra configuró para el equipo, y los chats nuevos empiezan con él.
+- **Un navegador.** Aristra lee y usa páginas web con el propio navegador del equipo.
+- **La puerta de enlace (gate).** Es la entrada para Aristra Desktop: inicia la sesión de cada persona y solo usa TLS, con el propio certificado del equipo. Un navegador web no obtiene ninguna página de ella.
+- **El servicio de claves.** Guarda las claves de tu organización, si tu administrador añade alguna, y las incluye en las llamadas que reenvía. Ningún chat de ninguna persona puede leerlas.
+- **El actualizador y las copias de seguridad.** Las actualizaciones de Aristra se instalan de noche, en una franja que elige tu administrador. Las copias de seguridad se hacen cada noche, una vez que tu administrador indica adónde van.
+
+Las personas y el administrador también pueden llegar al equipo desde una terminal, con ssh.
+
+## Quién hace qué
+
+| Quién | Qué hace | Qué leer |
+|---|---|---|
+| Aristra | Fabrica el equipo, lo configura para tu organización y envía sus actualizaciones | |
+| Tu administrador | Conecta el equipo a tu red, crea la cuenta de cada persona y decide las actualizaciones, las copias de seguridad y lo que puede salir del equipo | [Administrar Aristra Edge](/es/surfaces/aristra-edge/admin) |
+| Cada persona | Añade el equipo en Aristra Desktop, comprueba su huella digital, inicia sesión y trabaja | [Usar Aristra Edge](/es/surfaces/aristra-edge/use) |
+
+## La licencia
+
+Cada equipo funciona con una licencia que Aristra firma solo para ese equipo. Indica para cuántas personas es el equipo, sus puestos, y hasta cuándo recibe actualizaciones. Nadie activa nada. El equipo no necesita una cuenta de Aristra ni ningún servidor de Aristra para funcionar: de Aristra solo llegan sus actualizaciones.
+
+La licencia nunca detiene el equipo. Cuando terminan sus actualizaciones, el equipo sigue ejecutando la versión que tiene. Consulta [La licencia y sus puestos](/es/surfaces/aristra-edge/admin).
+
+## Qué necesitas
+
+- **Aristra Desktop** en un Mac, para cada persona que use la app. Aún no está disponible para descargar.
+- **Una terminal con ssh**, en cualquier computadora, incluso con Windows, para cualquier otra persona.
+- **Una conexión por cable a la red de tu oficina**, y salida a internet para las actualizaciones. Consulta [Conéctalo a la red](/es/surfaces/aristra-edge/admin).
+
+<CardGroup cols={2}>
+  <Card title="Usar Aristra Edge" icon="desktop" href="/es/surfaces/aristra-edge/use">Añade el equipo en Aristra Desktop, comprueba su huella digital e inicia sesión.</Card>
+  <Card title="Administrar Aristra Edge" icon="server" href="/es/surfaces/aristra-edge/admin">Para tu administrador: la red, las cuentas, el certificado, las actualizaciones, la licencia y las copias de seguridad.</Card>
+  <Card title="Modelos en la nube, búsqueda y conectores" icon="plug" href="/es/surfaces/aristra-edge/cloud-and-connectors">Lo que tu organización deja usar a las personas más allá del equipo.</Card>
+  <Card title="Qué sale del equipo" icon="shield" href="/es/surfaces/aristra-edge/privacy">Cada conexión que hace el equipo, y de quién es la decisión.</Card>
+</CardGroup>

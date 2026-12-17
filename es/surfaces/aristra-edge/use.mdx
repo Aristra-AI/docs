@@ -1,0 +1,116 @@
+---
+title: "Usar Aristra Edge"
+sidebarTitle: "Usarlo"
+description: "Añade el equipo Aristra Edge de tu organización en Aristra Desktop, comprueba la huella digital de su certificado, inicia sesión con tu cuenta en el equipo y trabaja en él desde la app o una terminal."
+---
+
+Tu administrador te da tres cosas:
+
+- **The box's address**, como `acme-edge.local` o `192.168.1.20`.
+- **La huella digital de su certificado:** 32 pares de letras y dígitos, como `3F:A9:0C:…`.
+- **Tu nombre y tu contraseña en el equipo.**
+
+Usas el equipo desde Aristra Desktop en un Mac, o desde una terminal en cualquier computadora. Aristra Desktop aún no está disponible para descargar.
+
+## Añade el equipo en Aristra Desktop
+
+<Steps>
+  <Step title="Elige Connect to Aristra Edge">
+    En la pantalla de inicio de sesión, elige **Connect to Aristra Edge**, debajo de **Create an account**.
+  </Step>
+
+  <Step title="Escribe la dirección del equipo">
+    En **The box's address**, escribe la dirección que te dio tu administrador. Si también te dio un puerto, añádelo después de dos puntos, como `acme-edge.local:9443`. Elige **Continue**.
+  </Step>
+
+  <Step title="Comprueba la huella digital">
+    Aristra muestra el nombre del equipo y la huella digital SHA-256 de su certificado, en cuatro líneas. Compárala par por par con la que te dio tu administrador. Si es distinta, elige **Back** y pregunta a tu administrador: puede que otra computadora esté respondiendo en esa dirección.
+  </Step>
+
+  <Step title="Inicia sesión">
+    Escribe **Your name on the box** y tu **Password**, y elige **Connect**.
+  </Step>
+</Steps>
+
+A partir de entonces, la app solo habla con este equipo. Guarda el certificado que aceptaste, igual que ssh guarda la clave de un servidor, así que no se instala nada en tu Mac y ninguna otra computadora puede responder en lugar del equipo.
+
+Un Mac usa una cuenta de Aristra o un equipo, no ambos. La pantalla de inicio de sesión solo aparece cuando no tienes la sesión iniciada, así que en un Mac con la sesión iniciada en una cuenta de Aristra, cierra antes esa sesión.
+
+### Si el certificado cambió
+
+La app recuerda la huella digital de cada equipo, incluso después de que cierres sesión. Si el equipo de una dirección que ya usaste muestra otro certificado, la app te avisa y **Connect** queda desactivado. No escribas tu contraseña. Pregunta a tu administrador si el equipo tiene un certificado nuevo. Si lo tiene, comprueba la huella digital nueva, marca **My admin gave me this new fingerprint** y elige **Connect**.
+
+Mientras tienes la sesión iniciada, la app nunca se conecta a un equipo con otro certificado. Se detiene y dice **This is not the box you added: its certificate has changed.** Pregunta a tu administrador. Si el equipo tiene un certificado nuevo, cierra sesión, vuelve a añadir el equipo y comprueba su huella digital nueva.
+
+## Mantener la sesión iniciada
+
+- **Tu inicio de sesión se guarda** en el llavero de tu Mac. Después del reposo, de un cambio de red o de un reinicio del equipo, la app vuelve a conectarse sin tu contraseña.
+- **La parte superior de la barra lateral** muestra el nombre del equipo y la conexión: **Connected**, **Connecting…** o **Connecting again…** mientras intenta llegar al equipo, y lo sigue intentando hasta que el equipo responde. Cuando el equipo rechaza la conexión, la barra lateral dice por qué, con **Try again**.
+- **Vuelves a iniciar sesión** después de 30 días sin usar Aristra, cuando tu administrador cambia tu contraseña o cuando tu administrador elimina tu cuenta. La app dice **Your sign-in on the box has ended. Sign in again.**
+- **Tu contraseña** es la misma para la app y para ssh. Pide a tu administrador que la cambie, lo que cambia ambas. Si la cambias tú con `passwd` por ssh, solo cambia tu contraseña de ssh.
+- **Para cerrar sesión**, abre el menú de la cuenta (tu nombre, abajo a la izquierda) y elige **Sign out of** y el nombre del equipo. Eso cierra tu sesión en el equipo. Tus chats y tus archivos se quedan allí.
+
+## Trabajar en el equipo
+
+Una vez que te conectas, el equipo es el único lugar de la app, y todo lo que haces se ejecuta allí.
+
+| | En el equipo |
+|---|---|
+| Chats | Se guardan en el equipo, en tu carpeta personal de allí. Las demás personas que usan el equipo no pueden leerlos |
+| Carpetas | Carpetas del equipo. Cuando eliges una carpeta, la app muestra las carpetas del equipo, empezando por tu carpeta personal de allí. Aristra no puede leer los archivos de tu Mac: adjunta un archivo para enviarlo al equipo |
+| La carpeta compartida | `/srv/aristra/shared`, que todos los que usan el equipo pueden leer y escribir. Elígela como carpeta para trabajar con archivos compartidos |
+| Comandos | Se ejecutan en el equipo, como tu propio usuario de allí |
+| Modelos | El propio modelo del equipo y los modelos en la nube que permite tu organización. Un modelo cuyas llamadas salen del equipo dice **Leaves this box** |
+| Memoria | Se guarda en el equipo, en tu carpeta personal de allí. **Settings › Memory** la activa o la desactiva, salvo que tu administrador la haya fijado para todos |
+| Tareas programadas | Se ejecutan en el equipo según su programación, esté o no encendido tu Mac |
+| Búsqueda web | Con la clave de búsqueda o el servidor de búsqueda de tu organización, si tu administrador configuró uno |
+| Conectores | Los servidores MCP de tu organización, iniciados para todos. Solo puedes añadir uno propio si tu administrador permite ese servidor |
+| Páginas web | Aristra las lee y las usa con el propio navegador del equipo |
+
+Craft, los proyectos y los archivos de tu cuenta, los chats y las sesiones en la nube, el panel del navegador, compartir a la web y al teléfono, Remote Control, el dictado, las importaciones, y los planes y la facturación necesitan una cuenta de Aristra. La app los oculta mientras está conectada a un equipo.
+
+## Desde una terminal
+
+Cualquier computadora con ssh llega al equipo, incluso con Windows. Inicia sesión con el mismo nombre y la misma contraseña que en la app, y luego ejecuta Aristra:
+
+```sh
+ssh alice@acme-edge.local
+aristra
+```
+
+La terminal y la app comparten tu runtime en el equipo, así que un chat que inicias en una aparece en la otra. Allí no inicias sesión en Aristra: el equipo funciona con su licencia, sin cuenta de Aristra. El equipo también se actualiza solo, así que no hace falta `aristra update`. Consulta la [referencia de la CLI](/es/code/reference/cli) para el resto.
+
+## Si algo sale mal
+
+<AccordionGroup>
+  <Accordion title="No box called … was found on this network">
+    El nombre `.local` no respondió en esta red. Comprueba que tu Mac está en la red de la oficina, no en una red de invitados, y que el nombre es correcto. Pide a tu administrador la dirección IP del equipo y prueba con ella.
+  </Accordion>
+  <Accordion title="Nothing answered at …, or … cannot be reached from this network">
+    El equipo está apagado, o tu red no puede llegar a él. Desde fuera de la oficina, conéctate primero a la red de tu oficina, por ejemplo mediante la VPN de tu organización. Si tu administrador te dio un puerto, comprueba que está en la dirección.
+  </Accordion>
+  <Accordion title="That address is not an Aristra Edge box">
+    Algo respondió en esa dirección, pero no la puerta de enlace (gate) de un equipo. Comprueba la dirección y el puerto con tu administrador.
+  </Accordion>
+  <Accordion title="That name and password do not match an account on this box">
+    Compruébalos con tu administrador. Los nombres en el equipo van en minúsculas.
+  </Accordion>
+  <Accordion title="Too many tries from this Mac">
+    El equipo limita los inicios de sesión desde una misma dirección. Espera un minuto y vuelve a intentarlo.
+  </Accordion>
+  <Accordion title="This box's licence is for … people; ask your admin">
+    Tu cuenta supera el número de personas que cubre la licencia del equipo. Tu administrador puede liberar un puesto, o pedir a Aristra una licencia con más puestos.
+  </Accordion>
+  <Accordion title="The box's certificate has expired. Ask your admin">
+    Solo puede caducar un certificado que aportó tu organización: el propio del equipo nunca caduca. Tu administrador le da al equipo un certificado nuevo, y luego vuelves a añadir el equipo.
+  </Accordion>
+  <Accordion title="The Keychain could not be read">
+    El llavero de tu Mac estaba bloqueado cuando se abrió Aristra. Desbloquéalo y vuelve a abrir Aristra. Tu inicio de sesión se conserva hasta entonces.
+  </Accordion>
+  <Accordion title="Your box has no model ready. Ask your admin">
+    El modelo del equipo no se está ejecutando. Tu administrador ve el motivo en la vista de estado.
+  </Accordion>
+  <Accordion title="Your organisation does not allow … on this box">
+    Tu administrador no ha permitido ese proveedor de modelos en la nube. Elige el propio modelo del equipo, o pregunta a tu administrador. Un mensaje que dice que tu organización no tiene ninguna clave para él significa que el proveedor está permitido, pero no se añadió ninguna clave.
+  </Accordion>
+</AccordionGroup>

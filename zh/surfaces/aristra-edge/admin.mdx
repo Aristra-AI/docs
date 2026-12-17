@@ -1,0 +1,168 @@
+---
+title: "管理Aristra Edge"
+sidebarTitle: "管理"
+description: "面向你所在组织的管理员：把Aristra Edge主机接入你的网络，然后用它的管理命令处理账户、证书及其指纹、更新及其更新时段、许可证及其席位、备份和状态视图。"
+---
+
+主机送达时已经设置好：Aristra已经安装，主机也已经有了它的名称、证书和许可证。你只需在主机上用一个命令`aristra-edge`来管理它。用主机的管理员账户`aristra-admin`通过ssh登录主机，然后用`sudo`运行这个命令：
+
+```sh
+ssh aristra-admin@acme-edge.local
+sudo aristra-edge status
+```
+
+`aristra-edge --help`会列出所有命令。哪些内容可以离开主机（云端模型、网页搜索和MCP服务器）有单独的页面介绍：[云端模型、搜索和连接器](/zh/surfaces/aristra-edge/cloud-and-connectors)。
+
+## 接入网络
+
+给主机接上电源，并用网线把它接入你的办公室网络。它从你的网络获取地址（DHCP），并响应它自己的名称`<name>.local`，所以无论它的地址是什么，Mac都能找到它。
+
+| | |
+|---|---|
+| **入站** | ssh（端口22，来自同一地址的新连接数受限）、网关（端口8443，除非另行设置）和主机的名称（多播DNS，UDP端口5353）。除此之外没有别的 |
+| **出站** | 通过HTTPS访问`downloads.aristralabs.com`，获取Aristra的更新和许可证，以及Ubuntu的镜像和时间服务器。然后是你所在组织设置的内容：它的搜索服务商、它的MCP服务器、你允许的云端模型服务商，以及大家工作中用到的网站、git托管服务和软件包仓库。由你的防火墙决定允许哪些 |
+| **来自互联网** | 没有。主机不开放任何入口。办公室外的人只有接入你的办公室网络后才能访问它，例如通过你自己的VPN |
+
+没有互联网时，主机仍会用它自己的模型继续工作：只有更新，以及你所在组织在主机之外设置的服务，需要等待。[哪些内容会离开主机](/zh/surfaces/aristra-edge/privacy)列出了它建立的每一个连接。
+
+## 状态视图
+
+`sudo aristra-edge status`会显示整台主机的情况：
+
+| 行 | 显示内容 |
+|---|---|
+| **Aristra Edge** | 主机的名称、它的`.local`名称和它的地址 |
+| **Version** | 正在使用的版本，以及为回退而保留的旧版本 |
+| **Updates** | 更新程序上次做了什么、何时检查过、可用的更新、更新时段和规则，以及下一次检查 |
+| **Licence** | 许可证的ID和组织、已用席位数和总席位数，以及更新截止日期 |
+| **Certificate** | 证书的SHA-256指纹、它是否会过期，以及网关的端口 |
+| **Services** | 网关、引擎、密钥服务、更新程序和备份，以及每一项是否在运行 |
+| **Backups** | 备份位置，以及上一次备份的时间和结果 |
+| **Cloud models**、**Search**、**MCP servers** | 哪些内容可以离开主机，以及每一项上次使用的时间。参见[哪些内容会离开主机](/zh/surfaces/aristra-edge/privacy) |
+| **People** | 每个账户，以及它的运行时是否在运行 |
+| **Disk** | 磁盘的可用空间 |
+
+## 账户
+
+每个使用主机的人在主机上都有一个账户。许可证规定了账户数量：每个账户占一个席位。
+
+```sh
+sudo aristra-edge account add alice        # asks for the password twice
+sudo aristra-edge account list             # each person, since when, and their runtime
+sudo aristra-edge account password alice   # a new password: sign-ins with the old one end
+sudo aristra-edge account remove alice     # keeps the home; --delete-home deletes it too
+```
+
+- **一个账户包含三样东西，它们会一起创建**：主机上一个拥有自己主文件夹的用户、Aristra Desktop用来登录的账户，以及这个人的运行时。同一个密码同时用于Aristra Desktop和ssh。
+- **用户名**由小写字母、数字、`-`和`_`组成，以字母开头，最多32个字符。**密码**至少需要10个字符。`--password-stdin`会改为从标准输入读取密码，适合在脚本中使用。
+- **会被拒绝的情况**：主机自己使用的名称、主机管理员的名称、系统账户、主机上某个组的名称，以及所有席位都已占用后的新账户。账户被拒绝时，不会创建任何东西。
+- **删除账户**会停止这个人的运行时（从而立即结束他们打开的连接）、结束他们的登录，并锁定他们的登录权限。除非你加上`--delete-home`，否则他们的主文件夹会保留；账户删除之后，这个选项仍然可以使用。
+
+添加某个人时，命令会说明对方如何登录。请给每个人提供：
+
+1. **The box's address**：它的`.local`名称；对于通过VPN访问主机的人，则是它的IP地址。如果端口不是8443，请加上端口。
+2. **证书的指纹**：用`aristra-edge certificate show`查看，并通过你信任的渠道交给对方（打印出来，或者由你发消息）。
+3. **他们的用户名和密码**。
+
+然后他们按照[使用Aristra Edge](/zh/surfaces/aristra-edge/use)操作。
+
+## 证书及其指纹
+
+网关只使用TLS通信，并使用主机自己的证书。有人添加主机时，Aristra Desktop会保存这个证书，就像ssh保存服务器的密钥那样，所以不需要在任何人的Mac上安装任何东西。每个人都要把应用显示的指纹与你给他们的指纹进行核对。
+
+```sh
+sudo aristra-edge certificate show
+```
+
+它会以`SHA-256 3F:A9:0C:…`的形式打印指纹，与应用显示的一致，然后显示证书中的名称以及它是否会过期。
+
+- **主机自己的证书永不过期**。它包含主机的名称、它的`.local`名称和它的地址。
+- **新证书会让每台Mac都必须重新添加主机**。应用会警告每个人证书已更改，所以请先把新指纹交给他们。`sudo aristra-edge certificate make --replace`会生成一个新证书，例如在证书的密钥丢失或主机改了名称时。
+- **你所在组织自己的证书**可以用`sudo aristra-edge certificate use <cert> <key>`装入，前提是它在有效期内，并且密钥是它自己的、未加密的。Aristra Desktop接受由公共证书颁发机构签发的证书。来自你所在组织自己的证书颁发机构的证书暂时还不被接受。每个新证书（包括续期的证书）都有新的指纹，而证书过期后，每台Mac都无法连接，直到你替换它。
+
+## 更新
+
+Aristra通过互联网发送更新。主机每晚检查一次更新，并在你选择的更新时段内、等到没有人正处在某一轮当中时安装。
+
+| | 默认 | 修改方式 |
+|---|---|---|
+| 更新时段 | 02:00到05:00，按主机的时区 | `update window 22:00-06:00` |
+| 修复版本 | 在更新时段内自动安装 | `update fixes approve`，改为逐个批准 |
+| 功能版本 | 等待你的批准 | `update features auto`，改为自动安装 |
+| 每晚检查 | 开启 | `update check off`：主机不再向Aristra请求任何内容，并停留在当前版本 |
+
+每一项都要用`sudo aristra-edge`加上该命令。功能版本会带来新功能或新模型，任何改变主版本号或次版本号的版本都算作功能版本。用`sudo aristra-edge update approve <version>`批准一个功能版本：它会在下一个更新时段安装。
+
+- **`update now`**：立即检查并安装，不受更新时段限制，但仍会等到没有人处在某一轮当中。即使你的ssh连接断开，它也会继续运行。
+- **`update postpone`**：暂缓所有更新7天，或者你指定的天数，或者用`--until 2027-01-31`指定日期，最长90天。`update resume`会结束暂缓。
+- **`update rollback`**：回退到一个在这台主机上运行正常的保留版本，即当前版本的前一个版本，或者你指定的版本。你离开的那个版本在你批准之前不会再次安装。主机会保留正在使用的版本及其之前的两个版本。
+
+**更新如何安装**：切换之前，会先在新版本上运行一轮测试。在更新时段内，等到没有人在忙时，主机就会切换，每个人的运行时会在工作完成后以新版本重启。打开着的应用会自动重新连接，不需要密码。如果某个人的工作连续三晚拖住了更新，更新仍会在第三晚的更新时段结束时安装，并结束仍在运行的工作：状态视图会提前发出警告。切换后，主机会检查每个运行时、网关和引擎是否都已恢复。如果没有，它会自动回到之前的版本，并且除非你批准，否则不会再尝试失败的版本。
+
+**新模型**随功能版本一起提供。主机会先下载模型，需要几个晚上就下载几个晚上，模型完整后才安装该版本。
+
+**Ubuntu的安全更新**会在更新时段开始前半小时自动安装，其中需要重启的部分会等到更新时段再重启。内核及其固件和显卡驱动保持锁定：Ubuntu的更新不会改动它们。主机从不自行重启。移动更新时段时，Ubuntu的更新和每晚的备份也会随之移动。
+
+状态视图中的**Updates**可能显示以下内容：
+
+| 显示 | 含义 |
+|---|---|
+| **up to date** | 主机已是最新版本 |
+| **waiting for the window** | 有更新已就绪，会在下一个更新时段、没有人在忙时安装 |
+| **waiting for idle** | 更新时段已经开始，但还有人的工作在运行 |
+| **waiting for approval** | 一个功能版本：批准后才会安装 |
+| **postponed** | 你暂缓了更新 |
+| **downloading its model**、**waiting for its model** | 某个版本带来了新模型，模型仍在下载 |
+| **installed** | 更新已安装，并通过了检查 |
+| **rolled back**、**rolled back before** | 某个版本未通过检查，或者你回退了它。除非你批准，否则不会再尝试它 |
+| **refused** | 某个版本在安装前未通过检查。主机停留在当前版本，除非你批准，否则不会再尝试那个版本 |
+| **needs an update pack** | 有新版本在你的许可证更新期结束后发布。参见下文的“许可证与席位” |
+| **checks off** | 你关闭了每晚检查 |
+| **failed** | 上一次运行中途停止，并说明了原因。主机停留在当前版本，并在第二天晚上重试 |
+
+## 许可证与席位
+
+许可证是Aristra专门为这台主机签发的一个文件。它写明你的组织和席位（即可以使用这台主机的人数），以及主机接收更新的截止日期。
+
+```sh
+sudo aristra-edge licence show
+```
+
+- **席位**：每个账户占用一个席位。如果较新的许可证的席位少于现有账户数，最先创建的账户保留席位，`account list`会把其余账户标记为**past the licence's seats: cannot sign in**。
+- **更新会到期，主机不会停**。过了许可证的日期后，主机会继续运行，也会继续检查，但不再安装任何较新的版本。**Updates**会显示**needs an update pack**。如需更新包，请发邮件至[company@aristralabs.com](mailto:company@aristralabs.com)：更新包就是一个日期更晚的新许可证，主机会在下一次每晚检查时取得它。
+- **较新的许可证**会随每晚检查自动送达。Aristra发给你的许可证文件可以用`sudo aristra-edge licence install <file>`装入。无论哪种方式，主机都只在许可证通过主机自身密钥的验证后才会采用它。每个人的运行时会在工作完成后改用新许可证。
+
+## 备份
+
+大家的对话、记忆和文件只保存在主机上，所以请备份主机。备份每晚运行，经过加密，保存到以下三种位置之一：
+
+```sh
+sudo aristra-edge backup to usb                                     # a drive labelled ARISTRA-BACKUP
+sudo aristra-edge backup to sftp:backup@nas.local:/backups          # a NAS, over SFTP
+sudo aristra-edge backup to smb://nas.local/backups --user aristra  # a Windows share
+```
+
+- **密码**：第一次运行时，命令会显示一次备份的密码。请把它保存在主机之外，比如密码管理器中或纸上。没有它，任何备份都无法读取，而且其他任何人都没有它的副本，包括Aristra。`sudo aristra-edge backup password show`可以再次显示它。
+- **USB驱动器**的文件系统卷标需要设为`ARISTRA-BACKUP`，例如用`mkfs.ext4 -L ARISTRA-BACKUP /dev/sdX1`设置。主机只在备份时挂载它，所以你可以轮换驱动器，或者把其中一个带到异地存放。
+- **通过SFTP连接的NAS**：命令会打印主机的公钥。把它添加到NAS上该用户的授权密钥中。
+- **Windows共享**：`--user`指定主机登录时使用的账户，命令会询问该账户的密码。
+
+**备份包含什么**：主机的设置、它的许可证、密钥和证书，这样任何Mac都不需要重新添加恢复后的主机；每个人的主文件夹，包括他们的对话、记忆和文件，但不包括缓存；共享文件夹；以及网关和更新程序的状态。Aristra本身和模型不在其中：重新安装时它们会回来。
+
+**备份时间**：每晚，在更新时段开始前一个半小时（默认是00:30）。只写入发生变化的内容。主机保留7个每日备份、4个每周备份和12个每月备份。
+
+| 命令 | 作用 |
+|---|---|
+| `backup status` | 备份位置、保留了哪些备份，以及上一次的结果 |
+| `backup now` | 立即进行今晚的备份 |
+| `backup list` | 已有的备份，每个都带有ID和时间 |
+| `backup restore <id> [--path /home/alice]` | 把整个备份或其中的一个路径恢复到一个只有root能读取的新文件夹中，并告诉你位置。从那里复制回你需要的内容 |
+| `backup off` | 停止备份。已有的备份仍可以用同一个密码读取 |
+
+**替代丢失主机的新主机**可以分四步读取旧主机的备份，这要在新主机设置备份之前进行：用保存的密码运行`backup password set`；用`backup to`指向同一个位置；运行`backup list --from-box <old name>`；然后运行`backup restore <id> --from-box <old name>`。之后，新主机会用同一个密码进行自己的备份。
+
+主机使用开源备份工具restic进行备份，所以任何装有restic并且知道密码的电脑也都能读取这些备份。
+
+## 主机发货之前
+
+`aristra-edge setup`和`aristra-edge burn-in`供Aristra办公室使用：它们为主机设置名称、密钥和证书，并在发货前进行为期一天的负载测试。你不需要用到它们。

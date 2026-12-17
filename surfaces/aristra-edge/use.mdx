@@ -1,0 +1,116 @@
+---
+title: "Use Aristra Edge"
+sidebarTitle: "Use it"
+description: "Add your organisation's Aristra Edge box in Aristra Desktop, check its certificate's fingerprint, sign in with your account on the box, and work on it from the app or a terminal."
+---
+
+Your admin gives you three things:
+
+- **The box's address**, such as `acme-edge.local` or `192.168.1.20`.
+- **Its certificate's fingerprint**: 32 pairs of letters and digits, such as `3F:A9:0C:…`.
+- **Your name and password on the box.**
+
+You use the box from Aristra Desktop on a Mac, or from a terminal on any computer. Aristra Desktop is not available to download yet.
+
+## Add the box in Aristra Desktop
+
+<Steps>
+  <Step title="Choose Connect to Aristra Edge">
+    On the sign-in screen, choose **Connect to Aristra Edge**, under **Create an account**.
+  </Step>
+
+  <Step title="Enter the box's address">
+    In **The box's address**, enter the address your admin gave you. If they gave you a port too, add it after a colon, such as `acme-edge.local:9443`. Choose **Continue**.
+  </Step>
+
+  <Step title="Check the fingerprint">
+    Aristra shows the box's name and its certificate's SHA-256 fingerprint, in four lines. Check it pair by pair against the one your admin gave you. If it differs, choose **Back** and ask your admin: another computer may be answering at that address.
+  </Step>
+
+  <Step title="Sign in">
+    Enter **Your name on the box** and your **Password**, then choose **Connect**.
+  </Step>
+</Steps>
+
+From then on the app talks to this box alone. It keeps the certificate you accepted, as ssh keeps a server's key, so nothing is installed on your Mac and no other computer can answer in the box's place.
+
+A Mac uses an Aristra account or a box, not both. The sign-in screen shows only when you're signed out, so on a Mac signed in to an Aristra account, sign out of it first.
+
+### If the certificate changed
+
+The app remembers each box's fingerprint, even after you sign out. If the box at an address you used before shows another certificate, the app warns you, and **Connect** stays off. Don't type your password. Ask your admin whether the box has a new certificate. If it has, check the new fingerprint, tick **My admin gave me this new fingerprint**, and choose **Connect**.
+
+While you're signed in, the app never connects to a box with another certificate. It stops and says **This is not the box you added: its certificate has changed.** Ask your admin. If the box has a new certificate, sign out, add the box again and check its new fingerprint.
+
+## Stay signed in
+
+- **Your sign-in is kept** in your Mac's Keychain. After sleep, a change of network or a restart of the box, the app connects again without your password.
+- **The top of the sidebar** shows the box's name and the connection: **Connected**, **Connecting…** or **Connecting again…** while it reaches the box, which it keeps trying until the box answers. When the box refuses the connection, the sidebar says why, with **Try again**.
+- **You sign in again** after 30 days without using Aristra, when your admin changes your password, or when your admin removes your account. The app says **Your sign-in on the box has ended. Sign in again.**
+- **Your password** is the same for the app and for ssh. Ask your admin to change it, which changes both. Changing it yourself with `passwd` over ssh changes only your ssh password.
+- **To sign out**, open the account menu (your name, bottom left) and choose **Sign out of** and the box's name. It ends your sign-in on the box. Your chats and files stay there.
+
+## Work on the box
+
+Once you're connected, the box is the app's only place, and everything you do runs there.
+
+| | On the box |
+|---|---|
+| Chats | Saved on the box, in your home folder there. Other people on the box can't read them |
+| Folders | Folders on the box. When you choose a folder, the app lists the box's folders, starting at your home folder there. Aristra can't read the files on your Mac: attach a file to send it to the box |
+| The shared folder | `/srv/aristra/shared`, which everyone on the box can read and write. Choose it as a folder to work on shared files |
+| Commands | Run on the box, as your own user there |
+| Models | The box's own model, and the cloud models your organisation allows. A model whose calls leave the box says **Leaves this box** |
+| Memory | Kept on the box, in your home folder there. **Settings › Memory** turns it on or off, unless your admin set it for everyone |
+| Scheduled tasks | Run on the box on their schedule, whether or not your Mac is on |
+| Web search | On your organisation's search key or search server, if your admin set one up |
+| Connectors | Your organisation's MCP servers, started for everyone. You can add one of your own only if your admin allows that server |
+| Web pages | Aristra reads and uses them with the box's own browser |
+
+Craft, projects and your account's files, cloud chats and cloud sessions, the browser pane, sharing to the web and phone, Remote Control, dictation, imports, and plans and billing need an Aristra account. The app hides them while it's connected to a box.
+
+## From a terminal
+
+Any computer with ssh reaches the box, Windows included. Sign in with the same name and password as in the app, then start Aristra:
+
+```sh
+ssh alice@acme-edge.local
+aristra
+```
+
+The terminal and the app share your runtime on the box, so a chat you start in one shows in the other. You don't sign in to Aristra there: the box runs on its licence, with no Aristra account. The box also updates itself, so `aristra update` isn't needed. See the [CLI reference](/code/reference/cli) for the rest.
+
+## If something goes wrong
+
+<AccordionGroup>
+  <Accordion title="No box called … was found on this network">
+    The `.local` name didn't answer on this network. Check that your Mac is on the office network, not a guest network, and that the name is right. Ask your admin for the box's IP address and try that.
+  </Accordion>
+  <Accordion title="Nothing answered at …, or … cannot be reached from this network">
+    The box is off, or your network can't reach it. From outside the office, join your office network first, for example through your organisation's VPN. If your admin gave you a port, check it is in the address.
+  </Accordion>
+  <Accordion title="That address is not an Aristra Edge box">
+    Something answered at that address, but not a box's gate. Check the address and port with your admin.
+  </Accordion>
+  <Accordion title="That name and password do not match an account on this box">
+    Check them with your admin. Names on the box are in lowercase.
+  </Accordion>
+  <Accordion title="Too many tries from this Mac">
+    The box limits sign-ins from one address. Wait a minute and try again.
+  </Accordion>
+  <Accordion title="This box's licence is for … people; ask your admin">
+    Your account is past the number of people the box's licence covers. Your admin can free a seat, or ask Aristra for a licence with more.
+  </Accordion>
+  <Accordion title="The box's certificate has expired. Ask your admin">
+    Only a certificate your organisation brought can expire: the box's own never does. Your admin gives the box a new certificate, and then you add the box again.
+  </Accordion>
+  <Accordion title="The Keychain could not be read">
+    Your Mac's Keychain was locked when Aristra opened. Unlock it and open Aristra again. Your sign-in is kept until then.
+  </Accordion>
+  <Accordion title="Your box has no model ready. Ask your admin">
+    The box's model isn't running. Your admin sees why in the status view.
+  </Accordion>
+  <Accordion title="Your organisation does not allow … on this box">
+    Your admin hasn't allowed that cloud model provider. Choose the box's own model, or ask your admin. A message that says your organisation holds no key for it means the provider is allowed, but no key was added.
+  </Accordion>
+</AccordionGroup>

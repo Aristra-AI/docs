@@ -1,0 +1,64 @@
+---
+title: "Aristra Edge"
+sidebarTitle: "Overview"
+description: "A computer Aristra builds to order for your organisation, which runs Aristra and its own model in your office. Your people use it from Aristra Desktop or a terminal, without an Aristra account. By enquiry."
+---
+
+Aristra Edge is a computer that Aristra supplies to your organisation, with Aristra set up on it for your people. It sits in your office, on your own network. Each person signs in to it from Aristra Desktop on their Mac, or from a terminal. Aristra then works for them on that computer: its model runs there, and their chats, memory and files stay there.
+
+Aristra Desktop and the admin command call an Aristra Edge computer "the box", and so do these pages.
+
+<Note>
+Aristra Edge is built to order. Aristra specifies each box for its organisation: the machine, how many people use it, and its model. To ask about one, write to [company@aristralabs.com](mailto:company@aristralabs.com).
+</Note>
+
+## How it differs from an Aristra account
+
+| | An Aristra account | Aristra Edge |
+|---|---|---|
+| Where Aristra runs | Aristra Cloud, your own computer, or a cloud computer | The box, in your office |
+| Signing in | Each person's Aristra account | Each person's account on the box, which your admin makes |
+| Models | Aristra's models from your balance, or a model of your own | The box's own model. Cloud models only if your admin allows them |
+| Chats, memory and files | In your account, or on your computer | On the box |
+| Web search and connectors | Aristra's search, and connectors with a plan | Your organisation's own search key and MCP servers, if your admin adds them |
+| How you get it | Sign up, then a plan or top-ups | By enquiry: each box is specified and quoted for its organisation |
+
+Craft, cloud chats, Telegram, Remote Control and your account's pages need an Aristra account, so they aren't on the box.
+
+## What runs on the box
+
+- **Each person's own Aristra.** Every person has their own runtime, under their own user on the box, with their own chats, memory, folders and scheduled tasks. People on the box can't read each other's.
+- **The box's model.** Its engine runs the model Aristra set up for the box, for everyone, and new chats start on it.
+- **A browser.** Aristra reads and uses web pages with the box's own browser.
+- **The gate.** It is the way in for Aristra Desktop: it signs people in, and speaks only TLS, with the box's own certificate. A web browser gets no page from it.
+- **The keys service.** It holds your organisation's keys, if your admin adds any, and adds them to the calls it forwards. No person's chat can read them.
+- **The updater and backups.** Aristra's updates install at night, in a window your admin chooses. Backups run each night once your admin says where they go.
+
+People and the admin can also reach the box from a terminal, with ssh.
+
+## Who does what
+
+| Who | What they do | Read |
+|---|---|---|
+| Aristra | Builds the box, sets it up for your organisation, and sends its updates | |
+| Your admin | Puts the box on your network, makes each person's account, and decides updates, backups and what may leave the box | [Run Aristra Edge](/surfaces/aristra-edge/admin) |
+| Each person | Adds the box in Aristra Desktop, checks its fingerprint, signs in and works | [Use Aristra Edge](/surfaces/aristra-edge/use) |
+
+## The licence
+
+Each box runs on a licence that Aristra signs for that box alone. It says how many people the box is for, its seats, and until when the box takes updates. Nobody activates anything. The box needs no Aristra account and no server of Aristra's to run: only its updates come from Aristra.
+
+The licence never stops the box. After its updates end, the box keeps running the version it has. See [The licence and its seats](/surfaces/aristra-edge/admin#the-licence-and-its-seats).
+
+## What you need
+
+- **Aristra Desktop** on a Mac, for each person who uses the app. It is not available to download yet.
+- **A terminal with ssh**, on any computer, Windows included, for anyone else.
+- **A wired connection to your office network**, and outbound internet for updates. See [Put it on the network](/surfaces/aristra-edge/admin#put-it-on-the-network).
+
+<CardGroup cols={2}>
+  <Card title="Use Aristra Edge" icon="desktop" href="/surfaces/aristra-edge/use">Add the box in Aristra Desktop, check its fingerprint and sign in.</Card>
+  <Card title="Run Aristra Edge" icon="server" href="/surfaces/aristra-edge/admin">For your admin: the network, accounts, the certificate, updates, the licence and backups.</Card>
+  <Card title="Cloud models, search and connectors" icon="plug" href="/surfaces/aristra-edge/cloud-and-connectors">What your organisation lets people use beyond the box.</Card>
+  <Card title="What leaves the box" icon="shield" href="/surfaces/aristra-edge/privacy">Every connection the box makes, and whose choice it is.</Card>
+</CardGroup>

@@ -1,0 +1,168 @@
+---
+title: "Administrar Aristra Edge"
+sidebarTitle: "Administrarlo"
+description: "Para el administrador de tu organización: conecta el equipo Aristra Edge a tu red y luego usa su comando de administración para las cuentas, el certificado y su huella digital, las actualizaciones y su franja, la licencia y sus puestos, las copias de seguridad y la vista de estado."
+---
+
+El equipo llega configurado: Aristra está instalado, y el equipo tiene su nombre, su certificado y su licencia. Lo administras con un solo comando, `aristra-edge`, en el propio equipo. Inicia sesión en el equipo por ssh con su cuenta de administrador, `aristra-admin`, y ejecuta el comando con `sudo`:
+
+```sh
+ssh aristra-admin@acme-edge.local
+sudo aristra-edge status
+```
+
+`aristra-edge --help` muestra todos los comandos. Lo que puede salir del equipo (modelos en la nube, búsqueda web y servidores MCP) tiene su propia página: [Modelos en la nube, búsqueda y conectores](/es/surfaces/aristra-edge/cloud-and-connectors).
+
+## Conéctalo a la red
+
+Conecta el equipo a la corriente y a la red de tu oficina, por cable. Toma su dirección de tu red (DHCP) y responde a su propio nombre, `<name>.local`, así que los Mac lo encuentran sea cual sea su dirección.
+
+| | |
+|---|---|
+| **Lo que entra** | ssh (puerto 22, con un límite de conexiones nuevas desde una misma dirección), la puerta de enlace (gate), en el puerto 8443 salvo que se configure otro, y el nombre del equipo (DNS multicast, puerto 5353 UDP). Nada más |
+| **Lo que sale** | HTTPS a `downloads.aristralabs.com` para las actualizaciones de Aristra y la licencia, y los servidores espejo y de hora de Ubuntu. Después, lo que configura tu organización: su proveedor de búsqueda, sus servidores MCP, los proveedores de modelos en la nube que permites, y los sitios, hosts de git y registros de paquetes con los que trabajan las personas. Tu firewall decide cuáles |
+| **Desde internet** | Nada. El equipo no abre ninguna vía de entrada. Las personas que están fuera de la oficina solo llegan a él una vez que están en la red de tu oficina, por ejemplo mediante tu propia VPN |
+
+Sin internet, el equipo sigue funcionando con su propio modelo: solo esperan las actualizaciones y lo que tu organización configuró fuera del equipo. [Qué sale del equipo](/es/surfaces/aristra-edge/privacy) enumera todas las conexiones que hace.
+
+## La vista de estado
+
+`sudo aristra-edge status` muestra todo el equipo:
+
+| Línea | Qué muestra |
+|---|---|
+| **Aristra Edge** | El nombre del equipo, su nombre `.local` y sus direcciones |
+| **Version** | La versión en uso, y las anteriores que se guardan para poder volver a ellas |
+| **Updates** | Lo último que hizo el actualizador y cuándo hizo su última comprobación, una actualización disponible, la franja y las reglas, y la próxima comprobación |
+| **Licence** | El id y la organización de la licencia, cuántos de sus puestos están en uso, y la fecha en que terminan sus actualizaciones |
+| **Certificate** | La huella digital SHA-256 del certificado, si caduca, y el puerto de la puerta de enlace |
+| **Services** | La puerta de enlace, el motor, el servicio de claves, el actualizador y las copias de seguridad, cada uno en ejecución o no |
+| **Backups** | Adónde van, y la hora y el resultado de la última |
+| **Cloud models**, **Search**, **MCP servers** | Lo que puede salir del equipo, y cuándo se usó cada uno por última vez. Consulta [Qué sale del equipo](/es/surfaces/aristra-edge/privacy) |
+| **People** | Cada cuenta, y si su runtime se está ejecutando |
+| **Disk** | El espacio libre en el disco |
+
+## Cuentas
+
+Cada persona que usa el equipo tiene una cuenta en él. La licencia indica cuántas: un puesto por cada cuenta.
+
+```sh
+sudo aristra-edge account add alice        # asks for the password twice
+sudo aristra-edge account list             # each person, since when, and their runtime
+sudo aristra-edge account password alice   # a new password: sign-ins with the old one end
+sudo aristra-edge account remove alice     # keeps the home; --delete-home deletes it too
+```
+
+- **Una cuenta son tres cosas, creadas a la vez:** un usuario en el equipo con su propia carpeta personal, la cuenta con la que inicia sesión Aristra Desktop y el runtime de la persona. Una sola contraseña sirve para Aristra Desktop y para ssh.
+- **Un nombre** se compone de letras minúsculas, dígitos, `-` y `_`, empieza por una letra y tiene como máximo 32 caracteres. **Una contraseña** tiene al menos 10 caracteres. `--password-stdin` la lee de la entrada estándar en lugar de pedirla, para un script.
+- **Lo que se rechaza:** un nombre que usa el propio equipo, los administradores del equipo, las cuentas del sistema, el nombre de un grupo del equipo y una cuenta nueva cuando ya están ocupados todos los puestos. Cuando se rechaza una cuenta, no se crea nada.
+- **Eliminar una cuenta** detiene el runtime de la persona, lo que cierra de inmediato sus conexiones abiertas, pone fin a sus inicios de sesión y bloquea su acceso. Su carpeta personal se conserva salvo que añadas `--delete-home`, que también funciona más tarde, cuando la cuenta ya no existe.
+
+Cuando añades a alguien, el comando indica cómo inicia sesión esa persona. Dale a cada persona:
+
+1. **The box's address:** su nombre `.local`, o su dirección IP para quien llegue al equipo mediante una VPN. Añade el puerto si no es 8443.
+2. **La huella digital del certificado**, que muestra `aristra-edge certificate show`, por un canal en el que confíes: impresa, o en un mensaje tuyo.
+3. **Su nombre y su contraseña.**
+
+Después, cada persona sigue [Usar Aristra Edge](/es/surfaces/aristra-edge/use).
+
+## El certificado y su huella digital
+
+La puerta de enlace solo usa TLS, con el propio certificado del equipo. Aristra Desktop guarda ese certificado cuando alguien añade el equipo, igual que ssh guarda la clave de un servidor, así que no se instala nada en el Mac de nadie. Cada persona compara la huella digital que muestra la app con la que le diste.
+
+```sh
+sudo aristra-edge certificate show
+```
+
+Imprime la huella digital con la forma `SHA-256 3F:A9:0C:…`, tal como la muestra la app, y luego los nombres del certificado y si caduca.
+
+- **El propio certificado del equipo nunca caduca.** Incluye el nombre del equipo, su nombre `.local` y sus direcciones.
+- **Un certificado nuevo obliga a cada Mac a volver a añadir el equipo.** La app avisa a cada persona de que el certificado cambió, así que dales antes la huella digital nueva. `sudo aristra-edge certificate make --replace` crea uno nuevo, por ejemplo si se perdió su clave o el equipo tiene un nombre nuevo.
+- **El propio certificado de tu organización** se instala con `sudo aristra-edge certificate use <cert> <key>`, si está vigente y la clave es la suya, sin cifrar. Aristra Desktop acepta uno emitido por una autoridad de certificación pública. Uno de la propia autoridad de certificación de tu organización todavía no se acepta. Cada certificado nuevo, incluido uno renovado, tiene una huella digital nueva, y un certificado que caduca detiene a todos los Mac hasta que lo reemplaces.
+
+## Actualizaciones
+
+Aristra envía las actualizaciones por internet. Cada noche, el equipo busca una y la instala en una franja que eliges, cuando nadie está a mitad de un turno.
+
+| | De forma predeterminada | Cámbialo con |
+|---|---|---|
+| La franja | De 02:00 a 05:00, en la zona horaria del equipo | `update window 22:00-06:00` |
+| Correcciones | Se instalan solas, en la franja | `update fixes approve`, para aprobar cada una |
+| Versiones de funciones | Esperan tu aprobación | `update features auto`, para que se instalen solas |
+| La comprobación nocturna | Activada | `update check off`: el equipo no le pide nada a Aristra y se queda en su versión |
+
+Cada uno se ejecuta como `sudo aristra-edge` seguido del comando. Una versión de funciones trae funciones nuevas o un modelo nuevo, y cuenta como tal cualquier versión que cambie el número de versión mayor o menor. Aprueba una con `sudo aristra-edge update approve <version>`: se instala en la siguiente franja.
+
+- **`update now`** busca e instala ahora, fuera de la franja, aunque sigue esperando a que nadie esté a mitad de un turno. Sigue ejecutándose si se corta tu conexión ssh.
+- **`update postpone`** retiene todas las actualizaciones durante 7 días, o el número de días que indiques, o `--until 2027-01-31`, hasta 90 días como máximo. `update resume` pone fin al aplazamiento.
+- **`update rollback`** vuelve a una versión guardada que funcionó en este equipo: la anterior a la versión en uso, o la versión que indiques. La versión que dejaste no se vuelve a instalar hasta que la apruebes. El equipo guarda la versión en uso y las dos anteriores.
+
+**Cómo se instala una actualización.** Antes del cambio, se ejecuta un turno de prueba en la versión nueva. En la franja, cuando nadie está ocupado, el equipo cambia de versión, y el runtime de cada persona se reinicia en la versión nueva cuando termina su trabajo. Las apps abiertas se vuelven a conectar solas, sin contraseña. Si el trabajo de alguien retiene una actualización tres noches seguidas, se instala igualmente al final de la franja de la tercera noche, y termina lo que siga ejecutándose: la vista de estado avisa de ello con antelación. Después del cambio, el equipo comprueba que cada runtime, la puerta de enlace y el motor volvieron a funcionar. Si no, vuelve por sí solo a la versión anterior, y no vuelve a intentar la versión que falló salvo que la apruebes.
+
+**Un modelo nuevo** llega con una versión de funciones. El equipo lo descarga primero, durante tantas noches como haga falta, e instala la versión cuando el modelo está completo.
+
+**Las actualizaciones de seguridad de Ubuntu** se instalan solas media hora antes de la franja, y lo que dejan pendiente de reiniciar espera a la franja. El kernel, su firmware y el controlador gráfico están retenidos: las actualizaciones de Ubuntu los dejan como están. El equipo nunca se reinicia solo. Mover la franja mueve con ella las actualizaciones de Ubuntu y la copia de seguridad nocturna.
+
+Lo que puede decir **Updates** en la vista de estado:
+
+| Dice | Qué significa |
+|---|---|
+| **up to date** | El equipo tiene la versión más reciente |
+| **waiting for the window** | Hay una actualización lista, que se instala en la siguiente franja cuando nadie esté ocupado |
+| **waiting for idle** | La franja está abierta, y el trabajo de alguien todavía se está ejecutando |
+| **waiting for approval** | Una versión de funciones: apruébala para instalarla |
+| **postponed** | Aplazaste las actualizaciones |
+| **downloading its model**, **waiting for its model** | Una versión trae un modelo nuevo, que todavía se está descargando |
+| **installed** | La actualización se instaló y pasó su comprobación |
+| **rolled back**, **rolled back before** | Una versión no pasó su comprobación o la revertiste. No se vuelve a intentar salvo que la apruebes |
+| **refused** | Una versión no pasó su comprobación antes de instalarse. El equipo se queda en su versión, y no vuelve a intentar esa versión salvo que la apruebes |
+| **needs an update pack** | Salió una versión después de que terminaran las actualizaciones de tu licencia. Consulta «La licencia y sus puestos» más abajo |
+| **checks off** | Desactivaste la comprobación nocturna |
+| **failed** | La última ejecución se detuvo, e indica por qué. El equipo se queda en su versión, y lo vuelve a intentar la noche siguiente |
+
+## La licencia y sus puestos
+
+La licencia es un archivo que Aristra firma solo para este equipo. Indica tu organización y sus puestos, el número de personas que pueden usar el equipo, y la fecha hasta la que el equipo recibe actualizaciones.
+
+```sh
+sudo aristra-edge licence show
+```
+
+- **Puestos.** Cada cuenta ocupa uno. Si una licencia más reciente tiene menos puestos que el número de cuentas, las cuentas creadas primero conservan el suyo, y `account list` marca el resto con **past the licence's seats: cannot sign in**.
+- **Las actualizaciones terminan, el equipo no.** Después de la fecha de la licencia, el equipo sigue funcionando y sigue comprobando, pero no instala ninguna versión más reciente. **Updates** dice **needs an update pack**. Escribe a [company@aristralabs.com](mailto:company@aristralabs.com) para pedir un paquete de actualizaciones: una licencia nueva con una fecha posterior, que el equipo recibe con su siguiente comprobación nocturna.
+- **Una licencia más reciente** llega sola con la comprobación nocturna. Un archivo de licencia que te envíe Aristra se instala con `sudo aristra-edge licence install <file>`. En ambos casos, el equipo solo la acepta cuando se verifica con la propia clave del equipo. El runtime de cada persona pasa a usarla cuando termina su trabajo.
+
+## Copias de seguridad
+
+Los chats, la memoria y los archivos de las personas solo están en el equipo, así que haz copias de seguridad de él. Las copias de seguridad se hacen cada noche, cifradas, en uno de tres lugares:
+
+```sh
+sudo aristra-edge backup to usb                                     # a drive labelled ARISTRA-BACKUP
+sudo aristra-edge backup to sftp:backup@nas.local:/backups          # a NAS, over SFTP
+sudo aristra-edge backup to smb://nas.local/backups --user aristra  # a Windows share
+```
+
+- **La contraseña.** La primera vez, el comando muestra una sola vez la contraseña de las copias de seguridad. Guárdala lejos del equipo, en un gestor de contraseñas o en papel. Sin ella no se puede leer ninguna copia de seguridad, y nadie más tiene una copia de ella, ni siquiera Aristra. `sudo aristra-edge backup password show` la vuelve a mostrar.
+- **Una unidad USB** necesita que su sistema de archivos tenga la etiqueta `ARISTRA-BACKUP`, por ejemplo con `mkfs.ext4 -L ARISTRA-BACKUP /dev/sdX1`. El equipo solo la monta para la copia de seguridad, así que puedes cambiar de unidad o llevarte una fuera de la oficina.
+- **Un NAS por SFTP:** el comando imprime la clave pública del equipo. Añádela a las claves autorizadas del usuario del NAS.
+- **Una carpeta compartida de Windows:** `--user` indica la cuenta con la que inicia sesión el equipo, y el comando pide su contraseña.
+
+**Qué incluye una copia de seguridad:** la configuración del equipo, su licencia, sus claves y su certificado, para que ningún Mac tenga que volver a añadir un equipo restaurado; la carpeta personal de cada persona, con sus chats, su memoria y sus archivos, pero sin las cachés; la carpeta compartida; y el estado de la puerta de enlace y del actualizador. Aristra en sí y el modelo no se incluyen: vuelven con una reinstalación.
+
+**Cuándo:** cada noche, una hora y media antes de la franja de actualización (a las 00:30 de forma predeterminada). Solo se escribe lo que cambió. El equipo guarda 7 copias de seguridad diarias, 4 semanales y 12 mensuales.
+
+| Comando | Qué hace |
+|---|---|
+| `backup status` | Adónde van las copias de seguridad, qué se guarda y el último resultado |
+| `backup now` | La copia de seguridad de esta noche, ahora |
+| `backup list` | Las copias de seguridad hechas, cada una con su id y su hora |
+| `backup restore <id> [--path /home/alice]` | Restaura toda una copia de seguridad, o una ruta de ella, en una carpeta nueva que solo root puede leer. Indica dónde. Copia desde allí lo que necesites |
+| `backup off` | Detiene las copias de seguridad. Las que ya se hicieron se pueden seguir leyendo con la misma contraseña |
+
+**Un equipo que reemplaza a uno perdido** lee las copias de seguridad del equipo anterior en cuatro pasos, antes de que se configuren sus copias de seguridad: `backup password set`, con la contraseña guardada; `backup to` al mismo lugar; `backup list --from-box <old name>`; y luego `backup restore <id> --from-box <old name>`. Después, el equipo nuevo hace sus propias copias de seguridad con la misma contraseña.
+
+El equipo hace sus copias de seguridad con restic, una herramienta de copias de seguridad de código abierto, así que cualquier computadora con restic y la contraseña también puede leerlas.
+
+## Antes de que se envíe el equipo
+
+`aristra-edge setup` y `aristra-edge burn-in` son para la oficina de Aristra: le dan al equipo su nombre, su clave y su certificado, y lo prueban con carga durante un día antes de enviarlo. No los necesitas.

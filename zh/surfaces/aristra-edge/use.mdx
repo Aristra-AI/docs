@@ -1,0 +1,116 @@
+---
+title: "使用Aristra Edge"
+sidebarTitle: "使用"
+description: "在Aristra Desktop中添加你所在组织的Aristra Edge主机，核对它的证书指纹，用你在主机上的账户登录，然后在应用或终端中使用它工作。"
+---
+
+你的管理员会给你三样东西：
+
+- **The box's address**：例如`acme-edge.local`或`192.168.1.20`。
+- **它的证书指纹**：32对字母和数字，例如`3F:A9:0C:…`。
+- **你在主机上的用户名和密码**。
+
+你可以在Mac上通过Aristra Desktop使用主机，也可以在任何电脑上通过终端使用。Aristra Desktop暂时还不能下载。
+
+## 在Aristra Desktop中添加主机
+
+<Steps>
+  <Step title="选择Connect to Aristra Edge">
+    在登录界面上，选择**Create an account**下方的**Connect to Aristra Edge**。
+  </Step>
+
+  <Step title="输入主机的地址">
+    在**The box's address**中，输入管理员给你的地址。如果管理员还给了你端口，把它加在冒号后面，例如`acme-edge.local:9443`。选择**Continue**。
+  </Step>
+
+  <Step title="核对指纹">
+    Aristra会显示主机的名称和它证书的SHA-256指纹，指纹分四行显示。把它与管理员给你的指纹逐对核对。如果不一致，请选择**Back**并询问管理员：可能有另一台电脑在那个地址上应答。
+  </Step>
+
+  <Step title="登录">
+    输入**Your name on the box**和你的**Password**，然后选择**Connect**。
+  </Step>
+</Steps>
+
+从此以后，应用只与这台主机通信。它会保存你接受的证书，就像ssh保存服务器的密钥那样，所以你的Mac上不需要安装任何东西，其他电脑也无法冒充这台主机应答。
+
+一台Mac只能使用Aristra账户或主机中的一个，不能两者同时使用。登录界面只在你未登录时显示，所以如果Mac已经登录了Aristra账户，请先退出该账户。
+
+### 如果证书变了
+
+应用会记住每台主机的指纹，即使你退出登录也是如此。如果你以前用过的地址上的主机出示了另一个证书，应用会警告你，**Connect**也会保持不可用。不要输入你的密码。询问管理员主机是否换了新证书。如果是，请核对新的指纹，勾选**My admin gave me this new fingerprint**，然后选择**Connect**。
+
+在你保持登录期间，应用绝不会连接证书不同的主机。它会停下来并显示<strong>This is not the box you added: its certificate has changed.</strong>请询问管理员。如果主机换了新证书，请退出登录，重新添加主机并核对它的新指纹。
+
+## 保持登录
+
+- **你的登录状态会保存**在你Mac的钥匙串中。休眠、切换网络或主机重启之后，应用会重新连接，不需要你的密码。
+- **侧边栏顶部**显示主机的名称和连接状态：**Connected**；在连接主机的过程中显示<strong>Connecting…</strong>或**Connecting again…**，应用会一直尝试，直到主机应答。当主机拒绝连接时，侧边栏会说明原因，并提供**Try again**。
+- **以下情况需要重新登录**：30天没有使用Aristra之后、管理员修改你的密码时，或者管理员删除你的账户时。应用会显示**Your sign-in on the box has ended. Sign in again.**
+- **你的密码**在应用和ssh中是同一个。请让管理员修改密码，这样两者会一起改变。你自己通过ssh用`passwd`修改，只会改变你的ssh密码。
+- **要退出登录**，请打开账户菜单（左下角你的名字），选择**Sign out of**加主机名称的那一项。这会结束你在主机上的登录。你的对话和文件仍保留在主机上。
+
+## 在主机上工作
+
+连接后，主机就是应用中唯一的地方，你做的一切都在那里运行。
+
+| | 在主机上 |
+|---|---|
+| 对话 | 保存在主机上你的主文件夹中。主机上的其他人无法读取 |
+| 文件夹 | 主机上的文件夹。选择文件夹时，应用会列出主机上的文件夹，从你在那里的主文件夹开始。Aristra无法读取你Mac上的文件：附加文件即可把它发送到主机 |
+| 共享文件夹 | `/srv/aristra/shared`，主机上的每个人都可以读写。把它选作文件夹，就可以处理共享文件 |
+| 命令 | 在主机上以你自己的用户身份运行 |
+| 模型 | 主机自己的模型，以及你所在组织允许的云端模型。调用会离开主机的模型会显示**Leaves this box** |
+| 记忆 | 保存在主机上你的主文件夹中。**Settings › Memory**可以开启或关闭它，除非管理员已经为所有人统一设置 |
+| 定时任务 | 按各自的计划在主机上运行，无论你的Mac是否开着 |
+| 网页搜索 | 使用你所在组织的搜索密钥或搜索服务器，前提是管理员已经设置 |
+| 连接器 | 你所在组织的MCP服务器，为所有人启动。只有管理员允许某个服务器时，你才能自己添加它 |
+| 网页 | Aristra用主机自己的浏览器读取和使用网页 |
+
+Craft、项目和你账户中的文件、云端对话和云端会话、浏览器面板、分享到网页和手机、Remote Control、听写、导入，以及套餐和计费，都需要Aristra账户。应用连接到主机时会隐藏它们。
+
+## 从终端使用
+
+任何带ssh的电脑都能访问主机，包括Windows。用与应用中相同的用户名和密码登录，然后启动Aristra：
+
+```sh
+ssh alice@acme-edge.local
+aristra
+```
+
+终端和应用共用你在主机上的运行时，所以在其中一处开始的对话也会显示在另一处。你不需要在那里登录Aristra：主机依据它的许可证运行，不需要Aristra账户。主机还会自行更新，所以不需要`aristra update`。其余内容参见[CLI参考](/zh/code/reference/cli)。
+
+## 如果出了问题
+
+<AccordionGroup>
+  <Accordion title="No box called … was found on this network">
+    这个`.local`名称在当前网络上没有应答。请检查你的Mac连接的是办公室网络而不是访客网络，并检查名称是否正确。向管理员索取主机的IP地址，然后用它试试。
+  </Accordion>
+  <Accordion title="Nothing answered at …, or … cannot be reached from this network">
+    主机已关机，或者你的网络无法访问它。在办公室之外时，请先加入办公室网络，例如通过你所在组织的VPN。如果管理员给了你端口，请检查地址中是否包含它。
+  </Accordion>
+  <Accordion title="That address is not an Aristra Edge box">
+    那个地址上有东西应答，但不是主机的网关。请与管理员核对地址和端口。
+  </Accordion>
+  <Accordion title="That name and password do not match an account on this box">
+    请与管理员核对它们。主机上的用户名都是小写的。
+  </Accordion>
+  <Accordion title="Too many tries from this Mac">
+    主机会限制来自同一地址的登录。请等一分钟后再试。
+  </Accordion>
+  <Accordion title="This box's licence is for … people; ask your admin">
+    你的账户超出了主机许可证涵盖的人数。管理员可以腾出一个席位，或者向Aristra申请席位更多的许可证。
+  </Accordion>
+  <Accordion title="The box's certificate has expired. Ask your admin">
+    只有你所在组织自己提供的证书才会过期：主机自带的证书永不过期。管理员为主机换上新证书后，你再重新添加主机。
+  </Accordion>
+  <Accordion title="The Keychain could not be read">
+    Aristra打开时，你Mac的钥匙串处于锁定状态。请解锁它，然后重新打开Aristra。在此之前，你的登录状态会一直保留。
+  </Accordion>
+  <Accordion title="Your box has no model ready. Ask your admin">
+    主机的模型没有在运行。管理员可以在状态视图中看到原因。
+  </Accordion>
+  <Accordion title="Your organisation does not allow … on this box">
+    管理员没有允许那个云端模型服务商。请选择主机自己的模型，或者询问管理员。如果消息说你所在组织没有它的密钥，说明这个服务商已被允许，但还没有添加密钥。
+  </Accordion>
+</AccordionGroup>
