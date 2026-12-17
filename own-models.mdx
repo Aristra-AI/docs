@@ -59,6 +59,7 @@ Aristra Desktop is for Mac. The terminal runs on macOS, Linux, and Windows throu
     **How it runs**
 
     - It starts with the first message that uses it, so that message waits while the model loads: a few seconds for a small model, longer for a large one or on a computer without a graphics card.
+    - If you used it the last time Aristra ran, it starts again as soon as you open Aristra, so your first message doesn't wait. If you stopped it yourself, it stays stopped until a message uses it.
     - After 15 minutes without a message, it sleeps and frees its memory. The next message wakes it in a few seconds.
     - Models download from Hugging Face, and llama.cpp from its GitHub releases the first time. Every file is checked against the copy Aristra pinned before it runs.
     - It runs for you alone: another account on the same computer can't reach it.

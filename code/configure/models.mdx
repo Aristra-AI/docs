@@ -60,7 +60,7 @@ Every chat needs an Aristra sign-in, whatever its source: your account holds you
     - **Off until you ask**: nothing downloads or runs until you ask for a model, and new chats keep your default model until you pick this one in `/model` or use `--for-new-chats`. Until then, `/model` and `aristra models` say where to get one.
     - **Fit**: before you download a model, `aristra engine` says whether it **fits**, is **tight on memory** or is **too big**, with the memory it takes at the context window it would run with.
     - **Checked**: every file is checked against the copy Aristra pinned, once downloaded and before each start. Models come from Hugging Face, and llama.cpp from its GitHub releases the first time.
-    - **When it runs**: it starts with the first message that uses it and sleeps after 15 minutes without one, freeing its memory; the next message wakes it. `aristra engine stop` frees it now.
+    - **When it runs**: it starts with the first message that uses it and sleeps after 15 minutes without one, freeing its memory; the next message wakes it. `aristra engine stop` frees it now. If you used it the last time Aristra ran, it also starts when Aristra starts; after `aristra engine stop`, it waits for a message.
     - **If it stops while answering**, the turn says so. It starts again by itself, so send the message again.
     - **Deleting the model in use** turns Aristra's own model off. If new chats started on it, they start on Aristra's default model again.
     - **Where**: chats on your computer. Cloud chats and your cloud computer use Aristra's models.

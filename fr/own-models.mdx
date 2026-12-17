@@ -59,6 +59,7 @@ Aristra Desktop est pour Mac. Le terminal fonctionne sous macOS, Linux et Window
     **Comment il tourne**
 
     - Il démarre avec le premier message qui l'utilise : ce message attend que le modèle se charge : quelques secondes pour un petit modèle, plus longtemps pour un grand ou sur un ordinateur sans carte graphique.
+    - Si vous l'avez utilisé la dernière fois qu'Aristra a tourné, il redémarre dès que vous ouvrez Aristra : votre premier message n'attend pas. Si vous l'avez arrêté vous-même, il reste arrêté jusqu'à ce qu'un message l'utilise.
     - Après 15 minutes sans message, il se met en veille et libère sa mémoire. Le message suivant le réveille en quelques secondes.
     - Les modèles se téléchargent depuis Hugging Face, et llama.cpp depuis ses versions GitHub la première fois. Chaque fichier est vérifié par rapport à la copie qu'Aristra a fixée avant de tourner.
     - Il ne tourne que pour vous : un autre compte sur le même ordinateur ne peut pas l'atteindre.
