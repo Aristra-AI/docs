@@ -20,7 +20,7 @@ Chaque chat nécessite une connexion à Aristra, quelle que soit sa source : vot
   <Accordion title="Aristra">
     Les modèles d'Aristra, payés depuis votre solde : d'abord le crédit de bienvenue de $1 d'un nouveau compte, puis la consommation mensuelle d'un forfait, puis les recharges. Tous les modèles sont disponibles avec tous les forfaits, listés avec leur fenêtre de contexte et leurs niveaux de raisonnement, et un modèle plus cher consomme votre solde plus vite. Consultez [Votre solde et vos recharges](/fr/account/credits). Le prix de chaque modèle se trouve sur [Models and prices](https://app.aristralabs.com/models). Vos fichiers et vos commandes restent sur votre ordinateur ; ce que lit le modèle part dans l'appel au modèle. Consultez [Sécurité](/fr/code/security) pour savoir ce qui sort d'autre.
 
-    Chaque modèle dispose de sa fenêtre complète. Certains fournisseurs facturent davantage pour un long prompt, et Aristra aussi, pour cette seule requête : Claude Haiku 5.5 au-delà de 100K tokens, GPT-5.4 et versions ultérieures (hors mini et nano) au-delà de 272K, Gemini 3.1 Pro au-delà de 200K.
+    Chaque modèle dispose de sa fenêtre complète. Certains fournisseurs facturent davantage pour un long prompt, et Aristra aussi, pour cette seule requête : Claude Haiku 5.5 au-delà de 100K tokens, et tous les modèles GPT-6 au-delà de 272K.
   </Accordion>
   <Accordion title="Votre forfait ChatGPT">
     Votre abonnement ChatGPT fournit le modèle ; Aristra Code exécute le tour avec ses propres outils et approbations. Connectez-vous depuis `/model` : choisissez **Sign in with your ChatGPT plan**, ouvrez la page qu'il affiche et saisissez le code. `/usage` affiche les limites sur 5 heures et hebdomadaires du forfait. `aristra logout chatgpt` (ou `/logout chatgpt`) vous déconnecte du forfait et conserve la connexion à Aristra.
@@ -109,7 +109,7 @@ La liste de repli est `model.fallback` dans vos propres paramètres :
     "source": "anthropic", "model": "claude-sonnet-5-5",
     "fallback": [
       { "source": "openrouter", "model": "anthropic/claude-sonnet-5-5" },
-      { "source": "aristra", "model": "gemini-3.8-flash" }
+      { "source": "aristra", "model": "gemini-helium" }
     ]
   }
 }
