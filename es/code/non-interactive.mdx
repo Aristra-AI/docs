@@ -28,7 +28,7 @@ Un chat nuevo de `aristra run` confía en su carpeta, así que se aplica la conf
 | `--allow <rule>`, `--deny <rule>` | Reglas de permisos solo para esta ejecución, como `shell(npm test *)`. Se puede repetir. Una denegación en cualquier lugar sigue ganando |
 | `--add-dir <path>` | Otra carpeta en la que puede trabajar el chat. Se puede repetir |
 | `--folder <path>` | La carpeta en la que trabajar; de forma predeterminada, la actual |
-| `--plugin-dir <path>` | Cargar un plugin desde una carpeta o un `.zip` solo para esta ejecución; una carpeta de plugins carga cada uno. Se puede repetir |
+| `--plugin-dir <path>` | Cargar un plugin desde una carpeta o un `.zip` solo para esta ejecución; una carpeta de plugins carga cada uno. Se puede repetir. Una ruta que no existe o que no contiene ningún plugin se indica en stderr, y la ejecución sigue sin él |
 | `-c, --continue`, `-r, --resume <id>` | Continuar en el chat más reciente de esta carpeta, o en ese chat |
 | `--fork-session` | Con `--continue` o `--resume`: continuar en una copia, dejando el chat como estaba |
 | `--no-session-persistence` | No guardar nada: el chat de la ejecución se elimina al terminar |

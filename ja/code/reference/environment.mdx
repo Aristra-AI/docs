@@ -80,7 +80,7 @@ Aristra Code が保存するものはすべて、1 つのフォルダー `~/.ari
 | `OLLAMA_HOST` | Ollama が待ち受けている場所 |
 | `BROWSER` | サインインページを開くプログラム（WSL では `wslview`） |
 | `VISUAL`、`EDITOR`、`PAGER` | エディターと、Ctrl+O で出力を開くプログラム |
-| `HTTP_PROXY`、`HTTPS_PROXY`、`NO_PROXY`、`SSL_CERT_FILE`、`NODE_EXTRA_CA_CERTS` など | `SSL_CERT_FILE` とプロキシの変数は、ランタイム自体のリクエストに適用されます。`NODE_EXTRA_CA_CERTS` はコマンドに渡されます |
+| `HTTP_PROXY`、`HTTPS_PROXY`、`NO_PROXY`、`SSL_CERT_FILE`、`NODE_EXTRA_CA_CERTS` など | `SSL_CERT_FILE` とプロキシの変数は、モデルや MCP サーバーへのリクエストなど、ランタイム自体のリクエストに適用されます。HTTP プロキシか SOCKS5（`socks5://`、`socks5h://`。`socks://` は SOCKS5 として扱います）を経由します。プロキシを設定していても、このコンピューターには常に直接接続するため、このコンピューター上のモデルサーバーへの接続がプロキシを経由することはありません。SOCKS4 のプロキシを指定すると、ランタイムは理由を示して起動しません。`web_fetch` と `web_search` のツールは、まだプロキシを使いません。`NODE_EXTRA_CA_CERTS` はコマンドに渡されます |
 
 ### ターミナル
 

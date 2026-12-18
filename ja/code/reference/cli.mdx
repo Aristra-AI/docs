@@ -37,7 +37,7 @@ aristra attach <id>
 |---|---|
 | `-c`、`--continue` | このフォルダーの最新のチャットを続けます |
 | `-r`、`--resume <id>` | 指定したチャットを続けます |
-| `-m`、`--model <id>` | 新しいチャットのモデル |
+| `-m`、`--model <id>` | チャットのモデル |
 | `--source <id>` | モデルの提供元。`aristra`、`chatgpt`、`openai`、`anthropic`、`gemini`、`ollama`、`lmstudio`、`custom` など |
 | `--agent <agent>` | チャットを、自分の[カスタムエージェント](/ja/code/guides/subagents)の 1 つとして実行します |
 | `-w`、`--worktree [name]` | git のワークツリーで作業します。[ワークツリー](/ja/code/guides/git)を参照してください |
@@ -45,7 +45,7 @@ aristra attach <id>
 | `--dangerously-skip-permissions` | Bypass permissions で開始します。`IS_SANDBOX=1` でない限り、root では拒否されます |
 | `--allow-dangerously-skip-permissions` | あとからチャットを Bypass permissions に切り替えられるようにします |
 | `--add-dir <path>` | チャットが作業してよい追加のフォルダー。繰り返し指定できます |
-| `--plugin-dir <path>` | このチャットに限り、フォルダーか `.zip` からプラグインを読み込みます。繰り返し指定できます |
+| `--plugin-dir <path>` | このチャットに限り、フォルダーか `.zip` からプラグインを読み込みます。繰り返し指定できます。存在しないパスや、プラグインのないパスはチャットで知らされ、チャットはそれなしで開きます |
 | `--fullscreen` | この起動に限り、フルスクリーンレンダラーを使います |
 | `--folder <path>` | 作業するフォルダー |
 | `--cloud` | Aristra のクラウドエージェントが実行する[クラウドチャット](/ja/code/cloud-chats) |
@@ -55,6 +55,8 @@ aristra attach <id>
 | `--environment <name>` | `--repo` と一緒に使うと、セッションが始まる[クラウド環境](/ja/code/cloud-environments)を指定します。指定しなければ、リポジトリが最後に使った環境、それもなければ Default を使います |
 
 ID を指定せずに `aristra resume` を実行すると、選択画面が開きます。`aristra resume <id>` と `aristra attach <id>` は、チャットがアイドル状態、実行中、承認待ちのいずれであっても、そのチャットを開きます。
+
+既存のチャット（`--continue`、`--resume`、または選んだチャット）も、新しいチャットと同じように、一緒に指定したオプションを受け取ります。権限モード（`--permission-mode`、`--dangerously-skip-permissions`）、`--allow-dangerously-skip-permissions`、`--model`（`--source` で別のものを指定しない限り、チャット自身のソースから）、`--plugin-dir`（チャット自身のプラグインの代わりに）、`--add-dir` です。これらはまとめて反映されるか、まったく反映されないかのどちらかです。存在しないフォルダーなど、チャットが受け取れないオプションがあると、アプリは理由を示して終了し、何も送信されません。`--agent` は新しいチャットにだけ適用されます。チャットは開始時のエージェントのままです。
 
 ## 非対話の実行
 

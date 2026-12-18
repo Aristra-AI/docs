@@ -80,7 +80,7 @@ Aristra Code保存的所有内容都在一个文件夹中：`~/.aristra`（或`A
 | `OLLAMA_HOST` | Ollama监听的位置 |
 | `BROWSER` | 打开登录页面的程序（在WSL上为`wslview`） |
 | `VISUAL`, `EDITOR`, `PAGER` | 你的编辑器，以及Ctrl+O用来打开输出的程序 |
-| `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE`, `NODE_EXTRA_CA_CERTS`等 | 运行时自己的请求会遵循`SSL_CERT_FILE`和代理变量；`NODE_EXTRA_CA_CERTS`会传递给命令 |
+| `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE`, `NODE_EXTRA_CA_CERTS`等 | 运行时自己的请求（例如发往模型和MCP服务器的请求）会遵循`SSL_CERT_FILE`和代理变量，可通过HTTP代理或SOCKS5（`socks5://`、`socks5h://`；`socks://`按SOCKS5处理）。设置了代理时，始终直接连接这台电脑，因此这台电脑上的模型服务器不会经过代理。SOCKS4代理会让运行时无法启动，并说明原因。`web_fetch`和`web_search`工具暂不使用代理。`NODE_EXTRA_CA_CERTS`会传递给命令 |
 
 ### 终端
 

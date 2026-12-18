@@ -37,7 +37,7 @@ aristra attach <id>
 |---|---|
 | `-c`, `--continue` | Reprendre le chat le plus récent de ce dossier |
 | `-r`, `--resume <id>` | Reprendre ce chat |
-| `-m`, `--model <id>` | Le modèle d'un nouveau chat |
+| `-m`, `--model <id>` | Le modèle du chat |
 | `--source <id>` | La provenance du modèle : `aristra`, `chatgpt`, `openai`, `anthropic`, `gemini`, `ollama`, `lmstudio`, `custom` et d'autres |
 | `--agent <agent>` | Exécuter le chat en tant que l'un de vos [agents personnalisés](/fr/code/guides/subagents) |
 | `-w`, `--worktree [name]` | Travailler dans un worktree git. Consultez [Worktrees](/fr/code/guides/git) |
@@ -45,7 +45,7 @@ aristra attach <id>
 | `--dangerously-skip-permissions` | Démarrer en Bypass permissions. Refusé à root sauf avec `IS_SANDBOX=1` |
 | `--allow-dangerously-skip-permissions` | Permettre au chat de passer plus tard en Bypass permissions |
 | `--add-dir <path>` | Un autre dossier dans lequel le chat peut travailler. Répétable |
-| `--plugin-dir <path>` | Charger un plugin depuis un dossier ou un `.zip` pour ce chat. Répétable |
+| `--plugin-dir <path>` | Charger un plugin depuis un dossier ou un `.zip` pour ce chat. Répétable. Un chemin qui n'existe pas ou qui ne contient aucun plugin est signalé dans le chat, qui s'ouvre sans lui |
 | `--fullscreen` | Utiliser le rendu plein écran pour ce lancement |
 | `--folder <path>` | Le dossier de travail |
 | `--cloud` | Un [chat cloud](/fr/code/cloud-chats), exécuté par l'agent cloud d'Aristra |
@@ -55,6 +55,8 @@ aristra attach <id>
 | `--environment <name>` | Avec `--repo` : l'[environnement cloud](/fr/code/cloud-environments) dans lequel la session démarre. Sans lui, celui que le dépôt a utilisé en dernier, sinon Default |
 
 `aristra resume` sans identifiant ouvre un sélecteur. `aristra resume <id>` et `aristra attach <id>` ouvrent ce chat, qu'il soit inactif, en cours ou en attente d'une approbation.
+
+Un chat qui existe déjà (`--continue`, `--resume`, ou un chat que vous choisissez) prend les options données avec lui, comme un nouveau chat : le mode de permissions (`--permission-mode`, `--dangerously-skip-permissions`), `--allow-dangerously-skip-permissions`, `--model` (depuis la source du chat, sauf si `--source` en désigne une autre), `--plugin-dir` (à la place des plugins du chat) et `--add-dir`. Elles s'appliquent toutes ensemble ou pas du tout : une option que le chat ne peut pas prendre, comme un dossier qui n'existe pas, ferme l'application en indiquant la raison, et rien n'est envoyé. `--agent` ne s'applique qu'à un nouveau chat ; un chat garde l'agent avec lequel il a commencé.
 
 ## Exécutions non interactives
 

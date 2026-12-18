@@ -37,7 +37,7 @@ aristra attach <id>
 |---|---|
 | `-c`, `--continue` | 继续这个文件夹最新的对话 |
 | `-r`, `--resume <id>` | 继续指定的对话 |
-| `-m`, `--model <id>` | 新对话使用的模型 |
+| `-m`, `--model <id>` | 对话使用的模型 |
 | `--source <id>` | 模型的来源：`aristra`、`chatgpt`、`openai`、`anthropic`、`gemini`、`ollama`、`lmstudio`、`custom`等 |
 | `--agent <agent>` | 以你的某个[自定义智能体](/zh/code/guides/subagents)身份运行对话 |
 | `-w`, `--worktree [name]` | 在git工作树中工作。参见[工作树](/zh/code/guides/git) |
@@ -45,7 +45,7 @@ aristra attach <id>
 | `--dangerously-skip-permissions` | 以Bypass permissions启动。除非设置了`IS_SANDBOX=1`，否则对root用户拒绝 |
 | `--allow-dangerously-skip-permissions` | 允许对话之后切换到Bypass permissions |
 | `--add-dir <path>` | 对话可以工作的另一个文件夹。可重复使用 |
-| `--plugin-dir <path>` | 为这个对话从文件夹或`.zip`加载插件。可重复使用 |
+| `--plugin-dir <path>` | 为这个对话从文件夹或`.zip`加载插件。可重复使用。路径不存在或其中没有插件时，会在对话中说明，对话照常打开，不加载它 |
 | `--fullscreen` | 本次启动使用全屏渲染器 |
 | `--folder <path>` | 要工作的文件夹 |
 | `--cloud` | 由Aristra云端智能体运行的[云端对话](/zh/code/cloud-chats) |
@@ -55,6 +55,8 @@ aristra attach <id>
 | `--environment <name>` | 与`--repo`一起使用：会话开始时使用的[云端环境](/zh/code/cloud-environments)。不指定时，使用该仓库上次用过的环境，否则使用Default |
 
 不带ID的`aristra resume`会打开一个选择器。`aristra resume <id>`和`aristra attach <id>`会打开指定的对话，无论它是空闲、正在运行还是在等待审批。
+
+已有的对话（`--continue`、`--resume`，或你选中的对话）会像新对话一样采用随它给出的选项：权限模式（`--permission-mode`、`--dangerously-skip-permissions`）、`--allow-dangerously-skip-permissions`、`--model`（沿用对话自己的来源，除非`--source`指定了另一个）、`--plugin-dir`（取代对话自己的插件）和`--add-dir`。这些选项要么一起生效，要么都不生效：对话无法采用的选项（例如不存在的文件夹）会让应用退出并说明原因，不会发送任何内容。`--agent`只适用于新对话；对话会保留它开始时的智能体。
 
 ## 非交互运行
 

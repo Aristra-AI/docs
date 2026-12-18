@@ -37,7 +37,7 @@ aristra attach <id>
 |---|---|
 | `-c`, `--continue` | Continue this folder's newest chat |
 | `-r`, `--resume <id>` | Continue that chat |
-| `-m`, `--model <id>` | The model for a new chat |
+| `-m`, `--model <id>` | The model for the chat |
 | `--source <id>` | Where the model comes from: `aristra`, `chatgpt`, `openai`, `anthropic`, `gemini`, `ollama`, `lmstudio`, `custom` and others |
 | `--agent <agent>` | Run the chat as one of your [custom agents](/code/guides/subagents#custom-agents) |
 | `-w`, `--worktree [name]` | Work in a git worktree. See [Worktrees](/code/guides/git#worktrees) |
@@ -45,7 +45,7 @@ aristra attach <id>
 | `--dangerously-skip-permissions` | Start in Bypass permissions. Refused to root unless `IS_SANDBOX=1` |
 | `--allow-dangerously-skip-permissions` | Let the chat switch to Bypass permissions later |
 | `--add-dir <path>` | Another folder the chat may work in. Repeatable |
-| `--plugin-dir <path>` | Load a plugin from a folder or `.zip` for this chat. Repeatable |
+| `--plugin-dir <path>` | Load a plugin from a folder or `.zip` for this chat. Repeatable. A path that is missing or holds no plugin is named in the chat, which opens without it |
 | `--fullscreen` | Use the fullscreen renderer for this launch |
 | `--folder <path>` | The folder to work in |
 | `--cloud` | A [cloud chat](/code/cloud-chats), run by Aristra's cloud agent |
@@ -55,6 +55,8 @@ aristra attach <id>
 | `--environment <name>` | With `--repo`: the [cloud environment](/code/cloud-environments) the session starts in. Without it, the one the repository used last, else Default |
 
 `aristra resume` with no id opens a picker. `aristra resume <id>` and `aristra attach <id>` open that chat, whether it is idle, running or waiting for an approval.
+
+A chat that already exists (`--continue`, `--resume`, or one you pick) takes the options given with it, as a new chat does: the permission mode (`--permission-mode`, `--dangerously-skip-permissions`), `--allow-dangerously-skip-permissions`, `--model` (from the chat's own source unless `--source` names another), `--plugin-dir` (in place of the chat's own plugins) and `--add-dir`. They take effect together or not at all: an option the chat cannot take, such as a folder that is not there, ends the app with the reason, and nothing is sent. `--agent` applies only to a new chat; a chat keeps the agent it started as.
 
 ## Non-interactive runs
 

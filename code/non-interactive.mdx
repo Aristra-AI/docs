@@ -28,7 +28,7 @@ A new chat from `aristra run` trusts its folder, so the folder's `.aristra` sett
 | `--allow <rule>`, `--deny <rule>` | Permission rules for this run only, such as `shell(npm test *)`. Repeatable. A deny anywhere still wins |
 | `--add-dir <path>` | Another folder the chat may work in. Repeatable |
 | `--folder <path>` | The folder to work in; default, the current one |
-| `--plugin-dir <path>` | Load a plugin from a folder or `.zip` for this run only; a folder of plugins loads each one. Repeatable |
+| `--plugin-dir <path>` | Load a plugin from a folder or `.zip` for this run only; a folder of plugins loads each one. Repeatable. A path that is missing or holds no plugin is named on stderr, and the run goes on without it |
 | `-c, --continue`, `-r, --resume <id>` | Go on in this folder's newest chat, or in that chat |
 | `--fork-session` | With `--continue` or `--resume`: go on in a copy, leaving the chat as it was |
 | `--no-session-persistence` | Keep nothing: the run's chat is deleted when it ends |

@@ -28,7 +28,7 @@ Un nouveau chat créé par `aristra run` fait confiance à son dossier : les par
 | `--allow <rule>`, `--deny <rule>` | Des règles d'autorisation pour cette exécution uniquement, comme `shell(npm test *)`. Répétable. Un refus, où qu'il soit, l'emporte toujours |
 | `--add-dir <path>` | Un autre dossier dans lequel le chat peut travailler. Répétable |
 | `--folder <path>` | Le dossier de travail ; par défaut, le dossier courant |
-| `--plugin-dir <path>` | Charger un plugin depuis un dossier ou un `.zip` pour cette exécution uniquement ; un dossier de plugins les charge tous. Répétable |
+| `--plugin-dir <path>` | Charger un plugin depuis un dossier ou un `.zip` pour cette exécution uniquement ; un dossier de plugins les charge tous. Répétable. Un chemin qui n'existe pas ou qui ne contient aucun plugin est signalé sur stderr, et l'exécution continue sans lui |
 | `-c, --continue`, `-r, --resume <id>` | Continuer dans le chat le plus récent de ce dossier, ou dans ce chat |
 | `--fork-session` | Avec `--continue` ou `--resume` : continuer dans une copie, en laissant le chat tel quel |
 | `--no-session-persistence` | Ne rien conserver : le chat de l'exécution est supprimé à la fin |
