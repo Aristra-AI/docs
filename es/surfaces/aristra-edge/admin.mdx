@@ -34,6 +34,7 @@ Sin internet, el equipo sigue funcionando con su propio modelo: solo esperan las
 | **Aristra Edge** | El nombre del equipo, su nombre `.local` y sus direcciones |
 | **Version** | La versión en uso, y las anteriores que se guardan para poder volver a ellas |
 | **Updates** | Lo último que hizo el actualizador y cuándo hizo su última comprobación, una actualización disponible, la franja y las reglas, y la próxima comprobación |
+| **Kernel** | El kernel que ejecuta el equipo, y lo último que dijo el actualizador sobre él: **in use**, **waiting for approval**, **waiting for the window**, **restarting**, **being tried**, **going back** o **refused** |
 | **Licence** | El id y la organización de la licencia, cuántos de sus puestos están en uso, y la fecha en que terminan sus actualizaciones |
 | **Certificate** | La huella digital SHA-256 del certificado, si caduca, y el puerto de la puerta de enlace |
 | **Services** | La puerta de enlace, el motor, el servicio de claves, el actualizador y las copias de seguridad, cada uno en ejecución o no |
@@ -101,7 +102,9 @@ Cada uno se ejecuta como `sudo aristra-edge` seguido del comando. Una versión d
 
 **Un modelo nuevo** llega con una versión de funciones. El equipo lo descarga primero, durante tantas noches como haga falta, e instala la versión cuando el modelo está completo.
 
-**Las actualizaciones de seguridad de Ubuntu** se instalan solas media hora antes de la franja. Ubuntu reinicia de inmediato los servicios que tocan, salvo los servicios de Aristra del propio equipo: esos se reinician en la franja, cuando nadie está ocupado. El kernel, su firmware y el controlador gráfico están retenidos: las actualizaciones de Ubuntu los dejan como están. El equipo nunca se reinicia solo. Mover la franja mueve con ella las actualizaciones de Ubuntu y la copia de seguridad nocturna.
+**Un kernel nuevo** llega con una versión de funciones, ya que el equipo se reinicia para usarlo. Espera tu aprobación, salvo que las versiones de funciones se instalen solas, y **Updates** indica el kernel al que pasa. En la franja, cuando nadie está ocupado, el equipo instala el kernel nuevo junto al que ejecuta y se reinicia con él una vez. En 15 minutos comprueba que lo que funcionaba antes vuelve a funcionar: la puerta de enlace, el servicio de claves, el motor, el runtime de cada persona, la red y el controlador gráfico. Si todo funciona, el equipo se queda con el kernel nuevo y conserva el anterior para poder volver a él. Si no, o si el equipo no puede arrancar con el kernel nuevo, vuelve solo al kernel anterior. Un equipo que se cuelga al arrancar vuelve al anterior cuando alguien lo apaga y lo enciende. Un kernel del que el equipo volvió no se prueba de nuevo hasta que vuelvas a aprobar su versión: `sudo aristra-edge update approve <version>`. Mientras se prueba un kernel, `update rollback` se rechaza hasta que termine su comprobación. **Kernel** en la vista de estado indica en qué punto está.
+
+**Las actualizaciones de seguridad de Ubuntu** se instalan solas media hora antes de la franja. Ubuntu reinicia de inmediato los servicios que tocan, salvo los servicios de Aristra del propio equipo: esos se reinician en la franja, cuando nadie está ocupado. El kernel, su firmware y el controlador gráfico están retenidos: las actualizaciones de Ubuntu los dejan como están. El equipo solo se reinicia por sí mismo para probar un kernel nuevo, como se explica arriba. Mover la franja mueve con ella las actualizaciones de Ubuntu y la copia de seguridad nocturna.
 
 Lo que puede decir **Updates** en la vista de estado:
 

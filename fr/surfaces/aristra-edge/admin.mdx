@@ -34,6 +34,7 @@ Sans Internet, le boîtier continue de fonctionner avec son propre modèle : seu
 | **Aristra Edge** | Le nom du boîtier, son nom `.local` et ses adresses |
 | **Version** | La version utilisée, et les plus anciennes, conservées pour pouvoir y revenir |
 | **Updates** | Ce que le service de mise à jour a fait en dernier et quand il a vérifié, une mise à jour disponible, la plage et les règles, et la prochaine vérification |
+| **Kernel** | Le noyau que le boîtier exécute, et le dernier mot du service de mise à jour à son sujet : **in use**, **waiting for approval**, **waiting for the window**, **restarting**, **being tried**, **going back** ou **refused** |
 | **Licence** | L'identifiant et l'organisation de la licence, le nombre de places utilisées sur le total de ses places, et la date de fin de ses mises à jour |
 | **Certificate** | L'empreinte SHA-256 du certificat, s'il expire, et le port de la passerelle |
 | **Services** | La passerelle, le moteur, le service de clés, le service de mise à jour et les sauvegardes, chacun en marche ou non |
@@ -101,7 +102,9 @@ Chaque commande se lance précédée de `sudo aristra-edge`. Une version de fonc
 
 **Un nouveau modèle** arrive avec une version de fonctionnalités. Le boîtier le télécharge d'abord, sur autant de nuits qu'il le faut, et installe la version une fois le modèle complet.
 
-**Les mises à jour de sécurité d'Ubuntu** s'installent d'elles-mêmes une demi-heure avant la plage. Ubuntu redémarre aussitôt les services qu'elles touchent, sauf les services Aristra du boîtier : ceux-là redémarrent dans la plage, une fois que personne n'est occupé. Le noyau, son firmware et le pilote graphique sont bloqués : les mises à jour d'Ubuntu les laissent tels quels. Le boîtier ne redémarre jamais de lui-même. Déplacer la plage déplace avec elle les mises à jour d'Ubuntu, et la sauvegarde nocturne.
+**Un nouveau noyau** arrive avec une version de fonctionnalités, puisque le boîtier redémarre dessus. Il attend votre approbation, sauf si les versions de fonctionnalités s'installent d'elles-mêmes, et **Updates** nomme le noyau vers lequel il passe. Dans la plage, une fois que personne n'est occupé, le boîtier installe le nouveau noyau à côté de celui qu'il exécute, et redémarre dessus une fois. Dans les 15 minutes, il vérifie que ce qui fonctionnait avant fonctionne de nouveau : la passerelle, le service de clés, le moteur, le runtime de chaque personne, le réseau et le pilote graphique. Si tout fonctionne, le boîtier garde le nouveau noyau, et garde le précédent pour pouvoir y revenir. Sinon, ou si le boîtier ne peut pas démarrer sur le nouveau noyau, il revient de lui-même au noyau précédent. Un boîtier qui se fige au démarrage y revient une fois que quelqu'un l'éteint et le rallume. Un noyau dont le boîtier est revenu n'est retenté que si vous approuvez de nouveau sa version : `sudo aristra-edge update approve <version>`. Pendant l'essai d'un noyau, `update rollback` est refusé jusqu'à la fin de sa vérification. **Kernel** dans la vue d'état indique où il en est.
+
+**Les mises à jour de sécurité d'Ubuntu** s'installent d'elles-mêmes une demi-heure avant la plage. Ubuntu redémarre aussitôt les services qu'elles touchent, sauf les services Aristra du boîtier : ceux-là redémarrent dans la plage, une fois que personne n'est occupé. Le noyau, son firmware et le pilote graphique sont bloqués : les mises à jour d'Ubuntu les laissent tels quels. Le boîtier ne redémarre de lui-même que pour essayer un nouveau noyau, comme décrit plus haut. Déplacer la plage déplace avec elle les mises à jour d'Ubuntu, et la sauvegarde nocturne.
 
 Ce que peut indiquer **Updates** dans la vue d'état :
 

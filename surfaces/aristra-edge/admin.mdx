@@ -34,6 +34,7 @@ Without the internet, the box keeps working on its own model: only updates, and 
 | **Aristra Edge** | The box's name, its `.local` name and its addresses |
 | **Version** | The version in use, and the older ones kept to go back to |
 | **Updates** | What the updater last did and when it checked, an update that is available, the window and the rules, and the next check |
+| **Kernel** | The kernel the box runs, and the updater's last word on it: **in use**, **waiting for approval**, **waiting for the window**, **restarting**, **being tried**, **going back** or **refused** |
 | **Licence** | The licence's id and organisation, the seats used of its seats, and the date its updates end |
 | **Certificate** | The certificate's SHA-256 fingerprint, whether it expires, and the gate's port |
 | **Services** | The gate, the engine, the keys service, the updater and backups, each running or not |
@@ -101,7 +102,9 @@ Each is `sudo aristra-edge` and the command. A feature release brings new featur
 
 **A new model** comes with a feature release. The box downloads it first, over as many nights as it takes, and installs the release once the model is whole.
 
-**Ubuntu's security updates** install by themselves half an hour before the window. Ubuntu restarts the services they touch straight away, except the box's own Aristra services: those restart in the window, once no one is busy. The kernel, its firmware and the graphics driver are held: Ubuntu's updates leave them as they are. The box never restarts by itself. Moving the window moves Ubuntu's updates, and the nightly backup, with it.
+**A new kernel** comes with a feature release, since the box restarts onto it. It waits for your approval, unless feature releases install by themselves, and **Updates** names the kernel it moves to. In the window, once no one is busy, the box installs the new kernel beside the one it runs, and restarts onto it once. Within 15 minutes it checks that what worked before works again: the gate, the keys service, the engine, each person's runtime, the network and the graphics driver. If everything works, the box keeps the new kernel, and keeps the one before to go back to. If not, or if the box can't start on the new kernel, it goes back to the kernel before by itself. A box that hangs while starting goes back once someone switches it off and on. A kernel the box went back from isn't tried again until you approve its release again: `sudo aristra-edge update approve <version>`. While a kernel is being tried, `update rollback` is refused until its check ends. **Kernel** in the status view says where it stands.
+
+**Ubuntu's security updates** install by themselves half an hour before the window. Ubuntu restarts the services they touch straight away, except the box's own Aristra services: those restart in the window, once no one is busy. The kernel, its firmware and the graphics driver are held: Ubuntu's updates leave them as they are. The box restarts by itself only to try a new kernel, as above. Moving the window moves Ubuntu's updates, and the nightly backup, with it.
 
 What **Updates** in the status view can say:
 
