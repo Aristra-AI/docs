@@ -20,7 +20,7 @@ Every chat needs an Aristra sign-in, whatever its source: your account holds you
   <Accordion title="Aristra">
     Aristra's models, paid from your balance: a new account's $1 starter credit first, then a plan's monthly usage, then top-ups. Every model is on every plan, listed with its context window and reasoning levels, and a pricier model uses your balance faster. See [Your balance and top-ups](/account/credits). Each model's price is on [Models and prices](https://app.aristralabs.com/models). Your files and commands stay on your computer; what the model reads goes out in the model call. See [Security](/code/security) for what else leaves.
 
-    Each model has its whole window. Some providers charge more for a long prompt, and so does Aristra, for that request alone: Claude Haiku 5.5 over 100K tokens, GPT-5.4 and later (not mini or nano) over 272K, Gemini 3.1 Pro over 200K.
+    Each model has its whole window. Some providers charge more for a long prompt, and so does Aristra, for that request alone: Claude Haiku 5.5 over 100K tokens, and every GPT-6 model over 272K.
   </Accordion>
   <Accordion title="Your ChatGPT plan">
     Your ChatGPT subscription supplies the model; Aristra Code runs the turn with its own tools and approvals. Sign in from `/model`: choose **Sign in with your ChatGPT plan**, open the page it shows and enter the code. `/usage` shows the plan's 5-hour and weekly limits. `aristra logout chatgpt` (or `/logout chatgpt`) signs out of the plan and keeps the Aristra sign-in.
@@ -109,7 +109,7 @@ The fallback list is `model.fallback` in your own settings:
     "source": "anthropic", "model": "claude-sonnet-5-5",
     "fallback": [
       { "source": "openrouter", "model": "anthropic/claude-sonnet-5-5" },
-      { "source": "aristra", "model": "gemini-3.8-flash" }
+      { "source": "aristra", "model": "gemini-helium" }
     ]
   }
 }

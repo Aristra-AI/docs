@@ -20,7 +20,7 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
   <Accordion title="Aristra">
     Aristra的模型，从你的余额中扣费：先用新账户的$1初始额度，然后是套餐的每月用量，最后是充值。每个套餐都可以使用所有模型，每个模型都会列出它的上下文窗口和推理级别，价格更高的模型消耗余额更快。参见[你的余额与充值](/zh/account/credits)。每个模型的价格见[Models and prices](https://app.aristralabs.com/models)。你的文件和命令留在你的电脑上；模型读取的内容会随模型调用发送出去。还有哪些内容会离开你的电脑，参见[安全](/zh/code/security)。
 
-    每个模型都有完整的窗口。有些服务商对长提示词收费更高，Aristra也一样，但只针对那一次请求：Claude Haiku 5.5超过100K token时，GPT-5.4及更高版本（mini或nano除外）超过272K时，Gemini 3.1 Pro超过200K时。
+    每个模型都有完整的窗口。有些服务商对长提示词收费更高，Aristra也一样，但只针对那一次请求：Claude Haiku 5.5超过100K token时，所有GPT-6模型超过272K时。
   </Accordion>
   <Accordion title="你的ChatGPT套餐">
     由你的ChatGPT订阅提供模型；Aristra Code用它自己的工具和审批运行这一轮。从`/model`登录：选择**Sign in with your ChatGPT plan**，打开它显示的页面并输入验证码。`/usage`会显示该套餐的5小时和每周限额。`aristra logout chatgpt`（或`/logout chatgpt`）会退出该套餐的登录，并保留Aristra登录。
@@ -109,7 +109,7 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
     "source": "anthropic", "model": "claude-sonnet-5-5",
     "fallback": [
       { "source": "openrouter", "model": "anthropic/claude-sonnet-5-5" },
-      { "source": "aristra", "model": "gemini-3.8-flash" }
+      { "source": "aristra", "model": "gemini-helium" }
     ]
   }
 }
