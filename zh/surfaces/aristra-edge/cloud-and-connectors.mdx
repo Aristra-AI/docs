@@ -64,7 +64,7 @@ sudo aristra-edge search show
 - **SearXNG服务器**：给出它的地址（不带查询参数），并开启它的JSON输出。`search searxng off`会移除它。同时设置了密钥和SearXNG服务器时，使用密钥。
 - **个人自己的**：`sudo aristra-edge search own-keys on`允许大家用自己的密钥或SearXNG服务器搜索，优先于你所在组织的设置。个人在**Settings › Tools & keys**中添加密钥。
 
-如果这些都没有设置，搜索时会提示这个人向你索取搜索密钥或SearXNG服务器。
+如果这些都没有设置，主机上的对话就没有网页搜索。
 
 ## 办公室网络中的网页
 
@@ -79,7 +79,7 @@ sudo aristra-edge office show
 - **网络**让它可以读取直接写成该网络内地址的网址，例如`http://10.1.2.3/`。
 - **限制**：不能是包含所有地址的网络，最多200个条目。`office set`后面什么都不跟时会清空列表。
 
-这个列表只限制`web_fetch`。主机的浏览器`browser_exec`，以及Aristra在主机上运行的命令，能访问你的网络允许主机访问的一切，包括办公室地址。要让它们无法访问网络的某一部分，请使用你的防火墙。
+这个列表向`web_fetch`开放办公室地址，也向大家设置的HTTP钩子和WebSocket监视器开放。主机的浏览器`browser_exec`，以及Aristra在主机上运行的命令，能访问你的网络允许主机访问的一切，包括办公室地址。要让它们无法访问网络的某一部分，请使用你的防火墙。
 
 ## MCP服务器
 
@@ -107,7 +107,7 @@ sudo aristra-edge mcp list
 
 ### 个人自己的服务器
 
-在你允许之前，大家不能添加自己的服务器。允许时要给出确切的地址，或确切的程序及参数，绝不能使用匹配模式：
+个人添加的服务器只有在你允许后才会运行。允许时要给出确切的地址，或确切的程序及参数，绝不能使用匹配模式。随文件夹的`.mcp.json`或插件一起提供的服务器也是如此。在你允许之前，这个服务器在列表中会显示**Your organization's policy does not allow this MCP server.**
 
 ```sh
 sudo aristra-edge mcp allow --url https://mcp.example.com/mcp
@@ -115,6 +115,6 @@ sudo aristra-edge mcp allow -- /opt/acme/notes-mcp --stdio
 sudo aristra-edge mcp disallow --url https://mcp.example.com/mcp
 ```
 
-服务器的工具能看到个人对话交给它们的内容，所以只允许你所在组织选定的服务。取消允许后，某人添加的服务器会在他们的运行时下一次要启动它时停止。
+规则必须完全匹配：地址逐字符相同，或者程序及参数相同，所以请把你允许的地址或命令交给大家。服务器的工具能看到个人对话交给它们的内容，所以只允许你所在组织选定的服务。取消允许后，某人添加的服务器最迟会在这个人的下一轮时停止。
 
 `mcp list`会显示主机的服务器、它们共享机密的请求头名称（但从不显示值），以及大家可以添加的服务器。状态视图还会显示每个服务器是由谁、在什么时候加入列表的。

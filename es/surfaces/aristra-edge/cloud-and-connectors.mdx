@@ -64,7 +64,7 @@ sudo aristra-edge search show
 - **Un servidor SearXNG.** Indica su dirección, sin cadena de consulta, y activa su salida JSON. `search searxng off` lo quita. Si están configurados una clave y un servidor SearXNG, se usa la clave.
 - **Los propios de las personas.** `sudo aristra-edge search own-keys on` permite que las personas busquen con su propia clave o su propio servidor SearXNG, antes que con los de tu organización. Una persona añade una clave en **Settings › Tools & keys**.
 
-Sin ninguno de estos, una búsqueda le indica a la persona que te pida una clave de búsqueda o un servidor SearXNG.
+Sin ninguno de estos, los chats del equipo no tienen búsqueda web.
 
 ## Páginas en la red de tu oficina
 
@@ -79,7 +79,7 @@ sudo aristra-edge office show
 - **Una red** le permite leer una dirección escrita como una dirección de esa red, como `http://10.1.2.3/`.
 - **Límites.** Nunca una red que abarque todas las direcciones, y como máximo 200 entradas. `office set` sin nada detrás vacía la lista.
 
-La lista solo limita `web_fetch`. El navegador del equipo, `browser_exec`, y los comandos que Aristra ejecuta en el equipo llegan a todo lo que tu red le deja alcanzar al equipo, incluidas las direcciones de la oficina. Para mantenerlos fuera de una parte de tu red, usa tu firewall.
+La lista abre las direcciones de la oficina a `web_fetch`, y a los hooks HTTP y los monitores WebSocket que configuran las personas. El navegador del equipo, `browser_exec`, y los comandos que Aristra ejecuta en el equipo llegan a todo lo que tu red le deja alcanzar al equipo, incluidas las direcciones de la oficina. Para mantenerlos fuera de una parte de tu red, usa tu firewall.
 
 ## Servidores MCP
 
@@ -107,7 +107,7 @@ sudo aristra-edge mcp list
 
 ### Los servidores propios de una persona
 
-Las personas no pueden añadir ningún servidor propio hasta que lo permitas, por su dirección exacta o por su programa y sus argumentos exactos, nunca con un patrón:
+Un servidor que añade una persona solo se ejecuta una vez que lo permites, por su dirección exacta o por su programa y sus argumentos exactos, nunca con un patrón. Lo mismo vale para un servidor que viene con el `.mcp.json` de una carpeta o con un plugin. Hasta que lo permitas, el servidor aparece en la lista con **Your organization's policy does not allow this MCP server.**
 
 ```sh
 sudo aristra-edge mcp allow --url https://mcp.example.com/mcp
@@ -115,6 +115,6 @@ sudo aristra-edge mcp allow -- /opt/acme/notes-mcp --stdio
 sudo aristra-edge mcp disallow --url https://mcp.example.com/mcp
 ```
 
-Las herramientas de un servidor ven lo que les da el chat de una persona, así que permite solo un servicio que haya elegido tu organización. Una vez que deja de estar permitido, un servidor que alguien añadió se detiene la próxima vez que su runtime lo fuera a iniciar.
+La regla debe coincidir exactamente, con la misma dirección, carácter por carácter, o el mismo programa y los mismos argumentos, así que da a las personas la dirección o el comando que permitiste. Las herramientas de un servidor ven lo que les da el chat de una persona, así que permite solo un servicio que haya elegido tu organización. Una vez que deja de estar permitido, un servidor que alguien añadió se detiene, como tarde, en el siguiente turno de esa persona.
 
 `mcp list` muestra los servidores del equipo, los nombres de las cabeceras de sus secretos compartidos, pero nunca los valores, y los servidores que pueden añadir las personas. La vista de estado añade quién puso cada servidor en la lista y cuándo.

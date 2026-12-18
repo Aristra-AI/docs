@@ -64,7 +64,7 @@ sudo aristra-edge search show
 - **Un serveur SearXNG.** Indiquez son adresse, sans requête, et activez sa sortie JSON. `search searxng off` le retire. Si une clé et un serveur SearXNG sont tous deux configurés, c'est la clé qui est utilisée.
 - **Les clés et serveurs des personnes.** `sudo aristra-edge search own-keys on` permet aux personnes de chercher avec leur propre clé ou leur propre serveur SearXNG, avant ceux de votre organisation. Une personne ajoute une clé dans **Settings › Tools & keys**.
 
-Sans aucun d'eux, une recherche invite la personne à vous demander une clé de recherche ou un serveur SearXNG.
+Sans aucun d'eux, les chats sur le boîtier n'ont pas de recherche web.
 
 ## Les pages du réseau de vos locaux
 
@@ -79,7 +79,7 @@ sudo aristra-edge office show
 - **Un réseau** lui permet de lire une adresse saisie sous la forme d'une adresse de ce réseau, comme `http://10.1.2.3/`.
 - **Limites.** Jamais un réseau qui couvre toutes les adresses, et au plus 200 entrées. `office set` sans rien derrière vide la liste.
 
-La liste ne limite que `web_fetch`. Le navigateur du boîtier, `browser_exec`, et les commandes qu'Aristra exécute sur le boîtier atteignent tout ce que votre réseau laisse le boîtier atteindre, adresses de vos locaux comprises. Pour les tenir à l'écart d'une partie de votre réseau, utilisez votre pare-feu.
+La liste ouvre les adresses de vos locaux à `web_fetch`, ainsi qu'aux hooks HTTP et aux moniteurs WebSocket que les personnes configurent. Le navigateur du boîtier, `browser_exec`, et les commandes qu'Aristra exécute sur le boîtier atteignent tout ce que votre réseau laisse le boîtier atteindre, adresses de vos locaux comprises. Pour les tenir à l'écart d'une partie de votre réseau, utilisez votre pare-feu.
 
 ## Les serveurs MCP
 
@@ -107,7 +107,7 @@ sudo aristra-edge mcp list
 
 ### Les serveurs propres à une personne
 
-Les personnes ne peuvent ajouter aucun serveur à elles tant que vous ne l'autorisez pas, par son adresse exacte ou par son programme et ses arguments exacts, jamais par un motif :
+Un serveur qu'ajoute une personne ne tourne qu'une fois que vous l'autorisez, par son adresse exacte ou par son programme et ses arguments exacts, jamais par un motif. Il en va de même pour un serveur fourni par le `.mcp.json` d'un dossier ou par un plugin. Tant que vous ne l'autorisez pas, le serveur est listé avec **Your organization's policy does not allow this MCP server.**
 
 ```sh
 sudo aristra-edge mcp allow --url https://mcp.example.com/mcp
@@ -115,6 +115,6 @@ sudo aristra-edge mcp allow -- /opt/acme/notes-mcp --stdio
 sudo aristra-edge mcp disallow --url https://mcp.example.com/mcp
 ```
 
-Les outils d'un serveur voient ce que le chat d'une personne leur donne : n'autorisez donc qu'un service que votre organisation a choisi. Une fois interdit, un serveur ajouté par quelqu'un s'arrête la prochaine fois que son runtime devrait le démarrer.
+La règle doit correspondre exactement, avec la même adresse, caractère pour caractère, ou le même programme et les mêmes arguments : donnez donc aux personnes l'adresse ou la commande que vous avez autorisée. Les outils d'un serveur voient ce que le chat d'une personne leur donne : n'autorisez donc qu'un service que votre organisation a choisi. Une fois interdit, un serveur ajouté par quelqu'un s'arrête au plus tard au prochain tour de cette personne.
 
 `mcp list` affiche les serveurs du boîtier, les noms d'en-tête de leurs secrets partagés mais jamais leurs valeurs, et les serveurs que les personnes peuvent ajouter. La vue d'état ajoute qui a mis chaque serveur dans la liste, et quand.

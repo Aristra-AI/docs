@@ -4,7 +4,7 @@ sidebarTitle: "Run it"
 description: "For your organisation's admin: put the Aristra Edge box on your network, then use its admin command for accounts, the certificate and its fingerprint, updates and their window, the licence and its seats, backups and the status view."
 ---
 
-The box arrives set up: Aristra is installed, and the box has its name, its certificate and its licence. You run it with one command, `aristra-edge`, on the box itself. Sign in to the box over ssh with its admin account, `aristra-admin`, and run the command with `sudo`:
+The box arrives set up: Aristra is installed, and the box has its name, its certificate and its licence. You run it with one command, `aristra-edge`, on the box itself. Sign in to the box over ssh with its admin account, `aristra-admin`, and run the command with `sudo`. That account's password is set at Aristra's office when the box is made: change it with `passwd`. The account also accepts Aristra's office ssh key, as [What leaves the box](/surfaces/aristra-edge/privacy#who-can-see-what) says.
 
 ```sh
 ssh aristra-admin@acme-edge.local
@@ -15,12 +15,12 @@ sudo aristra-edge status
 
 ## Put it on the network
 
-Plug the box into power and into your office network, by cable. It takes its address from your network (DHCP), and answers its own name, `<name>.local`, so Macs find it whatever its address is.
+Plug the box into power and into your office network, by cable. It takes its address from your network (DHCP), and answers its own name, `<name>.local`, so Macs find it whatever its address is. If people reach it by its IP address instead, for example through a VPN, reserve that address for the box in your router: the app connects to the address the box was added with.
 
 | | |
 |---|---|
 | **Coming in** | ssh (port 22, with new connections from one address limited), the gate (port 8443, unless set otherwise) and the box's name (multicast DNS, port 5353 UDP). Nothing else |
-| **Going out** | HTTPS to `downloads.aristralabs.com` for Aristra's updates and the licence, and Ubuntu's mirrors and time servers. Then what your organisation sets up: its search provider, its MCP servers, the cloud model providers you allow, and the sites, git hosts and package registries people work with. Your firewall decides which |
+| **Going out** | HTTPS to `downloads.aristralabs.com` for Aristra's updates and the licence, and Ubuntu's mirrors and time servers. Then what your organisation sets up: its search provider, its MCP servers, the cloud model providers you allow, a backup place outside your network, and the sites, git hosts and package registries people work with. Your firewall decides which |
 | **From the internet** | Nothing. The box opens no way in. People outside the office reach it only once they're on your office network, for example through your own VPN |
 
 Without the internet, the box keeps working on its own model: only updates, and what your organisation set up outside the box, wait. [What leaves the box](/surfaces/aristra-edge/privacy) lists every connection it makes.
@@ -34,12 +34,12 @@ Without the internet, the box keeps working on its own model: only updates, and 
 | **Aristra Edge** | The box's name, its `.local` name and its addresses |
 | **Version** | The version in use, and the older ones kept to go back to |
 | **Updates** | What the updater last did and when it checked, an update that is available, the window and the rules, and the next check |
-| **Kernel** | The kernel the box runs, and the updater's last word on it: **in use**, **waiting for approval**, **waiting for the window**, **restarting**, **being tried**, **going back** or **refused** |
+| **Kernel** | Shown when the version in use pins a kernel: the kernel the box runs, and the updater's last word on it, such as **in use**, **waiting**, **waiting for approval**, **waiting for the window**, **waiting for the network**, **postponed**, **checks off**, **restarting**, **being tried**, **going back**, **refused** or **failed** |
 | **Licence** | The licence's id and organisation, the seats used of its seats, and the date its updates end |
 | **Certificate** | The certificate's SHA-256 fingerprint, whether it expires, and the gate's port |
 | **Services** | The gate, the engine, the keys service, the updater and backups, each running or not |
 | **Backups** | Where they go, and the last one's time and result |
-| **Cloud models**, **Search**, **MCP servers** | What may leave the box, and when each was last used. See [What leaves the box](/surfaces/aristra-edge/privacy) |
+| **Cloud models**, **Search**, **MCP servers** | What may leave the box and, for what goes through the box's keys service, when it was last used. See [What leaves the box](/surfaces/aristra-edge/privacy) |
 | **People** | Each account, and whether its runtime is running |
 | **Disk** | The free space on the disk |
 
@@ -56,6 +56,7 @@ sudo aristra-edge account remove alice     # keeps the home; --delete-home delet
 
 - **An account is three things, made together:** a user on the box with its own home folder, the account Aristra Desktop signs in with, and the person's runtime. One password serves both Aristra Desktop and ssh.
 - **A name** is lowercase letters, digits, `-` and `_`, starting with a letter or `_`, and at most 32 characters. **A password** has at least 10 characters. `--password-stdin` reads it from standard input instead, for a script.
+- **A name that already has a user on the box**, one made by hand, becomes that person's account: the user keeps its home, and its password changes to the new one.
 - **What's refused:** a name the box uses itself, the box's admins, system accounts, the name of a group on the box, and a new account once every seat is taken. Nothing is made when an account is refused.
 - **Removing an account** stops the person's runtime, which ends their open connections at once, ends their sign-ins, and locks their login. Their home is kept unless you add `--delete-home`, which also works later, once the account is gone.
 
@@ -75,11 +76,11 @@ The gate speaks only TLS, with the box's own certificate. Aristra Desktop keeps 
 sudo aristra-edge certificate show
 ```
 
-It prints the fingerprint in the form `SHA-256 3F:A9:0C:…`, as the app shows it, then the certificate's names and whether it expires.
+It prints the fingerprint in the form `SHA-256 3F:A9:0C:…`: the same pairs the app shows, which it splits over four lines. Then come the certificate's names and whether it expires.
 
-- **The box's own certificate never expires.** It names the box, its `.local` name and its addresses.
+- **The box's own certificate never expires.** It names the box, its `.local` name and the addresses the box had when the certificate was made.
 - **A new certificate makes every Mac add the box again.** The app warns each person that the certificate changed, so give them the new fingerprint first. `sudo aristra-edge certificate make --replace` makes a new one, for example if its key was lost or the box has a new name.
-- **Your organisation's own certificate** goes in with `sudo aristra-edge certificate use <cert> <key>`, if it is in date and the key is its own, unencrypted. Aristra Desktop takes one a public certificate authority issued. One from your organisation's own certificate authority isn't accepted yet. Each new certificate, a renewed one included, has a new fingerprint, and a certificate that expires stops every Mac until you replace it.
+- **Your organisation's own certificate** goes in with `sudo aristra-edge certificate use <cert> <key>`, if it is in date and the key is its own, unencrypted. Aristra Desktop takes one a public certificate authority issued. It doesn't accept one from your organisation's own certificate authority yet, and `certificate use` doesn't check for that: install one, and every Mac stops connecting to the box. Each new certificate, a renewed one included, has a new fingerprint, and a certificate that expires stops every Mac until you replace it.
 
 ## Updates
 
@@ -90,19 +91,19 @@ Aristra sends updates over the internet. Each night the box checks for one, and 
 | The window | 02:00 to 05:00, in the box's time zone | `update window 22:00-06:00` |
 | Fixes | Install by themselves, in the window | `update fixes approve`, to approve each one |
 | Feature releases | Wait for your approval | `update features auto`, to install them by themselves |
-| The nightly check | On | `update check off`: the box asks Aristra for nothing, and stays on its version |
+| The nightly check | On | `update check off`: the box asks Aristra for nothing, stays on its version, and gets no newer licence by itself |
 
 Each is `sudo aristra-edge` and the command. A feature release brings new features or a new model, and any release that changes the major or minor version counts as one. Approve one with `sudo aristra-edge update approve <version>`: it installs in the next window.
 
-- **`update now`** checks and installs now, outside the window, once no one is mid-turn. It waits up to an hour for that. If someone's work still runs after the hour, that counts as a night held back, as below: on the third, it installs at once, ending what still runs. It keeps running if your ssh connection drops.
-- **`update postpone`** holds every update for 7 days, or the number of days you give, or `--until 2027-01-31`, for up to 90 days. `update resume` ends it.
-- **`update rollback`** goes back to a kept version that worked on this box: the one before the version in use, or the version you name. The version you left isn't installed again until you approve it. The box keeps the version in use and the two before it.
+- **`update now`** checks and installs now, outside the window, once no one is mid-turn, even with the nightly check off or updates postponed. A release that waits for your approval still waits. It waits up to an hour for that. If someone's work still runs after the hour, that counts as a night held back, as below: on the third, it installs at once, ending what still runs. It keeps running if your ssh connection drops.
+- **`update postpone`** holds Aristra's updates and kernel moves for 7 days, or the number of days you give, or `--until 2027-01-31`, for up to 90 days. Ubuntu's security updates go on. `update resume` ends it.
+- **`update rollback`** goes back to a kept version that worked on this box: the one before the version in use, or the version you name. The version you left isn't installed again until you approve it. The box keeps the version in use and the two before it. If the version you go back to pins another kernel, the box moves to that kernel in the next window.
 
 **How an update installs.** Before switching, a test turn runs on the new version. In the window, once no one is busy, the box switches, and each person's runtime restarts on the new version once its work is done. Open apps reconnect by themselves, without a password. The box waits for people's work until the window closes, or for at most 3 hours. If someone's work holds the same update back on three nights, on the third it installs when that wait ends, ending what still runs: with a window of 22:00 to 06:00, at about 01:00. The status warns of it beforehand. After the switch, the box checks that each runtime, the gate and the engine came back. If not, it goes back to the version before by itself, and won't try the failed version again unless you approve it.
 
-**A new model** comes with a feature release. The box downloads it first, over as many nights as it takes, and installs the release once the model is whole.
+**A new model** comes with a feature release. The box downloads it first, over as many nights as it takes, as long as 5 GB of the disk stay free with the model on it, and installs the release once the model is whole.
 
-**A new kernel** comes with a feature release, since the box restarts onto it. It waits for your approval, unless feature releases install by themselves, and **Updates** names the kernel it moves to. In the window, once no one is busy, the box installs the new kernel beside the one it runs, and restarts onto it once. Within 15 minutes it checks that what worked before works again: the gate, the keys service, the engine, each person's runtime, the network and the graphics driver. If everything works, the box keeps the new kernel, and keeps the one before to go back to. If not, or if the box can't start on the new kernel, it goes back to the kernel before by itself. A box that hangs while starting goes back once someone switches it off and on. A kernel the box went back from isn't tried again until you approve its release again: `sudo aristra-edge update approve <version>`. While a kernel is being tried, `update rollback` is refused until its check ends. **Kernel** in the status view says where it stands.
+**A new kernel** comes with a feature release, since the box restarts onto it. It waits for your approval, unless feature releases install by themselves, and **Updates** names the kernel it moves to. In the window, the box installs the new kernel beside the one it runs. It restarts onto it once no one is busy, and only while its network works. If someone's work holds the restart back on three nights, on the third it restarts anyway, ending what still runs. Within 15 minutes it checks that what worked before works again: the gate, the keys service, the engine, each person's runtime, the network and the graphics driver. If everything works, the box keeps the new kernel, and keeps the one before to go back to. If not, or if the box can't start on the new kernel, it goes back to the kernel before by itself. A box that hangs while starting goes back once someone switches it off and on. A kernel the box went back from isn't tried again until you approve its release again: `sudo aristra-edge update approve <version>`. While a kernel is being tried, `update rollback` is refused until its check ends. **Kernel** in the status view says where it stands.
 
 **Ubuntu's security updates** install by themselves half an hour before the window. Ubuntu restarts the services they touch straight away, except the box's own Aristra services: those restart in the window, once no one is busy. The kernel, its firmware and the graphics driver are held: Ubuntu's updates leave them as they are. The box restarts by itself only to try a new kernel, as above. Moving the window moves Ubuntu's updates, and the nightly backup, with it.
 
@@ -113,7 +114,7 @@ What **Updates** in the status view can say:
 | **up to date** | The box has the newest version |
 | **waiting for the window** | An update is ready, and installs in the next window once no one is busy |
 | **waiting for idle** | The window is open, and someone's work is still running |
-| **waiting for approval** | A feature release: approve it to install it |
+| **waiting for approval** | A release that waits for you: a feature release, a new kernel, or a fix when fixes wait for approval. Approve it to install it |
 | **postponed** | You postponed updates |
 | **downloading its model**, **waiting for its model** | A release brings a new model, which is still downloading |
 | **installed** | The update installed and passed its check |
@@ -133,8 +134,8 @@ sudo aristra-edge licence show
 ```
 
 - **Seats.** Each account takes one. If a newer licence has fewer seats than there are accounts, the accounts made first keep theirs, and `account list` marks the rest **past the licence's seats: cannot sign in**.
-- **Updates end, the box doesn't.** After the licence's date, the box keeps running and keeps checking, but installs no newer release. **Updates** says **needs an update pack**. Write to [company@aristralabs.com](mailto:company@aristralabs.com) for one: a new licence with a later date, which the box picks up with its next nightly check.
-- **A newer licence** arrives by itself with the nightly check. A licence file Aristra sends you goes in with `sudo aristra-edge licence install <file>`. Either way, the box takes it only once it checks out against the box's own key. Each person's runtime moves onto it once its work is done.
+- **Updates end, the box doesn't.** After the licence's date, the box keeps running and keeps checking, but installs no release that came out after that date. **Updates** says **needs an update pack**. Write to [company@aristralabs.com](mailto:company@aristralabs.com) for one: a new licence with a later date, which the box picks up with its next nightly check.
+- **A newer licence** arrives by itself with the nightly check. A licence file Aristra sends you goes in with `sudo aristra-edge licence install <file>`. Either way, the box takes it only once it checks out against the box's own key. One the nightly check brings is read as it arrives; one you install moves each person's runtime onto it once its work is done.
 
 ## Backups
 
@@ -151,7 +152,7 @@ sudo aristra-edge backup to smb://nas.local/backups --user aristra  # a Windows 
 - **A NAS over SFTP:** the command prints the box's public key. Add it to the NAS user's authorized keys.
 - **A Windows share:** `--user` names the account the box signs in with, and the command asks for its password.
 
-**What's in a backup:** the box's settings, its licence, keys and certificate, so no Mac has to add a restored box again; each person's home, with their chats, memory and files but not caches; the shared folder; and the gate's and updater's state. Aristra itself and the model aren't: they come back with a reinstall.
+**What's in a backup:** the box's settings, its licence, keys and certificate, so no Mac has to add a restored box again; your organisation's provider keys and the accounts' password hashes; each person's home, with their chats, memory and files but not caches; the shared folder; and the gate's and updater's state. Aristra itself and the model aren't: they come back with a reinstall.
 
 **When:** each night, an hour and a half before the update window (00:30 by default). Only what changed is written. The box keeps 7 daily, 4 weekly and 12 monthly backups.
 

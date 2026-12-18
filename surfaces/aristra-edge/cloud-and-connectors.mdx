@@ -64,7 +64,7 @@ sudo aristra-edge search show
 - **A SearXNG server.** Give its address, without a query, and turn its JSON output on. `search searxng off` takes it away. With a key and a SearXNG server both set up, the key is used.
 - **People's own.** `sudo aristra-edge search own-keys on` lets people search with their own key or SearXNG server, before your organisation's. A person adds a key in **Settings › Tools & keys**.
 
-With none of these, a search tells the person to ask you for a search key or a SearXNG server.
+With none of these, chats on the box have no web search.
 
 ## Pages on your office network
 
@@ -79,7 +79,7 @@ sudo aristra-edge office show
 - **A network** lets it read an address typed as one inside it, such as `http://10.1.2.3/`.
 - **Limits.** Never a network of every address, and at most 200 entries. `office set` with nothing after it clears the list.
 
-The list limits `web_fetch` alone. The box's browser, `browser_exec`, and the commands Aristra runs on the box reach whatever your network lets the box reach, office addresses included. To keep them off part of your network, use your firewall.
+The list opens office addresses to `web_fetch`, and to the HTTP hooks and WebSocket monitors people set up. The box's browser, `browser_exec`, and the commands Aristra runs on the box reach whatever your network lets the box reach, office addresses included. To keep them off part of your network, use your firewall.
 
 ## MCP servers
 
@@ -107,7 +107,7 @@ sudo aristra-edge mcp list
 
 ### A person's own servers
 
-People can add no server of their own until you allow it, by its exact address or its exact program and arguments, never a pattern:
+A server a person adds runs only once you allow it, by its exact address or its exact program and arguments, never a pattern. The same goes for a server that comes with a folder's `.mcp.json` or a plugin. Until you allow it, the server is listed with **Your organization's policy does not allow this MCP server.**
 
 ```sh
 sudo aristra-edge mcp allow --url https://mcp.example.com/mcp
@@ -115,6 +115,6 @@ sudo aristra-edge mcp allow -- /opt/acme/notes-mcp --stdio
 sudo aristra-edge mcp disallow --url https://mcp.example.com/mcp
 ```
 
-A server's tools see what a person's chat gives them, so allow only a service your organisation chose. Once disallowed, a server someone added stops the next time their runtime would start it.
+The rule must match exactly: the same address, character for character, or the same program and arguments, so give people the address or command you allowed. A server's tools see what a person's chat gives them, so allow only a service your organisation chose. Once disallowed, a server someone added stops by that person's next turn.
 
 `mcp list` shows the box's servers, the header names of their shared secrets but never the values, and the servers people may add. The status view adds who put each server on the list and when.

@@ -4,7 +4,7 @@ sidebarTitle: "L'administrer"
 description: "Pour l'administrateur de votre organisation : branchez le boîtier Aristra Edge sur votre réseau, puis utilisez sa commande d'administration pour les comptes, le certificat et son empreinte, les mises à jour et leur plage horaire, la licence et ses places, les sauvegardes et la vue d'état."
 ---
 
-Le boîtier arrive configuré : Aristra est installé, et le boîtier a son nom, son certificat et sa licence. Vous l'administrez avec une seule commande, `aristra-edge`, sur le boîtier lui-même. Connectez-vous au boîtier via ssh avec son compte administrateur, `aristra-admin`, et lancez la commande avec `sudo` :
+Le boîtier arrive configuré : Aristra est installé, et le boîtier a son nom, son certificat et sa licence. Vous l'administrez avec une seule commande, `aristra-edge`, sur le boîtier lui-même. Connectez-vous au boîtier via ssh avec son compte administrateur, `aristra-admin`, et lancez la commande avec `sudo`. Le mot de passe de ce compte est défini dans les locaux d'Aristra quand le boîtier est fabriqué : changez-le avec `passwd`. Le compte accepte aussi la clé ssh des locaux d'Aristra, comme l'indique [Ce qui sort du boîtier](/fr/surfaces/aristra-edge/privacy).
 
 ```sh
 ssh aristra-admin@acme-edge.local
@@ -15,12 +15,12 @@ sudo aristra-edge status
 
 ## Le brancher sur le réseau
 
-Branchez le boîtier sur le secteur et sur le réseau de vos locaux, par câble. Il reçoit son adresse de votre réseau (DHCP), et répond à son propre nom, `<name>.local` : les Mac le trouvent donc quelle que soit son adresse.
+Branchez le boîtier sur le secteur et sur le réseau de vos locaux, par câble. Il reçoit son adresse de votre réseau (DHCP), et répond à son propre nom, `<name>.local` : les Mac le trouvent donc quelle que soit son adresse. Si les personnes le joignent plutôt par son adresse IP, par exemple via un VPN, réservez cette adresse au boîtier dans votre routeur : l'app se connecte à l'adresse avec laquelle le boîtier a été ajouté.
 
 | | |
 |---|---|
 | **En entrée** | ssh (port 22, avec un nombre limité de nouvelles connexions par adresse), la passerelle (gate, port 8443 sauf réglage contraire) et le nom du boîtier (DNS multicast, port 5353 UDP). Rien d'autre |
-| **En sortie** | HTTPS vers `downloads.aristralabs.com` pour les mises à jour d'Aristra et la licence, ainsi que les miroirs et les serveurs de temps d'Ubuntu. Puis ce que votre organisation configure : son fournisseur de recherche, ses serveurs MCP, les fournisseurs de modèles cloud que vous autorisez, et les sites, les hôtes git et les registres de paquets avec lesquels les personnes travaillent. Votre pare-feu décide lesquels |
+| **En sortie** | HTTPS vers `downloads.aristralabs.com` pour les mises à jour d'Aristra et la licence, ainsi que les miroirs et les serveurs de temps d'Ubuntu. Puis ce que votre organisation configure : son fournisseur de recherche, ses serveurs MCP, les fournisseurs de modèles cloud que vous autorisez, un emplacement de sauvegarde hors de votre réseau, et les sites, les hôtes git et les registres de paquets avec lesquels les personnes travaillent. Votre pare-feu décide lesquels |
 | **Depuis Internet** | Rien. Le boîtier n'ouvre aucun accès entrant. Les personnes hors de vos locaux ne le joignent qu'une fois connectées au réseau de vos locaux, par exemple via votre propre VPN |
 
 Sans Internet, le boîtier continue de fonctionner avec son propre modèle : seules les mises à jour, et ce que votre organisation a configuré hors du boîtier, attendent. [Ce qui sort du boîtier](/fr/surfaces/aristra-edge/privacy) liste chaque connexion qu'il établit.
@@ -34,12 +34,12 @@ Sans Internet, le boîtier continue de fonctionner avec son propre modèle : seu
 | **Aristra Edge** | Le nom du boîtier, son nom `.local` et ses adresses |
 | **Version** | La version utilisée, et les plus anciennes, conservées pour pouvoir y revenir |
 | **Updates** | Ce que le service de mise à jour a fait en dernier et quand il a vérifié, une mise à jour disponible, la plage et les règles, et la prochaine vérification |
-| **Kernel** | Le noyau que le boîtier exécute, et le dernier mot du service de mise à jour à son sujet : **in use**, **waiting for approval**, **waiting for the window**, **restarting**, **being tried**, **going back** ou **refused** |
+| **Kernel** | Affiché quand la version utilisée impose un noyau : le noyau que le boîtier exécute, et le dernier mot du service de mise à jour à son sujet, comme **in use**, **waiting**, **waiting for approval**, **waiting for the window**, **waiting for the network**, **postponed**, **checks off**, **restarting**, **being tried**, **going back**, **refused** ou **failed** |
 | **Licence** | L'identifiant et l'organisation de la licence, le nombre de places utilisées sur le total de ses places, et la date de fin de ses mises à jour |
 | **Certificate** | L'empreinte SHA-256 du certificat, s'il expire, et le port de la passerelle |
 | **Services** | La passerelle, le moteur, le service de clés, le service de mise à jour et les sauvegardes, chacun en marche ou non |
 | **Backups** | Où elles vont, ainsi que l'heure et le résultat de la dernière |
-| **Cloud models**, **Search**, **MCP servers** | Ce qui peut sortir du boîtier, et quand chacun a servi pour la dernière fois. Consultez [Ce qui sort du boîtier](/fr/surfaces/aristra-edge/privacy) |
+| **Cloud models**, **Search**, **MCP servers** | Ce qui peut sortir du boîtier et, pour ce qui passe par le service de clés du boîtier, quand il a servi pour la dernière fois. Consultez [Ce qui sort du boîtier](/fr/surfaces/aristra-edge/privacy) |
 | **People** | Chaque compte, et si son runtime tourne |
 | **Disk** | L'espace libre sur le disque |
 
@@ -56,6 +56,7 @@ sudo aristra-edge account remove alice     # keeps the home; --delete-home delet
 
 - **Un compte réunit trois choses, créées ensemble :** un utilisateur sur le boîtier avec son propre dossier personnel, le compte avec lequel Aristra Desktop se connecte, et le runtime de la personne. Un seul mot de passe sert à la fois pour Aristra Desktop et pour ssh.
 - **Un nom** se compose de lettres minuscules, de chiffres, de `-` et de `_`, commence par une lettre ou par `_` et fait au plus 32 caractères. **Un mot de passe** fait au moins 10 caractères. `--password-stdin` le lit plutôt depuis l'entrée standard, pour un script.
+- **Un nom qui a déjà un utilisateur sur le boîtier**, créé à la main, devient le compte de cette personne : l'utilisateur garde son dossier personnel, et son mot de passe devient le nouveau.
 - **Ce qui est refusé :** un nom que le boîtier utilise lui-même, les administrateurs du boîtier, les comptes système, le nom d'un groupe sur le boîtier, et un nouveau compte une fois toutes les places prises. Rien n'est créé quand un compte est refusé.
 - **Supprimer un compte** arrête le runtime de la personne, ce qui coupe aussitôt ses connexions ouvertes, la déconnecte et verrouille son login. Son dossier personnel est conservé, sauf si vous ajoutez `--delete-home`, qui fonctionne aussi plus tard, une fois le compte supprimé.
 
@@ -75,11 +76,11 @@ La passerelle ne parle que TLS, avec le certificat propre au boîtier. Aristra D
 sudo aristra-edge certificate show
 ```
 
-La commande affiche l'empreinte sous la forme `SHA-256 3F:A9:0C:…`, comme l'app la montre, puis les noms du certificat et s'il expire.
+La commande affiche l'empreinte sous la forme `SHA-256 3F:A9:0C:…` : les mêmes paires que celles que montre l'app, qui les répartit sur quatre lignes. Viennent ensuite les noms du certificat et s'il expire.
 
-- **Le certificat propre au boîtier n'expire jamais.** Il nomme le boîtier, son nom `.local` et ses adresses.
+- **Le certificat propre au boîtier n'expire jamais.** Il nomme le boîtier, son nom `.local` et les adresses qu'avait le boîtier quand ce certificat a été créé.
 - **Un nouveau certificat oblige chaque Mac à ajouter de nouveau le boîtier.** L'app avertit chaque personne que le certificat a changé : donnez donc d'abord la nouvelle empreinte à tout le monde. `sudo aristra-edge certificate make --replace` en crée un nouveau, par exemple si sa clé a été perdue ou si le boîtier a un nouveau nom.
-- **Le certificat propre à votre organisation** s'installe avec `sudo aristra-edge certificate use <cert> <key>`, s'il est en cours de validité et que la clé est la sienne, non chiffrée. Aristra Desktop accepte un certificat émis par une autorité de certification publique. Un certificat émis par l'autorité de certification propre à votre organisation n'est pas encore accepté. Chaque nouveau certificat, y compris un certificat renouvelé, a une nouvelle empreinte, et un certificat qui expire bloque tous les Mac jusqu'à ce que vous le remplaciez.
+- **Le certificat propre à votre organisation** s'installe avec `sudo aristra-edge certificate use <cert> <key>`, s'il est en cours de validité et que la clé est la sienne, non chiffrée. Aristra Desktop accepte un certificat émis par une autorité de certification publique. Il n'accepte pas encore un certificat émis par l'autorité de certification propre à votre organisation, et `certificate use` ne le vérifie pas : installez-en un, et plus aucun Mac ne se connecte au boîtier. Chaque nouveau certificat, y compris un certificat renouvelé, a une nouvelle empreinte, et un certificat qui expire bloque tous les Mac jusqu'à ce que vous le remplaciez.
 
 ## Les mises à jour
 
@@ -90,19 +91,19 @@ Aristra envoie les mises à jour par Internet. Chaque nuit, le boîtier vérifie
 | La plage de mise à jour | De 2 h à 5 h, dans le fuseau horaire du boîtier | `update window 22:00-06:00` |
 | Correctifs | S'installent d'eux-mêmes, dans la plage | `update fixes approve`, pour approuver chacun d'eux |
 | Versions de fonctionnalités | Attendent votre approbation | `update features auto`, pour qu'elles s'installent d'elles-mêmes |
-| La vérification nocturne | Activée | `update check off` : le boîtier ne demande rien à Aristra, et reste sur sa version |
+| La vérification nocturne | Activée | `update check off` : le boîtier ne demande rien à Aristra, reste sur sa version, et ne reçoit plus de lui-même de licence plus récente |
 
 Chaque commande se lance précédée de `sudo aristra-edge`. Une version de fonctionnalités apporte de nouvelles fonctionnalités ou un nouveau modèle, et toute version qui change le numéro de version majeur ou mineur compte comme telle. Approuvez-en une avec `sudo aristra-edge update approve <version>` : elle s'installe dans la plage suivante.
 
-- **`update now`** vérifie et installe tout de suite, hors de la plage, une fois que personne n'est en plein tour. Elle attend cela une heure au plus. Si le travail de quelqu'un tourne encore au bout de l'heure, cela compte comme une nuit de report, comme ci-dessous : à la troisième, elle installe aussitôt, en arrêtant ce qui tourne encore. La commande continue de s'exécuter si votre connexion ssh tombe.
-- **`update postpone`** suspend toutes les mises à jour pendant 7 jours, ou le nombre de jours que vous indiquez, ou `--until 2027-01-31`, dans la limite de 90 jours. `update resume` y met fin.
-- **`update rollback`** revient à une version conservée qui a fonctionné sur ce boîtier : celle d'avant la version utilisée, ou la version que vous indiquez. La version que vous avez quittée n'est pas réinstallée tant que vous ne l'approuvez pas. Le boîtier conserve la version utilisée et les deux précédentes.
+- **`update now`** vérifie et installe tout de suite, hors de la plage, une fois que personne n'est en plein tour, même avec la vérification nocturne désactivée ou les mises à jour reportées. Une version qui attend votre approbation continue de l'attendre. Elle attend la fin des tours une heure au plus. Si le travail de quelqu'un tourne encore au bout de l'heure, cela compte comme une nuit de report, comme ci-dessous : à la troisième, elle installe aussitôt, en arrêtant ce qui tourne encore. La commande continue de s'exécuter si votre connexion ssh tombe.
+- **`update postpone`** suspend les mises à jour d'Aristra et les changements de noyau pendant 7 jours, ou le nombre de jours que vous indiquez, ou `--until 2027-01-31`, dans la limite de 90 jours. Les mises à jour de sécurité d'Ubuntu continuent. `update resume` y met fin.
+- **`update rollback`** revient à une version conservée qui a fonctionné sur ce boîtier : celle d'avant la version utilisée, ou la version que vous indiquez. La version que vous avez quittée n'est pas réinstallée tant que vous ne l'approuvez pas. Le boîtier conserve la version utilisée et les deux précédentes. Si la version à laquelle vous revenez impose un autre noyau, le boîtier passe à ce noyau dans la plage suivante.
 
 **Comment une mise à jour s'installe.** Avant la bascule, un tour de test s'exécute sur la nouvelle version. Dans la plage, une fois que personne n'est occupé, le boîtier bascule, et le runtime de chaque personne redémarre sur la nouvelle version une fois son travail terminé. Les apps ouvertes se reconnectent d'elles-mêmes, sans mot de passe. Le boîtier attend la fin du travail des personnes jusqu'à la fin de la plage, ou 3 heures au plus. Si le travail de quelqu'un retient la même mise à jour trois nuits, la troisième nuit elle s'installe quand même à la fin de cette attente, en arrêtant ce qui tourne encore : avec une plage de 22 h à 6 h, vers 1 h. La vue d'état le signale à l'avance. Après la bascule, le boîtier vérifie que chaque runtime, la passerelle et le moteur sont revenus. Sinon, il revient de lui-même à la version précédente, et ne retente la version en échec que si vous l'approuvez.
 
-**Un nouveau modèle** arrive avec une version de fonctionnalités. Le boîtier le télécharge d'abord, sur autant de nuits qu'il le faut, et installe la version une fois le modèle complet.
+**Un nouveau modèle** arrive avec une version de fonctionnalités. Le boîtier le télécharge d'abord, sur autant de nuits qu'il le faut, tant que 5 Go du disque restent libres avec le modèle dessus, et installe la version une fois le modèle complet.
 
-**Un nouveau noyau** arrive avec une version de fonctionnalités, puisque le boîtier redémarre dessus. Il attend votre approbation, sauf si les versions de fonctionnalités s'installent d'elles-mêmes, et **Updates** nomme le noyau vers lequel il passe. Dans la plage, une fois que personne n'est occupé, le boîtier installe le nouveau noyau à côté de celui qu'il exécute, et redémarre dessus une fois. Dans les 15 minutes, il vérifie que ce qui fonctionnait avant fonctionne de nouveau : la passerelle, le service de clés, le moteur, le runtime de chaque personne, le réseau et le pilote graphique. Si tout fonctionne, le boîtier garde le nouveau noyau, et garde le précédent pour pouvoir y revenir. Sinon, ou si le boîtier ne peut pas démarrer sur le nouveau noyau, il revient de lui-même au noyau précédent. Un boîtier qui se fige au démarrage y revient une fois que quelqu'un l'éteint et le rallume. Un noyau dont le boîtier est revenu n'est retenté que si vous approuvez de nouveau sa version : `sudo aristra-edge update approve <version>`. Pendant l'essai d'un noyau, `update rollback` est refusé jusqu'à la fin de sa vérification. **Kernel** dans la vue d'état indique où il en est.
+**Un nouveau noyau** arrive avec une version de fonctionnalités, puisque le boîtier redémarre dessus. Il attend votre approbation, sauf si les versions de fonctionnalités s'installent d'elles-mêmes, et **Updates** nomme le noyau vers lequel il passe. Dans la plage, le boîtier installe le nouveau noyau à côté de celui qu'il exécute. Il redémarre dessus une fois que personne n'est occupé, et seulement tant que son réseau fonctionne. Si le travail de quelqu'un retient le redémarrage trois nuits, la troisième nuit il redémarre quand même, en arrêtant ce qui tourne encore. Dans les 15 minutes, il vérifie que ce qui fonctionnait avant fonctionne de nouveau : la passerelle, le service de clés, le moteur, le runtime de chaque personne, le réseau et le pilote graphique. Si tout fonctionne, le boîtier garde le nouveau noyau, et garde le précédent pour pouvoir y revenir. Sinon, ou si le boîtier ne peut pas démarrer sur le nouveau noyau, il revient de lui-même au noyau précédent. Un boîtier qui se fige au démarrage y revient une fois que quelqu'un l'éteint et le rallume. Un noyau dont le boîtier est revenu n'est retenté que si vous approuvez de nouveau sa version : `sudo aristra-edge update approve <version>`. Pendant l'essai d'un noyau, `update rollback` est refusé jusqu'à la fin de sa vérification. **Kernel** dans la vue d'état indique où il en est.
 
 **Les mises à jour de sécurité d'Ubuntu** s'installent d'elles-mêmes une demi-heure avant la plage. Ubuntu redémarre aussitôt les services qu'elles touchent, sauf les services Aristra du boîtier : ceux-là redémarrent dans la plage, une fois que personne n'est occupé. Le noyau, son firmware et le pilote graphique sont bloqués : les mises à jour d'Ubuntu les laissent tels quels. Le boîtier ne redémarre de lui-même que pour essayer un nouveau noyau, comme décrit plus haut. Déplacer la plage déplace avec elle les mises à jour d'Ubuntu, et la sauvegarde nocturne.
 
@@ -113,7 +114,7 @@ Ce que peut indiquer **Updates** dans la vue d'état :
 | **up to date** | Le boîtier a la version la plus récente |
 | **waiting for the window** | Une mise à jour est prête, et s'installe dans la prochaine plage une fois que personne n'est occupé |
 | **waiting for idle** | La plage est ouverte, et le travail de quelqu'un est encore en cours |
-| **waiting for approval** | Une version de fonctionnalités : approuvez-la pour l'installer |
+| **waiting for approval** | Une version qui vous attend : une version de fonctionnalités, un nouveau noyau, ou un correctif quand les correctifs attendent votre approbation. Approuvez-la pour l'installer |
 | **postponed** | Vous avez reporté les mises à jour |
 | **downloading its model**, **waiting for its model** | Une version apporte un nouveau modèle, qui est encore en téléchargement |
 | **installed** | La mise à jour s'est installée et a passé sa vérification |
@@ -133,8 +134,8 @@ sudo aristra-edge licence show
 ```
 
 - **Les places.** Chaque compte en occupe une. Si une licence plus récente a moins de places qu'il n'y a de comptes, les comptes créés en premier gardent la leur, et `account list` marque les autres **past the licence's seats: cannot sign in**.
-- **Les mises à jour s'arrêtent, pas le boîtier.** Après la date de la licence, le boîtier continue de tourner et de vérifier, mais n'installe aucune version plus récente. **Updates** indique **needs an update pack**. Écrivez à [company@aristralabs.com](mailto:company@aristralabs.com) pour en obtenir un : une nouvelle licence avec une date plus lointaine, que le boîtier récupère lors de sa prochaine vérification nocturne.
-- **Une licence plus récente** arrive d'elle-même avec la vérification nocturne. Un fichier de licence qu'Aristra vous envoie s'installe avec `sudo aristra-edge licence install <file>`. Dans les deux cas, le boîtier ne l'accepte qu'après l'avoir vérifiée avec la clé propre au boîtier. Le runtime de chaque personne l'adopte une fois son travail terminé.
+- **Les mises à jour s'arrêtent, pas le boîtier.** Après la date de la licence, le boîtier continue de tourner et de vérifier, mais n'installe aucune version sortie après cette date. **Updates** indique **needs an update pack**. Écrivez à [company@aristralabs.com](mailto:company@aristralabs.com) pour en obtenir un : une nouvelle licence avec une date plus lointaine, que le boîtier récupère lors de sa prochaine vérification nocturne.
+- **Une licence plus récente** arrive d'elle-même avec la vérification nocturne. Un fichier de licence qu'Aristra vous envoie s'installe avec `sudo aristra-edge licence install <file>`. Dans les deux cas, le boîtier ne l'accepte qu'après l'avoir vérifiée avec la clé propre au boîtier. Une licence apportée par la vérification nocturne est lue dès son arrivée ; pour une licence que vous installez, le runtime de chaque personne l'adopte une fois son travail terminé.
 
 ## Les sauvegardes
 
@@ -151,7 +152,7 @@ sudo aristra-edge backup to smb://nas.local/backups --user aristra  # a Windows 
 - **Un NAS via SFTP :** la commande affiche la clé publique du boîtier. Ajoutez-la aux clés autorisées de l'utilisateur du NAS.
 - **Un partage Windows :** `--user` indique le compte avec lequel le boîtier se connecte, et la commande demande son mot de passe.
 
-**Ce que contient une sauvegarde :** les paramètres du boîtier, sa licence, ses clés et son certificat, pour qu'aucun Mac n'ait à ajouter de nouveau un boîtier restauré ; le dossier personnel de chaque personne, avec ses chats, sa mémoire et ses fichiers, mais sans les caches ; le dossier partagé ; et l'état de la passerelle et du service de mise à jour. Aristra lui-même et le modèle n'y sont pas : ils reviennent avec une réinstallation.
+**Ce que contient une sauvegarde :** les paramètres du boîtier, sa licence, ses clés et son certificat, pour qu'aucun Mac n'ait à ajouter de nouveau un boîtier restauré ; les clés de fournisseurs de votre organisation et les hachages des mots de passe des comptes ; le dossier personnel de chaque personne, avec ses chats, sa mémoire et ses fichiers, mais sans les caches ; le dossier partagé ; et l'état de la passerelle et du service de mise à jour. Aristra lui-même et le modèle n'y sont pas : ils reviennent avec une réinstallation.
 
 **Quand :** chaque nuit, une heure et demie avant la plage de mise à jour (0 h 30 par défaut). Seul ce qui a changé est écrit. Le boîtier conserve 7 sauvegardes quotidiennes, 4 hebdomadaires et 12 mensuelles.
 

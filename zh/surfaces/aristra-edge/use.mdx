@@ -40,15 +40,15 @@ description: "在Aristra Desktop中添加你所在组织的Aristra Edge主机，
 
 应用会记住每台主机的指纹，即使你退出登录也是如此。如果你以前用过的地址上的主机出示了另一个证书，应用会警告你，**Connect**也会保持不可用。不要输入你的密码。询问管理员主机是否换了新证书。如果是，请核对新的指纹，勾选**My admin gave me this new fingerprint**，然后选择**Connect**。
 
-在你保持登录期间，应用绝不会连接证书不同的主机。它会停下来并显示<strong>This is not the box you added: its certificate has changed.</strong>请询问管理员。如果主机换了新证书，请退出登录，重新添加主机并核对它的新指纹。
+在你保持登录期间，应用绝不会连接证书不同的主机。它会停下来并显示<strong>This is not the box you added: its certificate has changed. Ask your admin before you connect to it again.</strong>如果主机换了新证书，请退出登录，重新添加主机并核对它的新指纹。
 
 ## 保持登录
 
 - **你的登录状态会保存**在你Mac的钥匙串中。休眠、切换网络或主机重启之后，应用会重新连接，不需要你的密码。
-- **侧边栏顶部**显示主机的名称和连接状态：**Connected**；在连接主机的过程中显示<strong>Connecting…</strong>或**Connecting again…**，应用会一直尝试，直到主机应答。当主机拒绝连接时，侧边栏会说明原因，并提供**Try again**。
-- **以下情况需要重新登录**：30天没有使用Aristra之后、管理员修改你的密码时，或者管理员删除你的账户时。应用会显示**Your sign-in on the box has ended. Sign in again.**
+- **侧边栏顶部**显示主机的名称和连接状态：**Connected**；在连接主机的过程中显示<strong>Connecting…</strong>或**Connecting again…**，应用会一直尝试，直到主机应答。当主机拒绝连接时，侧边栏会说明原因，并提供一个重试按钮。
+- **以下情况需要重新登录**：应用连续30天没有重新连接主机时（休眠、切换网络或主机重启之后，它都会重新连接）、管理员修改你的密码时，或者管理员删除你的账户时。应用会显示**Your sign-in on the box has ended. Sign in again.**
 - **你的密码**在应用和ssh中是同一个。请让管理员修改密码，这样两者会一起改变。你自己通过ssh用`passwd`修改，只会改变你的ssh密码。
-- **要退出登录**，请打开账户菜单（左下角你的名字），选择**Sign out of**加主机名称的那一项。这会结束你在主机上的登录。你的对话和文件仍保留在主机上。
+- **要退出登录**，请打开账户菜单（左下角你的名字），选择**Sign out of**加主机名称的那一项。这会结束你在主机上的登录。你的对话和文件仍保留在主机上，已经在那里运行的回复也会继续。如果无法连接主机，你只会在这台Mac上退出登录，你在主机上的登录会在30天内自行结束，或者在管理员结束它时结束。
 
 ## 在主机上工作
 
@@ -57,21 +57,21 @@ description: "在Aristra Desktop中添加你所在组织的Aristra Edge主机，
 | | 在主机上 |
 |---|---|
 | 对话 | 保存在主机上你的主文件夹中。主机上的其他人无法读取 |
-| 文件夹 | 主机上的文件夹。选择文件夹时，应用会列出主机上的文件夹，从你在那里的主文件夹开始。Aristra无法读取你Mac上的文件：附加文件即可把它发送到主机 |
+| 文件夹 | 主机上的文件夹。选择文件夹时，应用会列出主机上的文件夹，从你在那里的主文件夹开始。Aristra无法读取你Mac上的文件：附加文件（最大25 MB）即可把它发送到主机 |
 | 共享文件夹 | `/srv/aristra/shared`，主机上的每个人都可以读写。把它选作文件夹，就可以处理共享文件 |
 | 命令 | 在主机上以你自己的用户身份运行 |
-| 模型 | 主机自己的模型，以及你所在组织允许的云端模型。调用会离开主机的模型会显示**Leaves this box** |
-| 记忆 | 保存在主机上你的主文件夹中。**Settings › Memory**可以开启或关闭它 |
+| 模型 | 主机自己的模型，以及你所在组织允许的云端模型，使用组织的密钥，或者在管理员允许时使用你自己的密钥。调用会离开主机的模型会显示**Leaves this box** |
+| 记忆 | 保存在主机上你的主文件夹中。**Settings › Memory**可以开启或关闭它，除非管理员已为所有人统一设置：这时它会显示**Set by your admin** |
 | 定时任务 | 按各自的计划在主机上运行，无论你的Mac是否开着 |
-| 网页搜索 | 使用你所在组织的搜索密钥或搜索服务器，前提是管理员已经设置 |
+| 网页搜索 | 使用你所在组织的搜索密钥或搜索服务器，前提是管理员已经设置；或者在管理员允许时使用你自己的 |
 | 连接器 | 你所在组织的MCP服务器，为所有人启动。只有管理员允许某个服务器时，你才能自己添加它 |
 | 网页 | Aristra用主机自己的浏览器读取和使用网页 |
 
-Craft、项目和你账户中的文件、云端对话和云端会话、浏览器面板、分享到网页和手机、Remote Control、听写、导入，以及套餐和计费，都需要Aristra账户。应用连接到主机时会隐藏它们。
+Craft、项目和你账户中的文件、云端对话和云端会话、无痕对话、浏览器面板、分享到网页和手机、Remote Control、听写、导入，以及套餐和计费，都需要Aristra账户。应用连接到主机时会隐藏它们。应用自己的终端和它的Files视图处理的是你Mac上的文件，所以也会被隐藏：要在主机上使用终端，请使用ssh。
 
 ## 从终端使用
 
-任何带ssh的电脑都能访问主机，包括Windows。用与应用中相同的用户名和密码登录，然后启动Aristra：
+任何带ssh的电脑都能访问主机，包括Windows。如果主机的`.local`名称在那台电脑上没有应答，请使用它的IP地址。用与应用中相同的用户名和密码登录，然后启动Aristra：
 
 ```sh
 ssh alice@acme-edge.local
@@ -84,13 +84,13 @@ aristra
 
 <AccordionGroup>
   <Accordion title="No box called … was found on this network">
-    这个`.local`名称在当前网络上没有应答。请检查你的Mac连接的是办公室网络而不是访客网络，并检查名称是否正确。向管理员索取主机的IP地址，然后用它试试。
+    这个名称在当前网络上没有应答。请检查你的Mac连接的是办公室网络而不是访客网络，并检查名称是否正确。向管理员索取主机的IP地址，然后用它试试。
   </Accordion>
   <Accordion title="Nothing answered at …, or … cannot be reached from this network">
     主机已关机，或者你的网络无法访问它。在办公室之外时，请先加入办公室网络，例如通过你所在组织的VPN。如果管理员给了你端口，请检查地址中是否包含它。
   </Accordion>
   <Accordion title="That address is not an Aristra Edge box">
-    那个地址上有东西应答，但不是主机的网关。请与管理员核对地址和端口。
+    那个地址上有东西出示了证书，但在你选择**Connect**时，它没有像主机的网关那样应答。请与管理员核对地址和端口。
   </Accordion>
   <Accordion title="That name and password do not match an account on this box">
     请与管理员核对它们。主机上的用户名都是小写的。
@@ -105,7 +105,10 @@ aristra
     你的账户超出了主机许可证涵盖的人数。管理员可以腾出一个席位，或者向Aristra申请席位更多的许可证。
   </Accordion>
   <Accordion title="The box's certificate has expired. Ask your admin">
-    只有你所在组织自己提供的证书才会过期：主机自带的证书永不过期。管理员为主机换上新证书后，你再重新添加主机。
+    只有你所在组织自己提供的证书才会过期：主机自带的证书永不过期。管理员会为主机换上新证书。然后请退出登录，重新添加主机并核对它的新指纹。
+  </Accordion>
+  <Accordion title="This box has no valid licence, so nobody can sign in; ask your admin">
+    主机的许可证缺失或未通过验证。管理员会用`aristra-edge licence install`装入有效的许可证。
   </Accordion>
   <Accordion title="The Keychain could not be read">
     Aristra打开时，你Mac的钥匙串处于锁定状态。请解锁它，然后重新打开Aristra。在此之前，你的登录状态会一直保留。
