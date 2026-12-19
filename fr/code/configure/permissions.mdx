@@ -23,7 +23,7 @@ Les approbations sont le garde-fou. Le [bac à sable](/fr/code/configure/sandbox
 
 **Le mode de départ** d'un nouveau chat vient de `--dangerously-skip-permissions` ou de `--permission-mode`, sinon de `permissions.defaultMode` dans vos paramètres, sinon c'est Manual. Un chat qui existe déjà (`--continue`, `--resume`, ou un chat que vous choisissez) garde son mode, sauf si `--permission-mode` ou `--dangerously-skip-permissions` le change.
 
-**Désactiver des modes.** `permissions.disableAutoMode: "disable"` désactive Auto. Bypass permissions n'est proposé que si vous lancez `aristra` avec `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions` ou `--permission-mode bypassPermissions`, pour un nouveau chat ou un chat que vous reprenez. Il affiche un avertissement la première fois, est refusé à root (sauf avec `IS_SANDBOX=1`), et une [politique gérée](/fr/code/configure/managed-policy) peut le désactiver. Aristra Desktop ne le propose pas.
+**Désactiver des modes.** `permissions.disableAutoMode: "disable"` désactive Auto. Bypass permissions n'est proposé que si vous lancez `aristra` avec `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions` ou `--permission-mode bypassPermissions`, ou avec `permissions.defaultMode: "bypassPermissions"` dans vos paramètres, pour un nouveau chat ou un chat que vous reprenez. Il affiche un avertissement la première fois, est refusé à root (sauf avec `IS_SANDBOX=1`), et une [politique gérée](/fr/code/configure/managed-policy) peut le désactiver. Aristra Desktop ne le propose pas.
 
 ## Règles
 

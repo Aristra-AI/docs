@@ -23,7 +23,7 @@ Approvals are the safety prompt. The [sandbox](/code/configure/sandbox), off by 
 
 **The starting mode** of a new chat comes from `--dangerously-skip-permissions` or `--permission-mode`, else `permissions.defaultMode` in your settings, else Manual. A chat that already exists (`--continue`, `--resume`, or one you pick) keeps its mode, unless `--permission-mode` or `--dangerously-skip-permissions` switches it.
 
-**Turning modes off.** `permissions.disableAutoMode: "disable"` turns Auto off. Bypass permissions is offered only when you start `aristra` with `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions` or `--permission-mode bypassPermissions`, for a new chat or one you continue. It shows a warning the first time, is refused to root (unless `IS_SANDBOX=1`), and a [managed policy](/code/configure/managed-policy) can turn it off. Aristra Desktop doesn't offer it.
+**Turning modes off.** `permissions.disableAutoMode: "disable"` turns Auto off. Bypass permissions is offered only when you start `aristra` with `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions` or `--permission-mode bypassPermissions`, or with `permissions.defaultMode: "bypassPermissions"` in your settings, for a new chat or one you continue. It shows a warning the first time, is refused to root (unless `IS_SANDBOX=1`), and a [managed policy](/code/configure/managed-policy) can turn it off. Aristra Desktop doesn't offer it.
 
 ## Rules
 
