@@ -28,7 +28,7 @@ aristra run -o stream-json --partial --permission-mode auto --allow "shell(npm t
 | `--allow <rule>`, `--deny <rule>` | 只用于本次运行的权限规则，例如`shell(npm test *)`。可重复使用。任何地方的拒绝规则仍然优先 |
 | `--add-dir <path>` | 对话可以工作的另一个文件夹。可重复使用 |
 | `--folder <path>` | 要工作的文件夹；默认为当前文件夹 |
-| `--plugin-dir <path>` | 只在本次运行中从文件夹或`.zip`加载插件；如果是一个包含多个插件的文件夹，会逐一加载。可重复使用 |
+| `--plugin-dir <path>` | 只在本次运行中从文件夹或`.zip`加载插件；如果是一个包含多个插件的文件夹，会逐一加载。可重复使用。路径不存在或其中没有插件时，会在stderr上说明，运行照常进行，不加载它 |
 | `-c, --continue`, `-r, --resume <id>` | 继续这个文件夹最新的对话，或继续指定的对话 |
 | `--fork-session` | 与`--continue`或`--resume`一起使用：在副本中继续，保持原对话不变 |
 | `--no-session-persistence` | 不保留任何内容：运行结束时删除本次运行的对话 |

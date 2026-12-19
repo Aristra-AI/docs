@@ -51,6 +51,7 @@ With `aristra --repo`, your terminal works on the session's machine, as it does 
 - **Paths you name are that machine's.** `/add-dir`, `/plugin validate` and `/files save` take a relative path from the session's checkout. A `~` is that machine's home. `/files open` says where a file is on that machine, and nothing opens on your computer.
 - **Files you drag or paste** are sent to the session's machine.
 - **Folders and plugins** can't be named when you start: `--add-dir` and `--plugin-dir` are refused with `--repo`. Once the session is open, `/add-dir` adds a folder on its machine.
+- **The agent and the mode** can't be named when you start: the session runs as Aristra, in its own mode, so `--agent`, `--permission-mode`, `--dangerously-skip-permissions` and `--allow-dangerously-skip-permissions` are refused with `--repo`. Once the session is open, Shift+Tab changes its mode.
 - **Instruction files:** `/memory` is refused there. Ask Aristra to edit them instead.
 - **The renderer** is the one the session started in. `/tui` can't switch it, since starting again would start a new session. To choose, start a session with `--fullscreen` for the fullscreen renderer, or with `ARISTRA_NO_FLICKER=0` set for the classic one. A renderer you saved with `/tui` on your computer doesn't apply.
 - **Leaving** says where the session goes on: Aristra Desktop's Code tab, the website's Code page, or your computer. On your computer, run `aristra pull <session>` in a checkout of the repository, once no turn is running.

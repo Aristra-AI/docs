@@ -37,7 +37,7 @@ aristra attach <id>
 |---|---|
 | `-c`, `--continue` | Continuar el chat más reciente de esta carpeta |
 | `-r`, `--resume <id>` | Continuar ese chat |
-| `-m`, `--model <id>` | El modelo para un chat nuevo |
+| `-m`, `--model <id>` | El modelo del chat |
 | `--source <id>` | De dónde viene el modelo: `aristra`, `chatgpt`, `openai`, `anthropic`, `gemini`, `ollama`, `lmstudio`, `custom` y otros |
 | `--agent <agent>` | Ejecutar el chat como uno de tus [agentes personalizados](/es/code/guides/subagents) |
 | `-w`, `--worktree [name]` | Trabajar en un worktree de git. Consulta [Worktrees](/es/code/guides/git) |
@@ -45,16 +45,18 @@ aristra attach <id>
 | `--dangerously-skip-permissions` | Empezar en Bypass permissions. Se rechaza para root salvo con `IS_SANDBOX=1` |
 | `--allow-dangerously-skip-permissions` | Permitir que el chat cambie a Bypass permissions más adelante |
 | `--add-dir <path>` | Otra carpeta en la que puede trabajar el chat. Se puede repetir |
-| `--plugin-dir <path>` | Cargar un plugin desde una carpeta o un `.zip` para este chat. Se puede repetir |
+| `--plugin-dir <path>` | Cargar un plugin desde una carpeta o un `.zip` para este chat. Se puede repetir. Una ruta que no existe o que no contiene ningún plugin se indica en el chat, que se abre sin él |
 | `--fullscreen` | Usar el renderizador a pantalla completa en este inicio |
 | `--folder <path>` | La carpeta en la que trabajar |
 | `--cloud` | Un [chat en la nube](/es/code/cloud-chats), que ejecuta el agente en la nube de Aristra |
 | `--incognito` | Con `--cloud`: se deja fuera de las listas de tu cuenta |
 | `--project <name>` | Con `--cloud`: iniciar el chat en ese proyecto |
-| `--repo <owner/name[@branch]>` | Una [sesión en la nube](/es/code/cloud-sessions) sobre ese repositorio de GitHub, desde su rama por defecto o la que va después de `@`. No con `--cloud`, `--folder`, `--source`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--remote` ni `--computer` |
+| `--repo <owner/name[@branch]>` | Una [sesión en la nube](/es/code/cloud-sessions) sobre ese repositorio de GitHub, desde su rama por defecto o la que va después de `@`. No con `--cloud`, `--folder`, `--source`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--agent`, `--permission-mode`, `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions`, `--remote` ni `--computer` |
 | `--environment <name>` | Con `--repo`: el [entorno en la nube](/es/code/cloud-environments) en el que empieza la sesión. Sin él, el que el repositorio usó por última vez o, si no, Default |
 
 `aristra resume` sin id abre un selector. `aristra resume <id>` y `aristra attach <id>` abren ese chat, tanto si está inactivo como si se está ejecutando o esperando una aprobación.
+
+Un chat que ya existe (`--continue`, `--resume`, o uno que elijas) toma las opciones que se dan con él, igual que un chat nuevo: el modo de permisos (`--permission-mode`, `--dangerously-skip-permissions`), `--allow-dangerously-skip-permissions`, `--model` (de la fuente del propio chat, salvo que `--source` indique otra), `--plugin-dir` (en lugar de los plugins del chat) y `--add-dir`. Se aplican todas juntas o ninguna: una opción que el chat no puede tomar, como una carpeta que no existe, cierra la aplicación indicando el motivo, y no se envía nada. `--agent` solo se aplica a un chat nuevo; un chat conserva el agente con el que empezó.
 
 ## Ejecuciones no interactivas
 

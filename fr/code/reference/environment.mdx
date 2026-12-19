@@ -80,7 +80,7 @@ Les variables parviennent au runtime à son démarrage, depuis l'app qui le dém
 | `OLLAMA_HOST` | L'adresse où Ollama écoute |
 | `BROWSER` | Le programme qui ouvre les pages de connexion (`wslview` sous WSL) |
 | `VISUAL`, `EDITOR`, `PAGER` | Votre éditeur, et le programme dans lequel Ctrl+O ouvre la sortie |
-| `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE`, `NODE_EXTRA_CA_CERTS` et similaires | `SSL_CERT_FILE` et les variables de proxy sont respectées pour les requêtes propres au runtime ; `NODE_EXTRA_CA_CERTS` est transmise aux commandes |
+| `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE`, `NODE_EXTRA_CA_CERTS` et similaires | `SSL_CERT_FILE` et les variables de proxy sont respectées pour les requêtes propres au runtime, par exemple vers les modèles et les serveurs MCP, via un proxy HTTP ou SOCKS5 (`socks5://`, `socks5h://` ; `socks://` est lu comme SOCKS5). Avec un proxy, cet ordinateur est toujours joint directement : un serveur de modèles qui s'y trouve ne passe jamais par le proxy. Un proxy SOCKS4 empêche le runtime de démarrer, en indiquant la raison. Un proxy `socks5://` qui ne répond pas en SOCKS5, comme le port d'un proxy HTTP, fait échouer chaque requête avec une erreur de proxy, ou à l'expiration du délai s'il ne répond jamais. Les outils `web_fetch` et `web_search` passent aussi par le proxy, et l'adresse de chaque page est toujours vérifiée d'abord. Avec `socks5://`, le nom est résolu sur cet ordinateur et le proxy reçoit l'adresse ; avec `socks5h://` ou un proxy HTTP, c'est le proxy qui résout le nom. `NODE_EXTRA_CA_CERTS` est transmise aux commandes |
 
 ### Le terminal
 

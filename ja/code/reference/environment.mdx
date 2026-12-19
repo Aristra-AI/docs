@@ -80,7 +80,7 @@ Aristra Code が保存するものはすべて、1 つのフォルダー `~/.ari
 | `OLLAMA_HOST` | Ollama が待ち受けている場所 |
 | `BROWSER` | サインインページを開くプログラム（WSL では `wslview`） |
 | `VISUAL`、`EDITOR`、`PAGER` | エディターと、Ctrl+O で出力を開くプログラム |
-| `HTTP_PROXY`、`HTTPS_PROXY`、`NO_PROXY`、`SSL_CERT_FILE`、`NODE_EXTRA_CA_CERTS` など | `SSL_CERT_FILE` とプロキシの変数は、ランタイム自体のリクエストに適用されます。`NODE_EXTRA_CA_CERTS` はコマンドに渡されます |
+| `HTTP_PROXY`、`HTTPS_PROXY`、`NO_PROXY`、`SSL_CERT_FILE`、`NODE_EXTRA_CA_CERTS` など | `SSL_CERT_FILE` とプロキシの変数は、モデルや MCP サーバーへのリクエストなど、ランタイム自体のリクエストに適用されます。HTTP プロキシか SOCKS5（`socks5://`、`socks5h://`。`socks://` は SOCKS5 として扱います）を経由します。プロキシを設定していても、このコンピューターには常に直接接続するため、このコンピューター上のモデルサーバーへの接続がプロキシを経由することはありません。SOCKS4 のプロキシを指定すると、ランタイムは理由を示して起動しません。SOCKS5 として応答しない `socks5://` のプロキシ (HTTP プロキシのポートなど) では、各リクエストがプロキシのエラーで失敗し、まったく応答しない場合はタイムアウトで失敗します。`web_fetch` と `web_search` のツールもプロキシを使い、各ページのアドレスは引き続き先に確認されます。`socks5://` では名前をこのコンピューターで解決し、プロキシにはアドレスを送ります。`socks5h://` や HTTP プロキシでは、プロキシが名前を解決します。`NODE_EXTRA_CA_CERTS` はコマンドに渡されます |
 
 ### ターミナル
 
