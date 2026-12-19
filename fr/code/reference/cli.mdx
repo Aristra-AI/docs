@@ -51,7 +51,7 @@ aristra attach <id>
 | `--cloud` | Un [chat cloud](/fr/code/cloud-chats), exécuté par l'agent cloud d'Aristra |
 | `--incognito` | Avec `--cloud` : tenu à l'écart des listes de votre compte |
 | `--project <name>` | Avec `--cloud` : démarrer le chat dans ce projet |
-| `--repo <owner/name[@branch]>` | Une [session cloud](/fr/code/cloud-sessions) sur ce dépôt GitHub, à partir de sa branche par défaut ou de celle qui suit `@`. Pas avec `--cloud`, `--folder`, `--source`, `--worktree`, `--resume` ni `--continue` |
+| `--repo <owner/name[@branch]>` | Une [session cloud](/fr/code/cloud-sessions) sur ce dépôt GitHub, à partir de sa branche par défaut ou de celle qui suit `@`. Pas avec `--cloud`, `--folder`, `--source`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--remote` ni `--computer` |
 | `--environment <name>` | Avec `--repo` : l'[environnement cloud](/fr/code/cloud-environments) dans lequel la session démarre. Sans lui, celui que le dépôt a utilisé en dernier, sinon Default |
 
 `aristra resume` sans identifiant ouvre un sélecteur. `aristra resume <id>` et `aristra attach <id>` ouvrent ce chat, qu'il soit inactif, en cours ou en attente d'une approbation.
@@ -97,7 +97,7 @@ aristra pull <session> [--folder <path>]
 | `aristra github status` | Si GitHub est connecté, et sous quel compte |
 | `aristra github connect` | Se connecter à GitHub dans votre navigateur, puis choisir les dépôts auxquels Aristra a accès |
 | `aristra github disconnect` | Oublier la connexion GitHub. Les sessions déjà démarrées gardent leur branche |
-| `aristra pull <session>` | Continuer une session cloud dans une copie de travail propre de son dépôt ici : ce dossier, ou `--folder <path>`. La session cloud est archivée, et sa branche reste sur GitHub |
+| `aristra pull <session>` | Continuer une session cloud dans une copie de travail propre de son dépôt ici : ce dossier, ou `--folder <path>`. La session cloud est archivée, et sa branche reste sur GitHub. Refusé pendant que la session exécute un tour : réessayez une fois le tour terminé |
 
 Consultez [Sessions cloud](/fr/code/cloud-sessions).
 
@@ -127,7 +127,7 @@ Consultez [Sessions cloud](/fr/code/cloud-sessions).
 | `aristra mcp add [-s scope] <name> [--env K=V]... [--secret K=V]... [--cwd <folder>] [--writable <folder>]... [--sandbox] -- <command> [args]` | Ajouter un serveur MCP qui s'exécute comme un programme ; `-s` vaut `local` (par défaut), `project` ou `user`. `--secret` conserve la valeur dans votre magasin d'identifiants, `--sandbox` l'exécute dans le bac à sable, avec le réseau, en n'écrivant que dans son propre dossier (`--cwd`, ou le projet), les dossiers `--writable` et les caches des lanceurs de paquets |
 | `aristra mcp add [-s scope] <name> --url <url> [--header K=V]... [--client-id <id>] [--client-secret <secret>]` | Ajouter un serveur MCP accessible par une adresse |
 | `aristra mcp add-json [-s scope] <name> <json> [--client-secret <secret>]` | En ajouter un à partir de JSON |
-| `aristra mcp add-from-claude-desktop [-s scope] [name...]` | Récupérer les serveurs de type programme (stdio) de Claude Desktop (macOS) |
+| `aristra mcp add-from-claude-desktop [-s scope] [name...]` | Récupérer les serveurs de type programme (stdio) de Claude Desktop (macOS). Pas avec `--remote` ni `--computer` |
 | `aristra mcp list [--json]`, `get <name>`, `test <name>`, `remove [-s scope] <name>` | Lister, inspecter, essayer ou supprimer des serveurs |
 | `aristra mcp reset-project-choices` | Oublier vos approbations des serveurs du `.mcp.json` de ce projet |
 | `aristra mcp trust <name>`, `untrust <name>` | Laisser les outils d'un serveur s'exécuter sans demander (pour un serveur local ou de projet, dans ce projet uniquement), ou non |
@@ -147,8 +147,8 @@ Consultez [Serveurs MCP](/fr/code/extend/mcp), [Hooks](/fr/code/extend/hooks) et
 | Commande | Effet |
 |---|---|
 | `aristra config get [key] [--json]` | Les paramètres en vigueur, et la provenance de chacun |
-| `aristra config set <key> <value> [--project \| --local]` | Modifier un paramètre, dans votre fichier ou dans celui du projet |
-| `aristra config edit [--project \| --local]` | Ouvrir un fichier de paramètres dans votre éditeur |
+| `aristra config set <key> <value> [--project \| --local]` | Modifier un paramètre, dans votre fichier ou dans celui du projet. Votre dossier personnel n'a pas de paramètres de projet : `--project` y est donc refusé |
+| `aristra config edit [--project \| --local]` | Ouvrir un fichier de paramètres dans votre éditeur. Pas avec `--remote` ni `--computer` : utilisez alors `aristra config set` |
 | `aristra import <claude-code\|codex>` | Récupérer depuis Claude Code ou Codex vos instructions, serveurs MCP, règles d'autorisation, mode par défaut, hooks, skills, agents et commandes. Affiche d'abord un aperçu. `--yes=<digest>` applique les éléments cochés (les vôtres, hors skills), `--only <id>` choisit des éléments, y compris les skills et ceux du dossier, `--dry-run` affiche le résultat, et `--json` l'affiche en JSON |
 
 ## Support

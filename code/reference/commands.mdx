@@ -23,7 +23,7 @@ Aristra Desktop's `/` menu has its own short list; see [Desktop's Code tab](/cod
 | `/rewind` (or `/checkpoint`) | Restore the code and/or the conversation to before one of your messages |
 | `/export [md\|json]` | Save this chat to a file in `~/.aristra/exports/` |
 | `/copy [N]` | Copy the newest reply (or the Nth newest) to the clipboard |
-| `/files [words \| find WORDS \| open N \| save PATH \| update N]` | The files your chats shared, made or changed, the files you attached, and signed in, the files in your account, newest first; words search names, folders and chat titles, `find WORDS` searches inside the files (with the page of a PDF), `open N` opens one in its app (a file in your account is downloaded first), `save PATH` saves a copy of a file here to your account, and `update N [replace\|keep-both]` replaces a saved file's copy after it changed |
+| `/files [words \| find WORDS \| open N \| save PATH \| update N]` | The files your chats shared, made or changed, the files you attached, and signed in, the files in your account, newest first; words search names, folders and chat titles, `find WORDS` searches inside the files (with the page of a PDF), `open N` opens one in its app (a file in your account is downloaded first), `save PATH` saves a copy of a file here to your account, and `update N [replace\|keep-both]` replaces a saved file's copy after it changed. With `--remote`, `--computer` or `--repo`, `open N` says where the file is on that machine instead of opening it, and `save PATH` takes a path on that machine, from the chat's folder |
 | `/recap` | A one-line recap of the chat now |
 | `/exit` (`/quit`) | Leave; a running turn can keep going |
 
@@ -34,7 +34,7 @@ Aristra Desktop's `/` menu has its own short list; see [Desktop's Code tab](/cod
 | `/context [all]` | What fills the model's context, as a grid, with suggestions |
 | `/compact [instructions]` | Summarize the conversation so far, keeping what the instructions say |
 | `/autocompact [auto\|<tokens>]` | Set how full the context gets before it is summarized, for this model |
-| `/memory` | Edit your instruction files (`AGENTS.md`), or open the repository's notes |
+| `/memory` | Edit your instruction files (`AGENTS.md`), or open the repository's notes. Not with `--remote` or `--computer`: edit the files on that machine. In a [cloud session](/code/cloud-sessions), ask Aristra to edit them |
 | `/init` | Write this folder's `AGENTS.md` from the code |
 | `/goal [<condition> \| clear]` | Set a condition Aristra Code checks before it stops. See [Goals](/code/guides/goals) |
 
@@ -47,7 +47,7 @@ Aristra Desktop's `/` menu has its own short list; see [Desktop's Code tab](/cod
 | `/mode [mode]` | Set the permission mode: `manual` (or `default`), `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` (when you started `aristra` with `--dangerously-skip-permissions` or `--allow-dangerously-skip-permissions`), `read_only`. With no mode, the next one. A cloud chat has `manual` and `auto` |
 | `/permissions` | Rules by source, the chat's folders, and steps Auto mode recently blocked |
 | `/sandbox [exclude <pattern>]` | Run commands in the [sandbox](/code/configure/sandbox) (off by default): with auto-allow, with regular permissions, or not at all. `exclude` adds a command that always runs outside it |
-| `/add-dir <path>` | Let this chat work in another folder |
+| `/add-dir <path>` | Let this chat work in another folder. A relative path starts at the chat's folder. With `--remote`, `--computer` or `--repo`, it's a folder on that machine |
 | `/retry` | Let the steps Auto mode's reviewer just blocked run once, as they were |
 | `/folder` | This chat's folder, and whether it is trusted |
 
@@ -102,7 +102,7 @@ See [Background work](/code/guides/background).
 
 | Command | Does |
 |---|---|
-| `/tui [default\|fullscreen]` | Choose the renderer: the classic one, or fullscreen |
+| `/tui [default\|fullscreen]` | Choose the renderer: the classic one, or fullscreen. Not in a [cloud session](/code/cloud-sessions), which keeps the renderer it started in |
 | `/keybindings` | Open your keyboard shortcuts file |
 | `/terminal-setup` | Set up a key for new lines in your terminal (Shift+Enter or Option+Enter) |
 

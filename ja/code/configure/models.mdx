@@ -20,7 +20,7 @@ description: "Aristra Code が使うモデルと支払い元を選びます。Ar
   <Accordion title="Aristra">
     Aristra のモデルです。料金は残高から支払われ、最初に新規アカウントの $1 のスタータークレジット、次にプランの毎月の利用枠、その次にチャージした残高が使われます。どのプランでもすべてのモデルを使え、コンテキストウィンドウと推論のレベルとともに一覧表示されます。高価なモデルほど残高を早く消費します。[残高とチャージ](/ja/account/credits)を参照してください。各モデルの料金は [Models and prices](https://app.aristralabs.com/models) に掲載されています。ファイルとコマンドはコンピューター上にとどまり、モデルが読むものはモデルの呼び出しで送信されます。他に何が外部に送られるかは、[セキュリティ](/ja/code/security)を参照してください。
 
-    各モデルではウィンドウ全体を使えます。プロバイダーによっては長いプロンプトに高い料金を課しており、Aristra もそのリクエストに限り同じように課金します。Claude Haiku 5.5 では 100K トークン超、GPT-5.4 以降（mini と nano を除く）では 272K 超、Gemini 3.1 Pro では 200K 超です。
+    各モデルではウィンドウ全体を使えます。プロバイダーによっては長いプロンプトに高い料金を課しており、Aristra もそのリクエストに限り同じように課金します。Claude Haiku 5.5 では 100K トークン超、すべての GPT-6 モデルでは 272K 超です。
   </Accordion>
   <Accordion title="ChatGPT のプラン">
     ChatGPT のサブスクリプションがモデルを提供し、Aristra Code は独自のツールと承認の仕組みでターンを実行します。`/model` からサインインします。**Sign in with your ChatGPT plan** を選び、表示されたページを開いてコードを入力します。`/usage` で、プランの 5 時間と週ごとの上限を確認できます。`aristra logout chatgpt`（または `/logout chatgpt`）でプランからサインアウトしても、Aristra へのサインインは残ります。
@@ -109,7 +109,7 @@ Claude のサブスクリプションでのサインインには対応してい�
     "source": "anthropic", "model": "claude-sonnet-5-5",
     "fallback": [
       { "source": "openrouter", "model": "anthropic/claude-sonnet-5-5" },
-      { "source": "aristra", "model": "gemini-3.8-flash" }
+      { "source": "aristra", "model": "gemini-helium" }
     ]
   }
 }

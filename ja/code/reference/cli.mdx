@@ -51,7 +51,7 @@ aristra attach <id>
 | `--cloud` | Aristra のクラウドエージェントが実行する[クラウドチャット](/ja/code/cloud-chats) |
 | `--incognito` | `--cloud` と一緒に使うと、アカウントの一覧に含めません |
 | `--project <name>` | `--cloud` と一緒に使うと、そのプロジェクトでチャットを始めます |
-| `--repo <owner/name[@branch]>` | その GitHub リポジトリで[クラウドセッション](/ja/code/cloud-sessions)を始めます。デフォルトブランチか、`@` のあとのブランチから始まります。`--cloud`、`--folder`、`--source`、`--worktree`、`--resume`、`--continue` とは一緒に使えません |
+| `--repo <owner/name[@branch]>` | その GitHub リポジトリで[クラウドセッション](/ja/code/cloud-sessions)を始めます。デフォルトブランチか、`@` のあとのブランチから始まります。`--cloud`、`--folder`、`--source`、`--worktree`、`--resume`、`--continue`、`--add-dir`、`--plugin-dir`、`--remote`、`--computer` とは一緒に使えません |
 | `--environment <name>` | `--repo` と一緒に使うと、セッションが始まる[クラウド環境](/ja/code/cloud-environments)を指定します。指定しなければ、リポジトリが最後に使った環境、それもなければ Default を使います |
 
 ID を指定せずに `aristra resume` を実行すると、選択画面が開きます。`aristra resume <id>` と `aristra attach <id>` は、チャットがアイドル状態、実行中、承認待ちのいずれであっても、そのチャットを開きます。
@@ -97,7 +97,7 @@ aristra pull <session> [--folder <path>]
 | `aristra github status` | GitHub が接続されているか、どのアカウントで接続されているか |
 | `aristra github connect` | ブラウザーで GitHub にサインインし、Aristra がアクセスできるリポジトリを選びます |
 | `aristra github disconnect` | GitHub のサインインを解除します。すでに始まったセッションはブランチを保ちます |
-| `aristra pull <session>` | クラウドセッションを、このコンピューター上のそのリポジトリのクリーンなチェックアウト（このフォルダーか `--folder <path>`）で続けます。クラウドセッションはアーカイブされ、ブランチは GitHub に残ります |
+| `aristra pull <session>` | クラウドセッションを、このコンピューター上のそのリポジトリのクリーンなチェックアウト（このフォルダーか `--folder <path>`）で続けます。クラウドセッションはアーカイブされ、ブランチは GitHub に残ります。セッションがターンを実行している間は拒否されます。ターンが終わってから実行してください |
 
 [クラウドセッション](/ja/code/cloud-sessions)を参照してください。
 
@@ -127,7 +127,7 @@ aristra pull <session> [--folder <path>]
 | `aristra mcp add [-s scope] <name> [--env K=V]... [--secret K=V]... [--cwd <folder>] [--writable <folder>]... [--sandbox] -- <command> [args]` | プログラムとして動く MCP サーバーを追加します。`-s` は `local`（既定）、`project`、`user` のいずれかです。`--secret` は値を認証情報ストアに保存し、`--sandbox` はネットワークを許可したサンドボックスで実行し、書き込めるのは自身のフォルダー（`--cwd`、またはプロジェクト）、`--writable` のフォルダー、パッケージランチャーのキャッシュだけになります |
 | `aristra mcp add [-s scope] <name> --url <url> [--header K=V]... [--client-id <id>] [--client-secret <secret>]` | アドレスで接続する MCP サーバーを追加します |
 | `aristra mcp add-json [-s scope] <name> <json> [--client-secret <secret>]` | JSON からサーバーを追加します |
-| `aristra mcp add-from-claude-desktop [-s scope] [name...]` | Claude Desktop のプログラム（stdio）のサーバーを取り込みます（macOS） |
+| `aristra mcp add-from-claude-desktop [-s scope] [name...]` | Claude Desktop のプログラム（stdio）のサーバーを取り込みます（macOS）。`--remote` や `--computer` とは一緒に使えません |
 | `aristra mcp list [--json]`、`get <name>`、`test <name>`、`remove [-s scope] <name>` | サーバーの一覧表示、確認、テスト、削除 |
 | `aristra mcp reset-project-choices` | このプロジェクトの `.mcp.json` のサーバーに対する承認を消去します |
 | `aristra mcp trust <name>`、`untrust <name>` | サーバーのツールを確認なしで実行できるようにするか、元に戻します（local または project のサーバーはこのプロジェクトでのみ） |
@@ -147,8 +147,8 @@ aristra pull <session> [--folder <path>]
 | コマンド | 動作 |
 |---|---|
 | `aristra config get [key] [--json]` | 有効な設定と、それぞれの出どころ |
-| `aristra config set <key> <value> [--project \| --local]` | 自分のファイルかプロジェクトのファイルで、設定を変更します |
-| `aristra config edit [--project \| --local]` | 設定ファイルをエディターで開きます |
+| `aristra config set <key> <value> [--project \| --local]` | 自分のファイルかプロジェクトのファイルで、設定を変更します。ホームフォルダーにはプロジェクトの設定がないため、そこでは `--project` は拒否されます |
+| `aristra config edit [--project \| --local]` | 設定ファイルをエディターで開きます。`--remote` や `--computer` とは一緒に使えません。その場合は `aristra config set` を使います |
 | `aristra import <claude-code\|codex>` | Claude Code か Codex から、指示、MCP サーバー、権限のルール、既定のモード、フック、スキル、エージェント、コマンドを取り込みます。先にプレビューを表示します。`--yes=<digest>` はチェックした項目（自分のもの。スキルは除く）を適用し、`--only <id>` はスキルやフォルダー自体のものも含めて項目を選び、`--dry-run` は結果を表示し、`--json` は結果を JSON で出力します |
 
 ## サポート

@@ -20,7 +20,7 @@ Todos los chats necesitan un inicio de sesión en Aristra, sea cual sea su orige
   <Accordion title="Aristra">
     Los modelos de Aristra, pagados con tu saldo: primero el crédito inicial de $1 de una cuenta nueva, después el uso mensual de un plan y luego las recargas. Todos los modelos están en todos los planes, con su ventana de contexto y sus niveles de razonamiento, y un modelo más caro gasta tu saldo más rápido. Consulta [Tu saldo y las recargas](/es/account/credits). El precio de cada modelo está en [Models and prices](https://app.aristralabs.com/models). Tus archivos y comandos se quedan en tu computadora; lo que lee el modelo sale en la llamada al modelo. Consulta [Seguridad](/es/code/security) para saber qué más sale.
 
-    Cada modelo tiene su ventana completa. Algunos proveedores cobran más por un prompt largo, y Aristra también, solo en esa solicitud: Claude Haiku 5.5 a partir de 100K tokens, GPT-5.4 y posteriores (no mini ni nano) a partir de 272K y Gemini 3.1 Pro a partir de 200K.
+    Cada modelo tiene su ventana completa. Algunos proveedores cobran más por un prompt largo, y Aristra también, solo en esa solicitud: Claude Haiku 5.5 a partir de 100K tokens y todos los modelos GPT-6 a partir de 272K.
   </Accordion>
   <Accordion title="Tu plan de ChatGPT">
     Tu suscripción de ChatGPT aporta el modelo; Aristra Code ejecuta el turno con sus propias herramientas y aprobaciones. Inicia sesión desde `/model`: elige **Sign in with your ChatGPT plan**, abre la página que muestra y escribe el código. `/usage` muestra los límites de 5 horas y semanales del plan. `aristra logout chatgpt` (o `/logout chatgpt`) cierra la sesión del plan y mantiene la de Aristra.
@@ -109,7 +109,7 @@ La lista de respaldo es `model.fallback` en tu propia configuración:
     "source": "anthropic", "model": "claude-sonnet-5-5",
     "fallback": [
       { "source": "openrouter", "model": "anthropic/claude-sonnet-5-5" },
-      { "source": "aristra", "model": "gemini-3.8-flash" }
+      { "source": "aristra", "model": "gemini-helium" }
     ]
   }
 }

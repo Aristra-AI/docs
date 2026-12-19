@@ -51,7 +51,7 @@ aristra attach <id>
 | `--cloud` | 由Aristra云端智能体运行的[云端对话](/zh/code/cloud-chats) |
 | `--incognito` | 与`--cloud`一起使用：不出现在你账户的列表中 |
 | `--project <name>` | 与`--cloud`一起使用：在该项目中开始对话 |
-| `--repo <owner/name[@branch]>` | 在该GitHub仓库上开始一个[云端会话](/zh/code/cloud-sessions)，从默认分支或`@`后面的分支开始。不能与`--cloud`、`--folder`、`--source`、`--worktree`、`--resume`或`--continue`一起使用 |
+| `--repo <owner/name[@branch]>` | 在该GitHub仓库上开始一个[云端会话](/zh/code/cloud-sessions)，从默认分支或`@`后面的分支开始。不能与`--cloud`、`--folder`、`--source`、`--worktree`、`--resume`、`--continue`、`--add-dir`、`--plugin-dir`、`--remote`或`--computer`一起使用 |
 | `--environment <name>` | 与`--repo`一起使用：会话开始时使用的[云端环境](/zh/code/cloud-environments)。不指定时，使用该仓库上次用过的环境，否则使用Default |
 
 不带ID的`aristra resume`会打开一个选择器。`aristra resume <id>`和`aristra attach <id>`会打开指定的对话，无论它是空闲、正在运行还是在等待审批。
@@ -97,7 +97,7 @@ aristra pull <session> [--folder <path>]
 | `aristra github status` | GitHub是否已连接，以及以谁的身份连接 |
 | `aristra github connect` | 在浏览器中登录GitHub，然后选择Aristra可以访问的仓库 |
 | `aristra github disconnect` | 忘记GitHub登录。已经开始的会话保留它们的分支 |
-| `aristra pull <session>` | 在这台电脑上该会话仓库的一个干净检出中继续云端会话：当前文件夹，或`--folder <path>`。云端会话会被归档，它的分支保留在GitHub上 |
+| `aristra pull <session>` | 在这台电脑上该会话仓库的一个干净检出中继续云端会话：当前文件夹，或`--folder <path>`。云端会话会被归档，它的分支保留在GitHub上。会话正在运行一轮时会被拒绝：等这一轮结束后再拉取 |
 
 参见[云端会话](/zh/code/cloud-sessions)。
 
@@ -127,7 +127,7 @@ aristra pull <session> [--folder <path>]
 | `aristra mcp add [-s scope] <name> [--env K=V]... [--secret K=V]... [--cwd <folder>] [--writable <folder>]... [--sandbox] -- <command> [args]` | 添加一个作为程序运行的MCP服务器；`-s`为`local`（默认）、`project`或`user`。`--secret`会把值保存在你的凭据存储中，`--sandbox`会在沙箱中运行它，允许访问网络，只能写入它自己的文件夹（`--cwd`或项目）、`--writable`中的文件夹以及软件包启动器的缓存 |
 | `aristra mcp add [-s scope] <name> --url <url> [--header K=V]... [--client-id <id>] [--client-secret <secret>]` | 添加一个位于某个地址的MCP服务器 |
 | `aristra mcp add-json [-s scope] <name> <json> [--client-secret <secret>]` | 从JSON添加一个服务器 |
-| `aristra mcp add-from-claude-desktop [-s scope] [name...]` | 迁移Claude Desktop的程序（stdio）服务器（macOS） |
+| `aristra mcp add-from-claude-desktop [-s scope] [name...]` | 迁移Claude Desktop的程序（stdio）服务器（macOS）。不能与`--remote`或`--computer`一起使用 |
 | `aristra mcp list [--json]`, `get <name>`, `test <name>`, `remove [-s scope] <name>` | 列出、查看、试用或删除服务器 |
 | `aristra mcp reset-project-choices` | 清除你对这个项目`.mcp.json`服务器的批准 |
 | `aristra mcp trust <name>`, `untrust <name>` | 让某个服务器的工具无需询问即可运行（local或project服务器只在这个项目中），或取消这一设置 |
@@ -147,8 +147,8 @@ aristra pull <session> [--folder <path>]
 | 命令 | 作用 |
 |---|---|
 | `aristra config get [key] [--json]` | 当前生效的设置，以及每项来自哪里 |
-| `aristra config set <key> <value> [--project \| --local]` | 修改设置，写入你的文件或项目的文件 |
-| `aristra config edit [--project \| --local]` | 在你的编辑器中打开设置文件 |
+| `aristra config set <key> <value> [--project \| --local]` | 修改设置，写入你的文件或项目的文件。你的主文件夹没有项目设置，所以在那里`--project`会被拒绝 |
+| `aristra config edit [--project \| --local]` | 在你的编辑器中打开设置文件。不能与`--remote`或`--computer`一起使用：在那里请使用`aristra config set` |
 | `aristra import <claude-code\|codex>` | 从Claude Code或Codex迁移你的指令、MCP服务器、权限规则、默认模式、钩子、技能、智能体和命令。会先显示预览。`--yes=<digest>`应用已勾选的项目（你自己的，不包括技能），`--only <id>`选择项目，包括技能和文件夹自己的项目，`--dry-run`显示结果，`--json`以JSON格式打印结果 |
 
 ## 支持
