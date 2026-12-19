@@ -21,9 +21,9 @@ Aristra Code は、ツールを呼び出すたびに、その前に、実行す�
 
 **切り替え**は、Shift+Tab（Manual、Accept edits、Plan、チャットで使える場合は Bypass permissions、そして Auto の順）か `/mode <name>` で行います。切り替えは次のツールの呼び出しから適用され、すでに待機中の承認も改めて確認されます。新しいモードで許可されるものは実行されます。
 
-**開始時のモード**は、`--permission-mode`、なければ設定の `permissions.defaultMode`、それもなければ Manual です。
+**開始時のモード**は、新しいチャットでは `--dangerously-skip-permissions` か `--permission-mode`、なければ設定の `permissions.defaultMode`、それもなければ Manual です。既存のチャット（`--continue`、`--resume`、または選んだチャット）は、`--permission-mode` か `--dangerously-skip-permissions` で切り替えない限り、そのモードのままです。
 
-**モードをオフにする**：`permissions.disableAutoMode: "disable"` で Auto をオフにします。Bypass permissions は、`--dangerously-skip-permissions`、`--allow-dangerously-skip-permissions`、`--permission-mode bypassPermissions` のいずれかで始めたチャットでのみ使え、初回に警告が表示され、root では（`IS_SANDBOX=1` でない限り）拒否されます。また、[管理ポリシー](/ja/code/configure/managed-policy)でオフにできます。Aristra Desktop では提供されていません。
+**モードをオフにする**：`permissions.disableAutoMode: "disable"` で Auto をオフにします。Bypass permissions を使えるのは、`--dangerously-skip-permissions`、`--allow-dangerously-skip-permissions`、`--permission-mode bypassPermissions` のいずれかを付けて `aristra` を起動したとき、または設定の `permissions.defaultMode` が `"bypassPermissions"` のときだけです（新しいチャットでも、続けるチャットでも同じです）。初回に警告が表示され、root では（`IS_SANDBOX=1` でない限り）拒否されます。また、[管理ポリシー](/ja/code/configure/managed-policy)でオフにできます。Aristra Desktop では提供されていません。
 
 ## ルール
 

@@ -21,9 +21,9 @@ Las aprobaciones son el aviso de seguridad. El [sandbox](/es/code/configure/sand
 
 **Cambia de modo** con Shift+Tab (Manual, Accept edits, Plan, luego Bypass permissions si el chat puede usarlo, y luego Auto) o con `/mode <name>`. Un cambio se aplica desde la siguiente llamada a una herramienta, y una aprobación que ya está esperando se vuelve a comprobar: si el nuevo modo la permite, se ejecuta.
 
-**El modo inicial** viene de `--permission-mode` o, si no, de `permissions.defaultMode` en tu configuración o, si no, es Manual.
+**El modo inicial** de un chat nuevo viene de `--dangerously-skip-permissions` o de `--permission-mode`; si no, de `permissions.defaultMode` en tu configuración, y si no, es Manual. Un chat que ya existe (`--continue`, `--resume`, o uno que elijas) mantiene su modo, salvo que `--permission-mode` o `--dangerously-skip-permissions` lo cambie.
 
-**Desactivar modos.** `permissions.disableAutoMode: "disable"` desactiva Auto. Bypass permissions solo está disponible en un chat iniciado con `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions` o `--permission-mode bypassPermissions`, muestra una advertencia la primera vez, se rechaza para root (salvo con `IS_SANDBOX=1`) y una [política gestionada](/es/code/configure/managed-policy) puede desactivarlo. Aristra Desktop no lo ofrece.
+**Desactivar modos.** `permissions.disableAutoMode: "disable"` desactiva Auto. Bypass permissions solo se ofrece cuando inicias `aristra` con `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions` o `--permission-mode bypassPermissions`, o con `permissions.defaultMode: "bypassPermissions"` en tu configuración, para un chat nuevo o uno que continúes. Muestra una advertencia la primera vez, se rechaza para root (salvo con `IS_SANDBOX=1`) y una [política gestionada](/es/code/configure/managed-policy) puede desactivarlo. Aristra Desktop no lo ofrece.
 
 ## Reglas
 
