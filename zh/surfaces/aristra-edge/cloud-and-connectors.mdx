@@ -1,0 +1,120 @@
+---
+title: "云端模型、搜索和连接器"
+sidebarTitle: "云端、搜索和连接器"
+description: "在Aristra Edge主机上，在你所在组织的管理员允许之前，不会有任何内容发往云端模型、网页搜索或MCP服务器。如何逐项允许，以及你所在组织的密钥如何做到任何人都拿不到。"
+---
+
+Aristra Edge主机使用它自己的模型工作。默认情况下，不会有任何内容离开主机，发往云端模型、网页搜索或MCP服务器。作为你所在组织的管理员，你可以通过ssh使用主机的管理命令，选择允许哪些内容离开（参见[管理Aristra Edge](/zh/surfaces/aristra-edge/admin)）。
+
+更改无需重启即可生效：每个人的运行时会在下一次调用时重新读取它。
+
+## 你所在组织的密钥
+
+主机把你所在组织用于模型服务商、搜索服务商和MCP服务器的密钥保存在它的密钥服务中。密钥服务以root身份运行，与所有人的运行时分开。运行时把调用发给密钥服务，由密钥服务加上密钥，再把调用转发到对应服务自己的地址。因此大家能使用密钥却不持有密钥，Aristra在主机上运行的任何命令也都无法显示密钥。
+
+- **输入密钥**：管理命令会逐个询问密钥，输入时不显示，也可以从标准输入读取。它从不接受写在命令行中的密钥，因为主机上的其他人可能看到命令行。
+- **查看保存了什么**：没有任何命令会打印密钥。`list`和`show`只列出保存了哪些密钥，从不显示密钥本身。
+
+## 云端模型
+
+只有当你允许某个云端服务商、并且有它的密钥时，个人的对话才能使用这个服务商：可以是你所在组织的密钥；如果你允许大家使用自己的密钥，也可以是这个人自己的密钥。
+
+```sh
+sudo aristra-edge keys set anthropic       # asks for the key
+sudo aristra-edge cloud allow anthropic openai
+sudo aristra-edge cloud show
+```
+
+| ID | 服务商 |
+|---|---|
+| `anthropic` | Anthropic |
+| `openai` | OpenAI |
+| `gemini` | Google Gemini |
+| `openrouter` | OpenRouter |
+| `fireworks` | Fireworks AI |
+| `deepseek` | DeepSeek |
+| `xai` | xAI |
+| `moonshot` | Kimi（Moonshot） |
+| `zai` | Z.AI（GLM） |
+| `minimax` | MiniMax |
+| `chatgpt` | 个人自己的ChatGPT套餐 |
+| `custom` | 个人自己的自定义端点，位于你的网络之外 |
+
+- **`cloud allow`会替换整个列表**，所以请列出你允许的每一个服务商。不带任何服务商时，它不允许任何服务商。
+- **`keys list`**：列出你持有密钥的服务商。`keys remove <provider>`会删除一个密钥。
+- **把服务商移出列表或删除它的密钥**，会在下一次调用时停止对它的使用。正在使用它的对话会在下一轮被拒绝，并显示一条消息，让对方来询问你。
+- **个人自己的密钥**：`sudo aristra-edge cloud own-keys on`允许大家在Aristra Desktop的**Settings › Models**中，为你允许的服务商使用他们自己的密钥或登录。这时他们自己的密钥优先于你所在组织的密钥。`chatgpt`和`custom`始终是个人自己的账户，所以需要开启这一项。
+- **你自己网络中的模型服务器**，如果以地址（`localhost`或私有IP地址）而不是名称给出，就视为在主机上：无论列表如何设置，大家都可以把它用作自定义端点。
+
+在Aristra Desktop中，调用会离开主机的模型在模型菜单中标有**Leaves this box**。
+
+云端沙箱和云浏览器会在主机之外用个人自己的账户运行其工作，所以在主机上是关闭的。
+
+## 网页搜索
+
+主机只用你设置的方式搜索网页。它从不使用Aristra自己的搜索，因为那需要Aristra账户。
+
+```sh
+sudo aristra-edge search key brave                     # or tavily or exa; asks for the key
+sudo aristra-edge search searxng http://10.0.0.9:8080  # your own SearXNG server
+sudo aristra-edge search show
+```
+
+- **搜索密钥**：主机按Brave、Tavily、Exa的顺序，使用第一个持有密钥的服务商，通过密钥服务进行搜索。`search remove <provider>`会删除一个密钥。
+- **SearXNG服务器**：给出它的地址（不带查询参数），并开启它的JSON输出。`search searxng off`会移除它。同时设置了密钥和SearXNG服务器时，使用密钥。
+- **个人自己的**：`sudo aristra-edge search own-keys on`允许大家用自己的密钥或SearXNG服务器搜索，优先于你所在组织的设置。个人在**Settings › Tools & keys**中添加密钥。
+
+如果这些都没有设置，主机上的对话就没有网页搜索。
+
+## 办公室网络中的网页
+
+Aristra用`web_fetch`工具把网页读成文本，这个工具默认只读取公开网页。要让它读取你办公室网络中的网页（例如你的内网），请列出它们的地址：
+
+```sh
+sudo aristra-edge office set intranet.acme.lan '*.corp.lan' 10.1.0.0/16
+sudo aristra-edge office show
+```
+
+- **名称**让`web_fetch`可以读取该名称在办公室地址上的网页。`*.corp.lan`涵盖`corp.lan`及其下的每个名称。
+- **网络**让它可以读取直接写成该网络内地址的网址，例如`http://10.1.2.3/`。
+- **限制**：不能是包含所有地址的网络，最多200个条目。`office set`后面什么都不跟时会清空列表。
+
+这个列表向`web_fetch`开放办公室地址，也向大家设置的HTTP钩子和WebSocket监视器开放。主机的浏览器`browser_exec`，以及Aristra在主机上运行的命令，能访问你的网络允许主机访问的一切，包括办公室地址。要让它们无法访问网络的某一部分，请使用你的防火墙。
+
+## MCP服务器
+
+MCP服务器为Aristra提供来自你其他系统的工具。主机上有两种：
+
+| | 由谁添加 | 谁可以使用 |
+|---|---|---|
+| **主机的服务器** | 你，用`mcp add` | 主机上的每个人，作为受信任的服务器 |
+| **个人自己的服务器** | 每个人，在**Settings › Connectors**中 | 只有这个人自己，并且只能是你允许的服务器 |
+
+### 主机的服务器
+
+```sh
+sudo aristra-edge mcp add wiki --url https://wiki.acme.lan/mcp
+sudo aristra-edge mcp secret wiki Authorization        # asks for the value
+sudo aristra-edge mcp add tickets -- /opt/acme/tickets-mcp --read-only
+sudo aristra-edge mcp list
+```
+
+- **通过地址访问的服务器**：使用`--url`。加上`--header "Name: value"`可以为每次调用附带一个请求头。主机上的每个人都能读取服务器列表，所以带有凭据的请求头或地址（例如`Authorization`、cookie或API密钥）在那里会被拒绝。
+- **共享机密**：`mcp secret <name> <header>`。密钥服务会把这个请求头加到每次调用中，并从服务器的响应中去掉机密。机密至少需要8个字符。只有通过地址访问的服务器才能使用共享机密。
+- **普通`http://`**：主机之外使用`http://`地址的服务器只能通过密钥服务访问，所以请为它设置共享机密。否则请使用`https://`。
+- **程序**：在`--`之后写上程序及其参数。每个人的运行时会以这个人的身份启动它。
+- **修改**：`mcp forget <name> [<header>]`会删除一个共享机密或全部共享机密。`mcp remove <name>`会把服务器连同它的机密一起从列表中移除。已经在列表中的名称会被拒绝：请先移除它。
+
+### 个人自己的服务器
+
+个人添加的服务器只有在你允许后才会运行。允许时要给出确切的地址，或确切的程序及参数，绝不能使用匹配模式。随文件夹的`.mcp.json`或插件一起提供的服务器也是如此。在你允许之前，这个服务器在列表中会显示**Your organization's policy does not allow this MCP server.**
+
+```sh
+sudo aristra-edge mcp allow --url https://mcp.example.com/mcp
+sudo aristra-edge mcp allow -- /opt/acme/notes-mcp --stdio
+sudo aristra-edge mcp disallow --url https://mcp.example.com/mcp
+```
+
+规则必须完全匹配：地址逐字符相同，或者程序及参数相同，所以请把你允许的地址或命令交给大家。服务器的工具能看到个人对话交给它们的内容，所以只允许你所在组织选定的服务。取消允许后，某人添加的服务器最迟会在这个人的下一轮时停止。
+
+`mcp list`会显示主机的服务器、它们共享机密的请求头名称（但从不显示值），以及大家可以添加的服务器。状态视图还会显示每个服务器是由谁、在什么时候加入列表的。

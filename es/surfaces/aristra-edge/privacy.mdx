@@ -1,0 +1,56 @@
+---
+title: "Qué sale del equipo"
+sidebarTitle: "Qué sale del equipo"
+description: "Qué envía hacia fuera un equipo Aristra Edge, y adónde: la comprobación nocturna de actualizaciones de Aristra, las actualizaciones de Ubuntu, lo que configuró tu organización y los sitios a los que llega el trabajo de las personas. Los chats, la memoria y los archivos de las personas se quedan en el equipo."
+---
+
+Un equipo Aristra Edge mantiene el trabajo de tu organización en tu oficina. Los chats, la memoria y los archivos de las personas se quedan en él, y su modelo se ejecuta en él. Lo que sale va adonde eligió tu organización, y la vista de estado del administrador enumera los modelos en la nube, la búsqueda y los servidores MCP que permite.
+
+## Qué sale
+
+| Qué | Adónde va | Qué lleva |
+|---|---|---|
+| **La comprobación de actualizaciones de Aristra** | El servidor de versiones de Aristra, `downloads.aristralabs.com`, cada noche | La clave pública del equipo, el identificador de su licencia, su versión y su plataforma, y un hash que distingue una máquina de otra. Nada sobre las personas ni su trabajo. Las actualizaciones, los modelos nuevos y una licencia más reciente vuelven por el mismo camino. Aristra solo guarda el primer y el último día en que comprobó cada equipo, y la versión que ejecutaba. El administrador puede desactivar la comprobación, lo que también impide que llegue una licencia más reciente |
+| **Las actualizaciones de Ubuntu y la hora** | Los servidores espejo y de hora de Ubuntu | Solicitudes de actualizaciones de seguridad y de la hora |
+| **Modelos en la nube** | Los proveedores que permite tu organización | Un chat con un modelo marcado como **Leaves this box**: el chat y lo que Aristra lee para él |
+| **Búsqueda web** | El proveedor de búsqueda o el servidor SearXNG que configuró tu organización, y los de las personas si el administrador los permite | Las búsquedas |
+| **Servidores MCP** | Los servidores que añadió o permite tu organización | Lo que un chat les da a las herramientas del servidor |
+| **El propio trabajo** | Los sitios a los que llega el trabajo de las personas | Las páginas que Aristra lee o por las que navega, y lo que descargan los comandos, como código de un host de git o paquetes de un registro. Tu firewall decide a qué sitios llega el equipo |
+
+Los modelos en la nube, la búsqueda web y los servidores MCP están desactivados hasta que el administrador de tu organización los activa: consulta [Modelos en la nube, búsqueda y conectores](/es/surfaces/aristra-edge/cloud-and-connectors).
+
+## Qué se queda en el equipo
+
+- **Chats, memoria y archivos.** Cada persona tiene su propio usuario en el equipo. Sus chats, su memoria y sus archivos están en su carpeta personal de allí, que las demás personas que usan el equipo no pueden abrir. La carpeta compartida, `/srv/aristra/shared`, es el único lugar donde todos leen y escriben.
+- **El modelo.** El propio modelo del equipo se ejecuta en el equipo. Un chat con él no envía nada a ningún proveedor de modelos.
+- **Las claves de tu organización.** El servicio de claves del equipo las guarda, y envía cada una solo a su propio proveedor. Las personas usan una clave sin tenerla, y ningún comando que Aristra ejecute en el equipo puede mostrar una. Solo root puede leerlas. Las claves propias de una persona se guardan en su carpeta personal del equipo, y también van solo a su propio proveedor.
+
+## Qué llega a Aristra
+
+Solo la comprobación nocturna de actualizaciones, y una actualización que el administrador inicia a mano. Un equipo no tiene cuenta de Aristra, así que desde él no llega nada a los servidores de Aristra: ni chats, ni uso, ni telemetría. La búsqueda propia de Aristra, el navegador en la nube, los sandboxes en la nube, Craft, las sesiones en la nube y compartir a la web no están en un equipo.
+
+Aristra Desktop, conectado a un equipo, solo funciona con el equipo. No inicia sesión en Aristra, y no hace ninguna llamada al sitio web ni a los servicios de Aristra. Un enlace que abre, como la página de inicio de sesión de un servidor MCP propio, se abre en tu propio navegador.
+
+Un equipo tampoco se conecta por sí solo a otros sitios: no añade el catálogo oficial de plugins desde GitHub ni actualiza los plugins por sí solo, a diferencia de Aristra en un Mac.
+
+## Quién puede ver qué
+
+- **Cada persona** ve sus propios chats, su memoria y sus archivos, y la carpeta compartida.
+- **El administrador** tiene root en el equipo, y root puede leer todos sus archivos. El administrador también tiene la contraseña de las copias de seguridad, que incluyen la carpeta personal de cada persona y las claves de tu organización. Los registros de los servicios del equipo, que root puede leer, nombran a cada persona que inicia sesión, con su dirección, y a la persona que hay detrás de cada llamada que pasa por el servicio de claves.
+- **Aristra** no tiene ninguna cuenta entre las de las personas que usan el equipo. La cuenta de administrador del equipo, `aristra-admin`, se configuró en la oficina de Aristra, con una contraseña establecida allí, y también acepta la clave ssh de la oficina de Aristra. Como cualquier inicio de sesión por ssh, funciona desde cualquier lugar desde el que tu red deje llegar ssh al equipo: normalmente en tus instalaciones o mediante tu VPN. El administrador puede cambiar su contraseña con `passwd` y quitar la clave de Aristra de `~aristra-admin/.ssh/authorized_keys`.
+
+## Compruébalo por tu cuenta
+
+Si eres el administrador, `sudo aristra-edge status` enumera lo que puede salir del equipo, bajo tres encabezados:
+
+| Línea | Qué enumera |
+|---|---|
+| **Cloud models** | Cada proveedor que permites, si tienes una clave para él y si las personas pueden usar sus propias claves |
+| **Search** | Las claves de búsqueda que tienes y tu servidor SearXNG, y si las personas pueden usar los suyos |
+| **MCP servers** | Cada servidor de la lista del equipo, quién lo añadió y cuándo, los nombres de las cabeceras de sus secretos compartidos, y los servidores que pueden añadir las personas |
+
+Cada uno también muestra, como **last used**, cuándo se usó por última vez la clave o el secreto de tu organización: la hora de su última llamada, no quién la hizo. Solo la tienen las llamadas que pasan por el servicio de claves. Una llamada con la clave propia de una persona, o a un servidor MCP al que cada runtime llega directamente, no tiene hora de último uso: solo aparece en los chats de esa persona.
+
+## Ninguna vía de entrada desde internet
+
+El equipo no abre ninguna vía de entrada desde internet: ni un servidor de retransmisión, ni acceso remoto a través de Aristra. En tu red, solo deja entrar ssh, su puerta de enlace (gate) y las consultas de su nombre. Las personas que están fuera de la oficina llegan a él mediante tu propia VPN, si tienes una. El firewall del equipo deja entrar ssh y la puerta de enlace desde cualquier dirección, así que si internet puede llegar a ellos depende de tu router: no redirijas esos puertos al equipo.

@@ -1,0 +1,56 @@
+---
+title: "What leaves the box"
+sidebarTitle: "What leaves the box"
+description: "What an Aristra Edge box sends out, and where: Aristra's nightly update check, Ubuntu's updates, what your organisation set up, and the sites people's work reaches. People's chats, memory and files stay on the box."
+---
+
+An Aristra Edge box keeps your organisation's work in your office. People's chats, memory and files stay on it, and its model runs on it. What goes out goes where your organisation chose, and the admin's status view lists the cloud models, search and MCP servers it allows.
+
+## What goes out
+
+| What | Goes to | What it carries |
+|---|---|---|
+| **Aristra's update check** | Aristra's release host, `downloads.aristralabs.com`, each night | The box's public key, its licence's id, its version and platform, and a hash that tells one machine from another. Nothing about people or their work. Updates, new models and a newer licence come back the same way. Aristra keeps only the first and last day each box checked, and the version it ran. The admin can turn the check off, which also stops a newer licence arriving |
+| **Ubuntu's updates and the time** | Ubuntu's mirrors and time servers | Requests for security updates, and for the time |
+| **Cloud models** | The providers your organisation allows | A chat on a model marked **Leaves this box**: the chat and what Aristra reads for it |
+| **Web search** | The search provider or SearXNG server your organisation set up, and people's own if the admin allows them | The searches |
+| **MCP servers** | The servers your organisation added or allows | What a chat gives the server's tools |
+| **The work itself** | The sites people's work reaches | Pages Aristra reads or browses, and what commands fetch, such as code from a git host or packages from a registry. Your firewall decides which sites the box reaches |
+
+Cloud models, web search and MCP servers are off until your organisation's admin turns them on: see [Cloud models, search and connectors](/surfaces/aristra-edge/cloud-and-connectors).
+
+## What stays on the box
+
+- **Chats, memory and files.** Each person is their own user on the box. Their chats, memory and files are in their home folder there, which other people on the box can't open. The shared folder, `/srv/aristra/shared`, is the one place everyone reads and writes.
+- **The model.** The box's own model runs on the box. A chat on it sends nothing to a model provider.
+- **Your organisation's keys.** The box's keys service holds them, and sends each only to its own provider. People use a key without holding it, and no command Aristra runs on the box can show one. Only root can read them. A person's own keys are kept in their home on the box, and also go only to their own provider.
+
+## What goes to Aristra
+
+Only the nightly update check, and an update the admin starts by hand. A box has no Aristra account, so nothing reaches Aristra's servers from it: no chats, no usage and no telemetry. Aristra's own search, cloud browser, cloud sandboxes, Craft, cloud sessions and sharing to the web aren't on a box.
+
+Aristra Desktop, connected to a box, works only with the box. It doesn't sign in to Aristra, and makes no call to Aristra's website or services. A link it opens, such as the sign-in page of an MCP server of your own, opens in your own browser.
+
+Nor does a box reach out by itself elsewhere: it doesn't add the official plugin catalog from GitHub, or update plugins by itself, as Aristra does on a Mac.
+
+## Who can see what
+
+- **Each person** sees their own chats, memory and files, and the shared folder.
+- **The admin** has root on the box, and root can read every file on it. The admin also holds the password to the backups, which include each person's home and your organisation's keys. The box's service logs, which root can read, name each person who signs in, with their address, and the person behind each call through the keys service.
+- **Aristra** has no account among the box's people. The box's admin account, `aristra-admin`, was set up at Aristra's office, with a password set there, and also accepts Aristra's office ssh key. Like any ssh sign-in, it works from wherever your network lets ssh reach the box: normally on site, or through your VPN. The admin can change its password with `passwd`, and remove Aristra's key from `~aristra-admin/.ssh/authorized_keys`.
+
+## Check it yourself
+
+As the admin, `sudo aristra-edge status` lists what may leave the box, under three headings:
+
+| Line | Lists |
+|---|---|
+| **Cloud models** | Each provider you allow, whether you hold a key for it, and whether people may use their own keys |
+| **Search** | The search keys you hold and your SearXNG server, and whether people may use their own |
+| **MCP servers** | Each server on the box's list, who added it and when, the header names of its shared secrets, and the servers people may add |
+
+Each also shows when your organisation's key or secret was **last used**: the time of its last call, not who made it. Only calls through the keys service have one. A call on a person's own key, or to an MCP server each runtime reaches directly, has no last-used time: it shows only in that person's chats.
+
+## No way in from the internet
+
+The box opens no way in from the internet: no relay, and no remote access through Aristra. On your network, it lets in only ssh, its gate and the lookups of its name. People outside the office reach it through your own VPN, if you have one. The box's firewall lets ssh and the gate in from any address, so whether the internet can reach them is up to your router: don't forward those ports to the box.

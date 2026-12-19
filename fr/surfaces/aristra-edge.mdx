@@ -1,0 +1,64 @@
+---
+title: "Aristra Edge"
+sidebarTitle: "Vue d'ensemble"
+description: "Un ordinateur qu'Aristra construit sur commande pour votre organisation, et qui fait tourner Aristra et son propre modèle dans vos locaux. Vos équipes l'utilisent depuis Aristra Desktop ou un terminal, sans compte Aristra. Sur demande."
+---
+
+Aristra Edge est un ordinateur qu'Aristra fournit à votre organisation, avec Aristra installé dessus pour vos équipes. Il se trouve dans vos locaux, sur votre propre réseau. Chaque personne s'y connecte depuis Aristra Desktop sur son Mac, ou depuis un terminal. Aristra travaille alors pour elle sur cet ordinateur : le modèle y tourne, et ses chats, sa mémoire et ses fichiers y restent.
+
+Aristra Desktop et la commande d'administration appellent un ordinateur Aristra Edge « the box », et ces pages l'appellent le boîtier.
+
+<Note>
+Aristra Edge est construit sur commande. Aristra définit chaque boîtier pour son organisation : la machine, le nombre de personnes qui l'utilisent et son modèle. Pour vous renseigner, écrivez à [company@aristralabs.com](mailto:company@aristralabs.com).
+</Note>
+
+## En quoi il diffère d'un compte Aristra
+
+| | Un compte Aristra | Aristra Edge |
+|---|---|---|
+| Où Aristra s'exécute | Aristra Cloud, votre propre ordinateur ou un ordinateur cloud | Le boîtier, dans vos locaux |
+| Connexion | Le compte Aristra de chaque personne | Le compte de chaque personne sur le boîtier, que crée votre administrateur |
+| Modèles | Les modèles d'Aristra sur votre solde, ou un modèle à vous | Le modèle propre au boîtier. Des modèles cloud seulement si votre administrateur les autorise |
+| Chats, mémoire et fichiers | Dans votre compte, ou sur votre ordinateur | Sur le boîtier |
+| Recherche web et connecteurs | La recherche d'Aristra, et les connecteurs avec un forfait | La clé de recherche et les serveurs MCP propres à votre organisation, si votre administrateur les ajoute |
+| Comment l'obtenir | Une inscription, puis un forfait ou des recharges | Sur demande : chaque boîtier est défini pour son organisation, sur devis |
+
+Craft, les chats cloud, Telegram, Remote Control, le panneau navigateur, la dictée, les importations et les pages de votre compte nécessitent un compte Aristra : ils ne sont donc pas sur le boîtier.
+
+## Ce qui tourne sur le boîtier
+
+- **Un Aristra pour chaque personne.** Chaque personne a son propre runtime, sous son propre utilisateur sur le boîtier, avec ses propres chats, sa mémoire, ses dossiers et ses tâches planifiées. Les personnes sur le boîtier ne peuvent pas lire ceux des autres.
+- **Le modèle du boîtier.** Son moteur fait tourner le modèle qu'Aristra a configuré pour le boîtier, pour tout le monde, et les nouveaux chats démarrent dessus.
+- **Un navigateur.** Aristra lit et utilise les pages web avec le navigateur propre au boîtier.
+- **La passerelle (gate).** C'est la porte d'entrée d'Aristra Desktop : elle gère la connexion des personnes, et ne parle que TLS, avec le certificat du boîtier. Un navigateur web n'en obtient aucune page.
+- **Le service de clés.** Il détient les clés de votre organisation, si votre administrateur en ajoute, et les ajoute aux appels qu'il transmet. Aucun chat de qui que ce soit ne peut les lire.
+- **Le service de mise à jour et les sauvegardes.** Les mises à jour d'Aristra s'installent la nuit, dans une plage horaire que choisit votre administrateur. Les sauvegardes s'exécutent chaque nuit, une fois que votre administrateur a indiqué où les envoyer.
+
+Les personnes et l'administrateur peuvent aussi joindre le boîtier depuis un terminal, avec ssh.
+
+## Qui fait quoi
+
+| Qui | Ce qu'il fait | À lire |
+|---|---|---|
+| Aristra | Construit le boîtier, le configure pour votre organisation et envoie ses mises à jour | |
+| Votre administrateur | Branche le boîtier sur votre réseau, crée le compte de chaque personne, et décide des mises à jour, des sauvegardes et de ce qui peut sortir du boîtier | [Administrer Aristra Edge](/fr/surfaces/aristra-edge/admin) |
+| Chaque personne | Ajoute le boîtier dans Aristra Desktop, vérifie son empreinte, se connecte et travaille | [Utiliser Aristra Edge](/fr/surfaces/aristra-edge/use) |
+
+## La licence
+
+Chaque boîtier fonctionne avec une licence qu'Aristra signe pour ce seul boîtier. Elle indique pour combien de personnes le boîtier est prévu, c'est-à-dire ses places, et jusqu'à quand le boîtier reçoit des mises à jour. Personne n'active quoi que ce soit. Le boîtier n'a besoin d'aucun compte Aristra ni d'aucun serveur d'Aristra pour fonctionner : seules ses mises à jour viennent d'Aristra.
+
+La licence n'arrête jamais le boîtier. Une fois ses mises à jour terminées, le boîtier continue de faire tourner la version qu'il a. Consultez [La licence et ses places](/fr/surfaces/aristra-edge/admin).
+
+## Ce qu'il vous faut
+
+- **Aristra Desktop** sur un Mac, pour chaque personne qui utilise l'app. Elle n'est pas encore disponible au téléchargement.
+- **Un terminal avec ssh**, sur n'importe quel ordinateur, Windows compris, pour toute autre personne.
+- **Une connexion filaire au réseau de vos locaux**, et un accès sortant à Internet pour les mises à jour. Consultez [Le brancher sur le réseau](/fr/surfaces/aristra-edge/admin).
+
+<CardGroup cols={2}>
+  <Card title="Utiliser Aristra Edge" icon="desktop" href="/fr/surfaces/aristra-edge/use">Ajoutez le boîtier dans Aristra Desktop, vérifiez son empreinte et connectez-vous.</Card>
+  <Card title="Administrer Aristra Edge" icon="server" href="/fr/surfaces/aristra-edge/admin">Pour votre administrateur : le réseau, les comptes, le certificat, les mises à jour, la licence et les sauvegardes.</Card>
+  <Card title="Modèles cloud, recherche et connecteurs" icon="plug" href="/fr/surfaces/aristra-edge/cloud-and-connectors">Ce que votre organisation permet aux personnes d'utiliser au-delà du boîtier.</Card>
+  <Card title="Ce qui sort du boîtier" icon="shield" href="/fr/surfaces/aristra-edge/privacy">Chaque connexion qu'établit le boîtier, et qui en décide.</Card>
+</CardGroup>

@@ -1,0 +1,120 @@
+---
+title: "Modelos en la nube, búsqueda y conectores"
+sidebarTitle: "Nube, búsqueda y conectores"
+description: "En un equipo Aristra Edge, nada va a un modelo en la nube, a una búsqueda web ni a un servidor MCP hasta que el administrador de tu organización lo permite. Cómo permitir cada uno, y cómo las claves de tu organización quedan fuera del alcance de todos."
+---
+
+Un equipo Aristra Edge funciona con su propio modelo. De fábrica, nada sale de él hacia un modelo en la nube, una búsqueda web o un servidor MCP. Como administrador de tu organización, eliges qué puede salir, con el comando de administración del equipo por ssh (consulta [Administrar Aristra Edge](/es/surfaces/aristra-edge/admin)).
+
+Un cambio se aplica sin reiniciar: el runtime de cada persona lo vuelve a leer en su siguiente llamada.
+
+## Las claves de tu organización
+
+El equipo guarda las claves de tu organización, para proveedores de modelos, proveedores de búsqueda y servidores MCP, en su servicio de claves. Este se ejecuta como root, separado de los runtimes de todos. Un runtime envía su llamada al servicio de claves, que añade la clave y pasa la llamada a la propia dirección de ese servicio. Así, las personas usan una clave sin tenerla, y ningún comando que Aristra ejecute en el equipo puede mostrar una.
+
+- **Escribir una clave.** El comando de administración pide cada clave sin mostrarla mientras escribes, o la lee de la entrada estándar. Nunca acepta una clave en la línea de comandos, que otros usuarios del equipo podrían ver.
+- **Ver lo que se guarda.** Ningún comando imprime una clave. `list` y `show` nombran lo que se guarda, nunca la clave en sí.
+
+## Modelos en la nube
+
+El chat de una persona solo puede usar un proveedor en la nube cuando permites el proveedor y hay una clave para él: la de tu organización, o la propia de la persona si dejas que las personas usen las suyas.
+
+```sh
+sudo aristra-edge keys set anthropic       # asks for the key
+sudo aristra-edge cloud allow anthropic openai
+sudo aristra-edge cloud show
+```
+
+| Id | Proveedor |
+|---|---|
+| `anthropic` | Anthropic |
+| `openai` | OpenAI |
+| `gemini` | Google Gemini |
+| `openrouter` | OpenRouter |
+| `fireworks` | Fireworks AI |
+| `deepseek` | DeepSeek |
+| `xai` | xAI |
+| `moonshot` | Kimi (Moonshot) |
+| `zai` | Z.AI (GLM) |
+| `minimax` | MiniMax |
+| `chatgpt` | El plan de ChatGPT propio de una persona |
+| `custom` | El endpoint personalizado propio de una persona, fuera de tu red |
+
+- **`cloud allow` reemplaza la lista,** así que nombra todos los proveedores que permites. Sin ningún proveedor, no permite ninguno.
+- **`keys list`** nombra los proveedores para los que tienes una clave. `keys remove <provider>` elimina una clave.
+- **Quitar un proveedor de la lista, o eliminar su clave,** detiene su uso en la siguiente llamada. Un chat que lo usa se rechaza en su siguiente turno, con un mensaje para que te pregunten.
+- **Las claves propias de las personas.** `sudo aristra-edge cloud own-keys on` permite que las personas usen su propia clave o su propio inicio de sesión para un proveedor que permites, desde **Settings › Models** en Aristra Desktop. Entonces su propia clave tiene prioridad sobre la de tu organización. `chatgpt` y `custom` siempre son la cuenta propia de una persona, así que necesitan esta opción activada.
+- **Un servidor de modelos en tu propia red,** indicado por su dirección (`localhost` o una dirección IP privada) y no por un nombre, cuenta como si estuviera en el equipo: las personas pueden usarlo como endpoint personalizado diga lo que diga la lista.
+
+En Aristra Desktop, un modelo cuyas llamadas salen del equipo aparece marcado con **Leaves this box** en el menú de modelos.
+
+Los sandboxes en la nube y los navegadores en la nube, que ejecutarían el trabajo de una persona en su propia cuenta fuera del equipo, están desactivados en un equipo.
+
+## Búsqueda web
+
+Un equipo solo busca en la web con lo que configuras. Nunca usa la búsqueda propia de Aristra, que necesita una cuenta de Aristra.
+
+```sh
+sudo aristra-edge search key brave                     # or tavily or exa; asks for the key
+sudo aristra-edge search searxng http://10.0.0.9:8080  # your own SearXNG server
+sudo aristra-edge search show
+```
+
+- **Una clave de búsqueda.** El equipo busca con el primero de Brave, Tavily y Exa para el que tenga una clave, a través del servicio de claves. `search remove <provider>` elimina una clave.
+- **Un servidor SearXNG.** Indica su dirección, sin cadena de consulta, y activa su salida JSON. `search searxng off` lo quita. Si están configurados una clave y un servidor SearXNG, se usa la clave.
+- **Los propios de las personas.** `sudo aristra-edge search own-keys on` permite que las personas busquen con su propia clave o su propio servidor SearXNG, antes que con los de tu organización. Una persona añade una clave en **Settings › Tools & keys**.
+
+Sin ninguno de estos, los chats del equipo no tienen búsqueda web.
+
+## Páginas en la red de tu oficina
+
+Aristra lee una página web como texto con su herramienta `web_fetch`, que de forma predeterminada solo lee páginas públicas. Para que pueda leer páginas de la red de tu oficina, como tu intranet, enumera sus direcciones:
+
+```sh
+sudo aristra-edge office set intranet.acme.lan '*.corp.lan' 10.1.0.0/16
+sudo aristra-edge office show
+```
+
+- **Un nombre** permite que `web_fetch` lea ese nombre en una dirección de la oficina. `*.corp.lan` cubre `corp.lan` y todos los nombres que hay bajo él.
+- **Una red** le permite leer una dirección escrita como una dirección de esa red, como `http://10.1.2.3/`.
+- **Límites.** Nunca una red que abarque todas las direcciones, y como máximo 200 entradas. `office set` sin nada detrás vacía la lista.
+
+La lista abre las direcciones de la oficina a `web_fetch`, y a los hooks HTTP y los monitores WebSocket que configuran las personas. El navegador del equipo, `browser_exec`, y los comandos que Aristra ejecuta en el equipo llegan a todo lo que tu red le deja alcanzar al equipo, incluidas las direcciones de la oficina. Para mantenerlos fuera de una parte de tu red, usa tu firewall.
+
+## Servidores MCP
+
+Los servidores MCP le dan a Aristra herramientas de tus otros sistemas. Un equipo tiene dos tipos:
+
+| | Quién lo añade | Quién lo recibe |
+|---|---|---|
+| **Los servidores del equipo** | Tú, con `mcp add` | Todas las personas que usan el equipo, como servidor de confianza |
+| **Los propios de cada persona** | Cada persona, en **Settings › Connectors** | Solo esa persona, y solo los servidores que permites |
+
+### Los servidores del equipo
+
+```sh
+sudo aristra-edge mcp add wiki --url https://wiki.acme.lan/mcp
+sudo aristra-edge mcp secret wiki Authorization        # asks for the value
+sudo aristra-edge mcp add tickets -- /opt/acme/tickets-mcp --read-only
+sudo aristra-edge mcp list
+```
+
+- **Un servidor al que se llega por su dirección:** `--url`. Añade `--header "Name: value"` para una cabecera que lleve cada llamada. Todos los que usan el equipo pueden leer la lista de servidores, así que allí se rechaza una cabecera o una dirección que lleve una credencial, como `Authorization`, una cookie o una clave de API.
+- **Un secreto compartido:** `mcp secret <name> <header>`. El servicio de claves añade la cabecera a cada llamada, y quita el secreto de lo que responde el servidor. Un secreto tiene al menos 8 caracteres. Solo lo acepta un servidor al que se llega por su dirección.
+- **`http://` sin cifrar:** a un servidor fuera del equipo con una dirección `http://` solo se llega a través del servicio de claves, así que dale un secreto compartido. Si no, usa `https://`.
+- **Un programa:** después de `--`, el programa y sus argumentos. El runtime de cada persona lo inicia, como esa persona.
+- **Cambiarlo:** `mcp forget <name> [<header>]` elimina un secreto compartido, o todos. `mcp remove <name>` quita el servidor de la lista, con sus secretos. Un nombre que ya está en la lista se rechaza: elimínalo primero.
+
+### Los servidores propios de una persona
+
+Un servidor que añade una persona solo se ejecuta una vez que lo permites, por su dirección exacta o por su programa y sus argumentos exactos, nunca con un patrón. Lo mismo vale para un servidor que viene con el `.mcp.json` de una carpeta o con un plugin. Hasta que lo permitas, el servidor aparece en la lista con **Your organization's policy does not allow this MCP server.**
+
+```sh
+sudo aristra-edge mcp allow --url https://mcp.example.com/mcp
+sudo aristra-edge mcp allow -- /opt/acme/notes-mcp --stdio
+sudo aristra-edge mcp disallow --url https://mcp.example.com/mcp
+```
+
+La regla debe coincidir exactamente, con la misma dirección, carácter por carácter, o el mismo programa y los mismos argumentos, así que da a las personas la dirección o el comando que permitiste. Las herramientas de un servidor ven lo que les da el chat de una persona, así que permite solo un servicio que haya elegido tu organización. Una vez que deja de estar permitido, un servidor que alguien añadió se detiene, como tarde, en el siguiente turno de esa persona.
+
+`mcp list` muestra los servidores del equipo, los nombres de las cabeceras de sus secretos compartidos, pero nunca los valores, y los servidores que pueden añadir las personas. La vista de estado añade quién puso cada servidor en la lista y cuándo.

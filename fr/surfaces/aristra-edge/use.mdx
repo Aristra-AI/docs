@@ -1,0 +1,122 @@
+---
+title: "Utiliser Aristra Edge"
+sidebarTitle: "L'utiliser"
+description: "Ajoutez le boîtier Aristra Edge de votre organisation dans Aristra Desktop, vérifiez l'empreinte de son certificat, connectez-vous avec votre compte sur le boîtier, et travaillez dessus depuis l'app ou un terminal."
+---
+
+Votre administrateur vous donne trois choses :
+
+- **The box's address**, par exemple `acme-edge.local` ou `192.168.1.20`.
+- **L'empreinte de son certificat** : 32 paires de lettres et de chiffres, par exemple `3F:A9:0C:…`.
+- **Votre nom et votre mot de passe sur le boîtier.**
+
+Vous utilisez le boîtier depuis Aristra Desktop sur un Mac, ou depuis un terminal sur n'importe quel ordinateur. Aristra Desktop n'est pas encore disponible au téléchargement.
+
+## Ajouter le boîtier dans Aristra Desktop
+
+<Steps>
+  <Step title="Choisissez Connect to Aristra Edge">
+    Sur l'écran de connexion, choisissez **Connect to Aristra Edge**, sous **Create an account**.
+  </Step>
+
+  <Step title="Saisissez l'adresse du boîtier">
+    Dans **The box's address**, saisissez l'adresse que votre administrateur vous a donnée. S'il vous a aussi donné un port, ajoutez-le après un deux-points, par exemple `acme-edge.local:9443`. Choisissez **Continue**.
+  </Step>
+
+  <Step title="Vérifiez l'empreinte">
+    Aristra affiche le nom du boîtier et l'empreinte SHA-256 de son certificat, sur quatre lignes. Comparez-la paire par paire avec celle que votre administrateur vous a donnée. Si elle diffère, choisissez **Back** et demandez à votre administrateur : un autre ordinateur répond peut-être à cette adresse.
+  </Step>
+
+  <Step title="Connectez-vous">
+    Saisissez **Your name on the box** et votre **Password**, puis choisissez **Connect**.
+  </Step>
+</Steps>
+
+Dès lors, l'app ne communique qu'avec ce boîtier. Elle conserve le certificat que vous avez accepté, comme ssh conserve la clé d'un serveur : rien n'est donc installé sur votre Mac, et aucun autre ordinateur ne peut répondre à la place du boîtier.
+
+Un Mac utilise un compte Aristra ou un boîtier, pas les deux. L'écran de connexion ne s'affiche que lorsque vous êtes déconnecté : sur un Mac connecté à un compte Aristra, déconnectez-vous donc d'abord de ce compte.
+
+### Si le certificat a changé
+
+L'app mémorise l'empreinte de chaque boîtier, même après votre déconnexion. Si le boîtier, à une adresse que vous avez déjà utilisée, présente un autre certificat, l'app vous avertit, et **Connect** reste désactivé. Ne saisissez pas votre mot de passe. Demandez à votre administrateur si le boîtier a un nouveau certificat. Si c'est le cas, vérifiez la nouvelle empreinte, cochez **My admin gave me this new fingerprint**, puis choisissez **Connect**.
+
+Tant que vous êtes connecté, l'app ne se connecte jamais à un boîtier qui présente un autre certificat. Elle s'arrête et affiche **This is not the box you added: its certificate has changed. Ask your admin before you connect to it again.** Si le boîtier a un nouveau certificat, déconnectez-vous, ajoutez de nouveau le boîtier et vérifiez sa nouvelle empreinte.
+
+## Rester connecté
+
+- **Votre connexion est conservée** dans le trousseau de votre Mac. Après une mise en veille, un changement de réseau ou un redémarrage du boîtier, l'app se reconnecte sans votre mot de passe.
+- **Le haut de la barre latérale** affiche le nom du boîtier et l'état de la connexion : **Connected**, **Connecting…** ou **Connecting again…** pendant que l'app joint le boîtier, ce qu'elle retente jusqu'à ce que le boîtier réponde. Quand le boîtier refuse la connexion, la barre latérale indique pourquoi, avec un bouton pour réessayer.
+- **Vous devez vous reconnecter** si 30 jours passent sans que l'app établisse une nouvelle connexion au boîtier (elle le fait après une mise en veille, un changement de réseau ou un redémarrage du boîtier), quand votre administrateur change votre mot de passe, ou quand votre administrateur supprime votre compte. L'app affiche **Your sign-in on the box has ended. Sign in again.**
+- **Votre mot de passe** est le même pour l'app et pour ssh. Demandez à votre administrateur de le changer : cela change les deux. Le changer vous-même avec `passwd` via ssh ne change que votre mot de passe ssh.
+- **Pour vous déconnecter**, ouvrez le menu du compte (votre nom, en bas à gauche) et choisissez **Sign out of** suivi du nom du boîtier. Cela met fin à votre connexion sur le boîtier. Vos chats et vos fichiers y restent, et les réponses déjà en cours sur le boîtier continuent. Si le boîtier est injoignable, vous n'êtes déconnecté que sur ce Mac, et votre connexion sur le boîtier prend fin d'elle-même dans les 30 jours, ou quand votre administrateur y met fin.
+
+## Travailler sur le boîtier
+
+Une fois connecté, le boîtier est le seul endroit de l'app, et tout ce que vous faites s'y exécute.
+
+| | Sur le boîtier |
+|---|---|
+| Chats | Enregistrés sur le boîtier, dans votre dossier personnel. Les autres personnes sur le boîtier ne peuvent pas les lire |
+| Dossiers | Des dossiers sur le boîtier. Quand vous choisissez un dossier, l'app liste les dossiers du boîtier, en partant de votre dossier personnel. Aristra ne peut pas lire les fichiers de votre Mac : joignez un fichier, jusqu'à 25 Mo, pour l'envoyer au boîtier |
+| Le dossier partagé | `/srv/aristra/shared`, accessible en lecture et en écriture à tout le monde sur le boîtier. Choisissez-le comme dossier pour travailler sur des fichiers partagés |
+| Commandes | Exécutées sur le boîtier, sous votre propre utilisateur |
+| Modèles | Le modèle propre au boîtier, et les modèles cloud qu'autorise votre organisation, avec sa clé ou, si votre administrateur le permet, la vôtre. Un modèle dont les appels sortent du boîtier affiche **Leaves this box** |
+| Mémoire | Conservée sur le boîtier, dans votre dossier personnel. **Settings › Memory** l'active ou la désactive, sauf si votre administrateur l'a réglée pour tout le monde : le réglage affiche alors **Set by your admin** |
+| Tâches planifiées | Exécutées sur le boîtier selon leur planification, que votre Mac soit allumé ou non |
+| Recherche web | Avec la clé de recherche ou le serveur de recherche de votre organisation, si votre administrateur en a configuré un, ou avec les vôtres, si votre administrateur le permet |
+| Connecteurs | Les serveurs MCP de votre organisation, démarrés pour tout le monde. Vous ne pouvez en ajouter un à vous que si votre administrateur autorise ce serveur |
+| Pages web | Aristra les lit et les utilise avec le navigateur propre au boîtier |
+
+Craft, les projets et les fichiers de votre compte, les chats cloud et les sessions cloud, les chats incognito, le panneau navigateur, le partage vers le web et le téléphone, Remote Control, la dictée, les importations, ainsi que les forfaits et la facturation nécessitent un compte Aristra. L'app les masque tant qu'elle est connectée à un boîtier. Le terminal propre à l'app et sa vue Files travaillent sur les fichiers de votre Mac : ils sont donc masqués eux aussi. Pour un terminal sur le boîtier, utilisez ssh.
+
+## Depuis un terminal
+
+Tout ordinateur doté de ssh peut joindre le boîtier, Windows compris. Si le nom `.local` du boîtier n'y répond pas, utilisez son adresse IP. Connectez-vous avec le même nom et le même mot de passe que dans l'app, puis lancez Aristra :
+
+```sh
+ssh alice@acme-edge.local
+aristra
+```
+
+Le terminal et l'app partagent votre runtime sur le boîtier : un chat démarré dans l'un apparaît donc dans l'autre. Là, vous ne vous connectez pas à Aristra : le boîtier fonctionne avec sa licence, sans compte Aristra. Le boîtier se met aussi à jour tout seul : `aristra update` n'est donc pas nécessaire. Consultez la [référence du CLI](/fr/code/reference/cli) pour le reste.
+
+## En cas de problème
+
+<AccordionGroup>
+  <Accordion title="No box called … was found on this network">
+    Le nom n'a pas répondu sur ce réseau. Vérifiez que votre Mac est sur le réseau de vos locaux, et non sur un réseau invités, et que le nom est correct. Demandez à votre administrateur l'adresse IP du boîtier et essayez-la.
+  </Accordion>
+  <Accordion title="Nothing answered at …, or … cannot be reached from this network">
+    Le boîtier est éteint, ou votre réseau ne peut pas le joindre. Hors de vos locaux, rejoignez d'abord le réseau de vos locaux, par exemple via le VPN de votre organisation. Si votre administrateur vous a donné un port, vérifiez qu'il figure dans l'adresse.
+  </Accordion>
+  <Accordion title="That address is not an Aristra Edge box">
+    Quelque chose à cette adresse a présenté un certificat, mais n'a pas répondu comme la passerelle d'un boîtier quand vous avez choisi **Connect**. Vérifiez l'adresse et le port avec votre administrateur.
+  </Accordion>
+  <Accordion title="That name and password do not match an account on this box">
+    Vérifiez-les avec votre administrateur. Les noms sur le boîtier sont en minuscules.
+  </Accordion>
+  <Accordion title="Too many sign-ins from this computer; wait a minute">
+    Le boîtier accepte au plus 10 connexions par minute depuis une même adresse, réussies ou non. Attendez une minute et réessayez.
+  </Accordion>
+  <Accordion title="Too many wrong tries from this computer; wait a few minutes">
+    Après 10 mots de passe erronés depuis une même adresse en 10 minutes, le boîtier refuse les connexions depuis cette adresse jusqu'à ce que le premier d'entre eux date de 10 minutes. Attendez jusqu'à 10 minutes, et vérifiez votre nom et votre mot de passe auprès de votre administrateur.
+  </Accordion>
+  <Accordion title="This box's licence is for … people; ask your admin">
+    Votre compte dépasse le nombre de personnes que couvre la licence du boîtier. Votre administrateur peut libérer une place, ou demander à Aristra une licence pour plus de places.
+  </Accordion>
+  <Accordion title="The box's certificate has expired. Ask your admin">
+    Seul un certificat apporté par votre organisation peut expirer : celui du boîtier n'expire jamais. Votre administrateur donne un nouveau certificat au boîtier. Déconnectez-vous ensuite, ajoutez de nouveau le boîtier et vérifiez sa nouvelle empreinte.
+  </Accordion>
+  <Accordion title="This box has no valid licence, so nobody can sign in; ask your admin">
+    La licence du boîtier est absente ou ne passe pas la vérification. Votre administrateur en installe une valide avec `aristra-edge licence install`.
+  </Accordion>
+  <Accordion title="The Keychain could not be read">
+    Le trousseau de votre Mac était verrouillé à l'ouverture d'Aristra. Déverrouillez-le et rouvrez Aristra. Votre connexion est conservée d'ici là.
+  </Accordion>
+  <Accordion title="Your box has no model ready. Ask your admin">
+    La saisie rapide n'a trouvé aucun modèle prêt pour vous : le modèle du boîtier n'est pas prêt, et aucun modèle cloud ne vous est ouvert. Votre administrateur peut vérifier que le moteur du boîtier tourne, sur la ligne **Services** de la vue d'état.
+  </Accordion>
+  <Accordion title="Your organisation does not allow … on this box">
+    Votre administrateur n'a pas autorisé ce fournisseur de modèles cloud. Choisissez le modèle propre au boîtier, ou demandez à votre administrateur. Un message indiquant que votre organisation ne détient aucune clé pour ce fournisseur signifie que le fournisseur est autorisé, mais qu'aucune clé n'a été ajoutée.
+  </Accordion>
+</AccordionGroup>
