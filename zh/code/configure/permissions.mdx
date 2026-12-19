@@ -21,9 +21,9 @@ description: "控制Aristra Code哪些操作可以自行执行、哪些需要先
 
 **切换**：按Shift+Tab（依次为Manual、Accept edits、Plan，对话可以使用时还有Bypass permissions，然后是Auto），或使用`/mode <name>`。切换从下一次工具调用开始生效，已经在等待的审批会被重新检查：如果新模式允许它，它就会运行。
 
-**初始模式**来自`--permission-mode`，否则来自你设置中的`permissions.defaultMode`，否则为Manual。
+**初始模式**：新对话的模式来自`--dangerously-skip-permissions`或`--permission-mode`，否则来自你设置中的`permissions.defaultMode`，否则为Manual。已有的对话（`--continue`、`--resume`，或你选中的对话）保持原来的模式，除非用`--permission-mode`或`--dangerously-skip-permissions`切换。
 
-**关闭模式**：`permissions.disableAutoMode: "disable"`会关闭Auto。Bypass permissions只在用`--dangerously-skip-permissions`、`--allow-dangerously-skip-permissions`或`--permission-mode bypassPermissions`启动的对话中可用，第一次使用时会显示警告，对root用户拒绝（除非设置了`IS_SANDBOX=1`），并且[托管策略](/zh/code/configure/managed-policy)可以关闭它。Aristra Desktop不提供这个模式。
+**关闭模式**：`permissions.disableAutoMode: "disable"`会关闭Auto。只有用`--dangerously-skip-permissions`、`--allow-dangerously-skip-permissions`或`--permission-mode bypassPermissions`启动`aristra`时，才会提供Bypass permissions，新对话和继续的对话都是如此。第一次使用时会显示警告，对root用户拒绝（除非设置了`IS_SANDBOX=1`），并且[托管策略](/zh/code/configure/managed-policy)可以关闭它。Aristra Desktop不提供这个模式。
 
 ## 规则
 
