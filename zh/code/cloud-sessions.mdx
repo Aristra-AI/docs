@@ -51,6 +51,7 @@ https://app.aristralabs.com/code?q=Fix%20the%20failing%20test&repo=acme/payments
 - **你指定的路径是那台机器上的路径**。`/add-dir`、`/plugin validate`和`/files save`中的相对路径从会话的检出开始。`~`表示那台机器的主文件夹。`/files open`会说明文件在那台机器上的位置，你的电脑上不会打开任何内容。
 - **你拖入或粘贴的文件**会发送到会话的机器上。
 - **文件夹和插件**不能在开始时指定：`--add-dir`和`--plugin-dir`与`--repo`一起使用时会被拒绝。会话打开后，`/add-dir`可以添加会话机器上的文件夹。
+- **智能体和模式**不能在开始时指定：会话以Aristra身份、在它自己的模式下运行，所以`--agent`、`--permission-mode`、`--dangerously-skip-permissions`和`--allow-dangerously-skip-permissions`与`--repo`一起使用时会被拒绝。会话打开后，Shift+Tab可以切换它的模式。
 - **指令文件**：`/memory`在那里会被拒绝。请改为让Aristra编辑它们。
 - **渲染器**是会话开始时使用的那一个。`/tui`无法切换它，因为重新启动会开始一个新会话。要选择渲染器，请在开始会话时加上`--fullscreen`以使用全屏渲染器，或者设置`ARISTRA_NO_FLICKER=0`以使用经典渲染器。你在自己的电脑上用`/tui`保存的渲染器不适用。
 - **离开**时会说明会话在哪里继续：Aristra Desktop的Code标签页、网页版的Code页面，或者你的电脑。在你的电脑上，等到没有正在运行的一轮时，在该仓库的一个检出中运行`aristra pull <session>`。

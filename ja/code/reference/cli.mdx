@@ -51,7 +51,7 @@ aristra attach <id>
 | `--cloud` | Aristra のクラウドエージェントが実行する[クラウドチャット](/ja/code/cloud-chats) |
 | `--incognito` | `--cloud` と一緒に使うと、アカウントの一覧に含めません |
 | `--project <name>` | `--cloud` と一緒に使うと、そのプロジェクトでチャットを始めます |
-| `--repo <owner/name[@branch]>` | その GitHub リポジトリで[クラウドセッション](/ja/code/cloud-sessions)を始めます。デフォルトブランチか、`@` のあとのブランチから始まります。`--cloud`、`--folder`、`--source`、`--worktree`、`--resume`、`--continue`、`--add-dir`、`--plugin-dir`、`--remote`、`--computer` とは一緒に使えません |
+| `--repo <owner/name[@branch]>` | その GitHub リポジトリで[クラウドセッション](/ja/code/cloud-sessions)を始めます。デフォルトブランチか、`@` のあとのブランチから始まります。`--cloud`、`--folder`、`--source`、`--worktree`、`--resume`、`--continue`、`--add-dir`、`--plugin-dir`、`--agent`、`--permission-mode`、`--dangerously-skip-permissions`、`--allow-dangerously-skip-permissions`、`--remote`、`--computer` とは一緒に使えません |
 | `--environment <name>` | `--repo` と一緒に使うと、セッションが始まる[クラウド環境](/ja/code/cloud-environments)を指定します。指定しなければ、リポジトリが最後に使った環境、それもなければ Default を使います |
 
 ID を指定せずに `aristra resume` を実行すると、選択画面が開きます。`aristra resume <id>` と `aristra attach <id>` は、チャットがアイドル状態、実行中、承認待ちのいずれであっても、そのチャットを開きます。

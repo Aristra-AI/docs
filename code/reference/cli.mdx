@@ -51,7 +51,7 @@ aristra attach <id>
 | `--cloud` | A [cloud chat](/code/cloud-chats), run by Aristra's cloud agent |
 | `--incognito` | With `--cloud`: kept out of your account's lists |
 | `--project <name>` | With `--cloud`: start the chat in that project |
-| `--repo <owner/name[@branch]>` | A [cloud session](/code/cloud-sessions) on that GitHub repository, from its default branch or the one after `@`. Not with `--cloud`, `--folder`, `--source`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--remote` or `--computer` |
+| `--repo <owner/name[@branch]>` | A [cloud session](/code/cloud-sessions) on that GitHub repository, from its default branch or the one after `@`. Not with `--cloud`, `--folder`, `--source`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--agent`, `--permission-mode`, `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions`, `--remote` or `--computer` |
 | `--environment <name>` | With `--repo`: the [cloud environment](/code/cloud-environments) the session starts in. Without it, the one the repository used last, else Default |
 
 `aristra resume` with no id opens a picker. `aristra resume <id>` and `aristra attach <id>` open that chat, whether it is idle, running or waiting for an approval.

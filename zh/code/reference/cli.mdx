@@ -51,7 +51,7 @@ aristra attach <id>
 | `--cloud` | 由Aristra云端智能体运行的[云端对话](/zh/code/cloud-chats) |
 | `--incognito` | 与`--cloud`一起使用：不出现在你账户的列表中 |
 | `--project <name>` | 与`--cloud`一起使用：在该项目中开始对话 |
-| `--repo <owner/name[@branch]>` | 在该GitHub仓库上开始一个[云端会话](/zh/code/cloud-sessions)，从默认分支或`@`后面的分支开始。不能与`--cloud`、`--folder`、`--source`、`--worktree`、`--resume`、`--continue`、`--add-dir`、`--plugin-dir`、`--remote`或`--computer`一起使用 |
+| `--repo <owner/name[@branch]>` | 在该GitHub仓库上开始一个[云端会话](/zh/code/cloud-sessions)，从默认分支或`@`后面的分支开始。不能与`--cloud`、`--folder`、`--source`、`--worktree`、`--resume`、`--continue`、`--add-dir`、`--plugin-dir`、`--agent`、`--permission-mode`、`--dangerously-skip-permissions`、`--allow-dangerously-skip-permissions`、`--remote`或`--computer`一起使用 |
 | `--environment <name>` | 与`--repo`一起使用：会话开始时使用的[云端环境](/zh/code/cloud-environments)。不指定时，使用该仓库上次用过的环境，否则使用Default |
 
 不带ID的`aristra resume`会打开一个选择器。`aristra resume <id>`和`aristra attach <id>`会打开指定的对话，无论它是空闲、正在运行还是在等待审批。

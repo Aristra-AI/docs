@@ -51,7 +51,7 @@ aristra attach <id>
 | `--cloud` | Un [chat cloud](/fr/code/cloud-chats), exécuté par l'agent cloud d'Aristra |
 | `--incognito` | Avec `--cloud` : tenu à l'écart des listes de votre compte |
 | `--project <name>` | Avec `--cloud` : démarrer le chat dans ce projet |
-| `--repo <owner/name[@branch]>` | Une [session cloud](/fr/code/cloud-sessions) sur ce dépôt GitHub, à partir de sa branche par défaut ou de celle qui suit `@`. Pas avec `--cloud`, `--folder`, `--source`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--remote` ni `--computer` |
+| `--repo <owner/name[@branch]>` | Une [session cloud](/fr/code/cloud-sessions) sur ce dépôt GitHub, à partir de sa branche par défaut ou de celle qui suit `@`. Pas avec `--cloud`, `--folder`, `--source`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--agent`, `--permission-mode`, `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions`, `--remote` ni `--computer` |
 | `--environment <name>` | Avec `--repo` : l'[environnement cloud](/fr/code/cloud-environments) dans lequel la session démarre. Sans lui, celui que le dépôt a utilisé en dernier, sinon Default |
 
 `aristra resume` sans identifiant ouvre un sélecteur. `aristra resume <id>` et `aristra attach <id>` ouvrent ce chat, qu'il soit inactif, en cours ou en attente d'une approbation.
