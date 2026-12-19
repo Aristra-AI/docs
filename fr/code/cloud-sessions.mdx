@@ -44,6 +44,17 @@ https://app.aristralabs.com/code?q=Fix%20the%20failing%20test&repo=acme/payments
 
 Rien ne démarre tant que vous ne l'envoyez pas. Une note au-dessus de la zone de saisie indique que la tâche vient d'un lien : lisez-la avant de commencer, car un prompt malveillant pourrait pousser Aristra à des actions nuisibles ou au partage de vos données.
 
+## Travailler dans une session depuis le terminal
+
+Avec `aristra --repo`, votre terminal travaille sur la machine de la session, comme sur une [machine distante](/fr/code/remote-machines) :
+
+- **Les chemins que vous indiquez sont ceux de cette machine.** Pour `/add-dir`, `/plugin validate` et `/files save`, un chemin relatif part de la copie de travail de la session. Un `~` désigne le dossier personnel de cette machine. `/files open` indique où se trouve un fichier sur cette machine, et rien ne s'ouvre sur votre ordinateur.
+- **Les fichiers que vous glissez ou collez** sont envoyés à la machine de la session.
+- **Les dossiers et les plugins** ne peuvent pas être désignés au démarrage : `--add-dir` et `--plugin-dir` sont refusés avec `--repo`. Une fois la session ouverte, `/add-dir` ajoute un dossier sur sa machine.
+- **Fichiers d'instructions :** `/memory` y est refusé. Demandez plutôt à Aristra de les modifier.
+- **Le rendu** est celui dans lequel la session a démarré. `/tui` ne peut pas le changer, car redémarrer lancerait une nouvelle session. Pour choisir, démarrez une session avec `--fullscreen` pour le rendu plein écran, ou avec `ARISTRA_NO_FLICKER=0` défini pour le rendu classique. Un rendu que vous avez enregistré avec `/tui` sur votre ordinateur ne s'applique pas.
+- **Quand vous quittez**, Aristra Code indique où la session se poursuit : l'onglet Code d'Aristra Desktop, la page Code du web, ou votre ordinateur. Sur votre ordinateur, lancez `aristra pull <session>` dans une copie de travail du dépôt, une fois qu'aucun tour n'est en cours.
+
 ## GitHub dans une session
 
 La session travaille sur une branche à elle, nommée `aristra/` suivi de trois mots, créée à partir de la branche de départ. Quand un tour se termine avec de nouveaux commits, Aristra pousse cette branche sur GitHub. Il ne pousse que cette branche, et jamais en force. Les modifications non commitées ne sont pas poussées sur la branche. Avant que la machine se mette en veille, Aristra les enregistre dans le dépôt sur GitHub, hors de toute branche, pour que la session les retrouve.

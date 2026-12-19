@@ -23,7 +23,7 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 | `/rewind`（或`/checkpoint`） | 把代码和/或对话恢复到你某条消息之前的状态 |
 | `/export [md\|json]` | 把这个对话保存到`~/.aristra/exports/`中的文件 |
 | `/copy [N]` | 把最新的回复（或倒数第N条）复制到剪贴板 |
-| `/files [words \| find WORDS \| open N \| save PATH \| update N]` | 你的对话共享、生成或修改过的文件、你附加的文件，以及登录后你账户中的文件，最新的在前；输入文字会搜索名称、文件夹和对话标题，`find WORDS`在文件内容中搜索（对于PDF还会给出所在页），`open N`在对应的应用中打开一个文件（账户中的文件会先下载），`save PATH`把这里的某个文件的副本保存到你的账户，`update N [replace\|keep-both]`在文件改动后替换已保存的副本 |
+| `/files [words \| find WORDS \| open N \| save PATH \| update N]` | 你的对话共享、生成或修改过的文件、你附加的文件，以及登录后你账户中的文件，最新的在前；输入文字会搜索名称、文件夹和对话标题，`find WORDS`在文件内容中搜索（对于PDF还会给出所在页），`open N`在对应的应用中打开一个文件（账户中的文件会先下载），`save PATH`把这里的某个文件的副本保存到你的账户，`update N [replace\|keep-both]`在文件改动后替换已保存的副本。使用`--remote`、`--computer`或`--repo`时，`open N`不会打开文件，而是说明它在那台机器上的位置，`save PATH`接受那台机器上的路径，从对话的文件夹开始 |
 | `/recap` | 立即生成对话的一行回顾 |
 | `/exit`（`/quit`） | 退出；正在运行的一轮可以继续运行 |
 
@@ -34,7 +34,7 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 | `/context [all]` | 以网格形式显示占用模型上下文的内容，并给出建议 |
 | `/compact [instructions]` | 总结到目前为止的对话，保留指令中要求保留的内容 |
 | `/autocompact [auto\|<tokens>]` | 为这个模型设置上下文用到多满时开始总结 |
-| `/memory` | 编辑你的指令文件（`AGENTS.md`），或打开仓库的笔记 |
+| `/memory` | 编辑你的指令文件（`AGENTS.md`），或打开仓库的笔记。使用`--remote`或`--computer`时不可用：请在那台机器上编辑这些文件。在[云端会话](/zh/code/cloud-sessions)中，请让Aristra编辑它们 |
 | `/init` | 根据代码编写这个文件夹的`AGENTS.md` |
 | `/goal [<condition> \| clear]` | 设置一个Aristra Code在停止之前检查的条件。参见[目标](/zh/code/guides/goals) |
 
@@ -47,7 +47,7 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 | `/mode [mode]` | 设置权限模式：`manual`（或`default`）、`acceptEdits`、`plan`、`auto`、`dontAsk`、`bypassPermissions`（当你用`--dangerously-skip-permissions`或`--allow-dangerously-skip-permissions`启动`aristra`时）、`read_only`。不指定模式时，切换到下一个模式。云端对话有`manual`和`auto` |
 | `/permissions` | 按来源列出的规则、对话的文件夹，以及Auto模式最近阻止的步骤 |
 | `/sandbox [exclude <pattern>]` | 在[沙箱](/zh/code/configure/sandbox)中运行命令（默认关闭）：with auto-allow、with regular permissions，或者完全不使用。`exclude`会添加一个总是在沙箱之外运行的命令 |
-| `/add-dir <path>` | 让这个对话可以在另一个文件夹中工作 |
+| `/add-dir <path>` | 让这个对话可以在另一个文件夹中工作。相对路径从对话的文件夹开始。使用`--remote`、`--computer`或`--repo`时，它是那台机器上的文件夹 |
 | `/retry` | 让Auto模式的审核模型刚刚阻止的步骤按原样运行一次 |
 | `/folder` | 这个对话的文件夹，以及它是否受信任 |
 
@@ -102,7 +102,7 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 
 | 命令 | 作用 |
 |---|---|
-| `/tui [default\|fullscreen]` | 选择渲染器：经典渲染器或全屏渲染器 |
+| `/tui [default\|fullscreen]` | 选择渲染器：经典渲染器或全屏渲染器。在[云端会话](/zh/code/cloud-sessions)中不可用，云端会话会保留它开始时使用的渲染器 |
 | `/keybindings` | 打开你的键盘快捷键文件 |
 | `/terminal-setup` | 在你的终端中设置一个换行按键（Shift+Enter或Option+Enter） |
 

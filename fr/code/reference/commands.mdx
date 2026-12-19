@@ -23,7 +23,7 @@ Le menu `/` d'Aristra Desktop a sa propre liste courte ; consultez [L'onglet Cod
 | `/rewind` (ou `/checkpoint`) | Restaurer le code et/ou la conversation à l'état d'avant l'un de vos messages |
 | `/export [md\|json]` | Enregistrer ce chat dans un fichier de `~/.aristra/exports/` |
 | `/copy [N]` | Copier la réponse la plus récente (ou la N-ième plus récente) dans le presse-papiers |
-| `/files [words \| find WORDS \| open N \| save PATH \| update N]` | Les fichiers que vos chats ont partagés, produits ou modifiés, les fichiers que vous avez joints et, une fois connecté, les fichiers de votre compte, du plus récent au plus ancien ; des mots cherchent dans les noms, les dossiers et les titres de chats, `find WORDS` cherche dans le contenu des fichiers (avec la page d'un PDF), `open N` en ouvre un dans son app (un fichier de votre compte est d'abord téléchargé), `save PATH` enregistre dans votre compte une copie d'un fichier d'ici, et `update N [replace\|keep-both]` remplace la copie d'un fichier enregistré après sa modification |
+| `/files [words \| find WORDS \| open N \| save PATH \| update N]` | Les fichiers que vos chats ont partagés, produits ou modifiés, les fichiers que vous avez joints et, une fois connecté, les fichiers de votre compte, du plus récent au plus ancien ; des mots cherchent dans les noms, les dossiers et les titres de chats, `find WORDS` cherche dans le contenu des fichiers (avec la page d'un PDF), `open N` en ouvre un dans son app (un fichier de votre compte est d'abord téléchargé), `save PATH` enregistre dans votre compte une copie d'un fichier d'ici, et `update N [replace\|keep-both]` remplace la copie d'un fichier enregistré après sa modification. Avec `--remote`, `--computer` ou `--repo`, `open N` indique où se trouve le fichier sur cette machine au lieu de l'ouvrir, et `save PATH` prend un chemin sur cette machine, à partir du dossier du chat |
 | `/recap` | Un récapitulatif d'une ligne du chat, tout de suite |
 | `/exit` (`/quit`) | Quitter ; un tour en cours peut continuer |
 
@@ -34,7 +34,7 @@ Le menu `/` d'Aristra Desktop a sa propre liste courte ; consultez [L'onglet Cod
 | `/context [all]` | Ce qui remplit le contexte du modèle, sous forme de grille, avec des suggestions |
 | `/compact [instructions]` | Résumer la conversation jusqu'ici, en conservant ce que disent les instructions |
 | `/autocompact [auto\|<tokens>]` | Fixer le taux de remplissage du contexte avant son résumé, pour ce modèle |
-| `/memory` | Modifier vos fichiers d'instructions (`AGENTS.md`), ou ouvrir les notes du dépôt |
+| `/memory` | Modifier vos fichiers d'instructions (`AGENTS.md`), ou ouvrir les notes du dépôt. Pas avec `--remote` ni `--computer` : modifiez les fichiers sur cette machine. Dans une [session cloud](/fr/code/cloud-sessions), demandez à Aristra de les modifier |
 | `/init` | Rédiger le `AGENTS.md` de ce dossier à partir du code |
 | `/goal [<condition> \| clear]` | Fixer une condition qu'Aristra Code vérifie avant de s'arrêter. Consultez [Objectifs](/fr/code/guides/goals) |
 
@@ -47,7 +47,7 @@ Le menu `/` d'Aristra Desktop a sa propre liste courte ; consultez [L'onglet Cod
 | `/mode [mode]` | Définir le mode d'autorisation : `manual` (ou `default`), `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` (si vous avez lancé `aristra` avec `--dangerously-skip-permissions` ou `--allow-dangerously-skip-permissions`), `read_only`. Sans mode, le suivant. Un chat cloud a `manual` et `auto` |
 | `/permissions` | Les règles par source, les dossiers du chat, et les étapes récemment bloquées par le mode Auto |
 | `/sandbox [exclude <pattern>]` | Exécuter les commandes dans le [bac à sable](/fr/code/configure/sandbox) (désactivé par défaut) : avec autorisation automatique, avec les autorisations habituelles, ou pas du tout. `exclude` ajoute une commande qui s'exécute toujours hors du bac à sable |
-| `/add-dir <path>` | Permettre à ce chat de travailler dans un autre dossier |
+| `/add-dir <path>` | Permettre à ce chat de travailler dans un autre dossier. Un chemin relatif part du dossier du chat. Avec `--remote`, `--computer` ou `--repo`, c'est un dossier sur cette machine |
 | `/retry` | Laisser les étapes que le relecteur du mode Auto vient de bloquer s'exécuter une fois, telles quelles |
 | `/folder` | Le dossier de ce chat, et si vous lui faites confiance |
 
@@ -102,7 +102,7 @@ Consultez [Travail en arrière-plan](/fr/code/guides/background).
 
 | Commande | Effet |
 |---|---|
-| `/tui [default\|fullscreen]` | Choisir le rendu : le rendu classique, ou le plein écran |
+| `/tui [default\|fullscreen]` | Choisir le rendu : le rendu classique, ou le plein écran. Pas dans une [session cloud](/fr/code/cloud-sessions), qui garde le rendu dans lequel elle a démarré |
 | `/keybindings` | Ouvrir votre fichier de raccourcis clavier |
 | `/terminal-setup` | Configurer une touche pour les nouvelles lignes dans votre terminal (Shift+Enter ou Option+Enter) |
 
