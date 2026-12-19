@@ -115,6 +115,12 @@ aristra pull <session> [--folder <path>]
 | 命令 | 作用 |
 |---|---|
 | `aristra models [--source <id>] [--json]` | 每个来源提供的模型，以及由谁付费；对于本地模型，还会显示它们是否适配 |
+| `aristra engine [--json]` | 这台电脑上Aristra自己的模型：它在做什么，以及标明每个模型适配情况的模型目录 |
+| `aristra engine download <model> [--use] [--for-new-chats]` | 下载一个模型；Ctrl+C暂停，再次运行同一命令继续。`--use`在下载完成后运行它；`--for-new-chats`还会让新对话使用它 |
+| `aristra engine use <model> [--for-new-chats]` | 从下一条消息起运行一个已下载的模型 |
+| `aristra engine pause <model>`、`aristra engine cancel <model>` | 暂停下载并保留已下载的部分，或停止下载并删除已下载的部分 |
+| `aristra engine remove <model> [--yes]` | 删除一个模型（在终端中会先询问） |
+| `aristra engine stop` | 立即停止引擎，释放它占用的内存 |
 | `aristra keys add <provider>` | 添加服务商密钥，或工具的密钥：`brave`用于网页搜索，`e2b`用于沙箱（以隐藏方式询问，或通过stdin管道传入） |
 | `aristra keys add custom [--url <address>] [--wire chat_completions\|responses\|anthropic] [--name <name>] [--model <id>]... [--no-key]` | 你自己的、支持OpenAI或Anthropic API的服务器 |
 | `aristra keys list` | 设置了哪些密钥，绝不显示密钥本身 |
