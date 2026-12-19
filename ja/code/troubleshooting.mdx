@@ -68,8 +68,8 @@ aristra logs -n 200     # the runtime's log; -f follows it
   <Accordion title="「Web search is set to your own Brave key」">
     このコンピューターに自分の Brave キーを設定していて、現在それを読み取れません。Aristra は、指示がない限り、残高から支払う検索に切り替えません。**Settings › Tools & keys** でキーを追加し直すか（または `aristra keys add brave`）、そこでキーを削除して（`aristra keys remove brave`）Aristra で検索してください。
   </Accordion>
-  <Accordion title="ローカルモデルが 16K 未満のウィンドウで失敗する">
-    Ollama は、既定では短いコンテキストでモデルを実行します。Ollama アプリで Context length を大きくするか、`OLLAMA_CONTEXT_LENGTH=16384` 以上を設定して Ollama を再起動してください。
+  <Accordion title="ローカルモデルが 64K 未満のウィンドウで失敗する">
+    Ollama は、既定では短いコンテキストでモデルを実行します。Ollama アプリで Context length を大きくするか、`OLLAMA_CONTEXT_LENGTH=65536` 以上を設定して Ollama を再起動してください。
   </Accordion>
 </AccordionGroup>
 
