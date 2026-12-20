@@ -9,7 +9,7 @@
 
 ## How the site is organized
 
-- **Aristra** (pages at the root, `surfaces/`): Aristra itself, the backbone. Your account, chats, memory, projects, files, Craft, connectors and scheduled tasks, and the surfaces you use it on.
+- **Aristra** (pages at the root, `surfaces/`): Aristra itself, the backbone. Your account, chats, memory, projects, files, Artifacts, connectors and scheduled tasks, and the surfaces you use it on.
 - **Aristra Code** (`code/`): one surface, Aristra working in folders on your computer, with its own guides, configuration and reference.
 - **Account and plans** (`account/`): the plans, the balance, usage and prices, and export.
 
@@ -21,6 +21,7 @@
 - **Aristra Desktop** is the Mac app. Its two tabs are the **Chat** tab and the **Code** tab.
 - **Aristra Code** is Aristra working in folders on your computer: the terminal, Desktop's Code tab and editors. The `aristra` command is the **Aristra CLI**.
 - **Aristra Cloud** is what a plan pays for: Aristra's models, the cloud agent and everything else Aristra hosts.
+- **Artifacts** is the one list of what Aristra makes with you: docs, published pages, files Aristra made, sites and apps. A doc is a "doc"; the name Craft is retired.
 - Chats are "chats". Say "commands", not "slash commands", and "non-interactive mode", not "headless".
 
 ## Style

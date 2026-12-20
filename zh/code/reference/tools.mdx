@@ -65,14 +65,14 @@ description: "Aristra Code可以使用的所有工具：文件、命令、后台
 | `task_create`, `task_get`, `task_update`, `task_list` | 为需要任务列表的模型维护对话的任务列表（当前的Claude模型不使用，除非设置了`ARISTRA_ENABLE_TODO_TOOLS=1`）；设置`ARISTRA_ENABLE_TASKS=false`时，由`todo_write`代替它们（*按需*） |
 | `update_plan`, `wrap_up` | 在Aristra Desktop中创建的对话里：显示在输入框上方的任务列表，以及包含后续步骤的收尾回顾 |
 
-## 记忆、你账户的文件和Craft
+## 记忆、你账户的文件和文档
 
 | 工具 | 作用 |
 |---|---|
 | `memory_save`, `memory_update`, `memory_forget`, `memory_search` | 你的[账户记忆](/zh/code/guides/memory) |
 | `library_search`, `library_read` | 你账户中的文件（网站上的**Files**） |
 | `library_save` | 只在你要求时，把这台电脑上某个文件的副本保存到你账户的文件中；再次保存会替换该副本 |
-| `craft_list`, `craft_create`, `craft_read`, `craft_edit`, `craft_comment` | Aristra Desktop中的Craft文档 |
+| `craft_list`, `craft_create`, `craft_read`, `craft_edit`, `craft_comment` | Aristra Desktop中你的文档 |
 | `present_files` | 以卡片形式向你展示文件 |
 | `send_user_file` | 在用[Remote Control](/zh/code/remote-control)共享的对话中，把文件发送到你的手机或网页版（*按需*） |
 

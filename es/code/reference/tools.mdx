@@ -65,14 +65,14 @@ Una edición que rompe la sintaxis de un archivo Python, JSON o TOML se comunica
 | `task_create`, `task_get`, `task_update`, `task_list` | Llevar la lista de tareas del chat, para los modelos que la necesitan (no los modelos de Claude actuales salvo con `ARISTRA_ENABLE_TODO_TOOLS=1`); `todo_write` ocupa su lugar con `ARISTRA_ENABLE_TASKS=false` (*bajo demanda*) |
 | `update_plan`, `wrap_up` | En los chats creados en Aristra Desktop: la lista de tareas que se muestra encima del compositor y el resumen final con los próximos pasos |
 
-## La memoria, los archivos de tu cuenta y Craft
+## La memoria, los archivos de tu cuenta y los documentos
 
 | Herramienta | Hace |
 |---|---|
 | `memory_save`, `memory_update`, `memory_forget`, `memory_search` | La [memoria de tu cuenta](/es/code/guides/memory) |
 | `library_search`, `library_read` | Los archivos de tu cuenta (**Files** en el sitio web) |
 | `library_save` | Guardar en los archivos de tu cuenta una copia de un archivo de esta computadora, solo cuando lo pides; volver a guardarlo sustituye esa copia |
-| `craft_list`, `craft_create`, `craft_read`, `craft_edit`, `craft_comment` | Los documentos de Craft, en Aristra Desktop |
+| `craft_list`, `craft_create`, `craft_read`, `craft_edit`, `craft_comment` | Tus documentos, en Aristra Desktop |
 | `present_files` | Mostrarte archivos como tarjetas |
 | `send_user_file` | Enviar archivos a tu teléfono o a la web, en un chat compartido con [Remote Control](/es/code/remote-control) (*bajo demanda*) |
 

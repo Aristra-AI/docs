@@ -65,14 +65,14 @@ An edit that breaks a Python, JSON or TOML file's syntax is reported back to the
 | `task_create`, `task_get`, `task_update`, `task_list` | Keep the chat's task list, for models that need one (not current Claude models unless `ARISTRA_ENABLE_TODO_TOOLS=1`); `todo_write` takes their place with `ARISTRA_ENABLE_TASKS=false` (*on demand*) |
 | `update_plan`, `wrap_up` | In chats made in Aristra Desktop: the task list shown above the composer, and the closing recap with next steps |
 
-## Memory, your account's files and Craft
+## Memory, your account's files and docs
 
 | Tool | Does |
 |---|---|
 | `memory_save`, `memory_update`, `memory_forget`, `memory_search` | Your [account's memory](/code/guides/memory#your-account’s-memory) |
 | `library_search`, `library_read` | The files in your account (**Files** on the website) |
 | `library_save` | Save a copy of a file on this computer to your account's files, only when you ask; saving it again replaces that copy |
-| `craft_list`, `craft_create`, `craft_read`, `craft_edit`, `craft_comment` | Craft docs, in Aristra Desktop |
+| `craft_list`, `craft_create`, `craft_read`, `craft_edit`, `craft_comment` | Your docs, in Aristra Desktop |
 | `present_files` | Show files to you as cards |
 | `send_user_file` | Send files to your phone or the web, in a chat shared with [Remote Control](/code/remote-control) (*on demand*) |
 

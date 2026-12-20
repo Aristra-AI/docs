@@ -55,7 +55,7 @@
                   "memory",
                   "projects",
                   "files",
-                  "craft",
+                  "artifacts",
                   "sites",
                   "connectors",
                   "scheduled-tasks"
@@ -207,7 +207,7 @@
                   "zh/memory",
                   "zh/projects",
                   "zh/files",
-                  "zh/craft",
+                  "zh/artifacts",
                   "zh/sites",
                   "zh/connectors",
                   "zh/scheduled-tasks"
@@ -359,7 +359,7 @@
                   "ja/memory",
                   "ja/projects",
                   "ja/files",
-                  "ja/craft",
+                  "ja/artifacts",
                   "ja/sites",
                   "ja/connectors",
                   "ja/scheduled-tasks"
@@ -511,7 +511,7 @@
                   "fr/memory",
                   "fr/projects",
                   "fr/files",
-                  "fr/craft",
+                  "fr/artifacts",
                   "fr/sites",
                   "fr/connectors",
                   "fr/scheduled-tasks"
@@ -663,7 +663,7 @@
                   "es/memory",
                   "es/projects",
                   "es/files",
-                  "es/craft",
+                  "es/artifacts",
                   "es/sites",
                   "es/connectors",
                   "es/scheduled-tasks"
@@ -802,6 +802,26 @@
     }
   },
   "redirects": [
+    {
+      "source": "/craft",
+      "destination": "/artifacts"
+    },
+    {
+      "source": "/zh/craft",
+      "destination": "/zh/artifacts"
+    },
+    {
+      "source": "/ja/craft",
+      "destination": "/ja/artifacts"
+    },
+    {
+      "source": "/fr/craft",
+      "destination": "/fr/artifacts"
+    },
+    {
+      "source": "/es/craft",
+      "destination": "/es/artifacts"
+    },
     {
       "source": "/account/web",
       "destination": "/surfaces/web"
