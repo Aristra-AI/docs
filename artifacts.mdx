@@ -22,7 +22,7 @@ Each one's menu has **Pin**, **Copy link** when it has an address, and **Open it
 
 Files you upload are not listed here: they stay with their chat or project in [Files](/files), which keeps every file you store. **Sites and apps** in your account opens this list with **Sites and apps** chosen.
 
-In Aristra Desktop, **Artifacts** in the Chat tab's sidebar lists your docs.
+In Aristra Desktop, **Artifacts** in the Chat tab's sidebar lists your docs, then under **Pages and sites** your pages, sites and apps, each with who can open it. Choose one to open it in your browser. Beside a page, **Who can open it** chooses who can.
 
 ## Start a doc
 
@@ -52,9 +52,18 @@ Your edits are kept as a version when you pause, and a version is kept before ea
 
 A page you publish from a file keeps its link too. Ask Aristra to update it, and the newer file becomes the page's next version at the same link. A page can also be several files, such as a page with its script, styles and images. The page's panel lists its versions: **Restore** puts an earlier one back at the link as the newest. A page keeps its 20 most recent versions. If the page changed somewhere else since you opened it, Aristra says so and shows it as it is now. Aristra asks before it publishes, and before each new version of a page you already shared; allowing it to publish in a chat never lets it change a shared page without asking. **Unpublish** takes the page and every version down and ends its link for good; a file you publish again later gets a new link.
 
+## Publish from your computer
+
+In a chat in Aristra Desktop, in the Aristra CLI or on your [cloud computer](/surfaces/cloud-computer), signed in, ask Aristra to publish a file or a folder from the folder you're working in: "publish report.html as a page". The page opens only for you until you choose who else can.
+
+- **What it can be:** a folder with an `index.html` at its top, up to 256 files and 25 MB in all, or one HTML, Markdown, PDF or image file. Hidden files and folders and `node_modules` are left out. If a [deny rule](/code/security) keeps Aristra from reading one of the files, nothing is published.
+- **Publish again:** the same file or folder becomes the page's next version, at the same link. If you took the page down, it gets a new link, and Aristra says so.
+- **When Aristra asks:** a new page, or a new version of a page only you can open, is published without asking. Before a new version of a page other people can open, Aristra always asks, in every permission mode. If someone changed who can open the page in the meantime, it stops so you can check. In **Read only** mode, or in an incognito chat, Aristra doesn't publish or share pages.
+- **Share it from the chat:** "share this page with ann@example.com" or "make it public". Aristra always asks you first.
+
 ## Who can open a page
 
-A page you publish, from a doc or from a file, opens for anyone with its link until you choose otherwise. Pages you published before stay that way.
+A page you publish on the website, from a doc or from a file, opens for anyone with its link until you choose otherwise. A page Aristra publishes [from your computer](#publish-from-your-computer) opens only for you until you do. Pages you published before stay as they were.
 
 | In **Who can open it** | Who can open the page | Needs |
 |---|---|---|
@@ -62,8 +71,8 @@ A page you publish, from a doc or from a file, opens for anyone with its link un
 | **People you name** | You, and up to 50 people by email address | Every account |
 | **Anyone** | Anyone with the link, with no sign-in | Every account |
 
-- **A doc:** choose **Share**. Under **Who can open it**, choose, enter email addresses one a line if you chose **People you name**, and choose **Save**.
-- **A page from a file:** open it in **Artifacts** and choose under **Who can open it** the same way.
+- **A doc:** choose **Share**, on the website or in Aristra Desktop. Under **Who can open it**, choose, enter email addresses one a line if you chose **People you name**, and choose **Save**.
+- **A page from a file:** open it in **Artifacts** and choose under **Who can open it** the same way. In Aristra Desktop, choose **Who can open it** beside it in **Artifacts**.
 
 Publishing again, **Update published page** and **Restore** keep who can open it. Aristra doesn't email the people you add. Send them the link yourself.
 
