@@ -1,6 +1,6 @@
 ---
 title: "Artifacts"
-description: "Ce qu'Aristra crée avec vous, dans une seule liste : documents, pages publiées, fichiers, sites et applications. Rédigez des documents avec Aristra ou vous-même, avec des commentaires, un historique des versions, l'export et un lien publié. Pour chaque compte."
+description: "Ce qu'Aristra crée avec vous, dans une seule liste : documents, pages publiées, fichiers, sites et applications. Rédigez des documents avec Aristra ou vous-même, avec des commentaires, un historique des versions, l'export et un lien publié que vous seul, les personnes que vous indiquez ou tout le monde peut ouvrir. Pour chaque compte."
 ---
 
 Artifacts est une seule liste de ce qu'Aristra crée avec vous : les documents que vous rédigez avec lui ou seul (un brief, un rapport, un plan, des notes), les fichiers qu'il crée dans vos chats, les pages que vous publiez, et les [sites](/fr/sites) et [applications](/fr/surfaces/cloud-computer/apps) qu'il fait tourner pour vous. Aristra écrit dans un document à côté de votre chat, et chaque modification qu'il apporte est conservée comme une version que vous pouvez annuler.
@@ -15,7 +15,7 @@ Sur le site web, **Artifacts** dans la barre latérale liste tout, du plus réce
 |---|---|
 | Un document | Y écrire |
 | Un fichier | Voir son aperçu |
-| Une page | Voir son lien, ses vues et sa date d'expiration, voir ses versions et en remettre une plus ancienne avec **Restore**, choisir si les moteurs de recherche peuvent l'indexer, ou la dépublier avec **Unpublish** |
+| Une page | Voir son lien, ses vues et sa date d'expiration, choisir qui peut l'ouvrir, voir ses versions et en remettre une plus ancienne avec **Restore**, choisir si les moteurs de recherche peuvent l'indexer, ou la dépublier avec **Unpublish** |
 | Un site ou une application | Choisir qui peut l'ouvrir, ses domaines et sa machine, ou retirer son adresse avec **Take down** |
 
 Le menu de chacun a **Pin**, **Copy link** quand il a une adresse, et **Open its chat** quand Aristra l'a créé dans un chat. Un document ou un fichier a aussi **Rename** et **Delete** : un élément supprimé attend dans **Trash** jusqu'à ce que vous le récupériez avec **Restore**. Une page dépubliée et un site ou une application retiré restent listés dans **Trash**, sans leur adresse.
@@ -48,9 +48,39 @@ Vos modifications sont conservées comme une version quand vous faites une pause
 
 ## Publier
 
-**Share** publie un instantané en lecture seule d'un document à un lien privé que toute personne qui le possède peut lire. Les modifications faites après la publication n'apparaissent pas tant que vous ne publiez pas de nouveau. Le lien reste alors le même : **Update published page** met le document tel qu'il est maintenant à ce lien. **Make a new link** donne un autre lien à la page, et l'ancien cesse de fonctionner pour toutes les personnes qui l'ont. **Unpublish** retire la page et met fin à son lien pour de bon ; un document que vous publiez de nouveau plus tard reçoit un nouveau lien. Un document publié reste un document dans la liste, où **Share** gère sa page. Un fichier que vous publiez est listé sous **Pages**.
+**Share** publie un instantané en lecture seule d'un document à un lien privé que toute personne qui le possède peut lire, sauf si vous choisissez qui peut l'ouvrir (voir « Qui peut ouvrir une page » ci-dessous). Les modifications faites après la publication n'apparaissent pas tant que vous ne publiez pas de nouveau. Le lien reste alors le même : **Update published page** met le document tel qu'il est maintenant à ce lien. **Make a new link** donne un autre lien à la page, et l'ancien cesse de fonctionner pour toutes les personnes qui l'ont. **Unpublish** retire la page et met fin à son lien pour de bon ; un document que vous publiez de nouveau plus tard reçoit un nouveau lien. Un document publié reste un document dans la liste, où **Share** gère sa page. Un fichier que vous publiez est listé sous **Pages**.
 
 Une page publiée à partir d'un fichier garde elle aussi son lien. Demandez à Aristra de la mettre à jour, et le fichier plus récent devient la version suivante de la page, au même lien. Une page peut aussi réunir plusieurs fichiers, par exemple une page avec son script, ses styles et ses images. Le panneau de la page liste ses versions : **Restore** remet une version plus ancienne au lien en tant que la plus récente. Une page garde ses 20 versions les plus récentes. Si la page a changé ailleurs depuis que vous l'avez ouverte, Aristra vous le dit et l'affiche telle qu'elle est maintenant. Aristra vous demande avant de publier, et avant chaque nouvelle version d'une page que vous avez déjà partagée ; l'autoriser à publier dans une conversation ne lui permet jamais de modifier une page partagée sans vous demander. **Unpublish** retire la page et toutes ses versions et met fin à son lien pour de bon ; un fichier que vous publiez de nouveau plus tard reçoit un nouveau lien.
+
+## Qui peut ouvrir une page
+
+Une page que vous publiez, depuis un document ou depuis un fichier, s'ouvre pour toute personne qui a son lien, jusqu'à ce que vous choisissiez autrement. Les pages publiées avant restent ainsi.
+
+| Dans **Who can open it** | Qui peut ouvrir la page | Ce qu'il faut |
+|---|---|---|
+| **Only you** | Vous, connecté à Aristra | Tout compte |
+| **People you name** | Vous, et jusqu'à 50 personnes par adresse e-mail | Tout compte |
+| **Anyone** | Toute personne qui a le lien, sans connexion | Tout compte |
+
+- **Un document :** choisissez **Share**. Sous **Who can open it**, faites votre choix, saisissez les adresses e-mail, une par ligne, si vous avez choisi **People you name**, puis choisissez **Save**.
+- **Une page publiée depuis un fichier :** ouvrez-la dans **Artifacts** et choisissez de la même façon sous **Who can open it**.
+
+Publier de nouveau, **Update published page** et **Restore** gardent qui peut l'ouvrir. Aristra n'envoie pas d'e-mail aux personnes que vous ajoutez. Envoyez-leur vous-même le lien.
+
+### Comment elles entrent
+
+Quand quelqu'un ouvre le lien, il voit **Open this page** :
+
+- **Connecté à Aristra** avec une adresse e-mail de votre liste, il entre directement. Son compte doit avoir vérifié cette adresse.
+- **Sinon**, il saisit son adresse e-mail et choisit **Send code**. Si l'adresse est sur votre liste, Aristra lui envoie par e-mail un code à six chiffres, valable une fois, pendant 10 minutes. Il le saisit et choisit **Open**.
+
+La page répond de la même façon quelle que soit l'adresse saisie : elle ne dit donc jamais à personne qui est sur votre liste. Une fois entré, un navigateur le reste 12 heures, puis la question est posée de nouveau.
+
+Une page publiée depuis un fichier que seuls vous ou les personnes indiquées pouvez ouvrir s'ouvre à sa propre adresse, dans toute la fenêtre, et ne peut pas être intégrée dans un autre site.
+
+### Retirer quelqu'un
+
+Retirez son adresse de la liste et choisissez **Save**, ou choisissez **Only you**. Toute personne retirée est dehors à sa prochaine visite. Toutes les autres personnes qui l'avaient ouverte doivent entrer de nouveau, de la même façon que la première fois.
 
 ## Les documents sur votre Mac et dans votre compte
 

@@ -1,6 +1,6 @@
 ---
 title: "Artifacts"
-description: "What Aristra makes with you, in one list: docs, published pages, files, sites and apps. Write docs with Aristra or yourself, with comments, version history, export and a published link. For every account."
+description: "What Aristra makes with you, in one list: docs, published pages, files, sites and apps. Write docs with Aristra or yourself, with comments, version history, export and a published link that only you, the people you name or anyone can open. For every account."
 ---
 
 Artifacts is one list of what Aristra makes with you: the docs you write with it or by yourself (a brief, a report, a plan, notes), the files it makes in your chats, the pages you publish, and the [sites](/sites) and [apps](/surfaces/cloud-computer/apps) it runs for you. Aristra writes a doc beside your chat, and every change it makes is kept as a version you can undo.
@@ -15,7 +15,7 @@ On the website, **Artifacts** in the sidebar lists everything, the newest first,
 |---|---|
 | A doc | Write in it |
 | A file | See its preview |
-| A page | See its link, its views and when it expires, see its versions and **Restore** an earlier one, choose whether search engines may index it, or **Unpublish** it |
+| A page | See its link, its views and when it expires, choose who can open it, see its versions and **Restore** an earlier one, choose whether search engines may index it, or **Unpublish** it |
 | A site or an app | Choose who can open it, its domains and its machine, or **Take down** its address |
 
 Each one's menu has **Pin**, **Copy link** when it has an address, and **Open its chat** when Aristra made it in a chat. A doc or a file also has **Rename** and **Delete**: a deleted one waits in **Trash** until you **Restore** it. An unpublished page and a site or app taken down stay listed in **Trash**, without their address.
@@ -48,9 +48,39 @@ Your edits are kept as a version when you pause, and a version is kept before ea
 
 ## Publish
 
-**Share** publishes a read-only snapshot of a doc at a private link that anyone with it can read. Edits after you publish don't show until you publish again. The link stays the same when you do: **Update published page** puts the doc as it is now at that link. **Make a new link** gives the page another link, and the old one stops working for everyone who has it. **Unpublish** takes the page down and ends its link for good; a doc you publish again later gets a new one. A published doc stays a doc in the list, where **Share** manages its page. A file you publish is listed under **Pages**.
+**Share** publishes a read-only snapshot of a doc at a private link that anyone with it can read, unless you [choose who can open it](#who-can-open-a-page). Edits after you publish don't show until you publish again. The link stays the same when you do: **Update published page** puts the doc as it is now at that link. **Make a new link** gives the page another link, and the old one stops working for everyone who has it. **Unpublish** takes the page down and ends its link for good; a doc you publish again later gets a new one. A published doc stays a doc in the list, where **Share** manages its page. A file you publish is listed under **Pages**.
 
 A page you publish from a file keeps its link too. Ask Aristra to update it, and the newer file becomes the page's next version at the same link. A page can also be several files, such as a page with its script, styles and images. The page's panel lists its versions: **Restore** puts an earlier one back at the link as the newest. A page keeps its 20 most recent versions. If the page changed somewhere else since you opened it, Aristra says so and shows it as it is now. Aristra asks before it publishes, and before each new version of a page you already shared; allowing it to publish in a chat never lets it change a shared page without asking. **Unpublish** takes the page and every version down and ends its link for good; a file you publish again later gets a new link.
+
+## Who can open a page
+
+A page you publish, from a doc or from a file, opens for anyone with its link until you choose otherwise. Pages you published before stay that way.
+
+| In **Who can open it** | Who can open the page | Needs |
+|---|---|---|
+| **Only you** | You, signed in to Aristra | Every account |
+| **People you name** | You, and up to 50 people by email address | Every account |
+| **Anyone** | Anyone with the link, with no sign-in | Every account |
+
+- **A doc:** choose **Share**. Under **Who can open it**, choose, enter email addresses one a line if you chose **People you name**, and choose **Save**.
+- **A page from a file:** open it in **Artifacts** and choose under **Who can open it** the same way.
+
+Publishing again, **Update published page** and **Restore** keep who can open it. Aristra doesn't email the people you add. Send them the link yourself.
+
+### How they get in
+
+When someone opens the link, they see **Open this page**:
+
+- **Signed in to Aristra** with an email address on your list, they go straight in. Their account must have verified that address.
+- **Otherwise** they enter their email address and choose **Send code**. If the address is on your list, Aristra emails it a six-digit code, which works once, for 10 minutes. They enter it and choose **Open**.
+
+The page answers the same whatever address is entered, so it never tells anyone who is on your list. Once in, a browser stays in for 12 hours, and is then asked again.
+
+A page from a file that only you or the people you name can open opens at its own address, in the whole window, and it can't be embedded in another site.
+
+### Remove someone
+
+Take their address off the list and choose **Save**, or choose **Only you**. Anyone you remove is out at their next visit. Everyone else who had opened it is asked to get in again, the same way as the first time.
 
 ## Docs on your Mac and in your account
 
