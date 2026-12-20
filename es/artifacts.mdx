@@ -22,7 +22,7 @@ El menú de cada uno tiene **Pin**, **Copy link** cuando tiene una dirección, y
 
 Los archivos que subes no aparecen aquí: se quedan con su chat o proyecto en [Archivos](/es/files), que guarda todos los archivos que almacenas. **Sites and apps** en tu cuenta abre esta lista con **Sites and apps** elegido.
 
-En Aristra Desktop, **Artifacts** en la barra lateral de la pestaña Chat muestra tus documentos.
+En Aristra Desktop, **Artifacts** en la barra lateral de la pestaña Chat muestra tus documentos y, debajo de **Pages and sites**, tus páginas, sitios y apps, cada uno con quién puede abrirlo. Elige uno para abrirlo en tu navegador. Junto a una página, **Who can open it** elige quién puede abrirla.
 
 ## Empezar un documento
 
@@ -52,9 +52,18 @@ Tus ediciones se guardan como una versión cuando haces una pausa, y se guarda u
 
 Una página que publicas a partir de un archivo también conserva su enlace. Pídele a Aristra que la actualice, y el archivo más reciente pasa a ser la siguiente versión de la página en el mismo enlace. Una página también puede tener varios archivos, como una página con su script, sus estilos y sus imágenes. El panel de la página muestra sus versiones: **Restore** vuelve a poner una anterior en el enlace como la más reciente. Una página conserva sus 20 versiones más recientes. Si la página cambió en otro sitio desde que la abriste, Aristra te lo dice y te la muestra como está ahora. Aristra te pregunta antes de publicar, y antes de cada nueva versión de una página que ya compartiste; permitirle publicar en un chat nunca le deja cambiar una página compartida sin preguntarte. **Unpublish** retira la página y todas sus versiones y da de baja su enlace para siempre; un archivo que publiques de nuevo más adelante recibe un enlace nuevo.
 
+## Publicar desde tu computadora
+
+En un chat en Aristra Desktop, en la Aristra CLI o en tu [computadora en la nube](/es/surfaces/cloud-computer), con la sesión iniciada, pídele a Aristra que publique como página un archivo o una carpeta de la carpeta en la que trabajas: «publica report.html como página». La página solo se abre para ti hasta que elijas quién más puede abrirla.
+
+- **Qué puede ser:** una carpeta con un `index.html` en su nivel superior, de hasta 256 archivos y 25 MB en total, o un solo archivo HTML, Markdown, PDF o de imagen. Los archivos y carpetas ocultos y `node_modules` se dejan fuera. Si una [regla de denegación](/es/code/security) impide que Aristra lea alguno de los archivos, no se publica nada.
+- **Publicar de nuevo:** el mismo archivo o carpeta pasa a ser la siguiente versión de la página, en el mismo enlace. Si retiraste la página, recibe un enlace nuevo, y Aristra te lo dice.
+- **Cuándo pregunta Aristra:** una página nueva, o una versión nueva de una página que solo tú puedes abrir, se publica sin preguntar. Antes de una versión nueva de una página que otras personas pueden abrir, Aristra siempre pregunta, en todos los modos de permisos. Si alguien cambió mientras tanto quién puede abrir la página, se detiene para que lo revises. En el modo **Read only**, o en un chat de incógnito, Aristra no publica ni comparte páginas.
+- **Compartirla desde el chat:** «comparte esta página con ann@example.com» o «hazla pública». Aristra siempre te pregunta primero.
+
 ## Quién puede abrir una página
 
-Una página que publicas, desde un documento o desde un archivo, se abre para cualquiera que tenga su enlace hasta que elijas otra cosa. Las páginas que publicaste antes siguen así.
+Una página que publicas en el sitio web, desde un documento o desde un archivo, se abre para cualquiera que tenga su enlace hasta que elijas otra cosa. Una página que Aristra publica desde tu computadora (consulta la sección anterior) solo se abre para ti hasta que elijas otra cosa. Las páginas que publicaste antes siguen como estaban.
 
 | En **Who can open it** | Quién puede abrir la página | Requisito |
 |---|---|---|
@@ -62,8 +71,8 @@ Una página que publicas, desde un documento o desde un archivo, se abre para cu
 | **People you name** | Tú y hasta 50 personas, por su dirección de correo | Todas las cuentas |
 | **Anyone** | Cualquiera que tenga el enlace, sin iniciar sesión | Todas las cuentas |
 
-- **Un documento:** elige **Share**. En **Who can open it**, elige una opción, escribe las direcciones de correo, una por línea, si elegiste **People you name**, y elige **Save**.
-- **Una página publicada desde un archivo:** ábrela en **Artifacts** y elige de la misma forma en **Who can open it**.
+- **Un documento:** elige **Share**, en el sitio web o en Aristra Desktop. En **Who can open it**, elige una opción, escribe las direcciones de correo, una por línea, si elegiste **People you name**, y elige **Save**.
+- **Una página publicada desde un archivo:** ábrela en **Artifacts** y elige de la misma forma en **Who can open it**. En Aristra Desktop, elige **Who can open it** junto a ella en **Artifacts**.
 
 Volver a publicar, **Update published page** y **Restore** mantienen quién puede abrirla. Aristra no envía correos a las personas que añades. Envíales tú el enlace.
 
