@@ -112,21 +112,21 @@ To delete what they wrote on the doc as well, check **Also delete the comments**
 
 On Plus and up, a page Aristra publishes can show results from your connected apps, such as this week's deals or a sheet's rows, and keep them up to date. Ask in a chat: "make a page of my open deals that stays up to date". Aristra writes each call into the page, and runs it with your connection when the page asks, so the page never holds your sign-in and can run only the calls you approve.
 
-- **What a page can call:** only an app's tools that read. A page can fill in only the values you allow, such as a region from a list, a number of days within a range, or an ID made of letters and digits, and nothing else in the call. Only the parts of each answer the page uses are kept, and never a token, a password, a meeting's join link or code, or a link that signs someone in.
-- **Look before you share:** open the page in **Artifacts**. Under **Live data**, each call shows its app, what it asks for and the parts it keeps. Choose **Show the result** for each, then **Share**: a call is shared only once you've seen its result. Until you do, only you see the results.
+- **What a page can call:** only an app's tools that read. A page can fill in only the values you allow, such as a region from a list, a number of days within a range, or an ID made of letters and digits, and nothing else in the call. A value is never empty, or a word like OR that widens a search. Only the parts of each answer the page uses are kept, and never a token, a password, a meeting's join link or code, or a link that signs someone in.
+- **Look before you share:** open the page in **Artifacts**. Under **Live data**, each call shows its app, what it asks for and the parts it keeps. Choose **Show the result** for each, then **Share**: a call is shared only once you've seen its result. Until you do, the page shows no results, not even to you.
 - **Who sees them:**
 
 | Who can open the page | What they see once you share |
 |---|---|
 | **Only you** | Live results, for you alone |
 | **People you name** | Live results, run with your connection, up to 5 minutes old |
-| **Anyone** | A copy of each result, taken when you choose **Share** |
+| **Anyone** | A copy of each result, as you saw it before choosing **Share** |
 
-  On a page anyone can open, you see that copy too. **Show the result** shows it live. Changing who can open the page ends what you shared and deletes the copy: look at each result and share again for the people who can open it now.
+  On a page anyone can open, you see that copy too. **Show the result** shows it live. People you add later see the results too. Changing who can open the page ends what you shared and deletes the copy: look at each result and share again for the people who can open it now.
 - **A new version:** a call you change waits for you to share it again. A version without live data has none.
 - **Stop it:** **Stop**, or **Stop all**, ends it at once and deletes every result kept, and the page says "Live data stopped by its author". Disconnecting the app, or your plan ending, pauses it and deletes them too. Connecting another account of the app pauses it for everyone else until you look and share again. If you don't open the page or its **Live data** for 90 days, it pauses until you do.
 - **Limits:** up to 20 calls a page. A result is kept 5 minutes, so a busy page doesn't call your app each time it opens. Your pages together make up to 60 calls a minute with your connection, and a page asks each call for up to 50 different sets of values an hour; past that, it shows the last result with its time. A typed value is up to 200 characters, and a result up to 256 KB. Live data costs nothing per call.
-- **What runs on it:** a page with live data runs sealed, in a frame of its own, at an address of its own: its usual one with `--live` added, which serves nothing else. It runs only its own scripts and loads its images, fonts and styles from its own files; it can't open another page by itself, and it keeps nothing in the browser. So a result can't be sent anywhere. A link to another site shows its full address and opens only when the person viewing chooses **Open**. Aristra copies scripts from the usual libraries into the page when it publishes.
+- **What runs on it:** a page with live data runs sealed, in a frame of its own, at an address of its own: its usual one with `--live` added, which serves nothing else. It runs only its own scripts and loads its images, fonts and styles from its own files; it can't open another page by itself, and it keeps nothing in the browser. That keeps it away from your sign-in and from sending results through its own requests. No browser yet lets a page be kept from every way out, which is why a page shows only results you've looked at and shared. A link to another site shows its full address and opens only when the person viewing chooses **Open**. Aristra copies scripts from the usual libraries into the page when it publishes.
 
 ## Docs on your Mac and in your account
 
