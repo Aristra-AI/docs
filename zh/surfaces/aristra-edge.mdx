@@ -1,0 +1,64 @@
+---
+title: "Aristra Edge"
+sidebarTitle: "概览"
+description: "Aristra为你的组织定制的一台电脑，在你的办公室里运行Aristra和它自己的模型。你的组织成员通过Aristra Desktop或终端使用它，不需要Aristra账户。需咨询订购。"
+---
+
+Aristra Edge是Aristra为你的组织提供的一台电脑，上面已经为你的组织成员设置好了Aristra。它放在你的办公室里，接在你自己的网络上。每个人都可以在自己Mac上的Aristra Desktop中登录它，也可以从终端登录。之后，Aristra就在那台电脑上为他们工作：它的模型在那里运行，他们的对话、记忆和文件也留在那里。
+
+Aristra Desktop和管理命令把Aristra Edge电脑称为“the box”，这些页面中则称它为“主机”。
+
+<Note>
+Aristra Edge按订单定制。Aristra会为每个组织确定其主机的配置：机器本身、使用人数和模型。如需咨询，请发邮件至[company@aristralabs.com](mailto:company@aristralabs.com)。
+</Note>
+
+## 与Aristra账户有何不同
+
+| | Aristra账户 | Aristra Edge |
+|---|---|---|
+| Aristra在哪里运行 | Aristra Cloud、你自己的电脑或云电脑 | 主机，就在你的办公室里 |
+| 登录方式 | 每个人自己的Aristra账户 | 每个人在主机上的账户，由你的管理员创建 |
+| 模型 | Aristra的模型（从你的余额中扣费），或者你自己的模型 | 主机自己的模型。只有管理员允许时才能使用云端模型 |
+| 对话、记忆和文件 | 在你的账户中，或在你的电脑上 | 在主机上 |
+| 网页搜索和连接器 | Aristra的搜索，以及有套餐时的连接器 | 你所在组织自己的搜索密钥和MCP服务器，前提是管理员添加了它们 |
+| 如何获得 | 注册，然后开通套餐或充值 | 需咨询：每台主机都会根据所属组织确定规格并报价 |
+
+Craft、云端对话、Telegram、Remote Control、浏览器面板、听写、导入和你的账户页面都需要Aristra账户，所以主机上没有这些。
+
+## 主机上运行着什么
+
+- **每个人自己的Aristra**：每个人都有自己的运行时，以自己在主机上的用户身份运行，有自己的对话、记忆、文件夹和定时任务。主机上的人无法读取彼此的内容。
+- **主机的模型**：主机的引擎为所有人运行Aristra为这台主机设置的模型，新对话默认使用它。
+- **浏览器**：Aristra用主机自己的浏览器读取和使用网页。
+- **网关（gate）**：它是Aristra Desktop连接主机的入口，负责让大家登录，只使用TLS通信，并使用主机的证书。网页浏览器从它那里打不开任何页面。
+- **密钥服务**：如果管理员添加了密钥，它会保管你所在组织的这些密钥，并把它们加到它转发的调用中。任何人的对话都无法读取它们。
+- **更新程序和备份**：Aristra的更新在夜间安装，安装时间在管理员选择的更新时段内。管理员指定备份位置后，备份会每晚运行。
+
+大家和管理员也可以在终端中用ssh访问主机。
+
+## 谁负责什么
+
+| 谁 | 负责什么 | 参阅 |
+|---|---|---|
+| Aristra | 制造主机，为你的组织完成设置，并发送它的更新 | |
+| 你的管理员 | 把主机接入你的网络，为每个人创建账户，并决定更新、备份以及哪些内容可以离开主机 | [管理Aristra Edge](/zh/surfaces/aristra-edge/admin) |
+| 每个人 | 在Aristra Desktop中添加主机，核对它的指纹，然后登录并开始工作 | [使用Aristra Edge](/zh/surfaces/aristra-edge/use) |
+
+## 许可证
+
+每台主机都依据Aristra专门为它签发的许可证运行。许可证写明这台主机供多少人使用（即它的席位），以及主机在什么日期之前可以接收更新。不需要任何人激活任何东西。主机运行时不需要Aristra账户，也不需要Aristra的任何服务器：只有它的更新来自Aristra。
+
+许可证永远不会让主机停止运行。更新期结束后，主机会继续运行它现有的版本。参见[许可证与席位](/zh/surfaces/aristra-edge/admin)。
+
+## 你需要准备什么
+
+- **Aristra Desktop**：安装在Mac上，供每个使用这个应用的人使用。它暂时还不能下载。
+- **带ssh的终端**：任何电脑都可以，包括Windows，供其他所有人使用。
+- **接入办公室网络的有线连接**：另外还需要出站互联网访问，用于获取更新。参见[接入网络](/zh/surfaces/aristra-edge/admin)。
+
+<CardGroup cols={2}>
+  <Card title="使用Aristra Edge" icon="desktop" href="/zh/surfaces/aristra-edge/use">在Aristra Desktop中添加主机，核对它的指纹并登录。</Card>
+  <Card title="管理Aristra Edge" icon="server" href="/zh/surfaces/aristra-edge/admin">面向管理员：网络、账户、证书、更新、许可证和备份。</Card>
+  <Card title="云端模型、搜索和连接器" icon="plug" href="/zh/surfaces/aristra-edge/cloud-and-connectors">你所在组织允许大家使用的主机之外的服务。</Card>
+  <Card title="哪些内容会离开主机" icon="shield" href="/zh/surfaces/aristra-edge/privacy">主机建立的每一个连接，以及由谁决定。</Card>
+</CardGroup>

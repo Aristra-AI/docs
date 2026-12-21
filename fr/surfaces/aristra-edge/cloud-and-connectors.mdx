@@ -1,0 +1,120 @@
+---
+title: "Modèles cloud, recherche et connecteurs"
+sidebarTitle: "Cloud, recherche et connecteurs"
+description: "Sur un boîtier Aristra Edge, rien ne part vers un modèle cloud, une recherche web ou un serveur MCP tant que l'administrateur de votre organisation ne l'a pas autorisé. Comment autoriser chacun d'eux, et comment les clés de votre organisation restent hors de portée de tous."
+---
+
+Un boîtier Aristra Edge fonctionne avec son propre modèle. D'origine, rien n'en sort vers un modèle cloud, une recherche web ou un serveur MCP. En tant qu'administrateur de votre organisation, vous choisissez ce qui peut en sortir, avec la commande d'administration du boîtier via ssh (consultez [Administrer Aristra Edge](/fr/surfaces/aristra-edge/admin)).
+
+Un changement s'applique sans redémarrage : le runtime de chaque personne le relit à son prochain appel.
+
+## Les clés de votre organisation
+
+Le boîtier conserve les clés de votre organisation, pour les fournisseurs de modèles, les fournisseurs de recherche et les serveurs MCP, dans son service de clés. Celui-ci tourne en root, à l'écart des runtimes de chacun. Un runtime envoie son appel au service de clés, qui ajoute la clé et transmet l'appel à l'adresse propre du service concerné. Les personnes utilisent ainsi une clé sans la détenir, et aucune commande qu'Aristra exécute sur le boîtier ne peut en afficher une.
+
+- **Saisir une clé.** La commande d'administration demande chaque clé sans l'afficher pendant la saisie, ou la lit depuis l'entrée standard. Elle n'accepte jamais de clé dans la ligne de commande, que d'autres personnes sur le boîtier pourraient voir.
+- **Voir ce qui est détenu.** Aucune commande n'affiche de clé. `list` et `show` nomment ce qui est détenu, jamais la clé elle-même.
+
+## Les modèles cloud
+
+Le chat d'une personne ne peut utiliser un fournisseur cloud que si vous autorisez ce fournisseur et qu'une clé est disponible pour lui : celle de votre organisation, ou celle de la personne si vous laissez les personnes utiliser la leur.
+
+```sh
+sudo aristra-edge keys set anthropic       # asks for the key
+sudo aristra-edge cloud allow anthropic openai
+sudo aristra-edge cloud show
+```
+
+| Identifiant | Fournisseur |
+|---|---|
+| `anthropic` | Anthropic |
+| `openai` | OpenAI |
+| `gemini` | Google Gemini |
+| `openrouter` | OpenRouter |
+| `fireworks` | Fireworks AI |
+| `deepseek` | DeepSeek |
+| `xai` | xAI |
+| `moonshot` | Kimi (Moonshot) |
+| `zai` | Z.AI (GLM) |
+| `minimax` | MiniMax |
+| `chatgpt` | Le forfait ChatGPT propre à une personne |
+| `custom` | L'endpoint personnalisé propre à une personne, hors de votre réseau |
+
+- **`cloud allow` remplace la liste,** si bien que vous devez nommer chaque fournisseur que vous autorisez. Sans fournisseur, elle n'en autorise aucun.
+- **`keys list`** nomme les fournisseurs pour lesquels vous détenez une clé. `keys remove <provider>` supprime une clé.
+- **Retirer un fournisseur de la liste, ou supprimer sa clé,** en arrête l'utilisation dès l'appel suivant. Un chat qui l'utilise est refusé à son tour suivant, avec un message qui invite à s'adresser à vous.
+- **Les clés propres aux personnes.** `sudo aristra-edge cloud own-keys on` permet aux personnes d'utiliser leur propre clé ou leur propre connexion pour un fournisseur que vous autorisez, depuis **Settings › Models** dans Aristra Desktop. Leur propre clé passe alors avant celle de votre organisation. `chatgpt` et `custom` relèvent toujours du compte propre d'une personne : ils ne fonctionnent donc que si ce réglage est activé.
+- **Un serveur de modèles sur votre propre réseau,** indiqué par son adresse (`localhost` ou une adresse IP privée) et non par un nom, compte comme étant sur le boîtier : les personnes peuvent l'utiliser comme endpoint personnalisé, quoi que dise la liste.
+
+Dans Aristra Desktop, un modèle dont les appels sortent du boîtier porte la mention **Leaves this box** dans le menu des modèles.
+
+Les bacs à sable cloud et les navigateurs cloud, qui exécuteraient le travail d'une personne sur son propre compte hors du boîtier, sont désactivés sur un boîtier.
+
+## La recherche web
+
+Un boîtier ne fait de recherche web qu'avec ce que vous configurez. Il n'utilise jamais la recherche propre à Aristra, qui nécessite un compte Aristra.
+
+```sh
+sudo aristra-edge search key brave                     # or tavily or exa; asks for the key
+sudo aristra-edge search searxng http://10.0.0.9:8080  # your own SearXNG server
+sudo aristra-edge search show
+```
+
+- **Une clé de recherche.** Le boîtier cherche avec le premier de Brave, Tavily et Exa pour lequel il détient une clé, via le service de clés. `search remove <provider>` supprime une clé.
+- **Un serveur SearXNG.** Indiquez son adresse, sans requête, et activez sa sortie JSON. `search searxng off` le retire. Si une clé et un serveur SearXNG sont tous deux configurés, c'est la clé qui est utilisée.
+- **Les clés et serveurs des personnes.** `sudo aristra-edge search own-keys on` permet aux personnes de chercher avec leur propre clé ou leur propre serveur SearXNG, avant ceux de votre organisation. Une personne ajoute une clé dans **Settings › Tools & keys**.
+
+Sans aucun d'eux, les chats sur le boîtier n'ont pas de recherche web.
+
+## Les pages du réseau de vos locaux
+
+Aristra lit une page web sous forme de texte avec son outil `web_fetch`, qui par défaut ne lit que les pages publiques. Pour lui permettre de lire des pages du réseau de vos locaux, comme votre intranet, listez leurs adresses :
+
+```sh
+sudo aristra-edge office set intranet.acme.lan '*.corp.lan' 10.1.0.0/16
+sudo aristra-edge office show
+```
+
+- **Un nom** permet à `web_fetch` de lire ce nom à une adresse du réseau de vos locaux. `*.corp.lan` couvre `corp.lan` et tous les noms en dessous.
+- **Un réseau** lui permet de lire une adresse saisie sous la forme d'une adresse de ce réseau, comme `http://10.1.2.3/`.
+- **Limites.** Jamais un réseau qui couvre toutes les adresses, et au plus 200 entrées. `office set` sans rien derrière vide la liste.
+
+La liste ouvre les adresses de vos locaux à `web_fetch`, ainsi qu'aux hooks HTTP et aux moniteurs WebSocket que les personnes configurent. Le navigateur du boîtier, `browser_exec`, et les commandes qu'Aristra exécute sur le boîtier atteignent tout ce que votre réseau laisse le boîtier atteindre, adresses de vos locaux comprises. Pour les tenir à l'écart d'une partie de votre réseau, utilisez votre pare-feu.
+
+## Les serveurs MCP
+
+Les serveurs MCP donnent à Aristra des outils issus de vos autres systèmes. Un boîtier en a de deux sortes :
+
+| | Qui l'ajoute | Qui en dispose |
+|---|---|---|
+| **Les serveurs du boîtier** | Vous, avec `mcp add` | Chaque personne sur le boîtier, en tant que serveurs de confiance |
+| **Les serveurs propres à une personne** | Chaque personne, dans **Settings › Connectors** | Cette personne seule, et seulement les serveurs que vous autorisez |
+
+### Les serveurs du boîtier
+
+```sh
+sudo aristra-edge mcp add wiki --url https://wiki.acme.lan/mcp
+sudo aristra-edge mcp secret wiki Authorization        # asks for the value
+sudo aristra-edge mcp add tickets -- /opt/acme/tickets-mcp --read-only
+sudo aristra-edge mcp list
+```
+
+- **Un serveur joint par son adresse :** `--url`. Ajoutez `--header "Name: value"` pour un en-tête que porte chaque appel. Tout le monde sur le boîtier peut lire la liste des serveurs : un en-tête ou une adresse qui contient un identifiant, comme `Authorization`, un cookie ou une clé API, y est donc refusé.
+- **Un secret partagé :** `mcp secret <name> <header>`. Le service de clés ajoute l'en-tête à chaque appel, et retire le secret de ce que répond le serveur. Un secret fait au moins 8 caractères. Seul un serveur joint par son adresse en accepte un.
+- **Le simple `http://` :** un serveur hors du boîtier à une adresse `http://` n'est joint que via le service de clés : donnez-lui donc un secret partagé. Sinon, utilisez `https://`.
+- **Un programme :** après `--`, le programme et ses arguments. Le runtime de chaque personne le démarre, en tant que cette personne.
+- **Le modifier :** `mcp forget <name> [<header>]` supprime un secret partagé, ou tous. `mcp remove <name>` retire le serveur de la liste, avec ses secrets. Un nom déjà dans la liste est refusé : retirez-le d'abord.
+
+### Les serveurs propres à une personne
+
+Un serveur qu'ajoute une personne ne tourne qu'une fois que vous l'autorisez, par son adresse exacte ou par son programme et ses arguments exacts, jamais par un motif. Il en va de même pour un serveur fourni par le `.mcp.json` d'un dossier ou par un plugin. Tant que vous ne l'autorisez pas, le serveur est listé avec **Your organization's policy does not allow this MCP server.**
+
+```sh
+sudo aristra-edge mcp allow --url https://mcp.example.com/mcp
+sudo aristra-edge mcp allow -- /opt/acme/notes-mcp --stdio
+sudo aristra-edge mcp disallow --url https://mcp.example.com/mcp
+```
+
+La règle doit correspondre exactement, avec la même adresse, caractère pour caractère, ou le même programme et les mêmes arguments : donnez donc aux personnes l'adresse ou la commande que vous avez autorisée. Les outils d'un serveur voient ce que le chat d'une personne leur donne : n'autorisez donc qu'un service que votre organisation a choisi. Une fois interdit, un serveur ajouté par quelqu'un s'arrête au plus tard au prochain tour de cette personne.
+
+`mcp list` affiche les serveurs du boîtier, les noms d'en-tête de leurs secrets partagés mais jamais leurs valeurs, et les serveurs que les personnes peuvent ajouter. La vue d'état ajoute qui a mis chaque serveur dans la liste, et quand.

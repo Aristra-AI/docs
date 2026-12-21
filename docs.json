@@ -78,6 +78,16 @@
                       "surfaces/cloud-computer/sleep-and-cost",
                       "surfaces/cloud-computer/security"
                     ]
+                  },
+                  {
+                    "group": "Aristra Edge",
+                    "pages": [
+                      "surfaces/aristra-edge",
+                      "surfaces/aristra-edge/use",
+                      "surfaces/aristra-edge/admin",
+                      "surfaces/aristra-edge/cloud-and-connectors",
+                      "surfaces/aristra-edge/privacy"
+                    ]
                   }
                 ]
               }
@@ -229,6 +239,16 @@
                       "zh/surfaces/cloud-computer/apps",
                       "zh/surfaces/cloud-computer/sleep-and-cost",
                       "zh/surfaces/cloud-computer/security"
+                    ]
+                  },
+                  {
+                    "group": "Aristra Edge",
+                    "pages": [
+                      "zh/surfaces/aristra-edge",
+                      "zh/surfaces/aristra-edge/use",
+                      "zh/surfaces/aristra-edge/admin",
+                      "zh/surfaces/aristra-edge/cloud-and-connectors",
+                      "zh/surfaces/aristra-edge/privacy"
                     ]
                   }
                 ]
@@ -382,6 +402,16 @@
                       "ja/surfaces/cloud-computer/sleep-and-cost",
                       "ja/surfaces/cloud-computer/security"
                     ]
+                  },
+                  {
+                    "group": "Aristra Edge",
+                    "pages": [
+                      "ja/surfaces/aristra-edge",
+                      "ja/surfaces/aristra-edge/use",
+                      "ja/surfaces/aristra-edge/admin",
+                      "ja/surfaces/aristra-edge/cloud-and-connectors",
+                      "ja/surfaces/aristra-edge/privacy"
+                    ]
                   }
                 ]
               }
@@ -534,6 +564,16 @@
                       "fr/surfaces/cloud-computer/sleep-and-cost",
                       "fr/surfaces/cloud-computer/security"
                     ]
+                  },
+                  {
+                    "group": "Aristra Edge",
+                    "pages": [
+                      "fr/surfaces/aristra-edge",
+                      "fr/surfaces/aristra-edge/use",
+                      "fr/surfaces/aristra-edge/admin",
+                      "fr/surfaces/aristra-edge/cloud-and-connectors",
+                      "fr/surfaces/aristra-edge/privacy"
+                    ]
                   }
                 ]
               }
@@ -685,6 +725,16 @@
                       "es/surfaces/cloud-computer/apps",
                       "es/surfaces/cloud-computer/sleep-and-cost",
                       "es/surfaces/cloud-computer/security"
+                    ]
+                  },
+                  {
+                    "group": "Aristra Edge",
+                    "pages": [
+                      "es/surfaces/aristra-edge",
+                      "es/surfaces/aristra-edge/use",
+                      "es/surfaces/aristra-edge/admin",
+                      "es/surfaces/aristra-edge/cloud-and-connectors",
+                      "es/surfaces/aristra-edge/privacy"
                     ]
                   }
                 ]

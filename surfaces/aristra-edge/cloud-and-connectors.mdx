@@ -1,0 +1,120 @@
+---
+title: "Cloud models, search and connectors"
+sidebarTitle: "Cloud, search and connectors"
+description: "On an Aristra Edge box, nothing goes to a cloud model, a web search or an MCP server until your organisation's admin allows it. How to allow each, and how your organisation's keys stay out of everyone's reach."
+---
+
+An Aristra Edge box works on its own model. Out of the box, nothing leaves it for a cloud model, a web search or an MCP server. As your organisation's admin, you choose what may, with the box's admin command over ssh (see [Run Aristra Edge](/surfaces/aristra-edge/admin)).
+
+A change applies without a restart: each person's runtime reads it again at its next call.
+
+## Your organisation's keys
+
+The box keeps your organisation's keys, for model providers, search providers and MCP servers, in its keys service. It runs as root, apart from everyone's runtimes. A runtime sends its call to the keys service, which adds the key and passes the call on to that service's own address. So people use a key without holding it, and no command Aristra runs on the box can show one.
+
+- **Typing a key.** The admin command asks for each key without showing it as you type, or reads it from standard input. It never takes a key in the command line, which others on the box could see.
+- **Seeing what's held.** No command prints a key. `list` and `show` name what is held, never the key itself.
+
+## Cloud models
+
+A person's chat can use a cloud provider only when you allow the provider and a key is there for it: your organisation's, or the person's own if you let people use theirs.
+
+```sh
+sudo aristra-edge keys set anthropic       # asks for the key
+sudo aristra-edge cloud allow anthropic openai
+sudo aristra-edge cloud show
+```
+
+| Id | Provider |
+|---|---|
+| `anthropic` | Anthropic |
+| `openai` | OpenAI |
+| `gemini` | Google Gemini |
+| `openrouter` | OpenRouter |
+| `fireworks` | Fireworks AI |
+| `deepseek` | DeepSeek |
+| `xai` | xAI |
+| `moonshot` | Kimi (Moonshot) |
+| `zai` | Z.AI (GLM) |
+| `minimax` | MiniMax |
+| `chatgpt` | A person's own ChatGPT plan |
+| `custom` | A person's own custom endpoint, outside your network |
+
+- **`cloud allow` replaces the list,** so name every provider you allow. With no provider, it allows none.
+- **`keys list`** names the providers you hold a key for. `keys remove <provider>` deletes a key.
+- **Taking a provider off the list, or removing its key,** stops its use at the next call. A chat on it is refused at its next turn, with a message to ask you.
+- **People's own keys.** `sudo aristra-edge cloud own-keys on` lets people use their own key or sign-in for a provider you allow, from **Settings › Models** in Aristra Desktop. Their own key then comes before your organisation's. `chatgpt` and `custom` are always a person's own account, so they need it on.
+- **A model server on your own network,** given by its address (`localhost` or a private IP address) and not by a name, counts as on the box: people may use it as a custom endpoint whatever the list says.
+
+In Aristra Desktop, a model whose calls leave the box is marked **Leaves this box** in the model menu.
+
+Cloud sandboxes and cloud browsers, which would run a person's work on their own account outside the box, are off on a box.
+
+## Web search
+
+A box searches the web only with what you set up. It never uses Aristra's own search, which needs an Aristra account.
+
+```sh
+sudo aristra-edge search key brave                     # or tavily or exa; asks for the key
+sudo aristra-edge search searxng http://10.0.0.9:8080  # your own SearXNG server
+sudo aristra-edge search show
+```
+
+- **A search key.** The box searches with the first of Brave, Tavily and Exa it holds a key for, through the keys service. `search remove <provider>` deletes a key.
+- **A SearXNG server.** Give its address, without a query, and turn its JSON output on. `search searxng off` takes it away. With a key and a SearXNG server both set up, the key is used.
+- **People's own.** `sudo aristra-edge search own-keys on` lets people search with their own key or SearXNG server, before your organisation's. A person adds a key in **Settings › Tools & keys**.
+
+With none of these, chats on the box have no web search.
+
+## Pages on your office network
+
+Aristra reads a web page as text with its `web_fetch` tool, which by default reads only public pages. To let it read pages on your office network, such as your intranet, list their addresses:
+
+```sh
+sudo aristra-edge office set intranet.acme.lan '*.corp.lan' 10.1.0.0/16
+sudo aristra-edge office show
+```
+
+- **A name** lets `web_fetch` read that name at an office address. `*.corp.lan` covers `corp.lan` and every name under it.
+- **A network** lets it read an address typed as one inside it, such as `http://10.1.2.3/`.
+- **Limits.** Never a network of every address, and at most 200 entries. `office set` with nothing after it clears the list.
+
+The list opens office addresses to `web_fetch`, and to the HTTP hooks and WebSocket monitors people set up. The box's browser, `browser_exec`, and the commands Aristra runs on the box reach whatever your network lets the box reach, office addresses included. To keep them off part of your network, use your firewall.
+
+## MCP servers
+
+MCP servers give Aristra tools from your other systems. A box has two kinds:
+
+| | Who adds it | Who gets it |
+|---|---|---|
+| **The box's servers** | You, with `mcp add` | Every person on the box, trusted |
+| **A person's own** | Each person, in **Settings › Connectors** | Only that person, and only servers you allow |
+
+### The box's servers
+
+```sh
+sudo aristra-edge mcp add wiki --url https://wiki.acme.lan/mcp
+sudo aristra-edge mcp secret wiki Authorization        # asks for the value
+sudo aristra-edge mcp add tickets -- /opt/acme/tickets-mcp --read-only
+sudo aristra-edge mcp list
+```
+
+- **A server reached by address:** `--url`. Add `--header "Name: value"` for a header each call carries. Everyone on the box can read the list of servers, so a header or an address that carries a credential, such as `Authorization`, a cookie or an API key, is refused there.
+- **A shared secret:** `mcp secret <name> <header>`. The keys service adds the header to each call, and takes the secret out of what the server answers. A secret has at least 8 characters. Only a server reached by address takes one.
+- **Plain `http://`:** a server outside the box at an `http://` address is reached only through the keys service, so give it a shared secret. Otherwise use `https://`.
+- **A program:** after `--`, the program and its arguments. Each person's runtime starts it, as them.
+- **Changing it:** `mcp forget <name> [<header>]` deletes a shared secret, or all of them. `mcp remove <name>` takes the server off the list, with its secrets. A name already on the list is refused: remove it first.
+
+### A person's own servers
+
+A server a person adds runs only once you allow it, by its exact address or its exact program and arguments, never a pattern. The same goes for a server that comes with a folder's `.mcp.json` or a plugin. Until you allow it, the server is listed with **Your organization's policy does not allow this MCP server.**
+
+```sh
+sudo aristra-edge mcp allow --url https://mcp.example.com/mcp
+sudo aristra-edge mcp allow -- /opt/acme/notes-mcp --stdio
+sudo aristra-edge mcp disallow --url https://mcp.example.com/mcp
+```
+
+The rule must match exactly: the same address, character for character, or the same program and arguments, so give people the address or command you allowed. A server's tools see what a person's chat gives them, so allow only a service your organisation chose. Once disallowed, a server someone added stops by that person's next turn.
+
+`mcp list` shows the box's servers, the header names of their shared secrets but never the values, and the servers people may add. The status view adds who put each server on the list and when.

@@ -1,0 +1,56 @@
+---
+title: "Ce qui sort du boîtier"
+sidebarTitle: "Ce qui sort du boîtier"
+description: "Ce qu'un boîtier Aristra Edge envoie à l'extérieur, et où : la vérification nocturne des mises à jour d'Aristra, les mises à jour d'Ubuntu, ce que votre organisation a configuré, et les sites qu'atteint le travail des personnes. Les chats, la mémoire et les fichiers des personnes restent sur le boîtier."
+---
+
+Un boîtier Aristra Edge garde le travail de votre organisation dans vos locaux. Les chats, la mémoire et les fichiers des personnes y restent, et son modèle y tourne. Ce qui sort va là où votre organisation l'a choisi, et la vue d'état de l'administrateur liste les modèles cloud, la recherche et les serveurs MCP qu'elle autorise.
+
+## Ce qui sort
+
+| Quoi | Destination | Ce qui est transmis |
+|---|---|---|
+| **La vérification des mises à jour d'Aristra** | L'hôte de publication d'Aristra, `downloads.aristralabs.com`, chaque nuit | La clé publique du boîtier, l'identifiant de sa licence, sa version et sa plateforme, et une valeur de hachage qui distingue une machine d'une autre. Rien sur les personnes ni sur leur travail. Les mises à jour, les nouveaux modèles et une licence plus récente reviennent par le même chemin. Aristra ne conserve que le premier et le dernier jour où chaque boîtier a vérifié, et la version qu'il exécutait. L'administrateur peut désactiver la vérification, ce qui empêche aussi une licence plus récente d'arriver |
+| **Les mises à jour d'Ubuntu et l'heure** | Les miroirs et les serveurs de temps d'Ubuntu | Des requêtes pour les mises à jour de sécurité, et pour l'heure |
+| **Les modèles cloud** | Les fournisseurs que votre organisation autorise | Un chat sur un modèle marqué **Leaves this box** : le chat et ce qu'Aristra lit pour lui |
+| **La recherche web** | Le fournisseur de recherche ou le serveur SearXNG que votre organisation a configuré, et ceux des personnes si l'administrateur les autorise | Les recherches |
+| **Les serveurs MCP** | Les serveurs que votre organisation a ajoutés ou autorise | Ce qu'un chat transmet aux outils du serveur |
+| **Le travail lui-même** | Les sites qu'atteint le travail des personnes | Les pages qu'Aristra lit ou parcourt, et ce que récupèrent les commandes, comme du code depuis un hôte git ou des paquets depuis un registre. Votre pare-feu décide des sites que le boîtier peut joindre |
+
+Les modèles cloud, la recherche web et les serveurs MCP sont désactivés tant que l'administrateur de votre organisation ne les active pas : consultez [Modèles cloud, recherche et connecteurs](/fr/surfaces/aristra-edge/cloud-and-connectors).
+
+## Ce qui reste sur le boîtier
+
+- **Les chats, la mémoire et les fichiers.** Chaque personne est un utilisateur distinct sur le boîtier. Ses chats, sa mémoire et ses fichiers se trouvent dans son dossier personnel, que les autres personnes sur le boîtier ne peuvent pas ouvrir. Le dossier partagé, `/srv/aristra/shared`, est le seul endroit où tout le monde lit et écrit.
+- **Le modèle.** Le modèle propre au boîtier tourne sur le boîtier. Un chat qui l'utilise n'envoie rien à un fournisseur de modèles.
+- **Les clés de votre organisation.** Le service de clés du boîtier les détient, et n'envoie chacune qu'à son propre fournisseur. Les personnes utilisent une clé sans la détenir, et aucune commande qu'Aristra exécute sur le boîtier ne peut en afficher une. Seul root peut les lire. Les clés propres à une personne sont conservées dans son dossier personnel sur le boîtier, et ne vont elles aussi qu'à leur propre fournisseur.
+
+## Ce qui va à Aristra
+
+Uniquement la vérification nocturne des mises à jour, et une mise à jour que l'administrateur lance à la main. Un boîtier n'a pas de compte Aristra : rien n'atteint donc les serveurs d'Aristra depuis lui, ni chats, ni consommation, ni télémétrie. La recherche propre à Aristra, le navigateur cloud, les bacs à sable cloud, Craft, les sessions cloud et le partage sur le web ne sont pas sur un boîtier.
+
+Aristra Desktop, connecté à un boîtier, ne fonctionne qu'avec le boîtier. Il ne se connecte pas à Aristra, et n'appelle ni le site web ni les services d'Aristra. Un lien qu'il ouvre, comme la page de connexion d'un serveur MCP à vous, s'ouvre dans votre propre navigateur.
+
+Un boîtier ne contacte pas non plus d'autres destinations de lui-même : il n'ajoute pas le catalogue officiel de plugins depuis GitHub, et ne met pas à jour les plugins de lui-même, contrairement à Aristra sur un Mac.
+
+## Qui peut voir quoi
+
+- **Chaque personne** voit ses propres chats, sa mémoire et ses fichiers, ainsi que le dossier partagé.
+- **L'administrateur** est root sur le boîtier, et root peut lire tous les fichiers qui s'y trouvent. L'administrateur détient aussi le mot de passe des sauvegardes, qui incluent le dossier personnel de chaque personne et les clés de votre organisation. Les journaux des services du boîtier, que root peut lire, nomment chaque personne qui se connecte, avec son adresse, et la personne à l'origine de chaque appel passé par le service de clés.
+- **Aristra** n'a aucun compte parmi les personnes du boîtier. Le compte administrateur du boîtier, `aristra-admin`, a été configuré dans les locaux d'Aristra, avec un mot de passe défini là-bas, et accepte aussi la clé ssh des locaux d'Aristra. Comme toute connexion ssh, la sienne fonctionne depuis tout endroit d'où votre réseau laisse ssh joindre le boîtier : normalement sur place, ou via votre VPN. L'administrateur peut changer son mot de passe avec `passwd`, et retirer la clé d'Aristra de `~aristra-admin/.ssh/authorized_keys`.
+
+## Le vérifier vous-même
+
+En tant qu'administrateur, vous voyez avec `sudo aristra-edge status` ce qui peut sortir du boîtier, sous trois titres :
+
+| Ligne | Ce qu'elle liste |
+|---|---|
+| **Cloud models** | Chaque fournisseur que vous autorisez, si vous détenez une clé pour lui, et si les personnes peuvent utiliser leurs propres clés |
+| **Search** | Les clés de recherche que vous détenez et votre serveur SearXNG, et si les personnes peuvent utiliser les leurs |
+| **MCP servers** | Chaque serveur de la liste du boîtier, qui l'a ajouté et quand, les noms d'en-tête de ses secrets partagés, et les serveurs que les personnes peuvent ajouter |
+
+Chacun indique aussi, avec **last used**, quand la clé ou le secret de votre organisation a servi pour la dernière fois : l'heure de son dernier appel, pas qui l'a passé. Seuls les appels qui passent par le service de clés en ont une. Un appel avec la clé propre d'une personne, ou vers un serveur MCP que chaque runtime joint directement, n'a pas d'heure de dernière utilisation : il n'apparaît que dans les chats de cette personne.
+
+## Aucun accès entrant depuis Internet
+
+Le boîtier n'ouvre aucun accès entrant depuis Internet : aucun relais, et aucun accès à distance via Aristra. Sur votre réseau, il ne laisse entrer que ssh, sa passerelle et les requêtes de résolution de son nom. Les personnes hors de vos locaux le joignent via votre propre VPN, si vous en avez un. Le pare-feu du boîtier laisse entrer ssh et la passerelle depuis n'importe quelle adresse, donc c'est votre routeur qui décide si Internet peut les joindre : ne redirigez pas ces ports vers le boîtier.
