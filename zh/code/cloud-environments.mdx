@@ -8,7 +8,8 @@ description: "云端会话的机器如何设置：网络访问（None、Limited�
 ## 创建和编辑环境
 
 - **在网页版上**：在你的账户中打开**Aristra Code**，地址是`app.aristralabs.com/account/code`。在**Cloud environments**下，选择**New cloud environment**，或者某个环境旁边的**Edit**。
-- **在终端中**：`aristra environments`会列出它们。请在网页版中创建和编辑。
+- **在Aristra Desktop中**：打开**Settings › Aristra Code**。在**Cloud environments**下，选择**New cloud environment**，或者某个环境旁边的**Edit**。Code标签页的环境选项中也有**New cloud environment…**，以及针对你所选环境的**Edit**。
+- **在终端中**：`aristra environments`会列出它们。请在网页版或Aristra Desktop中创建和编辑。
 
 每个拥有云端会话的账户都有一个名为**Default**的环境：网络访问为Limited并允许包管理器，没有变量，没有设置脚本，机器为Large。它不能重命名，也不能归档。其他环境可以归档（**Archive…**）；已经在其中开始的会话会继续运行。
 
@@ -79,7 +80,7 @@ HTTP/1.1 403 Forbidden (this session's network access does not allow this host)
 
 ## 机密
 
-机密是保存后就无法读回的值。要修改一个机密，请删除它再重新添加。请在创建环境之后再为它添加机密。
+机密是保存后就无法读回的值，在网页版和Aristra Desktop中都一样。要修改一个机密，请删除它再重新添加。请在创建环境之后再为它添加机密。
 
 机密的名称由大写字母、数字和`_`组成，不能以数字开头；以`ARISTRA_`开头的名称是保留的。它的值为1到16,384个字符。
 
@@ -106,7 +107,7 @@ HTTP/1.1 403 Forbidden (this session's network access does not allow this host)
 
 ### 添加机密
 
-1. 在你账户中的**Aristra Code**里，用**Edit**打开环境。
+1. 用**Edit**打开环境：在网页版上，位于你账户中的**Aristra Code**；在Aristra Desktop中，位于**Settings › Aristra Code**。
 2. 在**Secrets**下，输入**NAME**和**Value**。
 3. 选择**Variable**或**Header**。如果选择**Header**，请填写主机、请求头名称和前缀。
 4. 选择**Add**。
