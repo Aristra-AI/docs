@@ -44,6 +44,7 @@
                   "index",
                   "quickstart",
                   "own-models",
+                  "hardware",
                   "how-it-works",
                   "glossary"
                 ]
@@ -196,6 +197,7 @@
                   "zh/index",
                   "zh/quickstart",
                   "zh/own-models",
+                  "zh/hardware",
                   "zh/how-it-works",
                   "zh/glossary"
                 ]
@@ -348,6 +350,7 @@
                   "ja/index",
                   "ja/quickstart",
                   "ja/own-models",
+                  "ja/hardware",
                   "ja/how-it-works",
                   "ja/glossary"
                 ]
@@ -500,6 +503,7 @@
                   "fr/index",
                   "fr/quickstart",
                   "fr/own-models",
+                  "fr/hardware",
                   "fr/how-it-works",
                   "fr/glossary"
                 ]
@@ -652,6 +656,7 @@
                   "es/index",
                   "es/quickstart",
                   "es/own-models",
+                  "es/hardware",
                   "es/how-it-works",
                   "es/glossary"
                 ]
