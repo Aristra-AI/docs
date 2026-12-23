@@ -138,6 +138,29 @@ On Plus and up, a page Aristra publishes can show results from your connected ap
 - **Limits:** up to 20 calls a page, each up to 16 KB as written and keeping up to 100 parts of its answer. A result is kept 5 minutes, so a busy page doesn't call your app each time it opens. Your pages together make up to 60 calls a minute with your connection, and a page asks each call for up to 50 different sets of values an hour; past that, it shows the last result with its time. A typed value is up to 200 characters, and a result up to 256 KB. Live data costs nothing per call.
 - **What runs on it:** a page with live data runs sealed, in a frame of its own, at an address of its own: its usual one with `--live` added, which serves nothing else. It runs only its own scripts and loads its images, fonts and styles from its own files; it can't open another page by itself, and it keeps nothing in the browser. That keeps it away from your sign-in and from sending results through its own requests. No browser yet lets a page be kept from every way out, which is why a page gets nothing until you share, and then only what the calls you shared return. A link to another site shows its full address and opens only when the person viewing chooses **Open**. Aristra copies scripts from the usual libraries into the page when it publishes.
 
+## Saved data in a page
+
+On Plus and up, a page Aristra publishes can keep what people enter in it: votes, a sign-up list, a tracker, a shared checklist. Everyone who has it open sees each change as it happens. Ask in a chat: "make a page where the team votes on lunch".
+
+- **Who can save:** you, and the people you name by email who can save. Someone with only a public link reads. Choose under **Who can open it**:
+
+| Beside their address | They can |
+|---|---|
+| **Can save** (the default) | Read the page and save in it, where its rules let them |
+| **Can view** | Only read it |
+
+  On a page **Anyone** can open, the people who can save are listed too. They sign in from the page, with their Aristra account or a code sent to that address. People you shared a page with before it kept saved data can only view it until you choose **Can save**.
+- **Rules:** each page has rules for who reads and who saves each part of it. Tell Aristra what you want: "everyone sees the votes, only I see the comments". Without any, everyone who can open the page reads everything, and the people who can save can change everything. In **Artifacts**, **Saved data** on the page lists its rules in words and how much it keeps.
+- **A part for each person:** a page can keep something for one person alone, such as their own notes. Nobody else can read it, you included, and neither can Aristra. The page's own code handles what people enter, so use it on pages from someone you trust. It stays until the page is unpublished.
+- **With Aristra:** in a chat, ask what people saved, or ask for a change: "who hasn't voted yet?". Aristra asks before it changes a page it didn't publish in that chat, or one anyone can open. Once a chat has read what others saved, Aristra asks you in that chat before it does anything beyond that page, as it does with [comments](#comments-from-people-you-share-with).
+- **A new version** keeps what's saved. A version without saved data shows none of it, and a later one can use it again.
+- **Remove someone:** when you take someone off the list, or choose **Can view** for them, a copy they have open closes at once.
+- **When your plan ends**, the page shows what it saved and saves nothing new.
+- **Unpublish** deletes everything saved in the page, for good.
+- **Limits:** up to 25,000 records and 100 MB a page, and 256 KB a record. One person's own part holds up to 1,000 records and 5 MB. None of it counts toward your files storage. Up to 100 copies can be open to view and 100 to save, with 20 of each from one internet address and 10 for one person who can save. Past that, the page still opens and shows what it saved, but doesn't update by itself. One internet address can read 200 MB of a page at once, then 5 MB a second.
+
+A page can have saved data or live data, not both. One that keeps saved data runs sealed, as [a page with live data](#live-data-on-a-page) does, and it reaches only its own records: never your connected apps, your files or another page.
+
 ## Docs on your Mac and in your account
 
 A doc you start in Aristra Desktop while it can't reach your account is kept on your Mac, marked **On this Mac**, and so are the docs it kept there before docs came with every account. Such a doc opens, edits, keeps its versions and exports with no connection, and Aristra can write in it from a chat on your Mac. It has no comments or published link.
