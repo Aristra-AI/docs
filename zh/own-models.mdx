@@ -1,9 +1,11 @@
 ---
 title: "使用你自己的模型"
-description: "用你的ChatGPT套餐、你自己的服务商密钥，或通过Ollama、LM Studio或其他服务器在你电脑上运行的模型来使用Aristra：每种方式在哪里可用，以及在Aristra Desktop和终端中的分步设置。"
+description: "用你的ChatGPT套餐、你自己的服务商密钥，或你电脑上的模型来使用Aristra：Aristra自己的模型，或通过Ollama、LM Studio或其他服务器运行的模型。每种方式在哪里可用，以及在Aristra Desktop和终端中的分步设置。"
 ---
 
 登录后即可使用Aristra的模型，费用从你的余额中扣除。你也可以使用自己的模型：你的**ChatGPT套餐**、服务商的**API密钥**，或者**你电脑上的模型**。使用你自己的模型时，Aristra不收取任何费用，你仍需登录Aristra，由它保存你的记忆和设置。
+
+你电脑上的模型可以是**Aristra自己的模型**（由Aristra为你下载并运行），也可以是你用Ollama、LM Studio或其他服务器运行的模型。
 
 ## 自己的模型可以在哪里使用
 
@@ -21,6 +23,48 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
 ## 设置
 
 <Tabs>
+  <Tab title="Aristra自己的模型">
+    Aristra从它自己的模型目录中下载一个模型，并用[llama.cpp](https://github.com/ggml-org/llama.cpp)在你的电脑上运行它。它的调用不需要任何人付费。它可以在搭载Apple芯片的Mac上运行，无需安装其他任何东西；也可以在Linux上运行，这需要`libgomp1`库（如果有显卡，还需要`libvulkan1`和显卡的Vulkan驱动）。
+
+    在你要求获取模型之前，不会下载或运行任何东西。目录中的每个模型都能调用工具，上下文窗口至少为64K个token，并采用开放许可证（Apache 2.0、MIT或OpenMDW）。在你下载之前，Aristra会显示它是否适配你电脑的内存、需要占用多少内存；如果有模型能在你的电脑上流畅运行，还会推荐一个。
+
+    **在Aristra Desktop中**
+
+    1. 打开**Settings › Models**。在**Aristra’s own model**下方，**Run a model on this Mac**会列出适合这台Mac的模型（如果有能在它上面流畅运行的模型）、它的下载大小和运行时占用的内存。
+    2. 选择**Download and use**。下载会显示进度，关闭设置后也会继续。下载完成后，这台Mac上的新对话就会使用它。
+    3. 如需其他模型，使用下方的模型目录（在设置好模型之前，它位于**Choose another model**中）。每个模型都会显示**Fits**、**Tight fit**或**Too big**，以及它的大小和许可证。选择**Download**，然后选择**Use**。**Pause**会保留已下载的部分，**Resume**会从那里继续。
+
+    正在使用的模型会显示它的状态，并提供**Stop**（立即释放它占用的内存）和**Use for new chats**。在对话中，把**Runs on**设为**This Mac**，然后在模型菜单的**This Mac**下选择它。
+
+    **在终端中**
+
+    1. 查看模型目录：
+
+       ```sh
+       aristra engine
+       ```
+
+       每个模型都会显示它的大小、是否**fits**这台电脑，以及占用的内存。★标出Aristra为你的电脑推荐的模型。
+    2. 下载一个模型，并让新对话使用它：
+
+       ```sh
+       aristra engine download qwen3.5-9b --for-new-chats
+       ```
+
+       下载进度显示在一行中。按Ctrl+C会暂停下载并保留已下载的部分；再次运行同一命令即可继续。
+    3. 在对话中，`/model`会把它列在**This Mac**下（在Linux上为**This computer**），页脚会显示由**this computer**付费。
+
+    `aristra engine use <model>`切换到另一个已下载的模型，`aristra engine stop`立即释放它占用的内存，`aristra engine remove <model>`删除一个模型。参见[CLI参考](/zh/code/reference/cli)。
+
+    **它如何运行**
+
+    - 它会在第一条使用它的消息到来时启动，所以这条消息要等待模型加载：小模型需要几秒钟，大模型或没有显卡的电脑上需要更久。
+    - 如果上次运行Aristra时用过它，你一打开Aristra它就会重新启动，第一条消息不用等待。如果是你自己停止了它，它会保持停止，直到有消息使用它。
+    - 15分钟没有消息后，它会休眠并释放内存。下一条消息会在几秒钟内唤醒它。
+    - 模型从Hugging Face下载，llama.cpp在第一次使用时从它的GitHub发布页面下载。每个文件在运行前都会与Aristra固定的副本进行校验。
+    - 它只为你运行：同一台电脑上的其他账户无法访问它。
+  </Tab>
+
   <Tab title="ChatGPT套餐">
     由你的ChatGPT订阅提供模型，Aristra用自己的工具和审批来运行对话。
 
@@ -177,6 +221,15 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
 ## 如果本地模型无法使用
 
 <AccordionGroup>
+  <Accordion title="This Mac's model stopped while answering">
+    Aristra自己的模型在回复过程中停止了，例如因为电脑内存不足。它会自行重新启动：请在一分钟后重新发送你的消息。如果它反复停止，请选择一个**fits**的模型。在Linux上，这条消息中的名称是**This computer**。
+  </Accordion>
+  <Accordion title="Install the library it needs first: libgomp1.">
+    在Linux上，Aristra自己的模型需要系统软件包中的`libgomp1`，例如在Ubuntu上运行`sudo apt install libgomp1`。如果有显卡，它会使用Vulkan运行，这还需要`libvulkan1`和显卡的Vulkan驱动（AMD和Intel显卡为`mesa-vulkan-drivers`）。安装后，重新发送你的消息。
+  </Accordion>
+  <Accordion title="Aristra's own model needs a Mac with Apple silicon">
+    Aristra自己的模型可以在搭载Apple芯片的Mac或Linux上运行。Intel Mac上不提供它；你的云电脑也不提供，云电脑使用Aristra的模型。
+  </Accordion>
   <Accordion title="Ollama is not running on this computer">
     启动Ollama（打开应用，或运行`ollama serve`），然后重试；在Aristra Desktop中，选择**Check again**。如果是LM Studio，请启动它的服务器。如果Ollama运行在其他地址上，请设置`OLLAMA_HOST`并重启Aristra（`aristra runtime stop`）。
   </Accordion>
