@@ -138,6 +138,29 @@ Avec Plus et au-delà, une page qu'Aristra publie peut afficher des résultats d
 - **Limites :** jusqu'à 20 appels par page, chacun de 16 Ko au plus tel qu'il est écrit et gardant jusqu'à 100 parties de sa réponse. Un résultat est gardé 5 minutes, si bien qu'une page très consultée n'appelle pas votre application à chaque ouverture. Vos pages font ensemble jusqu'à 60 appels par minute avec votre connexion, et une page demande à chaque appel jusqu'à 50 jeux de valeurs différents par heure ; au-delà, elle affiche le dernier résultat avec son heure. Une valeur saisie fait 200 caractères au plus, et un résultat 256 Ko au plus. Les données en direct ne coûtent rien par appel.
 - **Ce qui s'exécute sur la page :** une page avec des données en direct s'exécute isolée, dans un cadre à elle, à une adresse à elle : son adresse habituelle suivie de `--live`, qui ne sert rien d'autre. Elle n'exécute que ses propres scripts et charge ses images, polices et styles depuis ses propres fichiers ; elle ne peut pas ouvrir une autre page d'elle-même et ne garde rien dans le navigateur. Cela la tient à l'écart de votre connexion et l'empêche d'envoyer des résultats par ses propres requêtes. Aucun navigateur ne permet encore de fermer toutes les sorties d'une page : c'est pourquoi une page ne reçoit rien avant que vous partagiez, puis seulement ce que renvoient les appels partagés. Un lien vers un autre site montre son adresse complète et ne s'ouvre que si la personne qui regarde choisit **Open**. Aristra copie dans la page les scripts des bibliothèques courantes quand il la publie.
 
+## Des données enregistrées dans une page
+
+Avec Plus et au-delà, une page qu'Aristra publie peut garder ce que chacun y saisit : des votes, une liste d'inscription, un suivi, une liste de tâches partagée. Toutes les personnes qui l'ont ouverte voient chaque changement au moment où il se fait. Demandez-le dans un chat : « fais une page où l'équipe vote pour le déjeuner ».
+
+- **Qui peut enregistrer :** vous, et les personnes que vous désignez par e-mail et qui peuvent enregistrer. Une personne qui n'a qu'un lien public lit seulement. Choisissez sous **Who can open it** :
+
+| À côté de son adresse | Elle peut |
+|---|---|
+| **Can save** (par défaut) | Lire la page et y enregistrer, là où ses règles le permettent |
+| **Can view** | Seulement la lire |
+
+  Sur une page que **Anyone** peut ouvrir, les personnes qui peuvent enregistrer sont listées aussi. Elles se connectent depuis la page, avec leur compte Aristra ou un code envoyé à cette adresse. Les personnes avec qui vous partagiez la page avant qu'elle garde des données peuvent seulement la lire, jusqu'à ce que vous choisissiez **Can save**.
+- **Les règles :** chaque page a des règles qui disent qui lit et qui enregistre chacune de ses parties. Dites à Aristra ce que vous voulez : « tout le monde voit les votes, moi seul vois les remarques ». Sans règle, toute personne qui peut ouvrir la page lit tout, et celles qui peuvent enregistrer peuvent tout modifier. Dans **Artifacts**, **Saved data** sur la page donne ses règles en clair et la quantité gardée.
+- **Une partie pour chacun :** une page peut garder quelque chose pour une seule personne, comme ses propres notes. Personne d'autre ne le voit sur la page, vous compris, et Aristra ne peut pas le lire.
+- **Avec Aristra :** dans un chat, demandez ce que les gens ont enregistré, ou demandez un changement : « qui n'a pas encore voté ? ». Aristra demande votre accord avant de modifier une page qu'elle n'a pas publiée dans ce chat, ou une page que tout le monde peut ouvrir. Dès qu'un chat a lu ce que d'autres ont enregistré, Aristra vous y demande votre accord avant tout ce qui dépasse cette page, comme pour les commentaires.
+- **Une nouvelle version** garde ce qui est enregistré. Une version sans données enregistrées n'en montre rien, et une version suivante peut s'en servir de nouveau.
+- **Retirer quelqu'un :** quand vous retirez une personne de la liste, ou choisissez **Can view** pour elle, la copie qu'elle a ouverte se ferme aussitôt.
+- **Quand votre plan se termine**, la page montre ce qu'elle a enregistré et n'enregistre rien de nouveau.
+- **Unpublish** supprime définitivement tout ce qui est enregistré dans la page.
+- **Limites :** jusqu'à 25 000 enregistrements et 100 Mo par page, et 256 Ko par enregistrement. Rien de cela ne compte dans votre stockage de fichiers. Jusqu'à 100 copies peuvent être ouvertes en lecture et 100 pour enregistrer, dont 20 de chaque depuis une même adresse Internet et 10 pour une même personne qui peut enregistrer. Au-delà, la page s'ouvre encore et montre ce qu'elle a enregistré, mais ne se met pas à jour toute seule.
+
+Une page peut avoir des données enregistrées ou des données en direct, pas les deux. Celle qui garde des données fonctionne isolée, comme une page avec des données en direct, et n'atteint que ses propres enregistrements : jamais vos applications connectées, vos fichiers ou une autre page.
+
 ## Les documents sur votre Mac et dans votre compte
 
 Un document que vous créez dans Aristra Desktop quand il ne peut pas joindre votre compte est conservé sur votre Mac, marqué **On this Mac**, tout comme les documents qu'il y conservait avant que les documents soient inclus avec chaque compte. Un tel document s'ouvre, se modifie, conserve ses versions et s'exporte sans connexion, et Aristra peut y écrire depuis un chat sur votre Mac. Il n'a ni commentaires ni lien publié.
