@@ -11,7 +11,7 @@ En cada turno, el modelo recibe:
 
 1. **El prompt del sistema**, que se construye una vez por chat y se conserva, para que la caché de prompts del proveedor siga caliente de un turno a otro. Su parte fija va primero y es la misma en todos los chats con el mismo modelo, así que un chat nuevo con ese modelo, o un cambio de modo, también lee esa parte de la caché. Contiene cómo funciona Aristra Code, tu computadora y tu carpeta, lo que permite el modo, tus [archivos de instrucciones](/es/code/guides/memory) y, en un repositorio git, una instantánea de este: la rama, la rama principal, `git status` y los cinco últimos commits.
 2. **La conversación**, con las partes más antiguas resumidas cuando el chat es largo.
-3. **El contexto de este turno**, solo cuando cambió desde el turno anterior: tu perfil, la memoria de tu cuenta para esta carpeta, los agentes que puede iniciar, notas sobre el repositorio, tus skills, las instrucciones de tus servidores MCP y los resultados de los comandos en segundo plano que terminaron.
+3. **El contexto de este turno**, solo cuando cambió desde el turno anterior: tu perfil, la memoria de tu cuenta para esta carpeta, los agentes que puede iniciar, notas sobre el repositorio, tus skills, las instrucciones de tus servidores MCP y cómo terminaron los comandos en segundo plano, si eso no inició ya una respuesta.
 4. **Tu mensaje** y los archivos que adjuntaste.
 
 ## Ver qué lo ocupa

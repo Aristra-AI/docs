@@ -11,7 +11,7 @@ Un comando largo no bloquea el chat:
 - **Ctrl+B** (dos veces dentro de tmux) mientras se ejecuta un comando lo envía tú mismo a segundo plano.
 - **Los servidores de desarrollo y los watchers** se inician en segundo plano cuando Aristra Code lo pide.
 
-Los comandos en segundo plano siguen ejecutándose entre turnos. Cuando uno termina, se avisa al chat, y Aristra Code lee su salida. Se detienen con su chat y con el runtime, y detener uno termina todo lo que inició.
+Los comandos en segundo plano siguen ejecutándose entre turnos. Cuando uno termina, Aristra Code lo sabe al momento, con su código de salida y el final de su salida, y te responde por sí mismo aunque el chat esté inactivo: pide «ejecuta las pruebas en segundo plano y avísame cuando terminen», y lo hace. Lo mismo ocurre cuando un comando se detiene a esperar que alguien escriba. Cada una de estas respuestas se paga como cualquier otra. Si detienes un comando tú mismo, Aristra Code se entera con tu siguiente mensaje. Se detienen con su chat y con el runtime, y detener uno termina todo lo que inició.
 
 Aristra Code ejecuta un servidor como un comando en segundo plano propio. Un comando que termina en `&` se convierte en uno. Un comando que pasa parte de sí mismo a segundo plano con `&`, `nohup`, `disown` o `setsid` se devuelve para dividirlo, ya que lo que deja en ejecución terminaría con él.
 
@@ -66,7 +66,7 @@ Lo que una ejecución puede y no puede hacer:
 - Cada ejecución es un chat nuevo que no ha visto el chat en el que se creó la tarea, así que el prompt tiene que valerse por sí mismo, salvo que pidieras que las ejecuciones vuelvan a ese chat (o eligieras un chat en **Each run** en Aristra Desktop). Entonces cada ejecución es un mensaje nuevo allí.
 - Una ejecución no puede hacerte preguntas ni programar tareas.
 - Una ejecución sin nada nuevo que contar lo indica en silencio: se guarda en la lista de la tarea, ya leída, y no recibes ninguna notificación. Una ejecución que falló siempre te avisa, con el motivo (por ejemplo, que no queda saldo). Después de tres ejecuciones fallidas seguidas, la tarea se pausa; reanúdala cuando se haya resuelto la causa.
-- Con un [plan](/es/account/plans), una tarea también puede enviar cada resultado a Telegram o por correo, a través de tu cuenta de Aristra: añade `--send telegram,email` en la terminal, elige **Also send each result to** en Aristra Desktop o pídelo en el chat («envíame el resultado por correo»). También se envía una ejecución que falló; una ejecución sin nada nuevo que contar no envía nada. Telegram tiene que estar vinculado a tu cuenta. Si un resultado no se pudo enviar, la lista de la tarea indica por qué.
+- Una tarea también puede enviar cada resultado a Telegram o por correo: añade `--send telegram,email` en la terminal, elige **Also send each result to** en Aristra Desktop o pídelo en el chat («envíame el resultado por correo»). Para Telegram se usa [tu propio bot](/es/code/telegram) si conectaste uno en esta computadora, y es gratis. Si no, Telegram pasa por tu cuenta de Aristra, igual que el correo: eso requiere un [plan](/es/account/plans), y Telegram vinculado a tu cuenta. También se envía una ejecución que falló; una ejecución sin nada nuevo que contar no envía nada. Si un resultado no se pudo enviar, la lista de la tarea indica por qué.
 - Las ejecuciones perdidas mientras la computadora estaba dormida o apagada se recuperan con una ejecución cuando vuelve, o se omiten si elegiste eso para la tarea.
 
 Las tareas programadas se ejecutan a su hora con todas las ventanas cerradas cuando el servicio en segundo plano está activado. Sin él, una tarea se ejecuta la próxima vez que Aristra Code esté en ejecución. Una ejecución que llega más de dos minutos tarde cuenta como perdida: una ejecución la recupera, o se omite si elegiste eso. Las tareas se ejecutan mientras esta computadora tiene la sesión iniciada en Aristra. Aristra lo avisa una vez, la primera vez que tienes una tarea y el servicio está desactivado.
@@ -81,7 +81,7 @@ aristra service status
 aristra service uninstall
 ```
 
-En macOS es un agente de launchd, y en Linux, una unidad de usuario de systemd. Sigue las actualizaciones. En Aristra Desktop, Settings › General › **Keep Aristra running in the background** instala el mismo servicio. En un servidor Linux sin nadie con la sesión iniciada, ejecuta `loginctl enable-linger $USER`.
+Hace que las tareas programadas se ejecuten a su hora y que [tu propio bot de Telegram](/es/code/telegram) responda aunque todas las ventanas estén cerradas. En macOS es un agente de launchd, y en Linux, una unidad de usuario de systemd. Sigue las actualizaciones. En Aristra Desktop, Settings › General › **Keep Aristra running in the background** instala el mismo servicio. En un servidor Linux sin nadie con la sesión iniciada, ejecuta `loginctl enable-linger $USER`.
 
 Sin el servicio, el runtime se inicia cuando una superficie lo necesita y se detiene tras 10 minutos sin nada conectado ni nada en ejecución (`runtime.idleExitMinutes`). Un turno, un comando en segundo plano o una aprobación pendiente lo mantienen activo.
 

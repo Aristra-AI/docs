@@ -1,0 +1,83 @@
+---
+title: "自分の Telegram ボット"
+description: "自分のボットを使って、コンピューター上の Aristra に Telegram からメッセージを送ります。無料でプランは不要、応答する相手は自分だけです。"
+---
+
+Telegram でボットを作って Aristra に接続すると、コンピューター上の Aristra にスマートフォンからメッセージを送れます。質問する、フォルダーで作業してもらう、変更を承認する、ファイルを受け取る、といったことができます。無料です。どの Aristra アカウントでも使え、プランは不要です。メッセージは Telegram とコンピューターの間だけでやり取りされ、Aristra アカウントは経由しません。
+
+応答するのは自分のモデルで、料金はコンピューター上のほかのチャットと同じです。自分のモデルなら無料、Aristra のモデルなら残高から支払われます。
+
+<Note>
+Aristra 自身のボットもあります。クラウドから応答するため、コンピューターの電源が切れていても使え、[プラン](/ja/account/plans)に含まれます。2 つの違いは [Telegram](/ja/surfaces/telegram) を参照してください。
+</Note>
+
+## 接続する
+
+<Tabs>
+  <Tab title="Aristra Desktop">
+    1. **Settings › Channels** を開き、**Your own Telegram bot** の **Connect** を選択します。
+    2. Telegram で、ボットを作るためのボット [@BotFather](https://t.me/BotFather) を開き、`/newbot` を送ります。名前を決め、続けて「bot」で終わるユーザー名を決めます。
+    3. BotFather から届いたトークンを貼り付け、**Connect** を選択します。
+    4. スマートフォンで QR コードをスキャンするか、**Open in Telegram** を選択し、**Start** を押します。
+  </Tab>
+  <Tab title="ターミナル">
+    ```sh
+    aristra telegram connect
+    ```
+
+    同じ手順を案内します。[@BotFather](https://t.me/BotFather) でボットを作り、トークンを貼り付け（入力中は非表示）、表示されたリンクを開いて Telegram で **Start** を押します。
+  </Tab>
+</Tabs>
+
+リンクは 1 回限りで、有効期間は 10 分です。期限が切れたら、**Settings › Channels** で **Finish** を選択して新しいリンクを作るか、もう一度 `aristra telegram connect` を実行します。
+
+ボットが応答するのは、リンクを開いた Telegram アカウントだけで、ボットとの個人チャットに限られます。ほかの人やグループには応答しません。
+
+## フォルダーを指定する
+
+新しいボットにはフォルダーがありません。そのチャットでは、会話、ウェブ検索、メモリと接続したアプリの利用ができますが、ファイルは使えず、コマンドも実行しません。
+
+ファイルを扱えるようにするには、フォルダーを 1 つ選びます。このコンピューターですでに信頼済みのフォルダーである必要があり、ホームフォルダー、その中の隠しフォルダー、ルートは指定できません。
+
+```sh
+aristra telegram set --folder ~/Projects/site
+aristra telegram set --mode acceptEdits
+aristra telegram set --source anthropic --model claude-sonnet-5-6
+aristra telegram set --no-folder        # ファイルもコマンドも使わない状態に戻す
+```
+
+Aristra Desktop では、**Settings › Channels** に **Folder**、**Model**、**Mode** があります。変更は次のメッセージから有効になり、そのメッセージで新しいチャットが始まります。
+
+## Telegram でできること
+
+| コマンド | |
+|---|---|
+| `/new` | 新しいチャットを始める |
+| `/stop` | 実行中の返信を止める |
+| `/status` | チャットのモデル、フォルダー、実行中のもの |
+| `/help` | コマンドの一覧 |
+
+- **承認。** コンピューターで確認が必要なことは、Telegram でも確認されます。コマンドや変更の全体と、**Allow once** と **Deny** の 2 つのボタンが表示されます。「常に許可」と Bypass permissions は、コンピューターでだけ使えます。長すぎて全体を表示できない変更は、Telegram では拒否しかできません。コンピューターで応答することもでき、先に出した応答が有効になります。
+- **写真とファイル。** 説明文を付けても付けなくても送れます。上限は 1 つ 20 MB で、これは Telegram がボットに設けている制限です。ボイスメッセージ、動画、ステッカーは読み取りません。フォルダーのあるチャットでは、ファイルを頼むと Aristra が送ります（50 MB まで）。
+- **「終わったら教えて」。** Aristra がバックグラウンドで実行したままにしたコマンドが終わると、Aristra からメッセージが届きます。
+- **スケジュールタスク。** [スケジュールタスク](/ja/code/guides/background)の結果は、プランがなくても自分のボットに送れます：`aristra tasks add "..." --every weekday --at 09:00 --send telegram`。フォルダーのあるチャットなら、Telegram からタスクを頼むこともでき、結果もそこに届きます。
+
+`/new` を送るまで、メッセージは 1 つのチャットに入ります。コンピューター上の普通のチャットなので、Aristra Desktop で開いたり、`aristra resume` で開いたりできます。
+
+## コンピューターがスリープ中、または Aristra を閉じているとき
+
+ボットに応答するのは自分のコンピューターです。そのため、スリープしておらず、Aristra が動いていて、サインインしている必要があります。Telegram はメッセージを最長 1 日保管し、Aristra は復帰すると応答します。
+
+すべてのウィンドウを閉じていても応答させるには、[バックグラウンドサービス](/ja/code/guides/background)をオンにします。`aristra telegram connect` でも Aristra Desktop でも、最後の手順で案内されます。
+
+## 一度に使えるコンピューターは 1 台
+
+Telegram は、ボットのメッセージを 1 か所にしか渡しません。別のコンピューターやプログラムが同じボットを読み取っている場合は、`aristra telegram status` と **Settings › Channels** にその旨が表示されます。2 台目のコンピューターには、別のボットを作ってください。
+
+ウェブ上のサービスがボットのメッセージを受け取っている場合、Aristra は引き継ぐ前に確認します（ターミナルでは `--take-over`、Aristra Desktop では **Use it here**）。
+
+## 接続を解除する
+
+**Settings › Channels** で **Disconnect** を選択するか、`aristra telegram disconnect` を実行します。ボットのトークンはこのコンピューターから削除され、チャットは残ります。ボット自体を削除するには、@BotFather に `/deletebot` を送ります。
+
+組織は、[管理ポリシー](/ja/code/configure/managed-policy)で `telegram.enabled: false` を設定すると、全員に対してこの機能をオフにできます。

@@ -11,7 +11,7 @@ Le contexte du modèle, c'est tout ce qu'il lit à un tour : les instructions d'
 
 1. **Le prompt système**, construit une fois par chat et conservé, pour que le cache de prompts du fournisseur reste chaud d'un tour à l'autre. Sa partie fixe vient en premier et est la même dans tous les chats sur le même modèle : un nouveau chat sur ce modèle, ou un changement de mode, lit donc aussi cette partie depuis le cache. Il contient le fonctionnement d'Aristra Code, votre ordinateur et votre dossier, ce que permet le mode, vos [fichiers d'instructions](/fr/code/guides/memory) et, dans un dépôt git, un instantané de celui-ci : la branche, la branche principale, `git status` et les cinq derniers commits.
 2. **La conversation**, avec les parties les plus anciennes résumées quand le chat est long.
-3. **Le contexte de ce tour**, uniquement s'il a changé depuis le tour précédent : votre profil, la mémoire de votre compte pour ce dossier, les agents qu'il peut lancer, les notes sur le dépôt, vos skills, les instructions de vos serveurs MCP et les résultats des commandes en arrière-plan qui se sont terminées.
+3. **Le contexte de ce tour**, uniquement s'il a changé depuis le tour précédent : votre profil, la mémoire de votre compte pour ce dossier, les agents qu'il peut lancer, les notes sur le dépôt, vos skills, les instructions de vos serveurs MCP et la façon dont les commandes en arrière-plan se sont terminées, si cela n'a pas déjà déclenché une réponse.
 4. **Votre message** et les fichiers que vous avez joints.
 
 ## Voir ce qui le remplit

@@ -23,7 +23,8 @@ Un chat sur votre ordinateur est conservé dans `~/.aristra`. Ce qui sort, et ve
 | Les événements d'utilisation sans contenu et les rapports d'erreurs | Aristra | Sauf si vous les désactivez |
 | Un chat partagé, ou les appels d'un chat cloud à un dossier de cet ordinateur | Aristra | Uniquement quand vous partagez un chat ou connectez un dossier |
 | Les fichiers qu'Aristra Code vous envoie | Aristra | Quand il envoie un fichier sur votre téléphone ou le web |
-| Le résultat d'une tâche planifiée | Votre Telegram ou votre e-mail, via Aristra | Seulement pour une tâche que vous avez réglée pour envoyer ses résultats |
+| Le résultat d'une tâche planifiée | Votre propre bot Telegram, directement, ou votre Telegram ou votre e-mail via Aristra | Seulement pour une tâche que vous avez réglée pour envoyer ses résultats |
+| Les chats avec [votre propre bot Telegram](/fr/code/telegram) : vos messages et vos fichiers, les réponses d'Aristra et les fichiers qu'il vous envoie, ainsi que les commandes et les modifications qu'il vous demande d'approuver | Telegram, directement depuis cet ordinateur, jamais via Aristra | Seulement si vous connectez un bot |
 | L'état des pull requests, `/pr` et Auto-fix | GitHub ou GitLab, avec votre propre connexion `gh` ou `glab` | Sur une branche avec une pull request |
 | Les catalogues de plugins et les plugins | Les marketplaces que vous ajoutez (celle d'Anthropic depuis GitHub par défaut) | Quand vous ajoutez ou mettez à jour une marketplace ou installez un plugin |
 
@@ -55,7 +56,7 @@ Déconnecté, Aristra ne garde aucun souvenir de vous. Un ordinateur qui conserv
 
 ## Où sont conservés les secrets
 
-Les clés de fournisseur, les secrets MCP et toutes les connexions sont conservés dans le magasin d'identifiants d'Aristra, jamais dans un fichier de paramètres. **Les surfaces peuvent écrire un secret mais jamais le relire.** Le magasin est scellé avec une clé de votre trousseau ; une commande que vous approuvez s'exécute avec vos propres droits d'accès et pourrait donc l'atteindre. Ajoutez `"deny": ["read(~/.aristra/**)"]` à vos autorisations pour en tenir à l'écart les outils de l'agent et les commandes dans le bac à sable.
+Les clés de fournisseur, les secrets MCP, le jeton de votre bot Telegram et toutes les connexions sont conservés dans le magasin d'identifiants d'Aristra, jamais dans un fichier de paramètres. **Les surfaces peuvent écrire un secret mais jamais le relire.** Le magasin est scellé avec une clé de votre trousseau ; une commande que vous approuvez s'exécute avec vos propres droits d'accès et pourrait donc l'atteindre. Ajoutez `"deny": ["read(~/.aristra/**)"]` à vos autorisations pour en tenir à l'écart les outils de l'agent et les commandes dans le bac à sable.
 
 | Magasin | Où |
 |---|---|

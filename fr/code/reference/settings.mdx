@@ -111,7 +111,7 @@ Les paramètres se trouvent dans `~/.aristra/settings.json` (les vôtres), `<fol
 
 ## Runtime et confidentialité
 
-`runtime`, `approvals`, `telemetry` et `web` ne sont lus que dans votre propre fichier et dans une politique gérée ; le fichier d'un projet ne peut pas les modifier. `runtime.maxRunningTurns` et `runtime.notifications` ne viennent que de votre propre fichier.
+`runtime`, `approvals`, `telemetry`, `telegram` et `web` ne sont lus que dans votre propre fichier et dans une politique gérée ; le fichier d'un projet ne peut pas les modifier. `runtime.maxRunningTurns` et `runtime.notifications` ne viennent que de votre propre fichier.
 
 | Clé | Par défaut | Effet |
 |---|---|---|
@@ -124,6 +124,10 @@ Les paramètres se trouvent dans `~/.aristra/settings.json` (les vôtres), `<fol
 | `web.browser` | non défini | Le navigateur qu'utilise `browser_exec` dans le terminal. Non défini : votre propre compte Browserbase ou Browser Use si vous avez défini une clé pour l'un d'eux (`aristra keys add browser_use` ou `browserbase`, ou `BROWSER_USE_API_KEY` / `BROWSERBASE_API_KEY` dans l'environnement), qui vous le facture ; les pages de cet ordinateur ou d'un réseau privé s'ouvrent toujours dans le Chromium sans interface ci-dessous. Sans clé, ce Chromium. `"chromium"` : toujours un Chromium sans interface qu'Aristra télécharge à la première utilisation (environ 110 Mo, vérifié par rapport à la version qu'il fixe) et lance avec un profil jetable, arrêté après 10 minutes sans usage. `"chrome"` : votre propre Chrome avec vos connexions (Edge, Brave et Arc fonctionnent aussi) : dans Chrome, ouvrez `chrome://inspect/#remote-debugging`, activez le débogage à distance et gardez Chrome ouvert ; Chrome vous demande d'autoriser Aristra la première fois. Aristra travaille dans un onglet à lui et ne ferme jamais votre navigateur. *Votre fichier uniquement* |
 | `remoteControl.allowStart` | `false` | Permettre au web et au téléphone de démarrer des chats sur cet ordinateur (nécessite un forfait Aristra). *Votre fichier uniquement* |
 | `remoteControl.startFolders` | `[]` | Les dossiers de confiance dans lesquels ils peuvent démarrer des chats ; jamais le dossier personnel, un dossier caché qu'il contient ou la racine. *Votre fichier uniquement* |
+| `telegram.enabled` | `true` | Cet ordinateur répond à [votre propre bot Telegram](/fr/code/telegram), une fois connecté |
+| `telegram.folder` | aucun | Le seul dossier de confiance dans lequel travaillent les nouveaux chats venant de Telegram. Sans lui, ils n'ont pas de fichiers et ne lancent pas de commandes |
+| `telegram.model` | votre modèle par défaut | Le modèle qu'ils utilisent : `{"source": "...", "model": "..."}` |
+| `telegram.mode` | votre mode habituel | Le mode dans lequel ils démarrent : `default`, `acceptEdits`, `plan` ou `auto` |
 | `telemetry.usage` | `true` | Des événements d'utilisation sans contenu |
 | `telemetry.errors` | `true` | Les rapports d'erreurs |
 | `credentials.store` | `auto` | Où sont conservés les secrets : `auto`, `keychain`, `file`. *Votre fichier uniquement* |

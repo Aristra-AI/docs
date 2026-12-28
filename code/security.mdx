@@ -23,7 +23,8 @@ A chat on your computer is kept in `~/.aristra`. What goes out, and to whom:
 | Content-free usage events and error reports | Aristra | Unless you turn them off |
 | A shared chat, or a cloud chat's calls into a folder here | Aristra | Only when you share a chat or connect a folder |
 | Files Aristra Code sends you | Aristra | When it sends a file to your phone or the web |
-| A scheduled task's result | Your Telegram or email, through Aristra | Only for a task you set to send its results |
+| A scheduled task's result | Your own Telegram bot, directly, or your Telegram or email through Aristra | Only for a task you set to send its results |
+| Chats with [your own Telegram bot](/code/telegram): your messages and files, Aristra's replies and the files it sends you, and the commands and changes it asks you about | Telegram, directly from this computer, never through Aristra | Only when you connect a bot |
 | Pull request status, `/pr` and Auto-fix | GitHub or GitLab, with your own `gh` or `glab` login | On a branch with a pull request |
 | Plugin catalogs and plugins | The marketplaces you add (Anthropic's from GitHub by default) | When you add or update a marketplace or install a plugin |
 
@@ -55,7 +56,7 @@ Signed out, Aristra keeps no memory of you. A computer that kept memory in files
 
 ## Where secrets are kept
 
-Provider keys, MCP secrets and every sign-in are kept in Aristra's credential store, never in a settings file. **Surfaces can write a secret but never read one back.** The store is sealed with a key in your keychain; a command you approve runs with your own access, so it could reach it. Add `"deny": ["read(~/.aristra/**)"]` to your permissions to keep the agent's tools and sandboxed commands out.
+Provider keys, MCP secrets, your Telegram bot's token and every sign-in are kept in Aristra's credential store, never in a settings file. **Surfaces can write a secret but never read one back.** The store is sealed with a key in your keychain; a command you approve runs with your own access, so it could reach it. Add `"deny": ["read(~/.aristra/**)"]` to your permissions to keep the agent's tools and sandboxed commands out.
 
 | Store | Where |
 |---|---|

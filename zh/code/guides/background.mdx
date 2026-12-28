@@ -11,7 +11,7 @@ description: "在你做其他事情时让工作继续：后台命令、监视器
 - 命令运行时按**Ctrl+B**（在tmux中按两次），可以自己把它转到后台。
 - 当Aristra Code要求时，**开发服务器和文件监听程序**会在后台启动。
 
-后台命令会在各轮之间持续运行。某个命令结束时，对话会收到通知，Aristra Code会读取它的输出。它们会随对话和运行时一起停止，停止其中一个会结束它启动的所有内容。
+后台命令会在各轮之间持续运行。某个命令结束时，Aristra Code会立即得知它的退出码和输出的结尾，即使对话处于空闲状态也会自行回复：你说“在后台运行测试，完成后告诉我”，它就会告诉你。当命令停下来等待键盘输入时也是如此。每次这样的回复都和其他回复一样计费。如果是你自己停止了命令，Aristra Code会在你发送下一条消息时得知。它们会随对话和运行时一起停止，停止其中一个会结束它启动的所有内容。
 
 Aristra Code会把服务器作为它自己的后台命令运行。以`&`结尾的命令会成为后台命令。用`&`、`nohup`、`disown`或`setsid`把自身一部分放到后台的命令会被退回拆分，因为它留下运行的部分会随它一起结束。
 
@@ -66,7 +66,7 @@ aristra tasks pause <id>           # also: resume, run (once, now), remove
 - 每次运行都是一个新对话，没有看到创建任务的那个对话，所以提示词必须能独立成立，除非你要求让运行回到那个对话（或在Aristra Desktop的**Each run**下选择了一个对话）。这时每次运行都是那里的一条新消息。
 - 运行不能向你提问，也不能安排任务。
 - 没有新内容可报告的运行会安静地说明这一点：它会以已读状态保留在任务列表中，你不会收到通知。失败的运行总会通知你，并附上原因（例如余额不足）。连续三次运行失败后，任务会被暂停；原因修复后再恢复它。
-- 开通[套餐](/zh/account/plans)后，任务还可以通过你的Aristra账户把每次的结果发送到Telegram或邮件：在终端中加上`--send telegram,email`，在Aristra Desktop中选择**Also send each result to**，或者在对话中提出（“把结果发邮件给我”）。失败的运行也会发送；没有新内容可报告的运行不会发送任何内容。使用Telegram需要先在账户中关联Telegram。结果未能发送时，任务列表会说明原因。
+- 任务还可以把每次的结果发送到Telegram或邮件：在终端中加上`--send telegram,email`，在Aristra Desktop中选择**Also send each result to**，或者在对话中提出（“把结果发邮件给我”）。如果你在这台电脑上连接了[自己的机器人](/zh/code/telegram)，Telegram就使用它，而且免费。否则，Telegram和邮件一样通过你的Aristra账户发送：这需要[套餐](/zh/account/plans)，并且要先在账户中关联Telegram。失败的运行也会发送；没有新内容可报告的运行不会发送任何内容。结果未能发送时，任务列表会说明原因。
 - 电脑休眠或关机期间错过的运行，会在电脑恢复后通过一次运行补上；如果你为任务选择了跳过，则会被跳过。
 
 开启后台服务后，即使所有窗口都已关闭，定时任务也会按时运行。没有后台服务时，任务会在Aristra Code下一次运行时执行。延迟超过两分钟的运行视为错过：会通过一次运行补上，或者在你选择跳过时被跳过。只有在这台电脑已登录Aristra时，任务才会运行。在你第一次有任务而后台服务处于关闭状态时，Aristra会提示你一次。
@@ -81,7 +81,7 @@ aristra service status
 aristra service uninstall
 ```
 
-在macOS上，它是一个launchd代理；在Linux上，它是一个systemd用户单元。它会随更新一起更新。在Aristra Desktop中，Settings › General › **Keep Aristra running in the background**会安装同样的服务。在没有用户登录的Linux服务器上，请运行`loginctl enable-linger $USER`。
+它让定时任务按时运行，并让[你自己的Telegram机器人](/zh/code/telegram)在所有窗口都关闭时也能回复。在macOS上，它是一个launchd代理；在Linux上，它是一个systemd用户单元。它会随更新一起更新。在Aristra Desktop中，Settings › General › **Keep Aristra running in the background**会安装同样的服务。在没有用户登录的Linux服务器上，请运行`loginctl enable-linger $USER`。
 
 没有后台服务时，运行时会在某个使用端需要它时启动，并在没有连接也没有运行任何内容10分钟后停止（`runtime.idleExitMinutes`）。一轮、一条后台命令或一个等待中的审批都会让它保持运行。
 

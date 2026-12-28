@@ -111,7 +111,7 @@ description: "Aristra Code の設定ファイルのすべてのキーと、そ�
 
 ## ランタイムとプライバシー
 
-`runtime`、`approvals`、`telemetry`、`web` は、自分のファイルと管理ポリシーからしか読み込まれず、プロジェクトのファイルでは変更できません。`runtime.maxRunningTurns` と `runtime.notifications` は、自分のファイルからしか読み込まれません。
+`runtime`、`approvals`、`telemetry`、`telegram`、`web` は、自分のファイルと管理ポリシーからしか読み込まれず、プロジェクトのファイルでは変更できません。`runtime.maxRunningTurns` と `runtime.notifications` は、自分のファイルからしか読み込まれません。
 
 | キー | 既定値 | 動作 |
 |---|---|---|
@@ -124,6 +124,10 @@ description: "Aristra Code の設定ファイルのすべてのキーと、そ�
 | `web.browser` | 未設定 | ターミナルで `browser_exec` が使うブラウザー。未設定：Browserbase か Browser Use のキー（`aristra keys add browser_use` か `browserbase`、または環境変数 `BROWSER_USE_API_KEY` / `BROWSERBASE_API_KEY`）を設定していれば自分のそのアカウントを使い、料金はそちらから請求されます。このコンピューターやプライベートネットワーク上のページは、引き続き下のヘッドレスの Chromium で開きます。キーがなければその Chromium。`"chromium"`：常に、Aristra が初回にダウンロードする（約 110 MB、固定したバージョンと照合）ヘッドレスの Chromium を使い捨てのプロファイルで動かし、10 分使わなければ停止します。`"chrome"`：ログイン状態のままの自分の Chrome（Edge、Brave、Arc も使えます）。Chrome で `chrome://inspect/#remote-debugging` を開いてリモートデバッグをオンにし、Chrome を開いたままにします。初回は Chrome が Aristra を許可するか尋ねます。Aristra は専用のタブで作業し、ブラウザーを閉じることはありません。*自分のファイルのみ* |
 | `remoteControl.allowStart` | `false` | ウェブとスマートフォンからこのコンピューターでチャットを始められるようにします（Aristra のプランが必要）。*自分のファイルのみ* |
 | `remoteControl.startFolders` | `[]` | チャットを始めてよい信頼済みのフォルダー。ホームフォルダー、その中の隠しフォルダー、ルートは指定できません。*自分のファイルのみ* |
+| `telegram.enabled` | `true` | 接続した[自分の Telegram ボット](/ja/code/telegram)に、このコンピューターが応答します |
+| `telegram.folder` | なし | Telegram からの新しいチャットが作業する、信頼済みのフォルダー 1 つ。指定がなければ、ファイルもコマンドも使えません |
+| `telegram.model` | 既定のモデル | 使うモデル：`{"source": "...", "model": "..."}` |
+| `telegram.mode` | いつものモード | 開始時のモード：`default`、`acceptEdits`、`plan`、`auto` |
 | `telemetry.usage` | `true` | 内容を含まない利用イベント |
 | `telemetry.errors` | `true` | エラーレポート |
 | `credentials.store` | `auto` | シークレットの保存先。`auto`、`keychain`、`file`。*自分のファイルのみ* |

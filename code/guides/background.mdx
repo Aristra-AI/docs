@@ -11,7 +11,7 @@ A long command doesn't hold up the chat:
 - **Ctrl+B** (twice inside tmux) while a command runs sends it to the background yourself.
 - **Dev servers and watchers** start in the background when Aristra Code asks for it.
 
-Background commands keep running between turns. When one ends, the chat is told, and Aristra Code reads its output. They stop with their chat and with the runtime, and stopping one ends everything it started.
+Background commands keep running between turns. When one ends, Aristra Code is told at once, with its exit code and the end of its output, and answers by itself even when the chat is idle: ask "run the tests in the background and tell me when they're done", and it does. It does the same when a command stops to wait for typed input. Each of these answers is a reply like any other, paid the same way. When you stop a command yourself, Aristra Code hears of it with your next message. They stop with their chat and with the runtime, and stopping one ends everything it started.
 
 Aristra Code runs a server as a background command of its own. A command ending in `&` becomes one. A command that backgrounds part of itself with `&`, `nohup`, `disown` or `setsid` is sent back to be split up, since what it leaves running would end with it.
 
@@ -66,7 +66,7 @@ What a run can and cannot do:
 - Each run is a new chat that has not seen the chat the task was made in, so the prompt has to stand alone, unless you asked for the runs to come back to that chat (or chose a chat under **Each run** in Aristra Desktop). Then each run is a new message there.
 - A run cannot ask you a question, and it cannot schedule tasks.
 - A run with nothing new to report says so quietly: it is kept in the task's list, already read, and you get no notification. A run that failed always tells you, with the reason (for example, no balance left). After three failed runs in a row the task is paused; resume it once the cause is fixed.
-- With a [plan](/account/plans), a task can also send each result to Telegram or email, through your Aristra account: add `--send telegram,email` in the terminal, choose **Also send each result to** in Aristra Desktop, or ask in the chat ("email me the result"). A failed run is sent too; a run with nothing to report sends nothing. Telegram needs Telegram linked in your account. A result that could not be sent says why in the task's list.
+- A task can also send each result to Telegram or email: add `--send telegram,email` in the terminal, choose **Also send each result to** in Aristra Desktop, or ask in the chat ("email me the result"). Telegram is [your own bot](/code/telegram) when you connected one on this computer, and that is free. Without one, Telegram goes through your Aristra account, as email does: that needs a [plan](/account/plans), and Telegram linked in your account. A failed run is sent too; a run with nothing to report sends nothing. A result that could not be sent says why in the task's list.
 - Runs missed while the computer was asleep or off are made up by one run when it is back, or skipped if you chose that for the task.
 
 Scheduled tasks run on time with every window closed when the background service is on. Without it, a task runs when Aristra Code is next running. A run more than two minutes late counts as missed: one run makes up for it, or it is skipped if you chose that. Tasks run while this computer is signed in to Aristra. Aristra says so once, the first time you have a task and the service is off.
@@ -81,7 +81,7 @@ aristra service status
 aristra service uninstall
 ```
 
-On macOS this is a launchd agent, on Linux a systemd user unit. It follows updates. In Aristra Desktop, Settings › General › **Keep Aristra running in the background** installs the same service. On a Linux server with nobody logged in, run `loginctl enable-linger $USER`.
+It keeps scheduled tasks on time and [your own Telegram bot](/code/telegram) answered with every window closed. On macOS this is a launchd agent, on Linux a systemd user unit. It follows updates. In Aristra Desktop, Settings › General › **Keep Aristra running in the background** installs the same service. On a Linux server with nobody logged in, run `loginctl enable-linger $USER`.
 
 Without the service, the runtime starts when a surface needs it and stops after 10 minutes with nothing connected and nothing running (`runtime.idleExitMinutes`). A turn, a background command or a waiting approval keeps it up.
 
