@@ -165,7 +165,7 @@ aristra pull <session> [--folder <path>]
 |---|---|
 | `aristra runtime status [--json]` | ランタイムが動いているかどうかと、保持しているもの。ランタイムは起動しません |
 | `aristra runtime stop [--now]` | 何も実行されていない状態になったら停止します。`--now` では実行中のターンも停止します |
-| `aristra tasks [list] [--json]`、`tasks add "<prompt>" --every day\|weekday\|<day> --at <HH:MM>`（または `--every hour --at <minute>`、`--once "<date> <time>"`）、`tasks pause\|resume\|run\|remove <id>` | このコンピューターに保存されたスケジュールタスク。`add` には `--name`、`--folder`、`--source`、`--model`、`--mode`、`--skip-missed`、`--send`（`telegram`、`email` またはその両方）も指定できます。Telegram は[自分のボット](/ja/code/telegram)なら無料で、それ以外はどちらもプランが必要です。[スケジュールタスク](/ja/code/guides/background)を参照してください |
+| `aristra tasks [list] [--json]`、`tasks add "<prompt>" --every day\|weekday\|<day> --at <HH:MM>`（または `--every hour --at <minute>`、`--once "<date> <time>"`）、`tasks pause\|resume\|run\|remove <id>` | このコンピューターに保存されたスケジュールタスク。`add` には `--name`、`--folder`、`--source`、`--model`、`--mode`、`--skip-missed`、`--send`（`telegram`、`email` またはその両方）も指定できます。Telegram は[自分のボット](/ja/code/telegram)に送られ、無料です。メールはプランが必要です。[スケジュールタスク](/ja/code/guides/background)を参照してください |
 | `aristra telegram connect [--take-over] [--background\|--no-background]` | [自分の Telegram ボット](/ja/code/telegram)を接続するか、接続済みのボットの新しいリンクを作ります。トークンは入力を求められ（入力中は非表示）、stdin からも読み込めます |
 | `aristra telegram set [--folder <path>\|--no-folder] [--source <id>] [-m <model>] [--mode <mode>]` | Telegram からの新しいチャットの初期設定。`--folder ~` はホームフォルダーで、新しいボットはここから始まります。`--model usual` で自分の既定のモデルに戻ります。モードは `default`、`acceptEdits`、`plan`、`auto`、`bypassPermissions` のいずれかです |
 | `aristra telegram status [--json]`、`telegram disconnect` | ボットがここで応答しているかと新しいチャットの設定を表示するか、このコンピューターからボットとそのトークンを削除します |
