@@ -111,7 +111,7 @@ Settings live in `~/.aristra/settings.json` (yours), `<folder>/.aristra/settings
 
 ## Runtime and privacy
 
-`runtime`, `approvals`, `telemetry` and `web` are read from your own file and a managed policy only; a project's file can't change them. `runtime.maxRunningTurns` and `runtime.notifications` come from your own file only.
+`runtime`, `approvals`, `telemetry`, `telegram` and `web` are read from your own file and a managed policy only; a project's file can't change them. `runtime.maxRunningTurns` and `runtime.notifications` come from your own file only.
 
 | Key | Default | Does |
 |---|---|---|
@@ -124,6 +124,10 @@ Settings live in `~/.aristra/settings.json` (yours), `<folder>/.aristra/settings
 | `web.browser` | unset | The browser `browser_exec` uses in the terminal. Unset: your own Browserbase or Browser Use account when you set a key for one (`aristra keys add browser_use` or `browserbase`, or `BROWSER_USE_API_KEY` / `BROWSERBASE_API_KEY` in the environment), which charges you for it; pages on this computer or a private network still open in the headless Chromium below. Without a key, that Chromium. `"chromium"`: always a headless Chromium Aristra downloads on first use (about 110 MB, checked against the version it pins) and runs with a throwaway profile, stopped after 10 minutes unused. `"chrome"`: your own Chrome with your sign-ins (Edge, Brave and Arc work too): in Chrome, open `chrome://inspect/#remote-debugging`, turn on remote debugging and keep Chrome open; Chrome asks you to allow Aristra the first time. Aristra works in a tab of its own and never closes your browser. *Yours only* |
 | `remoteControl.allowStart` | `false` | Let the web and phone start chats on this computer (needs an Aristra plan). *Yours only* |
 | `remoteControl.startFolders` | `[]` | The trusted folders they may start chats in; never the home folder, a hidden folder in it or the root. *Yours only* |
+| `telegram.enabled` | `true` | [Your own Telegram bot](/code/telegram), once connected, is answered on this computer |
+| `telegram.folder` | your home folder | The folder new chats from Telegram work in: one you trust, or `""` for none, with no files and no commands |
+| `telegram.model` | your default | The model they use: `{"source": "...", "model": "..."}` |
+| `telegram.mode` | your own default mode, or `auto` | The mode they start in: `default`, `acceptEdits`, `plan`, `auto` or `bypassPermissions` |
 | `telemetry.usage` | `true` | Content-free usage events |
 | `telemetry.errors` | `true` | Error reports |
 | `credentials.store` | `auto` | Where secrets are kept: `auto`, `keychain`, `file`. *Yours only* |

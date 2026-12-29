@@ -101,6 +101,7 @@
                   "code/desktop",
                   "code/editors",
                   "code/remote-control",
+                  "code/telegram",
                   "code/cloud-chats",
                   "code/cloud-sessions",
                   "code/cloud-environments",
@@ -252,6 +253,7 @@
                   "zh/code/desktop",
                   "zh/code/editors",
                   "zh/code/remote-control",
+                  "zh/code/telegram",
                   "zh/code/cloud-chats",
                   "zh/code/cloud-sessions",
                   "zh/code/cloud-environments",
@@ -403,6 +405,7 @@
                   "ja/code/desktop",
                   "ja/code/editors",
                   "ja/code/remote-control",
+                  "ja/code/telegram",
                   "ja/code/cloud-chats",
                   "ja/code/cloud-sessions",
                   "ja/code/cloud-environments",
@@ -554,6 +557,7 @@
                   "fr/code/desktop",
                   "fr/code/editors",
                   "fr/code/remote-control",
+                  "fr/code/telegram",
                   "fr/code/cloud-chats",
                   "fr/code/cloud-sessions",
                   "fr/code/cloud-environments",
@@ -705,6 +709,7 @@
                   "es/code/desktop",
                   "es/code/editors",
                   "es/code/remote-control",
+                  "es/code/telegram",
                   "es/code/cloud-chats",
                   "es/code/cloud-sessions",
                   "es/code/cloud-environments",
@@ -799,23 +804,23 @@
   "redirects": [
     {
       "source": "/surfaces/telegram",
-      "destination": "/"
+      "destination": "/code/telegram"
     },
     {
       "source": "/zh/surfaces/telegram",
-      "destination": "/zh"
+      "destination": "/zh/code/telegram"
     },
     {
       "source": "/ja/surfaces/telegram",
-      "destination": "/ja"
+      "destination": "/ja/code/telegram"
     },
     {
       "source": "/fr/surfaces/telegram",
-      "destination": "/fr"
+      "destination": "/fr/code/telegram"
     },
     {
       "source": "/es/surfaces/telegram",
-      "destination": "/es"
+      "destination": "/es/code/telegram"
     },
     {
       "source": "/craft",

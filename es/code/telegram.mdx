@@ -1,0 +1,89 @@
+---
+title: "Tu propio bot de Telegram"
+description: "Escribe a Aristra en tu computadora desde Telegram, con un bot propio. Es gratis, no necesita plan y solo te responde a ti."
+---
+
+Crea un bot en Telegram, conéctalo a Aristra y podrás escribir desde tu teléfono al Aristra de tu computadora: hacer una pregunta, ponerlo a trabajar en una carpeta, aprobar un cambio, recibir un archivo. Es gratis: sirve cualquier cuenta de Aristra, sin plan. Los mensajes van entre Telegram y tu computadora, y nunca pasan por tu cuenta de Aristra.
+
+Responde tu modelo, y se paga como en cualquier chat de tu computadora: nada con un modelo propio, y con tu saldo si usas uno de Aristra.
+
+## Conectarlo
+
+<Tabs>
+  <Tab title="Aristra Desktop">
+    1. Abre **Settings › Channels** y elige **Connect** en **Your own Telegram bot**.
+    2. En Telegram, abre [@BotFather](https://t.me/BotFather), el bot de Telegram para crear bots, y envía `/newbot`. Elige un nombre y después un nombre de usuario que termine en «bot».
+    3. Pega el token que te da BotFather y elige **Connect**.
+    4. Escanea el código QR con tu teléfono, o elige **Open in Telegram**, y pulsa **Start**.
+  </Tab>
+  <Tab title="Terminal">
+    ```sh
+    aristra telegram connect
+    ```
+
+    Te guía por los mismos pasos: crear un bot con [@BotFather](https://t.me/BotFather), pegar su token (oculto mientras escribes), y abrir el enlace que muestra y pulsar **Start** en Telegram.
+  </Tab>
+</Tabs>
+
+El enlace funciona una sola vez, durante diez minutos. Si caduca, elige **Finish** en **Settings › Channels** y crea uno nuevo, o vuelve a ejecutar `aristra telegram connect`.
+
+La cuenta de Telegram que abre el enlace es la única a la que responde el bot, en su chat privado con él. Nadie más, ni ningún grupo, recibe respuesta.
+
+## Elige dónde trabaja
+
+Los chats de un bot nuevo trabajan en tu carpeta personal: desde tu teléfono puedes pedir un archivo de esta computadora o hacer que cambie un proyecto. Puedes limitar el bot a una sola carpeta, en la que ya confíes en esta computadora, o no darle ninguna. Sin carpeta, sus chats pueden conversar, buscar en la web y usar tu memoria y tus apps conectadas, pero no tienen archivos ni ejecutan comandos.
+
+```sh
+aristra telegram set --folder ~/Projects/site    # una sola carpeta
+aristra telegram set --folder ~                  # de nuevo tu carpeta personal
+aristra telegram set --no-folder                 # sin archivos ni comandos
+aristra telegram set --mode acceptEdits
+aristra telegram set --source anthropic --model claude-sonnet-5-6
+```
+
+En Aristra Desktop, **Folder**, **Model** y **Mode** están en **Settings › Channels**. Un cambio se aplica desde tu siguiente mensaje, que inicia un chat nuevo.
+
+En tu carpeta personal:
+
+- Los archivos y carpetas ocultos, y `~/Library` en una Mac, cuentan como fuera de la carpeta: en Manual se te pregunta, y en Auto decide el revisor de Aristra. Las búsquedas de archivos los omiten.
+- Un cambio donde se guardan tus inicios de sesión, como `~/.ssh` o `~/.aws`, se te pregunta cada vez, en todos los modos.
+
+<Warning>
+Quien pueda abrir tu cuenta de Telegram puede usar el bot y, en tu carpeta personal, eso significa trabajar en tu computadora como si fueras tú. Bloquea Telegram en tu teléfono o limita el bot a una sola carpeta. Un comando de shell que busque en toda tu carpeta personal también puede leer archivos ocultos.
+</Warning>
+
+## Qué puedes hacer desde Telegram
+
+| Comando | |
+|---|---|
+| `/new` | Iniciar un chat nuevo |
+| `/stop` | Detener la respuesta en curso |
+| `/status` | El modelo, la carpeta y el modo del chat, y lo que se está ejecutando |
+| `/bypass` | Dejar de preguntar en este chat, o volver a preguntar |
+| `/help` | Los comandos |
+
+- **Aprobaciones.** Lo que se te preguntaría en tu computadora se te pregunta en Telegram, con el comando o el cambio completo: **Allow once**, **For this chat**, **Always allow** o **Deny**. El mensaje dice qué abarcan las dos respuestas más amplias. Un cambio demasiado largo para mostrarse completo solo se puede rechazar desde Telegram. También puedes responder en tu computadora, y vale la primera respuesta.
+- **Cuánto pregunta.** Los chats nuevos empiezan en el modo que elegiste para el bot; si no, en tu propio modo predeterminado; y si no, en Auto, donde el revisor de Aristra decide la mayor parte de lo que se preguntaría. `/bypass` hace que deje de preguntar en un chat, y enviarlo otra vez lo desactiva.
+- **Fotos y archivos.** Envíalos con o sin texto, hasta 20 MB cada uno, el límite de Telegram para los bots. No se leen los mensajes de voz, los videos ni los stickers. En un chat con una carpeta, pide un archivo y Aristra te lo envía, hasta 50 MB.
+- **«Avísame cuando termine».** Cuando termina un comando que Aristra dejó ejecutándose en segundo plano, te escribe por sí mismo.
+- **Tareas programadas.** Una [tarea programada](/es/code/guides/background) puede enviar sus resultados a tu bot, sin plan: `aristra tasks add "..." --every weekday --at 09:00 --send telegram`. En un chat con una carpeta también puedes pedir una desde Telegram, y responde allí.
+
+Tus mensajes van a un solo chat hasta que envías `/new`. Es un chat normal de tu computadora: ábrelo en Aristra Desktop o con `aristra resume`.
+
+## Cuando tu computadora está en reposo o Aristra está cerrado
+
+Quien responde al bot es tu computadora, así que no puede estar en reposo, y Aristra tiene que estar en marcha y con tu sesión iniciada. Telegram guarda tus mensajes hasta un día, y Aristra los responde cuando vuelve.
+
+Para que responda con todas las ventanas cerradas, activa el [servicio en segundo plano](/es/code/guides/background). `aristra telegram connect` y Aristra Desktop lo ofrecen en el último paso.
+
+## Una computadora a la vez
+
+Telegram entrega los mensajes de un bot a un solo lector. Si otra computadora u otro programa lee el mismo bot, `aristra telegram status` y **Settings › Channels** lo indican. Para una segunda computadora, crea un segundo bot.
+
+Si un servicio en la web recibe los mensajes del bot, Aristra te pregunta antes de tomar el relevo (`--take-over` en la terminal, **Use it here** en Aristra Desktop).
+
+## Desconectarlo
+
+Elige **Disconnect** en **Settings › Channels**, o ejecuta `aristra telegram disconnect`. El token del bot se elimina de esta computadora y sus chats se quedan. Para eliminar el bot en sí, envía `/deletebot` a @BotFather.
+
+Una organización puede desactivar esto para todos con `telegram.enabled: false` en su [política gestionada](/es/code/configure/managed-policy).

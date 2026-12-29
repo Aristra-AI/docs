@@ -1,0 +1,89 @@
+---
+title: "你自己的Telegram机器人"
+description: "通过你自己的机器人，从Telegram给你电脑上的Aristra发消息。它是免费的，无需套餐，而且只回复你。"
+---
+
+在Telegram中创建一个机器人，把它连接到Aristra，你就可以用手机给你电脑上的Aristra发消息：提问、让它在某个文件夹中工作、批准更改、取回文件。它是免费的：任何Aristra账户都可以使用，无需套餐。消息只在Telegram和你的电脑之间传输，绝不经过你的Aristra账户。
+
+回复你的是你的模型，费用和你电脑上的任何对话一样：使用你自己的模型不收费，使用Aristra的模型则从你的余额中扣费。
+
+## 连接
+
+<Tabs>
+  <Tab title="Aristra Desktop">
+    1. 打开**Settings › Channels**，在**Your own Telegram bot**下选择**Connect**。
+    2. 在Telegram中打开[@BotFather](https://t.me/BotFather)（Telegram用来创建机器人的机器人），发送`/newbot`。先选一个名称，再选一个以“bot”结尾的用户名。
+    3. 粘贴BotFather给你的令牌，然后选择**Connect**。
+    4. 用手机扫描二维码，或选择**Open in Telegram**，然后按**Start**。
+  </Tab>
+  <Tab title="终端">
+    ```sh
+    aristra telegram connect
+    ```
+
+    它会带你完成同样的步骤：用[@BotFather](https://t.me/BotFather)创建机器人，粘贴它的令牌（输入时隐藏），然后打开它显示的链接，在Telegram中按**Start**。
+  </Tab>
+</Tabs>
+
+该链接只能使用一次，有效期十分钟。如果过期了，在**Settings › Channels**中选择**Finish**并生成一个新链接，或再次运行`aristra telegram connect`。
+
+机器人只回复打开该链接的那个Telegram账户，而且只在它与机器人的私聊中回复。其他任何人和任何群组都得不到回复。
+
+## 选择它的工作位置
+
+新机器人的对话在你的主文件夹中工作，所以你可以用手机索取这台电脑上的文件，或让它修改某个项目。你也可以把机器人限制在一个文件夹内（必须是你在这台电脑上已信任的文件夹），或者不给它文件夹。没有文件夹时，它的对话可以聊天、搜索网页、使用你的记忆和你连接的应用，但没有文件，也不运行命令。
+
+```sh
+aristra telegram set --folder ~/Projects/site    # 一个文件夹
+aristra telegram set --folder ~                  # 恢复为你的主文件夹
+aristra telegram set --no-folder                 # 没有文件，也不运行命令
+aristra telegram set --mode acceptEdits
+aristra telegram set --source anthropic --model claude-sonnet-5-6
+```
+
+在Aristra Desktop中，**Folder**、**Model**和**Mode**位于**Settings › Channels**下。更改从你的下一条消息开始生效，那条消息会开始一个新对话。
+
+在你的主文件夹中：
+
+- 隐藏的文件和文件夹，以及Mac上的`~/Library`，都视为在该文件夹之外：在Manual模式下会询问你，在Auto模式下由Aristra的审查器决定。文件搜索会跳过它们。
+- 对保存登录信息的位置（例如`~/.ssh`或`~/.aws`）进行更改时，无论哪种模式，每次都会询问你。
+
+<Warning>
+任何能打开你Telegram账户的人都能使用这个机器人；在你的主文件夹中，这意味着对方可以像你本人一样操作你的电脑。请为手机上的Telegram设置锁定，或把机器人限制在一个文件夹内。搜索整个主文件夹的shell命令也可能读取隐藏文件。
+</Warning>
+
+## 你可以在Telegram中做什么
+
+| 命令 | |
+|---|---|
+| `/new` | 开始新对话 |
+| `/stop` | 停止正在进行的回复 |
+| `/status` | 对话的模型、文件夹和模式，以及正在运行的内容 |
+| `/bypass` | 在这个对话中不再询问，或恢复询问 |
+| `/help` | 列出命令 |
+
+- **审批。** 在电脑上会询问你的操作，也会在Telegram中询问你，并显示完整的命令或更改：**Allow once**、**For this chat**、**Always allow**或**Deny**。消息中会说明中间两个选项的适用范围。如果更改太长而无法完整显示，在Telegram中只能拒绝。你也可以在电脑上回复，以先给出的回复为准。
+- **询问的多少。** 新对话以你为机器人选择的模式开始；没有选择时使用你自己的默认模式；如果也没有，则使用Auto，由Aristra的审查器决定大部分原本需要询问的操作。`/bypass`会让一个对话不再询问，再次发送即可关闭。
+- **照片和文件。** 发送时可以附上说明，也可以不附，每个最大20 MB（Telegram对机器人的限制）。它不会读取语音消息、视频和贴纸。在有文件夹的对话中，你可以索取文件，Aristra会发送给你，最大50 MB。
+- **“完成后告诉我。”** 当Aristra留在后台运行的命令结束时，它会主动给你发消息。
+- **定时任务。** [定时任务](/zh/code/guides/background)可以把结果发送到你的机器人，无需套餐：`aristra tasks add "..." --every weekday --at 09:00 --send telegram`。在有文件夹的对话中，你也可以在Telegram里要求创建定时任务，它会在那里回复结果。
+
+在你发送`/new`之前，你的消息都进入同一个对话。它是你电脑上的一个普通对话：可以在Aristra Desktop中打开，或使用`aristra resume`。
+
+## 当你的电脑休眠或Aristra已关闭时
+
+回复机器人的是你的电脑，所以电脑必须处于唤醒状态，Aristra必须正在运行并已登录。Telegram会把你的消息最多保留一天，Aristra恢复后会回复它们。
+
+要在所有窗口都关闭时也能得到回复，请开启[后台服务](/zh/code/guides/background)。`aristra telegram connect`和Aristra Desktop都会在最后一步提供这个选项。
+
+## 一次只能用于一台电脑
+
+Telegram只把机器人的消息交给一个读取者。如果另一台电脑或另一个程序在读取同一个机器人，`aristra telegram status`和**Settings › Channels**会提示你。如果有第二台电脑，请再创建一个机器人。
+
+如果机器人的消息由网络上的某个服务接收，Aristra会先询问你，然后才接管机器人（终端中是`--take-over`，Aristra Desktop中是**Use it here**）。
+
+## 断开连接
+
+在**Settings › Channels**中选择**Disconnect**，或运行`aristra telegram disconnect`。机器人的令牌会从这台电脑上移除，它的对话会保留。要删除机器人本身，请向@BotFather发送`/deletebot`。
+
+组织可以在[托管策略](/zh/code/configure/managed-policy)中设置`telegram.enabled: false`，为所有人关闭此功能。

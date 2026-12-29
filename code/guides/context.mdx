@@ -11,7 +11,7 @@ Each turn the model gets:
 
 1. **The system prompt**, built once per chat and kept, so the provider's prompt cache stays warm across turns. Its fixed part comes first and is the same in every chat on the same model, so a new chat on that model, or a change of mode, reads that part from the cache too. It holds how Aristra Code works, your computer and folder, what the mode allows, your [instruction files](/code/guides/memory#instruction-files), and in a git repository a snapshot of it: the branch, the main branch, `git status` and the last five commits.
 2. **The conversation**, with older parts summarized when the chat is long.
-3. **This turn's context**, only when it changed since the turn before: your profile, your account's memory for this folder, the agents it can start, notes about the repository, your skills, your MCP servers' instructions, and the results of background commands that ended.
+3. **This turn's context**, only when it changed since the turn before: your profile, your account's memory for this folder, the agents it can start, notes about the repository, your skills, your MCP servers' instructions, and how background commands ended, when that didn't already start a reply of its own.
 4. **Your message** and the files you attached.
 
 ## See what fills it

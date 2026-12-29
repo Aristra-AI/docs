@@ -1,0 +1,89 @@
+---
+title: "Your own Telegram bot"
+description: "Message Aristra on your computer from Telegram, through a bot of your own. It is free, needs no plan, and answers only you."
+---
+
+Make a bot in Telegram, connect it to Aristra, and you can message the Aristra on your computer from your phone: ask a question, have it work in a folder, approve a change, get a file back. It is free: any Aristra account will do, with no plan. Messages go between Telegram and your computer, and never through your Aristra account.
+
+Your model answers, paid as in any chat on your computer: nothing with a model of your own, and from your balance with one of Aristra's.
+
+## Connect it
+
+<Tabs>
+  <Tab title="Aristra Desktop">
+    1. Open **Settings › Channels** and choose **Connect** under **Your own Telegram bot**.
+    2. In Telegram, open [@BotFather](https://t.me/BotFather), Telegram's bot for making bots, and send `/newbot`. Choose a name, then a username that ends in "bot".
+    3. Paste the token BotFather gives you and choose **Connect**.
+    4. Scan the QR code with your phone, or choose **Open in Telegram**, and press **Start**.
+  </Tab>
+  <Tab title="Terminal">
+    ```sh
+    aristra telegram connect
+    ```
+
+    It walks you through the same steps: make a bot with [@BotFather](https://t.me/BotFather), paste its token (hidden as you type), then open the link it prints and press **Start** in Telegram.
+  </Tab>
+</Tabs>
+
+The link works once, for ten minutes. If it runs out, choose **Finish** in **Settings › Channels** and make a new one, or run `aristra telegram connect` again.
+
+The Telegram account that opens the link is the only one the bot answers, in its private chat with the bot. Everyone else, and every group, gets no answer.
+
+## Choose where it works
+
+A new bot's chats work in your home folder, so from your phone you can ask for a file on this computer or have a project changed. You can keep the bot to one folder, which must be one you already trust on this computer, or to none. Without a folder its chats can talk, search the web, and use your memory and connected apps, but they have no files and run no commands.
+
+```sh
+aristra telegram set --folder ~/Projects/site    # one folder
+aristra telegram set --folder ~                  # your home folder again
+aristra telegram set --no-folder                 # no files and no commands
+aristra telegram set --mode acceptEdits
+aristra telegram set --source anthropic --model claude-sonnet-5-6
+```
+
+In Aristra Desktop, **Folder**, **Model** and **Mode** are under **Settings › Channels**. A change applies from your next message, which starts a new chat.
+
+In your home folder:
+
+- Hidden files and folders, and `~/Library` on a Mac, count as outside the folder: in Manual you are asked about them, and in Auto Aristra's reviewer decides. File searches skip them.
+- A change where your sign-ins are kept, such as `~/.ssh` or `~/.aws`, asks you every time, in every mode.
+
+<Warning>
+Whoever can open your Telegram account can use the bot, and in your home folder that means working on your computer as you. Lock Telegram on your phone, or keep the bot to one folder. A shell command that searches your whole home folder can also read hidden files.
+</Warning>
+
+## What you can do from Telegram
+
+| Command | |
+|---|---|
+| `/new` | Start a new chat |
+| `/stop` | Stop the reply that's running |
+| `/status` | The chat's model, folder and mode, and what is running |
+| `/bypass` | Stop asking in this chat, or ask again |
+| `/help` | The commands |
+
+- **Approvals.** What would ask you on your computer asks you in Telegram, with the whole command or change: **Allow once**, **For this chat**, **Always allow** or **Deny**. The message says what the two wider answers cover. A change too long to show whole can only be denied from Telegram. You can also answer on your computer, and the first answer wins.
+- **How much it asks.** New chats start in the mode you chose for the bot, otherwise in your own default mode, otherwise in Auto, where Aristra's reviewer decides most of what would ask. `/bypass` stops the asking in one chat, and sending it again turns that off.
+- **Photos and files.** Send them with or without a caption, up to 20 MB each, Telegram's limit for bots. Voice messages, videos and stickers aren't read. In a chat with a folder, ask for a file and Aristra sends it, up to 50 MB.
+- **"Tell me when it's done."** When a command Aristra left running in the background ends, it writes to you by itself.
+- **Scheduled tasks.** A [scheduled task](/code/guides/background#scheduled-tasks) can send its results to your bot, with no plan: `aristra tasks add "..." --every weekday --at 09:00 --send telegram`. In a chat with a folder you can also ask for one from Telegram, and it answers there.
+
+Your messages go to one chat until you send `/new`. It is an ordinary chat on your computer: open it in Aristra Desktop, or with `aristra resume`.
+
+## When your computer sleeps or Aristra is closed
+
+Your computer answers the bot, so it has to be awake, with Aristra running and signed in. Telegram keeps your messages for up to a day, and Aristra answers them when it is back.
+
+To be answered with every window closed, turn on the [background service](/code/guides/background#the-background-service). `aristra telegram connect` and Aristra Desktop both offer it at the last step.
+
+## One computer at a time
+
+Telegram gives a bot's messages to one reader. If another computer or program reads the same bot, `aristra telegram status` and **Settings › Channels** say so. Make a second bot for a second computer.
+
+If a service on the web receives the bot's messages, Aristra asks before it takes the bot over (`--take-over` in the terminal, **Use it here** in Aristra Desktop).
+
+## Disconnect it
+
+Choose **Disconnect** in **Settings › Channels**, or run `aristra telegram disconnect`. The bot's token is removed from this computer, and its chats stay. To delete the bot itself, send `/deletebot` to @BotFather.
+
+An organization can turn this off for everyone with `telegram.enabled: false` in its [managed policy](/code/configure/managed-policy).

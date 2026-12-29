@@ -111,7 +111,7 @@ description: "Aristra Code设置文件中的每个键，以及它的默认值和
 
 ## 运行时和隐私
 
-`runtime`、`approvals`、`telemetry`和`web`只从你自己的文件和托管策略中读取；项目的文件无法修改它们。`runtime.maxRunningTurns`和`runtime.notifications`只来自你自己的文件。
+`runtime`、`approvals`、`telemetry`、`telegram`和`web`只从你自己的文件和托管策略中读取；项目的文件无法修改它们。`runtime.maxRunningTurns`和`runtime.notifications`只来自你自己的文件。
 
 | 键 | 默认值 | 作用 |
 |---|---|---|
@@ -124,6 +124,10 @@ description: "Aristra Code设置文件中的每个键，以及它的默认值和
 | `web.browser` | 未设置 | `browser_exec`在终端里使用的浏览器。未设置：如果你为Browserbase或Browser Use设置了密钥（`aristra keys add browser_use`或`browserbase`，或环境变量`BROWSER_USE_API_KEY` / `BROWSERBASE_API_KEY`），就使用你自己的那个账户，费用由它向你收取；这台电脑上或私有网络里的页面仍在下面的无界面Chromium中打开。没有密钥时，使用那个Chromium。`"chromium"`：始终使用一个无界面的Chromium，Aristra在首次使用时下载（约110 MB，并与它固定的版本核对），用一次性的配置文件运行，闲置10分钟后停止。`"chrome"`：你自己的Chrome，带着你的登录状态（Edge、Brave和Arc也可以）：在Chrome中打开`chrome://inspect/#remote-debugging`，开启远程调试，并保持Chrome打开；Chrome第一次会请你允许Aristra。Aristra在自己的标签页里工作，从不关闭你的浏览器。*仅限你自己的文件* |
 | `remoteControl.allowStart` | `false` | 允许网页版和手机在这台电脑上开始对话（需要Aristra套餐）。*仅限你自己的文件* |
 | `remoteControl.startFolders` | `[]` | 它们可以开始对话的受信任文件夹；绝不包括主文件夹、其中的隐藏文件夹或根目录。*仅限你自己的文件* |
+| `telegram.enabled` | `true` | [你自己的Telegram机器人](/zh/code/telegram)连接后，由这台电脑回复 |
+| `telegram.folder` | 你的主文件夹 | 从Telegram开始的新对话所使用的文件夹：一个你信任的文件夹，或用`""`表示没有文件夹，这时没有文件，也不能运行命令 |
+| `telegram.model` | 你的默认模型 | 它们使用的模型：`{"source": "...", "model": "..."}` |
+| `telegram.mode` | 你自己的默认模式，否则为`auto` | 它们开始时的模式：`default`、`acceptEdits`、`plan`、`auto`或`bypassPermissions` |
 | `telemetry.usage` | `true` | 不含内容的使用事件 |
 | `telemetry.errors` | `true` | 错误报告 |
 | `credentials.store` | `auto` | 机密信息保存在哪里：`auto`、`keychain`、`file`。*仅限你自己的文件* |
