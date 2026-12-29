@@ -1,9 +1,11 @@
 ---
 title: "Use your own model"
-description: "Run Aristra on your ChatGPT plan, your own provider key, or a model on your computer with Ollama, LM Studio or another server: where each works, and step-by-step setup in Aristra Desktop and the terminal."
+description: "Run Aristra on your ChatGPT plan, your own provider key, or a model on your computer: Aristra's own model, or one in Ollama, LM Studio or another server. Where each works, and step-by-step setup in Aristra Desktop and the terminal."
 ---
 
 Aristra's models are ready as soon as you sign in, paid from your balance. You can also bring your own model: your **ChatGPT plan**, an **API key** from a provider, or a **model on your computer**. A model of your own costs nothing on Aristra, and you still sign in to Aristra, which keeps your memory and settings.
+
+A model on your computer can be **Aristra's own model**, which Aristra downloads and runs for you, or one you run in Ollama, LM Studio or another server.
 
 ## Where your own model works
 
@@ -21,6 +23,48 @@ Aristra Desktop is for Mac. The terminal runs on macOS, Linux, and Windows throu
 ## Set it up
 
 <Tabs>
+  <Tab title="Aristra's own model">
+    Aristra downloads a model from its own catalog and runs it on your computer with [llama.cpp](https://github.com/ggml-org/llama.cpp). Nobody pays for its calls. It runs on a Mac with Apple silicon, with nothing else to install, and on Linux, which needs the `libgomp1` library (and for a graphics card, `libvulkan1` and its Vulkan driver).
+
+    Nothing downloads or runs until you ask for a model. Every model in the catalog can call tools, has a context window of at least 64K tokens, and has an open licence (Apache 2.0, MIT or OpenMDW). Before you download one, Aristra shows whether it fits your computer's memory and how much it takes, and recommends one when it runs well on your computer.
+
+    **In Aristra Desktop**
+
+    1. Open **Settings › Models**. Under **Aristra’s own model**, **Run a model on this Mac** names the model that suits this Mac (when one runs well on it), its download size and the memory it takes.
+    2. Choose **Download and use**. The download shows its progress and keeps going if you close Settings. When it finishes, new chats on this Mac run on it.
+    3. For another model, use the catalog below it (behind **Choose another model** until a model is set up). Each shows **Fits**, **Tight fit** or **Too big**, its size and its licence. Choose **Download**, then **Use**. **Pause** keeps what was downloaded, and **Resume** carries on from there.
+
+    The model in use shows its state, with **Stop** to free its memory now and **Use for new chats**. In a chat, set **Runs on** to **This Mac** and choose it under **This Mac** in the model menu.
+
+    **In the terminal**
+
+    1. See the catalog:
+
+       ```sh
+       aristra engine
+       ```
+
+       Each model shows its size, whether it **fits** this computer, and the memory it takes. ★ marks Aristra's pick for your computer.
+    2. Download one and start new chats on it:
+
+       ```sh
+       aristra engine download qwen3.5-9b --for-new-chats
+       ```
+
+       Its progress shows on one line. Ctrl+C pauses it and keeps what it fetched; the same command resumes it.
+    3. In a chat, `/model` lists it under **This Mac** (**This computer** on Linux), and the footer shows **this computer** as who pays.
+
+    `aristra engine use <model>` switches to another downloaded model, `aristra engine stop` frees its memory now, and `aristra engine remove <model>` deletes one. See the [CLI reference](/code/reference/cli#models-and-keys).
+
+    **How it runs**
+
+    - It starts with the first message that uses it, so that message waits while the model loads: a few seconds for a small model, longer for a large one or on a computer without a graphics card.
+    - If you used it the last time Aristra ran, it starts again as soon as you open Aristra, so your first message doesn't wait. If you stopped it yourself, it stays stopped until a message uses it.
+    - After 15 minutes without a message, it sleeps and frees its memory. The next message wakes it in a few seconds.
+    - Models download from Hugging Face, and llama.cpp from its GitHub releases the first time. Every file is checked against the copy Aristra pinned before it runs.
+    - It runs for you alone: another account on the same computer can't reach it.
+  </Tab>
+
   <Tab title="ChatGPT plan">
     Your ChatGPT subscription supplies the model, and Aristra runs the chat with its own tools and approvals.
 
@@ -177,6 +221,15 @@ Signing in with a Claude subscription isn't offered: use Claude models through A
 ## If a local model doesn't work
 
 <AccordionGroup>
+  <Accordion title="This Mac's model stopped while answering">
+    Aristra's own model stopped during a reply, for example because the computer ran short of memory. It starts again by itself: send your message again in a minute. If it keeps stopping, choose a model that **fits**. On Linux, the message names **This computer**.
+  </Accordion>
+  <Accordion title="Install the library it needs first: libgomp1.">
+    On Linux, Aristra's own model needs `libgomp1` from your system's packages, for example `sudo apt install libgomp1` on Ubuntu. With a graphics card it runs on Vulkan, which also needs `libvulkan1` and the card's Vulkan driver (`mesa-vulkan-drivers` for AMD and Intel). Install them, then send your message again.
+  </Accordion>
+  <Accordion title="Aristra's own model needs a Mac with Apple silicon">
+    Aristra's own model runs on a Mac with Apple silicon, or on Linux. It isn't offered on an Intel Mac, or on your cloud computer, which uses Aristra's models.
+  </Accordion>
   <Accordion title="Ollama is not running on this computer">
     Start Ollama (the app, or `ollama serve`), then try again; in Aristra Desktop, choose **Check again**. For LM Studio, start its server. If Ollama runs on another address, set `OLLAMA_HOST` and restart Aristra (`aristra runtime stop`).
   </Accordion>

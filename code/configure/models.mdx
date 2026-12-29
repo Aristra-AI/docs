@@ -1,6 +1,6 @@
 ---
 title: "Models"
-description: "Choose the model Aristra Code runs on and who pays for it: Aristra's models from your Aristra balance, your ChatGPT plan, your own provider keys, a model on your computer, or a custom endpoint. Fallbacks and usage."
+description: "Choose the model Aristra Code runs on and who pays for it: Aristra's models from your Aristra balance, your ChatGPT plan, your own provider keys, Aristra's own model or another model on your computer, or a custom endpoint. Fallbacks and usage."
 ---
 
 Every chat runs on a model from a **source**, and every source has a **payer**. Aristra Code shows who pays in the footer, in `/model`, in `aristra status` and in `aristra models`, before a turn runs.
@@ -10,7 +10,7 @@ Every chat runs on a model from a **source**, and every source has a **payer**. 
 | Aristra | Your Aristra balance, at each model's provider price | `aristra` |
 | Your ChatGPT plan | your plan | `chatgpt` |
 | You, with your own key | your key | A provider key you added, a custom endpoint |
-| Nobody | this computer (**This Mac** in Aristra Desktop) | Ollama, LM Studio, a custom endpoint on your computer or network |
+| Nobody | this computer (**This Mac** in Aristra Desktop) | Aristra's own model, Ollama, LM Studio, a custom endpoint on your computer or network |
 
 Every chat needs an Aristra sign-in, whatever its source: your account holds your memory and settings across devices. Step-by-step setup for each source is in [Use your own model](/own-models).
 
@@ -46,6 +46,25 @@ Every chat needs an Aristra sign-in, whatever its source: your account holds you
     | `minimax` | MiniMax |
 
     Keys go to Aristra's credential store, never to a settings file. A chat picks up a changed key on its next turn.
+  </Accordion>
+  <Accordion title="Aristra's own model">
+    Aristra downloads a model from its catalog and runs it on your computer with llama.cpp, on a Mac with Apple silicon or on Linux (which needs the `libgomp1` library). Once you choose a model, it's the source `engine`, listed first as **This Mac** (**This computer** on Linux), and it pays as "this computer".
+
+    ```sh
+    aristra engine                                  # the catalog: each model's size, its fit, and ★ on Aristra's pick
+    aristra engine download qwen3.5-9b --use        # download it, then run it; Ctrl+C pauses, the same command resumes
+    aristra engine use qwen3.5-9b --for-new-chats   # run a downloaded model, and start new chats on it
+    aristra engine remove qwen3.5-9b                # delete it
+    ```
+
+    - **Off until you ask**: nothing downloads or runs until you ask for a model, and new chats keep your default model until you pick this one in `/model` or use `--for-new-chats`. Until then, `/model` and `aristra models` say where to get one.
+    - **Fit**: before you download a model, `aristra engine` says whether it **fits**, is **tight on memory** or is **too big**, with the memory it takes at the context window it would run with.
+    - **Checked**: every file is checked against the copy Aristra pinned, once downloaded and before each start. Models come from Hugging Face, and llama.cpp from its GitHub releases the first time.
+    - **When it runs**: it starts with the first message that uses it and sleeps after 15 minutes without one, freeing its memory; the next message wakes it. `aristra engine stop` frees it now. If you used it the last time Aristra ran, it also starts when Aristra starts; after `aristra engine stop`, it waits for a message.
+    - **If it stops while answering**, the turn says so. It starts again by itself, so send the message again.
+    - **Deleting the model in use** turns Aristra's own model off. If new chats started on it, they start on Aristra's default model again.
+    - **Where**: chats on your computer. Cloud chats and your cloud computer use Aristra's models.
+    - **Only yours**: it listens on a private socket, never on a network port, so another account on the computer can't reach it.
   </Accordion>
   <Accordion title="Models on your computer">
     Ollama and LM Studio need no key. Until their server answers, the terminal says it isn't running, Aristra Desktop's Settings shows **Not running** (also for Ollama with no models), and its model menu leaves them out.

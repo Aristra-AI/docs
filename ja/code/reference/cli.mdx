@@ -115,6 +115,12 @@ aristra pull <session> [--folder <path>]
 | コマンド | 動作 |
 |---|---|
 | `aristra models [--source <id>] [--json]` | 各ソースが提供するモデル。支払い元と、ローカルモデルでは収まり具合も表示します |
+| `aristra engine [--json]` | このコンピューターでの Aristra 独自のモデル。動作状態と、各モデルの収まり具合を含むカタログを表示します |
+| `aristra engine download <model> [--use] [--for-new-chats]` | モデルをダウンロードします。Ctrl+C で一時停止し、同じコマンドで再開します。`--use` でダウンロード後に動かし、`--for-new-chats` で新しいチャットでも使います |
+| `aristra engine use <model> [--for-new-chats]` | ダウンロード済みのモデルを次のメッセージから動かします |
+| `aristra engine pause <model>`、`aristra engine cancel <model>` | ダウンロードを一時停止して取得済みの部分を残すか、停止して取得済みの部分を削除します |
+| `aristra engine remove <model> [--yes]` | モデルを削除します（ターミナルでは先に確認します） |
+| `aristra engine stop` | エンジンをすぐに止め、メモリを解放します |
 | `aristra keys add <provider>` | プロバイダーキー、またはツールのキーを追加します。ウェブ検索なら `brave`、サンドボックスなら `e2b` です（入力は非表示、または標準入力からパイプで渡します） |
 | `aristra keys add custom [--url <address>] [--wire chat_completions\|responses\|anthropic] [--name <name>] [--model <id>]... [--no-key]` | OpenAI か Anthropic の API に対応した自分のサーバー |
 | `aristra keys list` | 設定済みのキー。キー自体は表示しません |

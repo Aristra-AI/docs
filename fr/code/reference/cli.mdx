@@ -115,6 +115,12 @@ Consultez [Sessions cloud](/fr/code/cloud-sessions).
 | Commande | Effet |
 |---|---|
 | `aristra models [--source <id>] [--json]` | Les modèles que propose chaque source, avec qui paie et, pour les modèles locaux, s'ils tiennent sur la machine |
+| `aristra engine [--json]` | Le propre modèle d'Aristra sur cet ordinateur : ce qu'il fait, et son catalogue avec la tenue en mémoire de chaque modèle |
+| `aristra engine download <model> [--use] [--for-new-chats]` | Télécharger un modèle ; Ctrl+C met en pause, et la même commande reprend. `--use` le lance une fois téléchargé ; `--for-new-chats` démarre aussi les nouveaux chats dessus |
+| `aristra engine use <model> [--for-new-chats]` | Lancer un modèle téléchargé à partir du message suivant |
+| `aristra engine pause <model>`, `aristra engine cancel <model>` | Mettre un téléchargement en pause en gardant ce qu'il a récupéré, ou l'arrêter et supprimer ce qu'il a récupéré |
+| `aristra engine remove <model> [--yes]` | Supprimer un modèle (demande d'abord dans un terminal) |
+| `aristra engine stop` | Arrêter le moteur tout de suite, en libérant sa mémoire |
 | `aristra keys add <provider>` | Ajouter une clé de fournisseur, ou la clé d'un outil : `brave` pour la recherche web, `e2b` pour le bac à sable (demandée en saisie masquée, ou transmise sur stdin) |
 | `aristra keys add custom [--url <address>] [--wire chat_completions\|responses\|anthropic] [--name <name>] [--model <id>]... [--no-key]` | Un serveur à vous qui parle une API OpenAI ou Anthropic |
 | `aristra keys list` | Les clés définies, jamais les clés elles-mêmes |

@@ -115,6 +115,12 @@ See [Cloud sessions](/code/cloud-sessions).
 | Command | Does |
 |---|---|
 | `aristra models [--source <id>] [--json]` | The models each source offers, with who pays and, for local models, whether they fit |
+| `aristra engine [--json]` | Aristra's own model on this computer: what it is doing, and its catalog with each model's fit |
+| `aristra engine download <model> [--use] [--for-new-chats]` | Download a model; Ctrl+C pauses it, and the same command resumes it. `--use` runs it once downloaded; `--for-new-chats` also starts new chats on it |
+| `aristra engine use <model> [--for-new-chats]` | Run a downloaded model from the next message on |
+| `aristra engine pause <model>`, `aristra engine cancel <model>` | Pause a download and keep what it fetched, or stop it and delete what it fetched |
+| `aristra engine remove <model> [--yes]` | Delete a model (asks first in a terminal) |
+| `aristra engine stop` | Stop the engine now, freeing its memory |
 | `aristra keys add <provider>` | Add a provider key, or a tool's key: `brave` for web search, `e2b` for the sandbox (asked for hidden, or piped on stdin) |
 | `aristra keys add custom [--url <address>] [--wire chat_completions\|responses\|anthropic] [--name <name>] [--model <id>]... [--no-key]` | A server of your own that speaks an OpenAI or Anthropic API |
 | `aristra keys list` | Which keys are set, never the keys themselves |

@@ -1,6 +1,6 @@
 ---
 title: "模型"
-description: "选择Aristra Code运行所用的模型以及由谁付费：从你的Aristra余额中扣费的Aristra模型、你的ChatGPT套餐、你自己的服务商密钥、你电脑上的模型，或自定义端点。回退模型和用量。"
+description: "选择Aristra Code运行所用的模型以及由谁付费：从你的Aristra余额中扣费的Aristra模型、你的ChatGPT套餐、你自己的服务商密钥、Aristra自己的模型或你电脑上的其他模型，或自定义端点。回退模型和用量。"
 ---
 
 每个对话都运行在来自某个**来源**的模型上，每个来源都有一个**付费方**。Aristra Code会在一轮运行之前，在页脚、`/model`、`aristra status`和`aristra models`中显示由谁付费。
@@ -10,7 +10,7 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
 | Aristra | 你的Aristra余额，按各模型服务商的价格 | `aristra` |
 | 你的ChatGPT套餐 | your plan | `chatgpt` |
 | 你，使用你自己的密钥 | your key | 你添加的服务商密钥、自定义端点 |
-| 无人付费 | this computer（在Aristra Desktop中为**This Mac**） | Ollama、LM Studio、你电脑或网络上的自定义端点 |
+| 无人付费 | this computer（在Aristra Desktop中为**This Mac**） | Aristra自己的模型、Ollama、LM Studio、你电脑或网络上的自定义端点 |
 
 无论来源是什么，每个对话都需要登录Aristra：你的账户会在各设备之间保存你的记忆和设置。每个来源的分步设置见[使用你自己的模型](/zh/own-models)。
 
@@ -46,6 +46,25 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
     | `minimax` | MiniMax |
 
     密钥保存在Aristra的凭据存储中，绝不会写入设置文件。对话会在下一轮使用更改后的密钥。
+  </Accordion>
+  <Accordion title="Aristra自己的模型">
+    Aristra从它的模型目录中下载一个模型，并用llama.cpp在你的电脑上运行它，支持搭载Apple芯片的Mac和Linux（Linux需要`libgomp1`库）。选择模型后，它就是来源`engine`，排在最前面，名为**This Mac**（在Linux上为**This computer**），按“this computer”付费。
+
+    ```sh
+    aristra engine                                  # 模型目录：每个模型的大小、适配情况，★标出Aristra的推荐
+    aristra engine download qwen3.5-9b --use        # 下载后运行它；Ctrl+C暂停，再次运行同一命令继续
+    aristra engine use qwen3.5-9b --for-new-chats   # 运行一个已下载的模型，并让新对话使用它
+    aristra engine remove qwen3.5-9b                # 删除它
+    ```
+
+    - **要求之前不会启用**：在你要求获取模型之前，不会下载或运行任何东西；新对话会继续使用你的默认模型，直到你在`/model`中选择它或使用`--for-new-chats`。在此之前，`/model`和`aristra models`会告诉你在哪里获取模型。
+    - **适配情况**：在你下载模型之前，`aristra engine`会说明它是**fits**、**tight on memory**还是**too big**，以及它在将使用的上下文窗口下占用的内存。
+    - **校验**：每个文件在下载完成后以及每次启动前，都会与Aristra固定的副本进行校验。模型来自Hugging Face，llama.cpp在第一次使用时来自它的GitHub发布页面。
+    - **何时运行**：它在第一条使用它的消息到来时启动，15分钟没有消息后休眠并释放内存；下一条消息会唤醒它。`aristra engine stop`会立即释放内存。如果上次运行Aristra时用过它，它也会在Aristra启动时启动；执行`aristra engine stop`之后，它会等到有消息使用它。
+    - **如果它在回复时停止**，这一轮会说明情况。它会自行重新启动，所以请重新发送消息。
+    - **删除正在使用的模型**会关闭Aristra自己的模型。如果新对话原本使用它，之后会重新使用Aristra的默认模型。
+    - **在哪里可用**：你电脑上的对话。云端对话和你的云电脑使用Aristra的模型。
+    - **只属于你**：它在私有套接字上监听，从不使用网络端口，因此这台电脑上的其他账户无法访问它。
   </Accordion>
   <Accordion title="你电脑上的模型">
     Ollama和LM Studio不需要密钥。在它们的服务器响应之前，终端会提示它没有运行，Aristra Desktop的设置会显示**Not running**（Ollama没有模型时也是如此），模型菜单中也不会列出它们。
