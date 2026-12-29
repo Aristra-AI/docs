@@ -1,0 +1,77 @@
+---
+title: "Hardware for local models"
+description: "Which models your computer can run, how Aristra judges whether a model fits, and how to connect llama.cpp, vLLM, MLX and other servers."
+---
+
+A model on your computer needs room for two things: its weights, about the size of its file, and its conversation, which grows with every token it keeps. Aristra adds the two up for each local model and labels it against your computer's memory.
+
+## What the labels mean
+
+| Aristra Desktop | Terminal | Meaning |
+|---|---|---|
+| **Fits** | fits this computer | It runs entirely on the graphics, at full speed. |
+| **Tight fit** | tight on memory | It runs, but partly on the CPU, or your computer swaps. Expect it to be slow. |
+| **Too big** | too big for this computer | It doesn't fit in memory. |
+
+A label is advice: you can still choose any model.
+
+## How the fit is judged
+
+Aristra counts the model's weights plus its conversation at a 64K-token window, or at the most the model was trained for if that is less. That is the room a working session needs before Aristra summarizes it. A sliding-window or recurrent layer keeps less of the conversation than a full-attention layer, and each kind is counted as it is.
+
+What counts as room depends on the graphics:
+
+| Your computer | Fits | Tight fit |
+|---|---|---|
+| Mac with Apple silicon | Within the memory macOS lets the graphics use: about three quarters of it, or what you set with `iogpu.wired_limit_mb` | Within nine tenths of its memory |
+| A computer with an NVIDIA graphics card | Within the card's own memory, less the larger of 2 GB and 9% for the desktop and other programs. Several cards are added together | Within that, plus four fifths of the computer's memory |
+| NVIDIA with shared memory (DGX Spark, Jetson), AMD or Intel graphics, or no graphics | Within four fifths of its memory | Within nine tenths of its memory |
+
+For example, on a Mac with 16 GB of memory, `qwen3:4b` in Ollama needs about 12.2 GB at a 64K window, and fits.
+
+Aristra judges the fit only for a server on this computer that says how big each model is: Ollama, LM Studio and llama.cpp's server. A server on another machine has its own memory, so its models get no label. Neither do vLLM's: vLLM sets its memory aside when it starts and doesn't start without room.
+
+## See the labels
+
+- **Aristra Desktop**: in a chat with **Runs on** set to **This Mac**, the model menu shows **Fits**, **Tight fit** or **Too big** beside each local model. Point at the label to see the memory it needs.
+- **Terminal**: `aristra models --source ollama` (or `lmstudio`, or `custom`) lists each model with its label, the memory it needs and the window it was judged at. `/model` shows the same in a chat.
+
+## Make a model fit
+
+- Choose a smaller model, or a smaller quantization of the same one, such as Q4 instead of Q8.
+- Close other programs that use the graphics.
+- On a Mac, you can let the graphics use more memory with `sudo sysctl iogpu.wired_limit_mb=<megabytes>`. It lasts until you restart, and Aristra reads it. Leave enough for macOS and your apps.
+
+## Connect a server
+
+Ollama and LM Studio are found on their own: see [Use your own model](/own-models). Any other server is a custom endpoint. Aristra tells which server it is from what it answers, and reads what that server says about its models.
+
+| Server | Start it, for example | What Aristra reads |
+|---|---|---|
+| llama.cpp (`llama-server`) | `llama-server -m model.gguf --ctx-size 65536 --jinja --port 8080` | The window each model runs with, and, on this computer, the fit, from the model file |
+| vLLM | `vllm serve Qwen/Qwen3-8B --max-model-len 65536 --enable-auto-tool-choice --tool-call-parser hermes` | The window each model runs with. No fit label |
+| Ollama or LM Studio at another address | As usual | What Aristra reads when it finds them on its own |
+| Another server, such as MLX's (`mlx_lm.server`) | As its own docs say | Its model list only: give the window yourself |
+
+Then add it as a custom endpoint, with the address it listens on:
+
+```sh
+aristra keys add custom --url http://localhost:8080/v1 --name "llama.cpp" --no-key
+```
+
+In Aristra Desktop, open **Settings › Models**, and under **On this Mac**, on **Custom endpoint**, choose **Set up**, with `http://localhost:8080/v1` as the **Base URL**.
+
+- Aristra works through tools, so the server must let the model call them: llama.cpp's server needs `--jinja`, and vLLM needs `--enable-auto-tool-choice` with the model's `--tool-call-parser`.
+- A window under 64,000 tokens stops the chat, which says how to raise it: `--ctx-size` for llama.cpp, `--max-model-len` for vLLM. With llama.cpp's `--parallel`, each request gets its own share of the window.
+
+### A server that doesn't say its window
+
+Aristra shows its window as unknown. Until you give it, Aristra summarizes a conversation on such a server, on your computer or network, as it nears 32,000 tokens. Give the window in tokens, such as `32768` or `32k`: **Context window** in the custom endpoint's settings in Aristra Desktop, or `--context-window` in the terminal:
+
+```sh
+aristra keys add custom --url http://localhost:8081/v1 --name "MLX" --context-window 32k --no-key
+```
+
+### A server on another machine
+
+It needs an `https://` address. It shows each model's window when the server says it, but no fit label, and pays as **this computer** when it is on your network.

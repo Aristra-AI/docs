@@ -68,8 +68,8 @@ aristra logs -n 200     # the runtime's log; -f follows it
   <Accordion title="&quot;Web search is set to your own Brave key&quot;">
     你在这台电脑上设置了自己的Brave密钥，但现在无法读取它。在没有得到你明确指示的情况下，Aristra不会切换到从你余额中扣费的搜索。请在**Settings › Tools & keys**中重新添加密钥（或运行`aristra keys add brave`），或者在那里删除它（`aristra keys remove brave`），改用Aristra的搜索。
   </Accordion>
-  <Accordion title="本地模型因窗口小于16K而失败">
-    Ollama默认以较短的上下文运行模型。在Ollama应用中调大Context length，或者设置`OLLAMA_CONTEXT_LENGTH=16384`或更大的值，然后重启Ollama。
+  <Accordion title="本地模型因窗口小于64K而失败">
+    Ollama默认以较短的上下文运行模型。在Ollama应用中调大Context length，或者设置`OLLAMA_CONTEXT_LENGTH=65536`或更大的值，然后重启Ollama。
   </Accordion>
 </AccordionGroup>
 

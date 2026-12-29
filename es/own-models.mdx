@@ -72,7 +72,7 @@ Aristra Desktop es para Mac. La terminal funciona en macOS, Linux y Windows medi
     **Antes de empezar**
 
     - Elige un modelo que pueda **llamar a herramientas**: Aristra trabaja mediante herramientas, así que un modelo sin ellas falla.
-    - Aristra necesita una ventana de contexto de al menos **16,384 tokens**. La predeterminada de Ollama suele ser más pequeña.
+    - Aristra necesita una ventana de contexto de al menos **64,000 tokens**. La predeterminada de Ollama suele ser más pequeña.
 
     **Instala Ollama y un modelo**
 
@@ -80,20 +80,20 @@ Aristra Desktop es para Mac. La terminal funciona en macOS, Linux y Windows medi
     2. Descarga un modelo que pueda llamar a herramientas, por ejemplo:
 
        ```sh
-       ollama pull qwen3:8b
+       ollama pull qwen3:4b
        ```
 
-    3. Dale un contexto de al menos 16K: en la configuración de la app de Ollama, pon **Context length** en 16k o más. O inicia Ollama con:
+    3. Dale un contexto de al menos 64K: en la configuración de la app de Ollama, pon **Context length** en 64k o más. O inicia Ollama con:
 
        ```sh
-       OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+       OLLAMA_CONTEXT_LENGTH=65536 ollama serve
        ```
 
     **En Aristra Desktop**
 
     1. Abre **Settings › Models**. En **On this Mac**, **Ollama** muestra **Connected** y cuántos modelos hay instalados. Si dice **Not running**, inicia Ollama (o descarga un modelo, si no hay ninguno instalado) y elige **Check again**.
     2. Inicia un chat nuevo y pon **Runs on** en **This Mac**.
-    3. En el menú de modelos, elige tu modelo en **Ollama**. Muestra **Fits**, **Tight fit** o **Too big** según la memoria de este Mac.
+    3. En el menú de modelos, elige tu modelo en **Ollama**. Muestra **Fits**, **Tight fit** o **Too big** según la memoria de este Mac: consulta [El hardware para modelos locales](/es/hardware).
 
     Para que sea el predeterminado, elígelo en **Settings › Models › Default model**. Si Ollama no se está ejecutando cuando inicias un chat, el chat empieza con el primer origen que esté listo, así que revisa el menú de modelos.
 
@@ -105,8 +105,8 @@ Aristra Desktop es para Mac. La terminal funciona en macOS, Linux y Windows medi
        aristra models --source ollama
        ```
 
-       Muestra tus modelos en **Ollama (ollama): runs on this computer**. Cada uno indica si **fits this computer**, si está **tight on memory** o si es **too big for this computer**, con la memoria que necesita con una ventana de 16K. Elige uno que quepa.
-    2. En un chat, ejecuta `/model` y elige el modelo en **Ollama**. Pasa a ser el predeterminado para los chats nuevos, y el pie muestra **this computer** como quién paga. Para un solo chat, empieza con `aristra --source ollama -m qwen3:8b`.
+       Muestra tus modelos en **Ollama (ollama): runs on this computer**. Cada uno indica si **fits this computer**, si está **tight on memory** o si es **too big for this computer**, con la memoria que necesita con una ventana de 64K, o con el máximo para el que se entrenó el modelo si es menor. Elige uno que quepa.
+    2. En un chat, ejecuta `/model` y elige el modelo en **Ollama**. Pasa a ser el predeterminado para los chats nuevos, y el pie muestra **this computer** como quién paga. Para un solo chat, empieza con `aristra --source ollama -m qwen3:4b`.
 
     El primer mensaje puede tardar un poco: Aristra espera a que Ollama cargue el modelo.
 
@@ -116,12 +116,12 @@ Aristra Desktop es para Mac. La terminal funciona en macOS, Linux y Windows medi
   </Tab>
 
   <Tab title="LM Studio">
-    Un modelo en [LM Studio](https://lmstudio.ai) se ejecuta en tu computadora, y nadie paga sus llamadas. Como con Ollama, elige un modelo que pueda **llamar a herramientas**, con al menos **16,384 tokens** de contexto.
+    Un modelo en [LM Studio](https://lmstudio.ai) se ejecuta en tu computadora, y nadie paga sus llamadas. Como con Ollama, elige un modelo que pueda **llamar a herramientas**, con al menos **64,000 tokens** de contexto.
 
     **Instala LM Studio y un modelo**
 
     1. Instala LM Studio desde [lmstudio.ai](https://lmstudio.ai) y descarga un modelo que pueda llamar a herramientas.
-    2. Carga el modelo con una **longitud de contexto de 16,384 o más**. Aristra comprueba la ventana de un modelo cargado; un modelo que carga en el primer uso recibe la configuración propia de LM Studio.
+    2. Carga el modelo con una **longitud de contexto de 64,000 o más**. Aristra comprueba la ventana de un modelo cargado; un modelo que carga en el primer uso recibe la configuración propia de LM Studio.
     3. Inicia el servidor de LM Studio en su puerto habitual, el 1234: desde la app o con `lms server start`. Aristra lo busca solo en `localhost:1234`.
 
     **En Aristra Desktop**
@@ -140,10 +140,12 @@ Aristra Desktop es para Mac. La terminal funciona en macOS, Linux y Windows medi
   <Tab title="Otro servidor">
     Cualquier servidor compatible con Chat Completions, Responses o Messages de Anthropic: vLLM, el servidor de llama.cpp, MLX, una pasarela de empresa o un proxy. Puedes configurar uno a la vez.
 
+    En tu computadora o tu red, Aristra distingue el servidor de llama.cpp, vLLM, Ollama y LM Studio por lo que responden, y lee la ventana con la que funciona cada modelo. Para cualquier otro servidor, indica tú la ventana. Consulta [Conectar un servidor](/es/hardware).
+
     **En Aristra Desktop**
 
     1. Abre **Settings › Models**. En **On this Mac**, en **Custom endpoint**, elige **Set up**.
-    2. Rellena un **Name**, la API que usa (**Chat Completions**, **Responses** o **Anthropic Messages**), la **Base URL** y, si hace falta, la clave de API y los ids de los modelos.
+    2. Rellena un **Name**, la API que usa (**Chat Completions**, **Responses** o **Anthropic Messages**), la **Base URL** y, si hace falta, la clave de API, los ids de los modelos y la **Context window** (para un servidor que no indica la suya).
     3. Elige **Save**. La fila muestra el nombre y **Connected**.
     4. Elige su modelo en el menú de modelos de un chat en este Mac.
 
@@ -155,7 +157,7 @@ Aristra Desktop es para Mac. La terminal funciona en macOS, Linux y Windows medi
        aristra keys add custom --url http://localhost:8000/v1 --wire chat_completions --name "My server" --model qwen3-coder --no-key
        ```
 
-       O ejecuta `aristra keys add custom` y responde cada pregunta: la dirección, la API que usa (`chat_completions`, `responses` o `anthropic`), los nombres de sus modelos, un nombre y su clave. Se te pregunta por cada flag que omitas; pulsa Enter para usar su valor predeterminado.
+       O ejecuta `aristra keys add custom` y responde cada pregunta: la dirección, la API que usa (`chat_completions`, `responses` o `anthropic`), los nombres de sus modelos, un nombre y su clave. Se te pregunta por cada flag que omitas; pulsa Enter para usar su valor predeterminado. Para un servidor que no indica su ventana, añade `--context-window` con la ventana en tokens, por ejemplo `32k`.
     2. Dice **Saved** con el nombre y la dirección. Comprueba sus modelos con `aristra models --source custom`.
     3. En un chat, ejecuta `/model` y elige el modelo bajo el nombre de tu servidor.
 
@@ -184,7 +186,7 @@ No se ofrece iniciar sesión con una suscripción de Claude: usa los modelos de 
     Descarga uno con `ollama pull` y luego elige **Check again** en Aristra Desktop o vuelve a ejecutar `/model`.
   </Accordion>
   <Accordion title="La ventana de contexto es demasiado pequeña">
-    El chat se detiene e indica que la ventana del modelo es menor de 16,384 tokens. En Ollama, pon **Context length** en 16k o más en la configuración de la app, o inícialo con `OLLAMA_CONTEXT_LENGTH=16384`. En LM Studio, vuelve a cargar el modelo con una longitud de contexto de 16k o más.
+    El chat se detiene e indica que la ventana del modelo es menor de 64,000 tokens. En Ollama, pon **Context length** en 64k o más en la configuración de la app, o inícialo con `OLLAMA_CONTEXT_LENGTH=65536`. En LM Studio, vuelve a cargar el modelo con una longitud de contexto de 64k o más. Inicia el servidor de llama.cpp con `--ctx-size 65536` o más, y vLLM con `--max-model-len 65536` o más.
   </Accordion>
   <Accordion title="El servidor devuelve un error en el primer mensaje">
     A menudo el modelo no puede llamar a herramientas. Elige uno que pueda y revisa el registro del propio servidor.
@@ -197,4 +199,4 @@ No se ofrece iniciar sesión con una suscripción de Claude: usa los modelos de 
   </Accordion>
 </AccordionGroup>
 
-Para todos los detalles (modelos de respaldo, modelos auxiliares, la estimación de ajuste, el uso), consulta [Modelos](/es/code/configure/models).
+Para saber cómo se estima el ajuste, consulta [El hardware para modelos locales](/es/hardware). Para todos los demás detalles (modelos de respaldo, modelos auxiliares, el uso), consulta [Modelos](/es/code/configure/models).

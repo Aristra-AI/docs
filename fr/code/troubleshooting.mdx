@@ -68,8 +68,8 @@ Pour le support, `aristra diagnostics export` écrit un paquet dans `~/.aristra/
   <Accordion title="&quot;Web search is set to your own Brave key&quot;">
     Vous avez défini une clé Brave à vous sur cet ordinateur et elle ne peut pas être lue pour l'instant. Aristra ne bascule pas vers une recherche payée depuis votre solde sans qu'on le lui dise. Ajoutez de nouveau la clé dans **Settings › Tools & keys** (ou `aristra keys add brave`), ou supprimez-la à cet endroit (`aristra keys remove brave`) pour chercher avec Aristra.
   </Accordion>
-  <Accordion title="Un modèle local échoue avec une fenêtre de moins de 16K">
-    Ollama exécute les modèles avec un contexte court par défaut. Augmentez Context length dans l'app Ollama, ou définissez `OLLAMA_CONTEXT_LENGTH=16384` ou plus et redémarrez Ollama.
+  <Accordion title="Un modèle local échoue avec une fenêtre de moins de 64K">
+    Ollama exécute les modèles avec un contexte court par défaut. Augmentez Context length dans l'app Ollama, ou définissez `OLLAMA_CONTEXT_LENGTH=65536` ou plus et redémarrez Ollama.
   </Accordion>
 </AccordionGroup>
 

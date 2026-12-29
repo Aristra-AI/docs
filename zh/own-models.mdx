@@ -72,7 +72,7 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
     **开始之前**
 
     - 选择一个能够**调用工具**的模型：Aristra通过工具工作，不支持工具的模型会失败。
-    - Aristra需要至少**16,384个token**的上下文窗口。Ollama的默认值通常更小。
+    - Aristra需要至少**64,000个token**的上下文窗口。Ollama的默认值通常更小。
 
     **安装Ollama和模型**
 
@@ -80,20 +80,20 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
     2. 下载一个能调用工具的模型，例如：
 
        ```sh
-       ollama pull qwen3:8b
+       ollama pull qwen3:4b
        ```
 
-    3. 给它至少16K的上下文：在Ollama应用的设置中，把**Context length**设为16k或更大。或者用以下命令启动Ollama：
+    3. 给它至少64K的上下文：在Ollama应用的设置中，把**Context length**设为64k或更大。或者用以下命令启动Ollama：
 
        ```sh
-       OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+       OLLAMA_CONTEXT_LENGTH=65536 ollama serve
        ```
 
     **在Aristra Desktop中**
 
     1. 打开**Settings › Models**。在**On this Mac**下方，**Ollama**会显示**Connected**以及已安装的模型数量。如果显示**Not running**，请启动Ollama（如果还没有安装模型，就先拉取一个），然后选择**Check again**。
     2. 开始一个新对话，并把**Runs on**设为**This Mac**。
-    3. 在模型菜单中，选择**Ollama**下的模型。它会根据这台Mac的内存显示**Fits**、**Tight fit**或**Too big**。
+    3. 在模型菜单中，选择**Ollama**下的模型。它会根据这台Mac的内存显示**Fits**、**Tight fit**或**Too big**：参见[本地模型的硬件](/zh/hardware)。
 
     要把它设为默认模型，在**Settings › Models › Default model**中选择它。如果开始对话时Ollama没有运行，对话会使用第一个就绪的来源，所以请检查一下模型菜单。
 
@@ -105,8 +105,8 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
        aristra models --source ollama
        ```
 
-       它会在**Ollama (ollama): runs on this computer**下列出你的模型。每个模型都会标明它是**fits this computer**、**tight on memory**还是**too big for this computer**，以及在16K窗口下所需的内存。选择一个合适的。
-    2. 在对话中运行`/model`，选择**Ollama**下的模型。它会成为新对话的默认模型，页脚会显示由**this computer**付费。如果只想在一个对话中使用，用`aristra --source ollama -m qwen3:8b`启动。
+       它会在**Ollama (ollama): runs on this computer**下列出你的模型。每个模型都会标明它是**fits this computer**、**tight on memory**还是**too big for this computer**，以及在64K窗口下所需的内存（如果模型训练时支持的上限更小，则按该上限计算）。选择一个合适的。
+    2. 在对话中运行`/model`，选择**Ollama**下的模型。它会成为新对话的默认模型，页脚会显示由**this computer**付费。如果只想在一个对话中使用，用`aristra --source ollama -m qwen3:4b`启动。
 
     第一条消息可能需要一段时间：Aristra会等待Ollama加载模型。
 
@@ -116,12 +116,12 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
   </Tab>
 
   <Tab title="LM Studio">
-    [LM Studio](https://lmstudio.ai)中的模型在你的电脑上运行，它的调用不需要任何人付费。与Ollama一样，请选择能够**调用工具**、且上下文至少为**16,384个token**的模型。
+    [LM Studio](https://lmstudio.ai)中的模型在你的电脑上运行，它的调用不需要任何人付费。与Ollama一样，请选择能够**调用工具**、且上下文至少为**64,000个token**的模型。
 
     **安装LM Studio和模型**
 
     1. 从[lmstudio.ai](https://lmstudio.ai)安装LM Studio，并下载一个能调用工具的模型。
-    2. 以**16,384或更大的上下文长度**加载模型。Aristra会检查已加载模型的窗口；首次使用时由Aristra加载的模型，则使用LM Studio自己的设置。
+    2. 以**64,000或更大的上下文长度**加载模型。Aristra会检查已加载模型的窗口；首次使用时由Aristra加载的模型，则使用LM Studio自己的设置。
     3. 在LM Studio的常用端口1234上启动它的服务器：可以在应用中启动，也可以用`lms server start`。Aristra只在`localhost:1234`查找它。
 
     **在Aristra Desktop中**
@@ -140,10 +140,12 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
   <Tab title="其他服务器">
     任何支持Chat Completions、Responses或Anthropic Messages的服务器都可以：vLLM、llama.cpp的服务器、MLX、公司网关或代理。一次只能设置一个。
 
+    在你的电脑或网络上，Aristra会根据服务器的应答分辨llama.cpp的服务器、vLLM、Ollama和LM Studio，并读取每个模型实际使用的窗口。其他服务器的窗口需要你自己填写。参见[连接服务器](/zh/hardware)。
+
     **在Aristra Desktop中**
 
     1. 打开**Settings › Models**。在**On this Mac**下方的**Custom endpoint**上，选择**Set up**。
-    2. 填写**Name**、它支持的API（**Chat Completions**、**Responses**或**Anthropic Messages**）、**Base URL**，需要时再填写API密钥和模型ID。
+    2. 填写**Name**、它支持的API（**Chat Completions**、**Responses**或**Anthropic Messages**）、**Base URL**，需要时再填写API密钥、模型ID和**Context window**（用于不报告自身窗口的服务器）。
     3. 选择**Save**。这一行会显示名称和**Connected**。
     4. 在这台Mac上的对话中，从模型菜单里选择它的模型。
 
@@ -155,7 +157,7 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
        aristra keys add custom --url http://localhost:8000/v1 --wire chat_completions --name "My server" --model qwen3-coder --no-key
        ```
 
-       或者运行`aristra keys add custom`并回答每个问题：地址、它支持的API（`chat_completions`、`responses`或`anthropic`）、它的模型名称、一个名字以及它的密钥。你省略的参数会逐一询问；按Enter使用默认值。
+       或者运行`aristra keys add custom`并回答每个问题：地址、它支持的API（`chat_completions`、`responses`或`anthropic`）、它的模型名称、一个名字以及它的密钥。你省略的参数会逐一询问；按Enter使用默认值。对于不报告自身窗口的服务器，加上`--context-window`和以token计的窗口大小，例如`32k`。
     2. 它会显示**Saved**以及名称和地址。用`aristra models --source custom`查看它的模型。
     3. 在对话中运行`/model`，选择你的服务器名称下的模型。
 
@@ -184,7 +186,7 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
     用`ollama pull`下载一个模型，然后在Aristra Desktop中选择**Check again**，或再次运行`/model`。
   </Accordion>
   <Accordion title="上下文窗口太小">
-    对话会停止，并提示模型的窗口小于16,384个token。在Ollama中，在应用设置里把**Context length**设为16k或更大，或者用`OLLAMA_CONTEXT_LENGTH=16384`启动它。在LM Studio中，以16k或更大的上下文长度重新加载模型。
+    对话会停止，并提示模型的窗口小于64,000个token。在Ollama中，在应用设置里把**Context length**设为64k或更大，或者用`OLLAMA_CONTEXT_LENGTH=65536`启动它。在LM Studio中，以64k或更大的上下文长度重新加载模型。llama.cpp的服务器请用`--ctx-size 65536`或更大的值启动，vLLM请用`--max-model-len 65536`或更大的值启动。
   </Accordion>
   <Accordion title="服务器在第一条消息时返回错误">
     通常是因为模型无法调用工具。请选择能调用工具的模型，并查看服务器自己的日志。
@@ -197,4 +199,4 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
   </Accordion>
 </AccordionGroup>
 
-所有细节（回退模型、辅助模型、适配估算、用量）参见[模型](/zh/code/configure/models)。
+适配如何判断，参见[本地模型的硬件](/zh/hardware)。其他所有细节（回退模型、辅助模型、用量）参见[模型](/zh/code/configure/models)。
