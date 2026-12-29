@@ -67,7 +67,6 @@
                   "surfaces/web",
                   "surfaces/desktop",
                   "surfaces/aristra-code",
-                  "surfaces/telegram",
                   {
                     "group": "Cloud computer",
                     "pages": [
@@ -219,7 +218,6 @@
                   "zh/surfaces/web",
                   "zh/surfaces/desktop",
                   "zh/surfaces/aristra-code",
-                  "zh/surfaces/telegram",
                   {
                     "group": "云电脑",
                     "pages": [
@@ -371,7 +369,6 @@
                   "ja/surfaces/web",
                   "ja/surfaces/desktop",
                   "ja/surfaces/aristra-code",
-                  "ja/surfaces/telegram",
                   {
                     "group": "クラウドコンピューター",
                     "pages": [
@@ -523,7 +520,6 @@
                   "fr/surfaces/web",
                   "fr/surfaces/desktop",
                   "fr/surfaces/aristra-code",
-                  "fr/surfaces/telegram",
                   {
                     "group": "Ordinateur cloud",
                     "pages": [
@@ -675,7 +671,6 @@
                   "es/surfaces/web",
                   "es/surfaces/desktop",
                   "es/surfaces/aristra-code",
-                  "es/surfaces/telegram",
                   {
                     "group": "Computadora en la nube",
                     "pages": [
@@ -802,6 +797,26 @@
     }
   },
   "redirects": [
+    {
+      "source": "/surfaces/telegram",
+      "destination": "/"
+    },
+    {
+      "source": "/zh/surfaces/telegram",
+      "destination": "/zh"
+    },
+    {
+      "source": "/ja/surfaces/telegram",
+      "destination": "/ja"
+    },
+    {
+      "source": "/fr/surfaces/telegram",
+      "destination": "/fr"
+    },
+    {
+      "source": "/es/surfaces/telegram",
+      "destination": "/es"
+    },
     {
       "source": "/craft",
       "destination": "/artifacts"
