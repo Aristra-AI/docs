@@ -125,9 +125,9 @@ description: "Aristra Code设置文件中的每个键，以及它的默认值和
 | `remoteControl.allowStart` | `false` | 允许网页版和手机在这台电脑上开始对话（需要Aristra套餐）。*仅限你自己的文件* |
 | `remoteControl.startFolders` | `[]` | 它们可以开始对话的受信任文件夹；绝不包括主文件夹、其中的隐藏文件夹或根目录。*仅限你自己的文件* |
 | `telegram.enabled` | `true` | [你自己的Telegram机器人](/zh/code/telegram)连接后，由这台电脑回复 |
-| `telegram.folder` | 无 | 从Telegram开始的新对话所使用的唯一一个受信任文件夹。没有它，这些对话就没有文件，也不能运行命令 |
+| `telegram.folder` | 你的主文件夹 | 从Telegram开始的新对话所使用的文件夹：一个你信任的文件夹，或用`""`表示没有文件夹，这时没有文件，也不能运行命令 |
 | `telegram.model` | 你的默认模型 | 它们使用的模型：`{"source": "...", "model": "..."}` |
-| `telegram.mode` | 你平常的模式 | 它们开始时的模式：`default`、`acceptEdits`、`plan`或`auto` |
+| `telegram.mode` | 你自己的默认模式，否则为`auto` | 它们开始时的模式：`default`、`acceptEdits`、`plan`、`auto`或`bypassPermissions` |
 | `telemetry.usage` | `true` | 不含内容的使用事件 |
 | `telemetry.errors` | `true` | 错误报告 |
 | `credentials.store` | `auto` | 机密信息保存在哪里：`auto`、`keychain`、`file`。*仅限你自己的文件* |

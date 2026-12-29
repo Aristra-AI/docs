@@ -125,9 +125,9 @@ Settings live in `~/.aristra/settings.json` (yours), `<folder>/.aristra/settings
 | `remoteControl.allowStart` | `false` | Let the web and phone start chats on this computer (needs an Aristra plan). *Yours only* |
 | `remoteControl.startFolders` | `[]` | The trusted folders they may start chats in; never the home folder, a hidden folder in it or the root. *Yours only* |
 | `telegram.enabled` | `true` | [Your own Telegram bot](/code/telegram), once connected, is answered on this computer |
-| `telegram.folder` | none | The one trusted folder new chats from Telegram work in. Without it they have no files and run no commands |
+| `telegram.folder` | your home folder | The folder new chats from Telegram work in: one you trust, or `""` for none, with no files and no commands |
 | `telegram.model` | your default | The model they use: `{"source": "...", "model": "..."}` |
-| `telegram.mode` | your usual mode | The mode they start in: `default`, `acceptEdits`, `plan` or `auto` |
+| `telegram.mode` | your own default mode, or `auto` | The mode they start in: `default`, `acceptEdits`, `plan`, `auto` or `bypassPermissions` |
 | `telemetry.usage` | `true` | Content-free usage events |
 | `telemetry.errors` | `true` | Error reports |
 | `credentials.store` | `auto` | Where secrets are kept: `auto`, `keychain`, `file`. *Yours only* |

@@ -33,20 +33,28 @@ El enlace funciona una sola vez, durante diez minutos. Si caduca, elige **Finish
 
 La cuenta de Telegram que abre el enlace es la única a la que responde el bot, en su chat privado con él. Nadie más, ni ningún grupo, recibe respuesta.
 
-## Darle una carpeta
+## Elige dónde trabaja
 
-Un bot nuevo no tiene carpeta. En sus chats, Aristra puede conversar, buscar en la web y usar tu memoria y tus apps conectadas, pero no tiene archivos ni ejecuta comandos.
-
-Para que trabaje con archivos, elige una carpeta. Tiene que ser una en la que ya confíes en esta computadora, y nunca tu carpeta personal, una carpeta oculta dentro de ella ni la raíz.
+Los chats de un bot nuevo trabajan en tu carpeta personal: desde tu teléfono puedes pedir un archivo de esta computadora o hacer que cambie un proyecto. Puedes limitar el bot a una sola carpeta, en la que ya confíes en esta computadora, o no darle ninguna. Sin carpeta, sus chats pueden conversar, buscar en la web y usar tu memoria y tus apps conectadas, pero no tienen archivos ni ejecutan comandos.
 
 ```sh
-aristra telegram set --folder ~/Projects/site
+aristra telegram set --folder ~/Projects/site    # una sola carpeta
+aristra telegram set --folder ~                  # de nuevo tu carpeta personal
+aristra telegram set --no-folder                 # sin archivos ni comandos
 aristra telegram set --mode acceptEdits
 aristra telegram set --source anthropic --model claude-sonnet-5-6
-aristra telegram set --no-folder        # de nuevo sin archivos ni comandos
 ```
 
 En Aristra Desktop, **Folder**, **Model** y **Mode** están en **Settings › Channels**. Un cambio se aplica desde tu siguiente mensaje, que inicia un chat nuevo.
+
+En tu carpeta personal:
+
+- Los archivos y carpetas ocultos, y `~/Library` en una Mac, cuentan como fuera de la carpeta: en Manual se te pregunta, y en Auto decide el revisor de Aristra. Las búsquedas de archivos los omiten.
+- Un cambio donde se guardan tus inicios de sesión, como `~/.ssh` o `~/.aws`, se te pregunta cada vez, en todos los modos.
+
+<Warning>
+Quien pueda abrir tu cuenta de Telegram puede usar el bot y, en tu carpeta personal, eso significa trabajar en tu computadora como si fueras tú. Bloquea Telegram en tu teléfono o limita el bot a una sola carpeta. Un comando de shell que busque en toda tu carpeta personal también puede leer archivos ocultos.
+</Warning>
 
 ## Qué puedes hacer desde Telegram
 
@@ -54,10 +62,12 @@ En Aristra Desktop, **Folder**, **Model** y **Mode** están en **Settings › Ch
 |---|---|
 | `/new` | Iniciar un chat nuevo |
 | `/stop` | Detener la respuesta en curso |
-| `/status` | El modelo del chat, su carpeta y lo que se está ejecutando |
+| `/status` | El modelo, la carpeta y el modo del chat, y lo que se está ejecutando |
+| `/bypass` | Dejar de preguntar en este chat, o volver a preguntar |
 | `/help` | Los comandos |
 
-- **Aprobaciones.** Lo que se te preguntaría en tu computadora se te pregunta en Telegram, con el comando o el cambio completo y dos botones: **Allow once** y **Deny**. «Permitir siempre» y Bypass permissions se quedan en tu computadora. Un cambio demasiado largo para mostrarse completo solo se puede rechazar desde Telegram. También puedes responder en tu computadora, y vale la primera respuesta.
+- **Aprobaciones.** Lo que se te preguntaría en tu computadora se te pregunta en Telegram, con el comando o el cambio completo: **Allow once**, **For this chat**, **Always allow** o **Deny**. El mensaje dice qué abarcan las dos respuestas más amplias. Un cambio demasiado largo para mostrarse completo solo se puede rechazar desde Telegram. También puedes responder en tu computadora, y vale la primera respuesta.
+- **Cuánto pregunta.** Los chats nuevos empiezan en el modo que elegiste para el bot; si no, en tu propio modo predeterminado; y si no, en Auto, donde el revisor de Aristra decide la mayor parte de lo que se preguntaría. `/bypass` hace que deje de preguntar en un chat, y enviarlo otra vez lo desactiva.
 - **Fotos y archivos.** Envíalos con o sin texto, hasta 20 MB cada uno, el límite de Telegram para los bots. No se leen los mensajes de voz, los videos ni los stickers. En un chat con una carpeta, pide un archivo y Aristra te lo envía, hasta 50 MB.
 - **«Avísame cuando termine».** Cuando termina un comando que Aristra dejó ejecutándose en segundo plano, te escribe por sí mismo.
 - **Tareas programadas.** Una [tarea programada](/es/code/guides/background) puede enviar sus resultados a tu bot, sin plan: `aristra tasks add "..." --every weekday --at 09:00 --send telegram`. En un chat con una carpeta también puedes pedir una desde Telegram, y responde allí.

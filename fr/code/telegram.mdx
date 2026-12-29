@@ -33,20 +33,28 @@ Le lien ne fonctionne qu'une fois, pendant dix minutes. S'il a expiré, choisiss
 
 Le compte Telegram qui ouvre le lien est le seul auquel le bot répond, dans son chat privé avec lui. Personne d'autre, ni aucun groupe, ne reçoit de réponse.
 
-## Lui donner un dossier
+## Choisir où il travaille
 
-Un nouveau bot n'a pas de dossier. Dans ses chats, Aristra peut discuter, chercher sur le web et utiliser votre mémoire et vos apps connectées, mais il n'a pas de fichiers et ne lance pas de commandes.
-
-Pour qu'il travaille sur des fichiers, choisissez un dossier. Il doit déjà être approuvé sur cet ordinateur, et ce n'est jamais votre dossier personnel, un dossier caché qu'il contient ou la racine.
+Les chats d'un nouveau bot travaillent dans votre dossier personnel : depuis votre téléphone, vous pouvez demander un fichier de cet ordinateur ou faire modifier un projet. Vous pouvez limiter le bot à un seul dossier, auquel vous faites déjà confiance sur cet ordinateur, ou ne lui en donner aucun. Sans dossier, ses chats peuvent discuter, chercher sur le web et utiliser votre mémoire et vos apps connectées, mais ils n'ont pas de fichiers et ne lancent pas de commandes.
 
 ```sh
-aristra telegram set --folder ~/Projects/site
+aristra telegram set --folder ~/Projects/site    # un seul dossier
+aristra telegram set --folder ~                  # de nouveau votre dossier personnel
+aristra telegram set --no-folder                 # ni fichiers ni commandes
 aristra telegram set --mode acceptEdits
 aristra telegram set --source anthropic --model claude-sonnet-5-6
-aristra telegram set --no-folder        # de nouveau sans fichiers ni commandes
 ```
 
 Dans Aristra Desktop, **Folder**, **Model** et **Mode** se trouvent sous **Settings › Channels**. Une modification s'applique dès votre prochain message, qui démarre un nouveau chat.
+
+Dans votre dossier personnel :
+
+- Les fichiers et dossiers cachés, ainsi que `~/Library` sur un Mac, comptent comme en dehors du dossier : en Manual, on vous demande votre accord, et en Auto, c'est le réviseur d'Aristra qui décide. Les recherches de fichiers les ignorent.
+- Une modification là où sont gardés vos identifiants, comme `~/.ssh` ou `~/.aws`, vous est demandée à chaque fois, dans tous les modes.
+
+<Warning>
+Toute personne qui peut ouvrir votre compte Telegram peut utiliser le bot et, dans votre dossier personnel, cela revient à travailler sur votre ordinateur à votre place. Verrouillez Telegram sur votre téléphone, ou limitez le bot à un seul dossier. Une commande shell qui parcourt tout votre dossier personnel peut aussi lire des fichiers cachés.
+</Warning>
 
 ## Ce que vous pouvez faire depuis Telegram
 
@@ -54,10 +62,12 @@ Dans Aristra Desktop, **Folder**, **Model** et **Mode** se trouvent sous **Setti
 |---|---|
 | `/new` | Démarrer un nouveau chat |
 | `/stop` | Arrêter la réponse en cours |
-| `/status` | Le modèle du chat, son dossier et ce qui tourne |
+| `/status` | Le modèle, le dossier et le mode du chat, et ce qui tourne |
+| `/bypass` | Ne plus demander dans ce chat, ou demander à nouveau |
 | `/help` | Les commandes |
 
-- **Approbations.** Ce qui vous serait demandé sur votre ordinateur vous est demandé dans Telegram, avec la commande ou la modification entière et deux boutons : **Allow once** et **Deny**. « Toujours autoriser » et Bypass permissions restent sur votre ordinateur. Une modification trop longue pour être affichée en entier ne peut qu'être refusée depuis Telegram. Vous pouvez aussi répondre sur votre ordinateur, et la première réponse l'emporte.
+- **Approbations.** Ce qui vous serait demandé sur votre ordinateur vous est demandé dans Telegram, avec la commande ou la modification entière : **Allow once**, **For this chat**, **Always allow** ou **Deny**. Le message indique ce que couvrent les deux réponses plus larges. Une modification trop longue pour être affichée en entier ne peut qu'être refusée depuis Telegram. Vous pouvez aussi répondre sur votre ordinateur, et la première réponse l'emporte.
+- **Ce qu'il vous demande.** Les nouveaux chats démarrent dans le mode choisi pour le bot, sinon dans votre propre mode par défaut, sinon en Auto, où le réviseur d'Aristra décide de l'essentiel de ce qui vous serait demandé. `/bypass` arrête les demandes dans un chat, et l'envoyer à nouveau les rétablit.
 - **Photos et fichiers.** Envoyez-les avec ou sans légende, jusqu'à 20 Mo chacun, la limite de Telegram pour les bots. Les messages vocaux, les vidéos et les stickers ne sont pas lus. Dans un chat qui a un dossier, demandez un fichier et Aristra vous l'envoie, jusqu'à 50 Mo.
 - **« Dis-moi quand c'est fini. »** Quand une commande qu'Aristra a laissée tourner en arrière-plan se termine, il vous écrit de lui-même.
 - **Tâches planifiées.** Une [tâche planifiée](/fr/code/guides/background) peut envoyer ses résultats à votre bot, sans forfait : `aristra tasks add "..." --every weekday --at 09:00 --send telegram`. Dans un chat qui a un dossier, vous pouvez aussi en demander une depuis Telegram, et elle répond là.

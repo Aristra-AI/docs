@@ -33,20 +33,28 @@ The link works once, for ten minutes. If it runs out, choose **Finish** in **Set
 
 The Telegram account that opens the link is the only one the bot answers, in its private chat with the bot. Everyone else, and every group, gets no answer.
 
-## Give it a folder
+## Choose where it works
 
-A new bot has no folder. Its chats can talk, search the web, and use your memory and connected apps, but they have no files and run no commands.
-
-To let it work on files, choose one folder. It must be one you already trust on this computer, and never your home folder, a hidden folder in it or the root.
+A new bot's chats work in your home folder, so from your phone you can ask for a file on this computer or have a project changed. You can keep the bot to one folder, which must be one you already trust on this computer, or to none. Without a folder its chats can talk, search the web, and use your memory and connected apps, but they have no files and run no commands.
 
 ```sh
-aristra telegram set --folder ~/Projects/site
+aristra telegram set --folder ~/Projects/site    # one folder
+aristra telegram set --folder ~                  # your home folder again
+aristra telegram set --no-folder                 # no files and no commands
 aristra telegram set --mode acceptEdits
 aristra telegram set --source anthropic --model claude-sonnet-5-6
-aristra telegram set --no-folder        # back to no files and no commands
 ```
 
 In Aristra Desktop, **Folder**, **Model** and **Mode** are under **Settings › Channels**. A change applies from your next message, which starts a new chat.
+
+In your home folder:
+
+- Hidden files and folders, and `~/Library` on a Mac, count as outside the folder: in Manual you are asked about them, and in Auto Aristra's reviewer decides. File searches skip them.
+- A change where your sign-ins are kept, such as `~/.ssh` or `~/.aws`, asks you every time, in every mode.
+
+<Warning>
+Whoever can open your Telegram account can use the bot, and in your home folder that means working on your computer as you. Lock Telegram on your phone, or keep the bot to one folder. A shell command that searches your whole home folder can also read hidden files.
+</Warning>
 
 ## What you can do from Telegram
 
@@ -54,10 +62,12 @@ In Aristra Desktop, **Folder**, **Model** and **Mode** are under **Settings › 
 |---|---|
 | `/new` | Start a new chat |
 | `/stop` | Stop the reply that's running |
-| `/status` | The chat's model, its folder and what is running |
+| `/status` | The chat's model, folder and mode, and what is running |
+| `/bypass` | Stop asking in this chat, or ask again |
 | `/help` | The commands |
 
-- **Approvals.** What would ask you on your computer asks you in Telegram, with the whole command or change and two buttons: **Allow once** and **Deny**. "Always allow" and Bypass permissions stay on your computer. A change too long to show whole can only be denied from Telegram. You can also answer on your computer, and the first answer wins.
+- **Approvals.** What would ask you on your computer asks you in Telegram, with the whole command or change: **Allow once**, **For this chat**, **Always allow** or **Deny**. The message says what the two wider answers cover. A change too long to show whole can only be denied from Telegram. You can also answer on your computer, and the first answer wins.
+- **How much it asks.** New chats start in the mode you chose for the bot, otherwise in your own default mode, otherwise in Auto, where Aristra's reviewer decides most of what would ask. `/bypass` stops the asking in one chat, and sending it again turns that off.
 - **Photos and files.** Send them with or without a caption, up to 20 MB each, Telegram's limit for bots. Voice messages, videos and stickers aren't read. In a chat with a folder, ask for a file and Aristra sends it, up to 50 MB.
 - **"Tell me when it's done."** When a command Aristra left running in the background ends, it writes to you by itself.
 - **Scheduled tasks.** A [scheduled task](/code/guides/background#scheduled-tasks) can send its results to your bot, with no plan: `aristra tasks add "..." --every weekday --at 09:00 --send telegram`. In a chat with a folder you can also ask for one from Telegram, and it answers there.

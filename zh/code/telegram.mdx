@@ -33,20 +33,28 @@ Aristra还有一个它自己的机器人，它在云端回复，即使你的电�
 
 机器人只回复打开该链接的那个Telegram账户，而且只在它与机器人的私聊中回复。其他任何人和任何群组都得不到回复。
 
-## 给它一个文件夹
+## 选择它的工作位置
 
-新的机器人没有文件夹。它的对话可以聊天、搜索网页、使用你的记忆和连接的应用，但没有文件，也不运行命令。
-
-要让它处理文件，请选择一个文件夹。它必须是你在这台电脑上已经信任的文件夹，绝不能是你的主文件夹、其中的隐藏文件夹或根目录。
+新机器人的对话在你的主文件夹中工作，所以你可以用手机索取这台电脑上的文件，或让它修改某个项目。你也可以把机器人限制在一个文件夹内（必须是你在这台电脑上已信任的文件夹），或者不给它文件夹。没有文件夹时，它的对话可以聊天、搜索网页、使用你的记忆和你连接的应用，但没有文件，也不运行命令。
 
 ```sh
-aristra telegram set --folder ~/Projects/site
+aristra telegram set --folder ~/Projects/site    # 一个文件夹
+aristra telegram set --folder ~                  # 恢复为你的主文件夹
+aristra telegram set --no-folder                 # 没有文件，也不运行命令
 aristra telegram set --mode acceptEdits
 aristra telegram set --source anthropic --model claude-sonnet-5-6
-aristra telegram set --no-folder        # 恢复为没有文件、不运行命令
 ```
 
 在Aristra Desktop中，**Folder**、**Model**和**Mode**位于**Settings › Channels**下。更改从你的下一条消息开始生效，那条消息会开始一个新对话。
+
+在你的主文件夹中：
+
+- 隐藏的文件和文件夹，以及Mac上的`~/Library`，都视为在该文件夹之外：在Manual模式下会询问你，在Auto模式下由Aristra的审查器决定。文件搜索会跳过它们。
+- 对保存登录信息的位置（例如`~/.ssh`或`~/.aws`）进行更改时，无论哪种模式，每次都会询问你。
+
+<Warning>
+任何能打开你Telegram账户的人都能使用这个机器人；在你的主文件夹中，这意味着对方可以像你本人一样操作你的电脑。请为手机上的Telegram设置锁定，或把机器人限制在一个文件夹内。搜索整个主文件夹的shell命令也可能读取隐藏文件。
+</Warning>
 
 ## 你可以在Telegram中做什么
 
@@ -54,10 +62,12 @@ aristra telegram set --no-folder        # 恢复为没有文件、不运行命�
 |---|---|
 | `/new` | 开始新对话 |
 | `/stop` | 停止正在进行的回复 |
-| `/status` | 对话的模型、文件夹以及正在运行的内容 |
+| `/status` | 对话的模型、文件夹和模式，以及正在运行的内容 |
+| `/bypass` | 在这个对话中不再询问，或恢复询问 |
 | `/help` | 列出命令 |
 
-- **审批。** 在电脑上会询问你的操作，也会在Telegram中询问你，并显示完整的命令或更改以及两个按钮：**Allow once**和**Deny**。“始终允许”和Bypass permissions只能在你的电脑上使用。如果更改太长而无法完整显示，在Telegram中只能拒绝。你也可以在电脑上回复，以先给出的回复为准。
+- **审批。** 在电脑上会询问你的操作，也会在Telegram中询问你，并显示完整的命令或更改：**Allow once**、**For this chat**、**Always allow**或**Deny**。消息中会说明中间两个选项的适用范围。如果更改太长而无法完整显示，在Telegram中只能拒绝。你也可以在电脑上回复，以先给出的回复为准。
+- **询问的多少。** 新对话以你为机器人选择的模式开始；没有选择时使用你自己的默认模式；如果也没有，则使用Auto，由Aristra的审查器决定大部分原本需要询问的操作。`/bypass`会让一个对话不再询问，再次发送即可关闭。
 - **照片和文件。** 发送时可以附上说明，也可以不附，每个最大20 MB（Telegram对机器人的限制）。它不会读取语音消息、视频和贴纸。在有文件夹的对话中，你可以索取文件，Aristra会发送给你，最大50 MB。
 - **“完成后告诉我。”** 当Aristra留在后台运行的命令结束时，它会主动给你发消息。
 - **定时任务。** [定时任务](/zh/code/guides/background)可以把结果发送到你的机器人，无需套餐：`aristra tasks add "..." --every weekday --at 09:00 --send telegram`。在有文件夹的对话中，你也可以在Telegram里要求创建定时任务，它会在那里回复结果。

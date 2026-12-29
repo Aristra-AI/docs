@@ -125,9 +125,9 @@ description: "Aristra Code の設定ファイルのすべてのキーと、そ�
 | `remoteControl.allowStart` | `false` | ウェブとスマートフォンからこのコンピューターでチャットを始められるようにします（Aristra のプランが必要）。*自分のファイルのみ* |
 | `remoteControl.startFolders` | `[]` | チャットを始めてよい信頼済みのフォルダー。ホームフォルダー、その中の隠しフォルダー、ルートは指定できません。*自分のファイルのみ* |
 | `telegram.enabled` | `true` | 接続した[自分の Telegram ボット](/ja/code/telegram)に、このコンピューターが応答します |
-| `telegram.folder` | なし | Telegram からの新しいチャットが作業する、信頼済みのフォルダー 1 つ。指定がなければ、ファイルもコマンドも使えません |
+| `telegram.folder` | ホームフォルダー | Telegram からの新しいチャットが作業するフォルダー。信頼済みのフォルダーを 1 つ指定するか、`""` でなしにします。なしの場合、ファイルもコマンドも使えません |
 | `telegram.model` | 既定のモデル | 使うモデル：`{"source": "...", "model": "..."}` |
-| `telegram.mode` | いつものモード | 開始時のモード：`default`、`acceptEdits`、`plan`、`auto` |
+| `telegram.mode` | 自分の既定のモード、なければ `auto` | 開始時のモード：`default`、`acceptEdits`、`plan`、`auto`、`bypassPermissions` |
 | `telemetry.usage` | `true` | 内容を含まない利用イベント |
 | `telemetry.errors` | `true` | エラーレポート |
 | `credentials.store` | `auto` | シークレットの保存先。`auto`、`keychain`、`file`。*自分のファイルのみ* |

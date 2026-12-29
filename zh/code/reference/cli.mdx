@@ -167,7 +167,7 @@ aristra pull <session> [--folder <path>]
 | `aristra runtime stop [--now]` | 在没有任何内容运行时停止它；`--now`也会停止正在运行的轮次 |
 | `aristra tasks [list] [--json]`, `tasks add "<prompt>" --every day\|weekday\|<day> --at <HH:MM>`（或`--every hour --at <minute>`，或`--once "<date> <time>"`）, `tasks pause\|resume\|run\|remove <id>` | 保存在这台电脑上的定时任务。`add`还接受`--name`、`--folder`、`--source`、`--model`、`--mode`、`--skip-missed`和`--send`（`telegram`、`email`或两者）。通过[你自己的机器人](/zh/code/telegram)使用Telegram是免费的；否则两者都需要套餐。参见[定时任务](/zh/code/guides/background) |
 | `aristra telegram connect [--take-over] [--background\|--no-background]` | 连接[你自己的Telegram机器人](/zh/code/telegram)，或为已有的机器人生成新链接。令牌会在提示后输入（输入时隐藏），或从stdin读取 |
-| `aristra telegram set [--folder <path>\|--no-folder] [--source <id>] [-m <model>] [--mode <mode>]` | 从Telegram开始的新对话使用什么。`--model usual`和`--mode usual`会恢复为你自己的默认值；模式为`default`、`acceptEdits`、`plan`或`auto` |
+| `aristra telegram set [--folder <path>\|--no-folder] [--source <id>] [-m <model>] [--mode <mode>]` | 从Telegram开始的新对话使用什么。`--folder ~`是你的主文件夹，新机器人就从这里开始。`--model usual`会恢复为你自己的默认模型；模式为`default`、`acceptEdits`、`plan`、`auto`或`bypassPermissions` |
 | `aristra telegram status [--json]`、`telegram disconnect` | 查看机器人是否由这台电脑回复以及新对话使用什么，或在这台电脑上移除机器人及其令牌 |
 | `aristra service install`, `uninstall [--now]`, `status [--json]` | 后台服务。参见[后台工作](/zh/code/guides/background) |
 | `aristra serve` | 自己运行运行时（`--socket`或`--stdio`）；各使用端会替你启动它 |

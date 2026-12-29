@@ -125,9 +125,9 @@ La configuración vive en `~/.aristra/settings.json` (la tuya), `<folder>/.arist
 | `remoteControl.allowStart` | `false` | Permitir que la web y el teléfono inicien chats en esta computadora (necesita un plan de Aristra). *Solo tu archivo* |
 | `remoteControl.startFolders` | `[]` | Las carpetas de confianza en las que pueden iniciar chats; nunca la carpeta personal, una carpeta oculta dentro de ella ni la raíz. *Solo tu archivo* |
 | `telegram.enabled` | `true` | Esta computadora responde a [tu propio bot de Telegram](/es/code/telegram), una vez conectado |
-| `telegram.folder` | ninguna | La única carpeta de confianza en la que trabajan los chats nuevos desde Telegram. Sin ella, no tienen archivos ni ejecutan comandos |
+| `telegram.folder` | tu carpeta personal | La carpeta en la que trabajan los chats nuevos desde Telegram: una de confianza, o `""` para ninguna, sin archivos ni comandos |
 | `telegram.model` | tu modelo predeterminado | El modelo que usan: `{"source": "...", "model": "..."}` |
-| `telegram.mode` | tu modo habitual | El modo en el que empiezan: `default`, `acceptEdits`, `plan` o `auto` |
+| `telegram.mode` | tu propio modo predeterminado, o `auto` | El modo en el que empiezan: `default`, `acceptEdits`, `plan`, `auto` o `bypassPermissions` |
 | `telemetry.usage` | `true` | Eventos de uso sin contenido |
 | `telemetry.errors` | `true` | Informes de errores |
 | `credentials.store` | `auto` | Dónde se guardan los secretos: `auto`, `keychain`, `file`. *Solo tu archivo* |
