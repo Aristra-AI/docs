@@ -3,7 +3,7 @@ title: "使用你自己的模型"
 description: "用你的ChatGPT套餐、你自己的服务商密钥，或通过Ollama、LM Studio或其他服务器在你电脑上运行的模型来使用Aristra：每种方式在哪里可用，以及在Aristra Desktop和终端中的分步设置。"
 ---
 
-登录后即可使用Aristra的模型，费用从你的余额中扣除。你也可以使用自己的模型：你的**ChatGPT套餐**、服务商的**API密钥**，或者**你电脑上的模型**。使用你自己的模型时，Aristra不收取任何费用，你仍需登录Aristra，由它保存你的记忆和设置。
+登录后即可使用Aristra的模型，费用从你的余额中扣除。你也可以使用自己的模型：你的**ChatGPT套餐**、服务商的**API密钥**，或者**你电脑上的模型**。使用你自己的模型时，Aristra不收取任何费用，而且在你的电脑上使用它不需要Aristra账户。
 
 ## 自己的模型可以在哪里使用
 
@@ -17,6 +17,16 @@ description: "用你的ChatGPT套餐、你自己的服务商密钥，或通过Ol
 | 你的[云电脑](/zh/surfaces/cloud-computer/use) | Aristra的模型，或你的ChatGPT套餐 |
 
 Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Windows上运行；安装方法参见[Aristra Code快速入门](/zh/code/quickstart)。
+
+## 没有账户时
+
+在你第一次打开Aristra Desktop或运行`aristra`时，选择**Use your own model**。在你的电脑上，没有账户时：
+
+- **可以使用的**：对话、文件和命令、MCP服务器、插件、钩子、定时任务、Aristra制作的文档和其他文件、网页搜索（免费的公共搜索，或你自己的Brave密钥），以及保存在你电脑上文件中的记忆。不会向Aristra发送任何内容。你的消息会发送给你选择的模型。
+- **需要账户的**：Aristra的模型、白板、已发布的页面、分享、与他人一起编辑、保存在你账户中的文件、已连接的应用、云端的对话和会话、云电脑，以及在手机和网页版上使用你电脑上的对话。账户是免费的。
+- **以后登录时**：你的对话、文件夹和任务会加入该账户，并留在你的电脑上。不会上传任何内容；Aristra会先询问，再把它在这里记住的内容添加到你账户的记忆中。退出登录会把它们收起，直到你再次登录。
+
+你的组织可以要求登录；参见[托管策略](/zh/code/configure/managed-policy)。
 
 ## 设置
 
@@ -53,7 +63,7 @@ Aristra Desktop适用于Mac。终端可以在macOS、Linux以及通过WSL2在Win
 
     **在终端中**
 
-    1. 运行`aristra keys add`并带上服务商的来源名（`openai`、`anthropic`、`gemini`、`openrouter`、`fireworks`、`deepseek`、`xai`、`moonshot`、`zai`或`minimax`），例如：
+    1. 在对话中运行`/model`，选择服务商并粘贴它的密钥。或者运行`aristra keys add`并带上服务商的来源名（`openai`、`anthropic`、`gemini`、`openrouter`、`fireworks`、`deepseek`、`xai`、`moonshot`、`zai`或`minimax`），例如：
 
        ```sh
        aristra keys add anthropic

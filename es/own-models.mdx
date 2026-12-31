@@ -3,7 +3,7 @@ title: "Usar tu propio modelo"
 description: "Usa Aristra con tu plan de ChatGPT, tu propia clave de un proveedor o un modelo en tu computadora con Ollama, LM Studio u otro servidor: dónde funciona cada uno y cómo configurarlo paso a paso en Aristra Desktop y en la terminal."
 ---
 
-Los modelos de Aristra están listos en cuanto inicias sesión y se pagan con tu saldo. También puedes traer tu propio modelo: tu **plan de ChatGPT**, una **clave de API** de un proveedor o un **modelo en tu computadora**. Un modelo propio no cuesta nada en Aristra, y sigues iniciando sesión en Aristra, que guarda tu memoria y tu configuración.
+Los modelos de Aristra están listos en cuanto inicias sesión y se pagan con tu saldo. También puedes traer tu propio modelo: tu **plan de ChatGPT**, una **clave de API** de un proveedor o un **modelo en tu computadora**. Un modelo propio no cuesta nada en Aristra, y en tu computadora no necesitas una cuenta de Aristra para usarlo.
 
 ## Dónde funciona tu propio modelo
 
@@ -17,6 +17,16 @@ Un modelo propio funciona en los chats de tu computadora, donde Aristra lo llama
 | Tu [computadora en la nube](/es/surfaces/cloud-computer/use) | Los modelos de Aristra o tu plan de ChatGPT |
 
 Aristra Desktop es para Mac. La terminal funciona en macOS, Linux y Windows mediante WSL2; consulta el [inicio rápido de Aristra Code](/es/code/quickstart) para instalarla.
+
+## Sin cuenta
+
+Elige **Use your own model** la primera vez que abras Aristra Desktop o ejecutes `aristra`. En tu computadora, sin cuenta:
+
+- **Qué funciona:** los chats, los archivos y comandos, los servidores MCP, los plugins, los hooks, las tareas programadas, los documentos y demás archivos que crea Aristra, la búsqueda web (la búsqueda pública gratuita, o tu propia clave de Brave) y la memoria, guardada en archivos de tu computadora. No se envía nada a Aristra. Tus mensajes van al modelo que elegiste.
+- **Qué necesita una cuenta:** los modelos de Aristra, las pizarras, las páginas publicadas, compartir, editar con otras personas, los archivos guardados en tu cuenta, las apps conectadas, los chats y las sesiones en la nube, una computadora en la nube, y los chats de tu computadora en tu teléfono y en la web. Una cuenta es gratis.
+- **Cuando inicies sesión más adelante:** tus chats, carpetas y tareas pasan a la cuenta y se quedan en tu computadora. No se sube nada, y Aristra pregunta antes de añadir lo que recuerda aquí a la memoria de tu cuenta. Al cerrar sesión se guardan aparte hasta que vuelvas a iniciarla.
+
+Tu organización puede exigir un inicio de sesión; consulta [Política gestionada](/es/code/configure/managed-policy).
 
 ## Configúralo
 
@@ -53,7 +63,7 @@ Aristra Desktop es para Mac. La terminal funciona en macOS, Linux y Windows medi
 
     **En la terminal**
 
-    1. Ejecuta `aristra keys add` con el origen del proveedor (`openai`, `anthropic`, `gemini`, `openrouter`, `fireworks`, `deepseek`, `xai`, `moonshot`, `zai` o `minimax`), por ejemplo:
+    1. Ejecuta `/model` en un chat, elige el proveedor y pega su clave. O ejecuta `aristra keys add` con el origen del proveedor (`openai`, `anthropic`, `gemini`, `openrouter`, `fireworks`, `deepseek`, `xai`, `moonshot`, `zai` o `minimax`), por ejemplo:
 
        ```sh
        aristra keys add anthropic

@@ -41,17 +41,17 @@ Con la sesión iniciada, lo que Aristra recuerda de ti se guarda en tu cuenta de
 | Las notas sobre un repositorio | Archivos en esta computadora, copiados en un solo sentido a tu cuenta | Igual |
 | Los archivos | En esta computadora, salvo que guardes una copia en tu cuenta | Igual |
 
-Sin la sesión iniciada, Aristra no guarda ningún recuerdo de ti. Una computadora que guardaba la memoria en archivos antes de que la memoria viniera con todas las cuentas envía esas notas a tu cuenta una sola vez, la primera vez que inicia un chat con la sesión iniciada.
+Sin cuenta, no se envía nada a Aristra: los chats, los archivos y lo que Aristra recuerda de ti se quedan en archivos de esta computadora, y lo que lee el modelo va al modelo que elegiste. Cuando inicias sesión, tus chats se quedan en esta computadora, y Aristra pregunta antes de añadir esa memoria a tu cuenta. Una computadora que guardaba la memoria en archivos antes de que la memoria viniera con todas las cuentas envía esas notas a tu cuenta una sola vez, la primera vez que inicia un chat con la sesión iniciada.
 
 ## Inicio de sesión
 
-`aristra login` (o la primera ejecución) añade esta computadora como dispositivo de tu cuenta de Aristra, en tu navegador o con un código que escribes en cualquier dispositivo (por SSH, o con `--device-code`). Crea:
+No necesitas iniciar sesión para trabajar con [un modelo propio](/es/own-models). `aristra login` (o **Sign in to Aristra** en la primera ejecución) añade esta computadora como dispositivo de tu cuenta de Aristra, en tu navegador o con un código que escribes en cualquier dispositivo (por SSH, o con `--device-code`). Crea:
 
 - **Un dispositivo** en tu cuenta, que la lista de dispositivos del sitio web muestra y puede revocar.
 - **Una clave del dispositivo.** En un Mac se crea en el Secure Enclave, así que no se puede copiar fuera del chip; en Linux, es una clave de software en el almacén de credenciales. Cada renovación del inicio de sesión se firma con ella, así que un token robado no sirve en otro lugar. Un Mac sin Secure Enclave (un Mac Intel sin chip T2, una máquina virtual) inicia sesión sin clave del dispositivo.
 - **Tokens**: un token de acceso que dura 15 minutos y un token de actualización que dura 30 días, guardados en el almacén de credenciales.
 
-`aristra logout` cierra la sesión aquí y revoca el dispositivo. Cerrar la sesión del dispositivo desde el sitio web también lo revoca.
+`aristra logout` cierra la sesión aquí y revoca el dispositivo. Los chats de la cuenta en esta computadora se guardan aparte hasta que vuelva a iniciar sesión. Cerrar la sesión del dispositivo desde el sitio web también lo revoca.
 
 ## Dónde se guardan los secretos
 

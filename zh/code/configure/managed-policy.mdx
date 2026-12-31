@@ -43,6 +43,10 @@ Aristra Code会读取第一个包含策略的来源：
 - **允许规则**与用户的允许规则一样生效，适用于所有文件夹。
 - **`permissions.allowManagedPermissionRulesOnly: true`**：策略中的规则成为唯一有效的规则。此时审批只提供Yes和No。
 
+## 登录
+
+- **`requireSignIn: true`**：在有人登录Aristra之前，这台电脑上什么都不会运行。不设置时，人们可以使用[自己的模型，无需账户](/zh/own-models)。
+
 ## 模式
 
 - **`permissions.disableAutoMode: "disable"`**：在所有地方关闭Auto模式。默认模式为Auto的新对话会以Manual开始，已经处于Auto模式的对话会从下一轮开始询问，并给出提示。

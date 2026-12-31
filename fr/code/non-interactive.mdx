@@ -3,7 +3,7 @@ title: "Mode non interactif"
 description: "Exécutez Aristra Code depuis des scripts et une CI avec aristra run ou aristra -p : un tour, une sortie texte ou JSON, et des codes de sortie exploitables."
 ---
 
-`aristra run` (ou `aristra -p`) exécute un tour et se termine. Il n'attend jamais de réponse : une étape qui demanderait une approbation est refusée, le modèle en est informé, et l'exécution se termine avec le code 3.
+`aristra run` (ou `aristra -p`) exécute un tour et se termine. Il n'attend jamais de réponse : une étape qui demanderait une approbation est refusée, le modèle en est informé, et l'exécution se termine avec le code 3 (ou 0, avec `--exit-status lenient`).
 
 ```sh
 aristra run "fix the failing test"
@@ -15,17 +15,22 @@ Le texte transmis sur stdin est ajouté après le prompt, séparé par une ligne
 
 Un nouveau chat créé par `aristra run` fait confiance à son dossier : les paramètres `.aristra` du dossier s'appliquent donc, comme avec `-p` dans Claude Code.
 
+- **Ce que le modèle sait.** Avant de commencer, il apprend que personne ne peut approuver une étape ni répondre à une question, et ce qui s'exécute sans demander. Il fait le reste, et dit à la fin ce qui n'a pas été fait.
+- **Quand l'exécution se termine.** Avec son tour, qui reste ouvert jusqu'à ce que les agents, les workflows et les moniteurs qu'il a lancés aient rendu compte, pour que leurs résultats figurent dans la réponse. Elle n'attend pas les commandes en arrière-plan, les réveils ni les prompts planifiés.
+
 ## Options
 
 | Option | Signification |
 |---|---|
 | `-o, --output text\|json\|stream-json` | `text` affiche la réponse finale. `json` affiche un objet `result`. `stream-json` affiche les événements au fur et à mesure, un objet JSON par ligne (aussi `--output-format`) |
-| `--partial` | Avec `stream-json`, ajoute aussi des événements `delta` pendant l'écriture du texte |
+| `--partial` | Avec `stream-json`, ajoute aussi ce qui est en train d'être écrit : des événements `delta` (le texte) et `writing` (le fichier ou la commande que vise une étape) |
 | `-m, --model <id>`, `--source <id>` | Le modèle et sa provenance. Sans ces options, votre modèle par défaut |
+| `--effort <level>` | L'intensité de la réflexion du modèle : un niveau dont il dispose, comme `low`, `medium` ou `high`. Un niveau qu'il n'a pas est refusé, avec la liste de ceux qu'il a |
 | `--permission-mode <mode>` | `manual` (ou `default`), `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` ou `read_only` |
 | `--permission-prompts host\|none` | Où va une étape qui demanderait votre accord : dans les deux cas, elle est refusée, puisque personne n'est là pour répondre |
 | `--allow-dangerously-skip-permissions` | Permettre au chat de passer plus tard en `bypassPermissions` |
-| `--allow <rule>`, `--deny <rule>` | Des règles d'autorisation pour cette exécution uniquement, comme `shell(npm test *)`. Répétable. Un refus, où qu'il soit, l'emporte toujours |
+| `--allow <rule>`, `--deny <rule>` | Des règles d'autorisation pour cette exécution et les agents qu'elle lance, comme `shell(npm test *)`. Répétable. Un refus, où qu'il soit, l'emporte toujours |
+| `--exit-status strict\|lenient` | Le code avec lequel se termine une exécution achevée quand une étape a été refusée parce que personne ne pouvait l'approuver : 3 (`strict`, par défaut) ou 0 (`lenient`) |
 | `--add-dir <path>` | Un autre dossier dans lequel le chat peut travailler. Répétable |
 | `--folder <path>` | Le dossier de travail ; par défaut, le dossier courant |
 | `--plugin-dir <path>` | Charger un plugin depuis un dossier ou un `.zip` pour cette exécution uniquement ; un dossier de plugins les charge tous. Répétable. Un chemin qui n'existe pas ou qui ne contient aucun plugin est signalé sur stderr, et l'exécution continue sans lui |
@@ -34,17 +39,17 @@ Un nouveau chat créé par `aristra run` fait confiance à son dossier : les par
 | `--no-session-persistence` | Ne rien conserver : le chat de l'exécution est supprimé à la fin |
 | `-w, --worktree [name]` | Travailler dans un worktree git du dépôt, créé ou réutilisé, conservé ensuite |
 | `--max-turns <n>` | S'arrêter après `n` échanges avec le modèle (aussi `ARISTRA_MAX_TURNS`) |
-| `--run-budget <seconds>` | À 80 % de ce temps, demander à l'agent d'arrêter d'explorer et de livrer ce qu'il a |
+| `--run-budget <seconds>` | À 80 % de ce temps, demander à l'agent d'arrêter d'explorer et de livrer ce qu'il a, et de ne plus attendre les agents, les workflows et les moniteurs. Rien n'est coupé à 100 % |
 | `--json-schema <schema>` | La réponse doit être une valeur conforme à ce JSON Schema ; elle est renvoyée dans `structuredOutput` |
 | `--system-prompt <text>`, `--system-prompt-file <path>` | Remplacer le prompt système d'Aristra pour un nouveau chat. Votre `AGENTS.md` s'applique toujours |
 | `--append-system-prompt <text>`, `--append-system-prompt-file <path>` | Ajouter à la fin du prompt système d'un nouveau chat |
 | `--agent <agent>` | Exécuter un nouveau chat en tant que l'un de vos [agents personnalisés](/fr/code/guides/subagents) |
-| `--settings <file-or-json>` | Des paramètres supplémentaires pour cette exécution uniquement, par-dessus les vôtres et ceux du projet |
-| `--setting-sources <list>` | Les fichiers de paramètres à lire : `user`, `project`, `local`, séparés par des virgules ; `""` pour aucun |
-| `--mcp-config <config>` | Des serveurs MCP pour cette exécution, en JSON ou dans un fichier : `{"mcpServers": {...}}`. Répétable |
+| `--settings <file-or-json>` | Des paramètres supplémentaires pour cette exécution et ses agents, par-dessus les vôtres et ceux du projet |
+| `--setting-sources <list>` | Les fichiers de paramètres que lisent l'exécution et ses agents : `user`, `project`, `local`, séparés par des virgules ; `""` pour aucun |
+| `--mcp-config <config>` | Des serveurs MCP pour cette exécution et ses agents, en JSON ou dans un fichier : `{"mcpServers": {...}}`. Répétable |
 | `--strict-mcp-config` | Uniquement les serveurs de `--mcp-config` |
 | `--input-format stream-json` | Lire les messages de l'utilisateur sur stdin, un objet JSON par ligne ; chacun démarre un tour |
-| `--usage-file <path>` | Écrire à cet emplacement la consommation de tokens de l'exécution, en JSON |
+| `--usage-file <path>` | Écrire à cet emplacement la consommation de l'exécution, en JSON : tokens, allers-retours, durée et coût approximatif |
 | `--no-daemon` | Utiliser un runtime dédié qui se termine avec l'exécution |
 | `--dangerously-skip-sandbox` | Exécuter les commandes hors du bac à sable. Uniquement là où la machine elle-même est la frontière : un runner de CI, un conteneur, une VM |
 | `--dangerously-skip-permissions` | Démarrer en `bypassPermissions`. Refusé à root sauf avec `IS_SANDBOX=1` |
@@ -61,7 +66,14 @@ export ARISTRA_TOKEN=...   # from aristra setup-token
 aristra run --source aristra "summarize the failing tests" < test-output.txt
 ```
 
-Révoquez-le en déconnectant son appareil sur le site web d'Aristra.
+Révoquez-le en déconnectant son appareil sur le site web d'Aristra. Une exécution dont l'`ARISTRA_TOKEN` est refusé s'arrête : elle ne se rabat jamais sur une clé à vous.
+
+Pour une exécution avec un modèle à vous, aucun compte n'est nécessaire. Donnez au job la clé de son fournisseur sur stdin, puis nommez la source :
+
+```sh
+printf '%s\n' "$ANTHROPIC_API_KEY" | aristra keys add anthropic
+aristra run --source anthropic "summarize the failing tests" < test-output.txt
+```
 
 <Warning>
 Dans une CI, personne n'est là pour approuver les étapes. Autorisez exactement ce dont la tâche a besoin avec `--allow`, ou utilisez `--permission-mode auto` pour laisser décider le relecteur d'Aristra, et vérifiez le code de sortie.
@@ -74,8 +86,10 @@ Dans une CI, personne n'est là pour approuver les étapes. Autorisez exactement
 | 0 | Le tour s'est terminé |
 | 1 | Il a échoué : une erreur, le runtime injoignable, `--max-turns` atteint, ou aucune valeur conforme à `--json-schema` |
 | 2 | Une erreur d'utilisation : une option inconnue, aucun prompt |
-| 3 | Il s'est terminé, mais au moins une étape a été refusée parce que personne ne pouvait l'approuver |
+| 3 | Il s'est terminé, mais au moins une étape a été refusée parce que personne ne pouvait l'approuver. 0 avec `--exit-status lenient` |
 | 130 | Ctrl+C l'a arrêté |
+
+`strict` est la valeur par défaut, pour qu'une exécution qui n'a pas pu faire tout ce qui lui était demandé ne passe pas pour une exécution qui l'a fait. Avec `lenient`, c'est le cas ; `result.unanswered` et `result.permissionDenials` disent la même chose dans les deux cas.
 
 Avec `--permission-mode dontAsk`, ce qui demanderait votre accord est refusé et ne compte pas : le code reste donc 0.
 
@@ -106,7 +120,7 @@ Chaque événement `stream-json` a `"schema": "aristra.run.v1"` et un `type`. De
     `payer` vaut `aristra_credits` (votre solde Aristra ; le nom est conservé pour les scripts), `own_key`, `subscription`, `local` ou `none`.
   </Accordion>
   <Accordion title="item : un élément du tour s'est terminé">
-    `item.kind` vaut `user`, `reply`, `reasoning`, `step`, `notice` ou `compaction`. Une étape a son `tool`, son `type`, son `title`, son `status`, son `output`, sa `durationMs`, les `changes` de fichiers qu'elle a apportées, ses `attachments` (la sortie complète quand elle était plus longue) et, en mode Auto, la `review` du relecteur.
+    `item.kind` vaut `user`, `reply`, `reasoning`, `step`, `notice` ou `compaction`. Un élément `user` dont `notification` est true est ce qu'un agent, un workflow ou un moniteur de l'exécution a rapporté. Une étape a son `tool`, son `type`, son `title`, son `status`, son `output`, sa `durationMs`, les `changes` de fichiers qu'elle a apportées, ses `attachments` (la sortie complète quand elle était plus longue) et, en mode Auto, la `review` du relecteur.
 
     ```json
     {"schema":"aristra.run.v1","type":"item","item":{"kind":"step","id":"itm_51a2…","tool":"shell","type":"command","title":"npm test","status":"completed","output":"Tests: 42 passed","durationMs":5120}}
@@ -117,6 +131,13 @@ Chaque événement `stream-json` a `"schema": "aristra.run.v1"` et un `type`. De
 
     ```json
     {"schema":"aristra.run.v1","type":"delta","item":"itm_9c0e…","stream":"text","text":"The test failed because "}
+    ```
+  </Accordion>
+  <Accordion title="writing : le fichier ou la commande en cours d'écriture (avec --partial)">
+    Envoyé dès que l'écriture d'une étape dure une demi-seconde, puis au plus deux fois par seconde. `tool` est l'outil de l'étape, `path` son fichier une fois que le modèle en a nommé un, et `chars` le nombre de caractères d'étapes que contient la réponse jusque-là. Un fournisseur qui envoie une telle étape en entier à la fin, comme Gemini, n'en produit aucun.
+
+    ```json
+    {"schema":"aristra.run.v1","type":"writing","tool":"write_file","path":"docs/notes.md","chars":1840}
     ```
   </Accordion>
   <Accordion title="approval : une étape qui a demandé, et la décision prise">
@@ -132,7 +153,7 @@ Chaque événement `stream-json` a `"schema": "aristra.run.v1"` et un `type`. De
   </Accordion>
   <Accordion title="result : en dernier (la seule ligne avec --output json)">
     ```json
-    {"schema":"aristra.run.v1","type":"result","status":"completed","exitCode":0,"session":"ses_8f1c…","turn":"trn_2d4a…","result":"The test now passes: …","usage":{"input":18234,"output":912,"cached":12000,"cacheWrite":0,"reasoning":256},"payer":"aristra_credits","durationMs":48211,"unanswered":0,"permissionDenials":[]}
+    {"schema":"aristra.run.v1","type":"result","status":"completed","exitCode":0,"session":"ses_8f1c…","turn":"trn_2d4a…","result":"The test now passes: …","usage":{"input":6234,"output":912,"cached":12000,"cacheWrite":0,"reasoning":256},"payer":"aristra_credits","rounds":3,"costUsd":0.018375,"models":[{"source":"aristra","model":"gemini-helium","payer":"aristra_credits","calls":4,"failed":0,"usage":{"input":6810,"output":968,"cached":12000,"cacheWrite":0,"reasoning":256},"costUsd":0.018375}],"durationMs":48211,"firstTextMs":2140,"unanswered":0,"permissionDenials":[]}
     ```
 
     | Champ | Signification |
@@ -141,11 +162,15 @@ Chaque événement `stream-json` a `"schema": "aristra.run.v1"` et un `type`. De
     | `exitCode` | Le code de sortie du processus |
     | `session`, `turn` | Des identifiants, pour `--resume` et `aristra attach` |
     | `result` | La réponse finale |
-    | `usage` | Les tokens : `input`, `output`, `cached`, `cacheWrite`, `reasoning` |
+    | `usage` | Les tokens des appels de modèle du tour lui-même, chacun compté une fois : `input` (lus pour la première fois), `cached` (relus depuis le cache du fournisseur), `cacheWrite` (mis dans ce cache) et `output` (écrits, réflexion comprise ; `reasoning` dit quelle part était de la réflexion) |
+    | `rounds` | Combien de fois le tour a interrogé le modèle et obtenu sa réponse |
+    | `costUsd` | Le coût approximatif de toute l'exécution, en dollars américains, aux prix publics des fournisseurs. Omis quand un prix n'est pas connu, comme pour un serveur de modèles à vous ou le forfait ChatGPT |
+    | `models` | Ce qui a été utilisé sur chaque modèle, y compris par les agents de l'exécution et les appels annexes : `source`, `model`, `payer`, `calls`, `failed`, `usage` et `costUsd` |
     | `unanswered` | Les étapes refusées parce que personne ne pouvait les approuver |
     | `permissionDenials` | Chaque étape refusée : `step`, `tool`, `title`, `reason` |
     | `payer` | Qui a payé |
     | `durationMs` | La durée d'exécution du tour |
+    | `firstTextMs` | Le temps écoulé jusqu'au premier mot d'une réponse |
     | `error` | Pourquoi il a échoué ou s'est arrêté |
     | `errorKind` | Quand un appel de modèle l'a fait échouer : `auth`, `entitlement`, `rate_limited`, `overloaded`, `context_overflow`, `invalid_request`, `network`, `refused` ou `unknown` |
     | `retryAt` | Le moment où le fournisseur a indiqué qu'on pouvait le solliciter de nouveau (millisecondes Unix) |

@@ -12,12 +12,12 @@ Un chat es una conversación con Aristra Code: una carpeta, un modelo, un modo y
 | Un chat nuevo en esta carpeta | `aristra`, o `/new` en un chat |
 | El chat más reciente de esta carpeta | `aristra -c` |
 | Un chat por su id | `aristra resume <id>`, o `aristra attach <id>` |
-| Un selector | `aristra resume`, o `/resume` |
-| Una lista | `aristra sessions` (esta carpeta), `--all` (todas las carpetas), `--json` |
+| Una lista para elegir | `aristra resume`, o `/resume`: encuentra un chat por su nombre o por lo que se dijo en él, mira su final, cámbiale el nombre o elimínalo |
+| Una lista impresa | `aristra sessions` (esta carpeta), `--all` (todas las carpetas), `--json` |
 
 Un chat conserva la carpeta en la que empezó, salvo que lo muevas a un [worktree](/es/code/guides/git). Su id se muestra cuando sales de un chat, con `aristra sessions` y en el resultado de `aristra run --output json`.
 
-Pueden ejecutarse varios chats a la vez. Cada uno ejecuta un turno a la vez: un mensaje enviado mientras se ejecuta un turno se une a él en su siguiente paso (Enter) o espera a que termine (`/queue`).
+Pueden ejecutarse varios chats a la vez. Cada uno ejecuta un turno a la vez: un mensaje enviado mientras se ejecuta un turno se une a él en su siguiente paso (Enter) o espera a que termine (`/queue`). Hasta que Aristra Code lo lea, puedes [recuperarlo o enviarlo ya](/es/code/terminal).
 
 ## Ramas, bifurcaciones y preguntas al margen
 
@@ -45,7 +45,7 @@ Los puntos de control registran los cambios hechos por las herramientas de archi
 
 ## Títulos
 
-Un modelo escribe el título de un chat mientras se ejecuta el primer turno, o lo fijas con `/rename <title>`. `auxiliary.title` en tu configuración elige el modelo que escribe los títulos, o `"off"` para conservar las primeras palabras de tu mensaje.
+Un modelo escribe el título de un chat mientras se ejecuta el primer turno, o lo fijas con `/rename <title>`. Lo escribe el modelo pequeño del origen del propio chat, salvo que `auxiliary.title` en tu configuración indique otro, o sea `"off"` para conservar las primeras palabras de tu mensaje.
 
 ## Exportar y eliminar
 

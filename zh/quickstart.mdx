@@ -5,7 +5,7 @@ description: "创建你的Aristra账户，在网页版上开始第一个对话�
 
 <div className="aristra-band aristra-band-meadow" aria-hidden="true"></div>
 
-本指南带你从没有账户开始，到完成第一个对话，再到在Mac和手机上使用Aristra。[登录](/zh/quickstart)部分列出了每种登录方式的步骤。如果你想先在终端里写代码，请参见[Aristra Code快速入门](/zh/code/quickstart)。
+本指南带你从没有账户开始，到完成第一个对话，再到在Mac和手机上使用Aristra。在你自己的电脑上，Aristra也可以[在没有账户的情况下](/zh/own-models)搭配你自己的模型使用。[登录](/zh/quickstart)部分列出了每种登录方式的步骤。如果你想先在终端里写代码，请参见[Aristra Code快速入门](/zh/code/quickstart)。
 
 <Steps>
   <Step title="创建账户">
@@ -39,7 +39,7 @@ description: "创建你的Aristra账户，在网页版上开始第一个对话�
 
     这个应用有两个标签页。**Chat**中的对话与网站上的相同。**Code**是Aristra Code，用于在Mac上的文件夹中工作。参见[Aristra Desktop](/zh/surfaces/desktop)。
 
-    在Mac上，Aristra也可以使用你的ChatGPT套餐、你自己的API密钥，或者你电脑上的模型（例如Ollama）来运行。参见[使用你自己的模型](/zh/own-models)。
+    在Mac上，Aristra也可以使用你的ChatGPT套餐、你自己的API密钥，或者你电脑上的模型（例如Ollama）来运行，无论有没有账户。参见[使用你自己的模型](/zh/own-models)。
   </Step>
 
   <Step title="在手机上使用">
@@ -77,7 +77,7 @@ description: "创建你的Aristra账户，在网页版上开始第一个对话�
   </Tab>
 
   <Tab title="Aristra Desktop">
-    在你登录之前，Aristra Desktop会停留在**Sign in to Aristra**页面。如果你还没有账户，**Create an account**会在浏览器中打开注册页面。
+    第一次打开时，Aristra Desktop会显示**Welcome to Aristra**。如果你还没有账户，**Create an account**会在浏览器中打开注册页面，**Use your own model**则可以不用账户直接开始；以后可以从侧边栏左下角的菜单中选择**Sign in to Aristra**。
 
     **在浏览器中**
 
@@ -100,7 +100,7 @@ description: "创建你的Aristra账户，在网页版上开始第一个对话�
   </Tab>
 
   <Tab title="终端">
-    先安装Aristra Code：参见[Aristra Code快速入门](/zh/code/quickstart)。在未登录状态下第一次运行`aristra`时，它会要求你登录。你也可以随时登录：
+    先安装Aristra Code：参见[Aristra Code快速入门](/zh/code/quickstart)。第一次运行`aristra`时，它会询问你想如何开始：**Sign in to Aristra**，或无需账户的**Use your own model**。你也可以随时登录：
 
     ```sh
     aristra login
@@ -136,7 +136,7 @@ description: "创建你的Aristra账户，在网页版上开始第一个对话�
   <Tab title="编辑器">
     Zed以及其他支持Agent Client Protocol的编辑器，通过`aristra acp`运行Aristra Code。先把它添加到你的编辑器中：参见[编辑器](/zh/code/editors)。
 
-    1. 在编辑器的智能体面板中开始一个Aristra对话。如果这台电脑还没有登录，编辑器会要求你登录。
+    1. 在编辑器的智能体面板中开始一个Aristra对话。如果这台电脑没有登录，也没有自己的模型，编辑器会要求你登录。
     2. 选择**Sign in to Aristra**。浏览器会打开**Authorize Aristra**页面。
     3. 检查**Computer**和**Account**两行，然后选择**Approve**。编辑器会继续。
 
@@ -171,7 +171,7 @@ description: "创建你的Aristra账户，在网页版上开始第一个对话�
 | 所有电脑 | 在Aristra Desktop中选择**Settings › Account › Sign out all**。每台电脑和脚本令牌都会退出登录，包括这台Mac。你的云电脑和网页会话保持不变 |
 | 你的ChatGPT套餐 | 在终端中运行`aristra logout chatgpt`（或在对话中输入`/logout chatgpt`），或者在Aristra Desktop的**Settings › Models**中，在**ChatGPT plan**上选择**Sign out**。Aristra仍保持登录 |
 
-退出Aristra登录后，那台电脑上的ChatGPT登录和API密钥仍会保留。同一个账户重新登录后，电脑上的对话会再次显示。
+退出Aristra登录后，那台电脑上的ChatGPT登录和API密钥仍会保留。该账户在那台电脑上的对话会被收起，同一个账户重新登录后会再次显示。在此期间，你可以用自己的模型继续。
 
 ### 如果无法登录
 

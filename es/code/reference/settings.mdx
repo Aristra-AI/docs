@@ -15,7 +15,8 @@ La configuración vive en `~/.aristra/settings.json` (la tuya), `<folder>/.arist
 | `model.fallback` | `[]` | Hasta 10 `{source, model, effort}` que se prueban por orden cuando falla una llamada. *Solo tu archivo* |
 | `autoCompactWindow` | La ventana del modelo | Cuánto se llena el contexto antes de resumirlo: `"auto"` o de 100,000 a 1,000,000 tokens |
 | `modelSettings.<model>.autoCompactWindow` | ninguno | Lo mismo, para un modelo. `/autocompact` lo escribe |
-| `auxiliary.title`, `auxiliary.summary`, `auxiliary.memory` | El modelo de segundo plano del plan o, si no, el del chat | `{source, model}` de uno de tus propios orígenes (no `aristra`) para los títulos, los resúmenes y el respaldo de la memoria. `auxiliary.title: "off"` conserva tus primeras palabras. *Solo tu archivo* |
+| `auxiliary.title`, `auxiliary.memory` | El modelo pequeño del origen del propio chat o, si no, el del chat | `{source, model}` de uno de tus propios orígenes (no `aristra`) para los títulos y el respaldo de la memoria. `auxiliary.title: "off"` conserva tus primeras palabras. *Solo tu archivo* |
+| `auxiliary.summary` | El propio modelo del chat | `{source, model}` para los resúmenes de los chats largos. *Solo tu archivo* |
 
 ## Permisos
 
@@ -98,6 +99,13 @@ La configuración vive en `~/.aristra/settings.json` (la tuya), `<folder>/.arist
 | Clave | Predeterminado | Hace |
 |---|---|---|
 | `tui` | `"default"` | `"fullscreen"` para el renderizador a pantalla completa |
+| `theme` | `"auto"` | Los colores de la terminal: `auto`, `dark`, `light`, `dark-daltonized`, `light-daltonized`, `dark-ansi`, `light-ansi` (`/theme`) |
+| `prefersReducedMotion` | el de tu sistema | `true`: nada se mueve solo; `false`: puede moverse |
+| `editorMode` | `"normal"` | `"vim"`: el compositor usa [las teclas de Vim](/es/code/terminal) |
+| `vimInsertModeRemaps` | ninguno | `{"jj": "<Esc>"}`: dos teclas que salen del modo Insert. *Solo tu archivo* |
+| `axScreenReader` | `false` | `true`: empezar [para un lector de pantalla](/es/code/terminal). *Solo tu archivo* |
+| `autoContinueAtUsageLimit` | `true` | `false`: un chat detenido por un [límite de uso](/es/code/terminal) pregunta antes de continuar. *Solo tu archivo* |
+| `terminalTitleEnabled` | `true` | `false`: no tocar el título de la pestaña de la terminal |
 | `statusLine` | ninguno | `{"type": "command", "command": "...", "padding": 1, "refreshInterval": 10}`: [tu propia línea de estado](/es/code/configure/terminal) |
 | `subagentStatusLine` | ninguno | `{"type": "command", "command": "..."}`: una línea para cada agente en ejecución en `/tasks` |
 | `copyOnSelect` | `true` | A pantalla completa, copiar una selección al soltar |
@@ -120,16 +128,16 @@ La configuración vive en `~/.aristra/settings.json` (la tuya), `<folder>/.arist
 | `runtime.maxRunningTurns` | sin límite | Cuántos turnos pueden ejecutarse a la vez; el resto espera |
 | `runtime.notifications` | `true` | Mostrar una notificación cuando no hay nadie conectado que pueda mostrarla |
 | `memory.enabled` | `true` | Los chats nuevos empiezan con la memoria activada |
-| `web.keylessFallback` | `true` | Cuando la búsqueda de Aristra no puede responder (saldo agotado o servicio caído), las búsquedas pasan a la búsqueda pública gratuita de Exa, Parallel, Firecrawl o Keenable, enviando solo las palabras de búsqueda (esos servicios pueden conservarlas). `false` las mantiene en tu clave o en Aristra |
+| `web.keylessFallback` | `true` | Cuando la búsqueda de Aristra no puede responder (nadie con la sesión iniciada, saldo agotado o servicio caído), las búsquedas pasan a la búsqueda pública gratuita de Exa, Parallel, Firecrawl o Keenable, enviando solo las palabras de búsqueda (esos servicios pueden conservarlas). `false` las mantiene en tu clave o en Aristra |
 | `web.browser` | sin definir | El navegador que usa `browser_exec` en la terminal. Sin definir: tu propia cuenta de Browserbase o Browser Use si definiste una clave para alguna (`aristra keys add browser_use` o `browserbase`, o `BROWSER_USE_API_KEY` / `BROWSERBASE_API_KEY` en el entorno), que te lo cobra; las páginas de esta computadora o de una red privada siguen abriéndose en el Chromium sin interfaz de abajo. Sin clave, ese Chromium. `"chromium"`: siempre un Chromium sin interfaz que Aristra descarga la primera vez (unos 110 MB, comprobado con la versión que fija) y ejecuta con un perfil desechable, que se detiene tras 10 minutos sin uso. `"chrome"`: tu propio Chrome con tus sesiones iniciadas (Edge, Brave y Arc también sirven): en Chrome, abre `chrome://inspect/#remote-debugging`, activa la depuración remota y deja Chrome abierto; Chrome te pide permitir a Aristra la primera vez. Aristra trabaja en una pestaña propia y nunca cierra tu navegador. *Solo tu archivo* |
 | `remoteControl.allowStart` | `false` | Permitir que la web y el teléfono inicien chats en esta computadora (necesita un plan de Aristra). *Solo tu archivo* |
 | `remoteControl.startFolders` | `[]` | Las carpetas de confianza en las que pueden iniciar chats; nunca la carpeta personal, una carpeta oculta dentro de ella ni la raíz. *Solo tu archivo* |
 | `telemetry.usage` | `true` | Eventos de uso sin contenido |
 | `telemetry.errors` | `true` | Informes de errores |
 | `credentials.store` | `auto` | Dónde se guardan los secretos: `auto`, `keychain`, `file`. *Solo tu archivo* |
-| `ui.theme` | `system` | La apariencia de Aristra Desktop: `system`, `light`, `dark` |
+| `ui.theme` | `system` | La apariencia de Aristra Desktop: `system`, `light`, `dark` (la terminal tiene `theme`) |
 | `ui.notifications` | `true` | Las notificaciones de Aristra Desktop |
 
 ## Solo en la política gestionada
 
-Estas claves solo cuentan en una [política gestionada](/es/code/configure/managed-policy): `permissions.allowManagedPermissionRulesOnly`, `permissions.disableBypassPermissionsMode`, `sandbox.network.allowManagedDomainsOnly`, `sandbox.filesystem.allowManagedReadPathsOnly`, `allowedMcpServers`, `deniedMcpServers`, `allowManagedHooksOnly`, `strictKnownMarketplaces` (o `allowedMarketplaces`), `blockedMarketplaces`, `pluginTrustMessage` y `disableSideloadFlags`.
+Estas claves solo cuentan en una [política gestionada](/es/code/configure/managed-policy): `requireSignIn`, `permissions.allowManagedPermissionRulesOnly`, `permissions.disableBypassPermissionsMode`, `sandbox.network.allowManagedDomainsOnly`, `sandbox.filesystem.allowManagedReadPathsOnly`, `allowedMcpServers`, `deniedMcpServers`, `allowManagedHooksOnly`, `strictKnownMarketplaces` (o `allowedMarketplaces`), `blockedMarketplaces`, `pluginTrustMessage` y `disableSideloadFlags`.

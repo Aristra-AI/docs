@@ -23,7 +23,7 @@ Tout ce qui n'est pas une sous-commande est un prompt : `aristra fix the build` 
 | `-h`, `--help` | Lister les sous-commandes |
 | `--help-agent` | Lister les options interactives |
 
-Les sous-commandes se terminent avec `0` en cas de succès, `1` en cas d'échec (le message sur stderr) et `2` pour une erreur d'utilisation. `aristra run` ajoute `3` et `130` ; consultez [Mode non interactif](/fr/code/non-interactive). `aristra serve` se termine avec le code du runtime lui-même (`3` : un runtime tourne déjà pour ce dossier personnel). `aristra` se termine avec `130` quand vous quittez les écrans du premier lancement, comme avec « No, exit ».
+Les sous-commandes se terminent avec `0` en cas de succès, `1` en cas d'échec (le message sur stderr) et `2` pour une erreur d'utilisation. `aristra run` ajoute `3` (`0` avec `--exit-status lenient`) et `130` ; consultez [Mode non interactif](/fr/code/non-interactive). `aristra serve` se termine avec le code du runtime lui-même (`3` : un runtime tourne déjà pour ce dossier personnel). `aristra` se termine avec `130` quand vous quittez les écrans du premier lancement, comme avec « No, exit ».
 
 ## Démarrer un chat
 
@@ -39,6 +39,7 @@ aristra attach <id>
 | `-r`, `--resume <id>` | Reprendre ce chat |
 | `-m`, `--model <id>` | Le modèle du chat |
 | `--source <id>` | La provenance du modèle : `aristra`, `chatgpt`, `openai`, `anthropic`, `gemini`, `ollama`, `lmstudio`, `custom` et d'autres |
+| `--effort <level>` | L'intensité de la réflexion du modèle : un niveau dont il dispose, comme `low`, `medium` ou `high`. Un niveau qu'il n'a pas est refusé, avec la liste de ceux qu'il a |
 | `--agent <agent>` | Exécuter le chat en tant que l'un de vos [agents personnalisés](/fr/code/guides/subagents) |
 | `-w`, `--worktree [name]` | Travailler dans un worktree git. Consultez [Worktrees](/fr/code/guides/git) |
 | `--permission-mode <mode>` | Le mode de départ : `manual` (ou `default`), `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`, `read_only` |
@@ -47,16 +48,17 @@ aristra attach <id>
 | `--add-dir <path>` | Un autre dossier dans lequel le chat peut travailler. Répétable |
 | `--plugin-dir <path>` | Charger un plugin depuis un dossier ou un `.zip` pour ce chat. Répétable. Un chemin qui n'existe pas ou qui ne contient aucun plugin est signalé dans le chat, qui s'ouvre sans lui |
 | `--fullscreen` | Utiliser le rendu plein écran pour ce lancement |
+| `--ax-screen-reader` | Démarrer cette fois [pour un lecteur d'écran](/fr/code/terminal) : du texte simple, ligne par ligne |
 | `--folder <path>` | Le dossier de travail |
 | `--cloud` | Un [chat cloud](/fr/code/cloud-chats), exécuté par l'agent cloud d'Aristra |
 | `--incognito` | Avec `--cloud` : tenu à l'écart des listes de votre compte |
 | `--project <name>` | Avec `--cloud` : démarrer le chat dans ce projet |
-| `--repo <owner/name[@branch]>` | Une [session cloud](/fr/code/cloud-sessions) sur ce dépôt GitHub, à partir de sa branche par défaut ou de celle qui suit `@`. Pas avec `--cloud`, `--folder`, `--source`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--agent`, `--permission-mode`, `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions`, `--remote` ni `--computer` |
+| `--repo <owner/name[@branch]>` | Une [session cloud](/fr/code/cloud-sessions) sur ce dépôt GitHub, à partir de sa branche par défaut ou de celle qui suit `@`. Pas avec `--cloud`, `--folder`, `--source`, `--effort`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--agent`, `--permission-mode`, `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions`, `--remote` ni `--computer` |
 | `--environment <name>` | Avec `--repo` : l'[environnement cloud](/fr/code/cloud-environments) dans lequel la session démarre. Sans lui, celui que le dépôt a utilisé en dernier, sinon Default |
 
 `aristra resume` sans identifiant ouvre un sélecteur. `aristra resume <id>` et `aristra attach <id>` ouvrent ce chat, qu'il soit inactif, en cours ou en attente d'une approbation.
 
-Un chat qui existe déjà (`--continue`, `--resume`, ou un chat que vous choisissez) prend les options données avec lui, comme un nouveau chat : le mode de permissions (`--permission-mode`, `--dangerously-skip-permissions`), `--allow-dangerously-skip-permissions`, `--model` (depuis la source du chat, sauf si `--source` en désigne une autre), `--plugin-dir` (à la place des plugins du chat) et `--add-dir`. Elles s'appliquent toutes ensemble ou pas du tout : une option que le chat ne peut pas prendre, comme un dossier qui n'existe pas, ferme l'application en indiquant la raison, et rien n'est envoyé. `--agent` ne s'applique qu'à un nouveau chat ; un chat garde l'agent avec lequel il a commencé.
+Un chat qui existe déjà (`--continue`, `--resume`, ou un chat que vous choisissez) prend les options données avec lui, comme un nouveau chat : le mode de permissions (`--permission-mode`, `--dangerously-skip-permissions`), `--allow-dangerously-skip-permissions`, `--model` (depuis la source du chat, sauf si `--source` en désigne une autre), `--effort`, `--plugin-dir` (à la place des plugins du chat) et `--add-dir`. Elles s'appliquent toutes ensemble ou pas du tout : une option que le chat ne peut pas prendre, comme un dossier qui n'existe pas, ferme l'application en indiquant la raison, et rien n'est envoyé. `--agent` ne s'applique qu'à un nouveau chat ; un chat garde l'agent avec lequel il a commencé.
 
 ## Exécutions non interactives
 
@@ -106,9 +108,9 @@ Consultez [Sessions cloud](/fr/code/cloud-sessions).
 | Commande | Effet |
 |---|---|
 | `aristra login [--device-code \| --browser]` | Se connecter, dans un navigateur ou avec un code (le code est le choix par défaut par SSH ou sans navigateur). Pendant que la connexion par navigateur attend, appuyez sur c pour utiliser plutôt un code |
-| `aristra logout` | Se déconnecter et retirer cet ordinateur de votre compte |
+| `aristra logout` | Se déconnecter et retirer cet ordinateur de votre compte. Les chats du compte présents ici sont mis de côté jusqu'à ce qu'il se reconnecte ; vous pouvez continuer avec un modèle à vous |
 | `aristra setup-token [--name <name>]` | Afficher un jeton pour la CI qui exécute des modèles sur votre solde Aristra pendant un an. Consultez [Dans une CI](/fr/code/non-interactive) |
-| `aristra status [--json]` | Votre compte, le runtime et les sources de modèles |
+| `aristra status [--json]` | Votre compte, ou le fait que vous travaillez sans, le runtime et les sources de modèles |
 
 ## Modèles et clés
 

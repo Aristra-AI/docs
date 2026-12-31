@@ -1,6 +1,6 @@
 ---
 title: "终端"
-description: "在终端中使用Aristra Code：界面、快捷键、审批、引导正在运行的一轮、回到之前的消息，以及全屏渲染器。"
+description: "在终端中使用Aristra Code：界面、快捷键、整个对话、在它工作时发送的消息、审批、Vim按键、颜色、屏幕阅读器，以及全屏渲染器。"
 ---
 
 不带子命令的`aristra`会在当前文件夹中打开Aristra Code。
@@ -14,6 +14,7 @@ aristra resume                   # pick an earlier chat
 aristra attach <id>              # a chat that may be running elsewhere
 aristra --fullscreen             # draw on the whole screen
 aristra --folder ~/code/api      # work in another folder
+aristra --effort high "why does the build fail?"   # how hard the model thinks
 aristra --cloud "plan the launch"   # a chat run by Aristra's cloud agent
 ```
 
@@ -22,25 +23,38 @@ aristra --cloud "plan the launch"   # a chat run by Aristra's cloud agent
 ## 界面
 
 ```text
-aristra · gemini-helium · Aristra balance · /Users/you/code/my-project · Manual     the header
+ ⣠⣴⣾⣿⣿⣷⣦⣄
+ ⣿ ⠿  ⠿ ⣿    Aristra 1.3.0
+⢠⣈⣭⣿⣿⣿⣿⣭⣁⡄   gemini-helium · Aristra balance
+ ⢾⣛⡷  ⢾⣛⡷    ~/code/my-project · Manual                                             the header
 
 › Find why the date parser fails on leap years and fix it.                          your message
+
 ● Searched for 1 pattern, read 2 files                                              reads and searches, one line
-● Edit src/date.ts                                                                  an edit, with its diff
-  npm test                                                                          a command, with its output
-The parser treated 1900 as a leap year. ...                                         the reply
+
+● Edit src/date.ts +1 -1                                                            an edit, with its changed lines
+  12 -   return year % 4 === 0;
+  12 +   return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+
+● $ npm test                                                                        a command, with the end of its output
+  └ 42 passed
+
+● The parser treated 1900 as a leap year. ...                                       the reply
 
 ╭──────────────────────────────────────────────────────────────────────────────╮
 │ ›                                                                            │  the composer
 ╰──────────────────────────────────────────────────────────────────────────────╯
- ⠋ Working 12 s · esc to interrupt                              ████░░░░░░ 41% of the window
+ Working 12 s · writing date.ts · esc to interrupt                  ████░░░░░░ 41% of the window
  Manual · asks before changes the rules do not allow (shift+tab)       gemini-helium · Aristra balance
 ```
 
-- **步骤**：每个工具调用显示为一行，说明它做了什么。连续的读取和搜索会折叠为一行。编辑会显示它的diff，命令会显示其输出的开头部分；**Ctrl+O**可以打开最新一步的完整输出。
+- **开头部分**出现在新对话的顶部：版本、模型和由谁付费、文件夹和模式，旁边是一个小机器人。你重新打开的对话则只有一行。
+- **圆点**：Aristra说的和做的每一件事都以圆点开头：成功的步骤为绿色，失败的步骤为红色的✗。你自己的消息带有底色。一轮持续30秒或更久时，会在末尾说明它工作了多久。
+- **步骤**：每个工具调用显示为一行，说明它做了什么。连续的读取和搜索会折叠为一行。编辑会显示改动的行及其行号。命令会显示其输出的最后几行，失败时还会显示退出码。**Ctrl+O**会显示整个对话，每一步都完整显示。
 - **任务列表**会在智能体维护任务列表时显示在输入框上方。**Ctrl+T**可以隐藏和显示它。
-- **状态行**显示智能体正在做什么、后台正在运行什么（`/tasks`会列出）、其他对话中有多少审批在等待，以及模型的上下文已用多少（60%时为黄色，80%时为红色；接近上限时会显示距离自动压缩还剩多少）。`/usage`会显示已使用的token。
+- **状态行**说明这一轮正在做什么（`running a command`、`writing date.ts`）、已经进行了多久、模型写了多少内容，或者模型已有一段时间没有任何回应。右侧显示：后台正在运行什么（`/tasks`会列出）、其他对话中有多少审批在等待，以及模型的上下文已用多少（60%时为黄色，80%时为红色；接近上限时会显示距离自动压缩还剩多少）。`/usage`会显示已使用的token和大约的费用。
 - **页脚**显示模式、当前分支打开的拉取请求（`PR #412`，按审查状态着色）、模型以及由谁付费。
+- **标签页的标题**是对话的名称，当Aristra等待你的答复时会显示“Needs you”。
 - **建议**：几轮回复之后，空的输入框可能会以灰色显示建议的下一条消息：按Tab采用，按Enter发送，直接输入则忽略它。
 
 ## 快捷键
@@ -48,16 +62,18 @@ The parser treated 1900 as a leap year. ...                                     
 | 按键 | 作用 |
 |---|---|
 | Enter | 发送。在一轮运行期间，把你的消息加入这一轮的下一步 |
+| 先按Ctrl+X再按Ctrl+S（或Ctrl+Enter，在能识别它的终端中） | 立即发送，连同所有等待中的内容。参见[在一轮运行时发送消息](/zh/code/terminal) |
 | Shift+Enter、Alt+Enter、Ctrl+J，或`\`后按Enter | 换行（如果Shift+Enter在你的终端中不起作用，请运行`/terminal-setup`） |
-| Esc | 停止正在运行的一轮。在空输入框上按两次：回到之前的某条消息 |
+| Esc | 停止正在运行的一轮。有草稿时按两次：把草稿收起来。在空输入框上按两次：回到之前的某条消息 |
 | Shift+Tab | 循环切换模式：Manual、Accept edits、Plan、Auto（如果你用bypass参数启动，Plan之后还有Bypass Permissions；在云端对话中为Manual和Auto） |
+| 在空输入框上按`?` | 显示你当前的快捷键 |
 | 行首的`!` | Shell模式：自己运行命令 |
 | `@` | 提及文件或文件夹；按Tab补全 |
 | `/` | 命令和你的技能 |
 | Ctrl+V | 附加剪贴板中的图片 |
-| Ctrl+O | 最新一步的完整输出 |
+| Ctrl+O | [整个对话](/zh/code/terminal)。在审批上：显示所询问的全部内容 |
 | Alt+P | 选择模型 |
-| Ctrl+L | 清屏 |
+| Ctrl+L | 清空屏幕。对话仍保留在终端的历史记录中 |
 | Ctrl+X然后Tab | 在全屏模式下打开diff面板时，把按键交给它（按Esc交还） |
 | Ctrl+Up、Ctrl+Down（或Alt+Up、Alt+Down） | 在全屏模式下，在diff面板的文件之间移动 |
 | Ctrl+T | 隐藏或显示任务列表 |
@@ -65,22 +81,53 @@ The parser treated 1900 as a leap year. ...                                     
 | Ctrl+R | 搜索你之前的提示词 |
 | Ctrl+G | 在你的编辑器中编辑草稿 |
 | Ctrl+S | 暂存草稿；在空输入框上再按一次可以恢复 |
-| Up、Down | 之前的提示词，先显示这个文件夹的 |
-| Ctrl+C | 清空输入框；在空输入框上按两次即可退出 |
+| Ctrl+_（Ctrl+Shift+-） | 撤销对草稿的上一次改动 |
+| Up、Down | 在草稿中移动。越过第一行后：先取回等待中的消息，然后是你之前的提示，这个文件夹的在前 |
+| Ctrl+C | 停止正在运行的一轮，并保留你的草稿。否则把草稿收起来（按Up取回）；在空输入框上按两次则离开 |
 
-你可以在`~/.aristra/keybindings.json`中重新绑定按键（`/keybindings`会打开它）。参见[终端设置](/zh/code/configure/terminal)。
+一大段粘贴的内容或一个附加的文件在草稿中算作一个字符。你可以在`~/.aristra/keybindings.json`中重新绑定按键（`/keybindings`会打开它），或使用[Vim的按键](/zh/code/terminal)。参见[终端设置](/zh/code/configure/terminal)。
+
+## 整个对话
+
+**Ctrl+O**会在单独的界面中显示整个对话：每一步得到的全部输入和打印的全部输出，每条回复旁边还有写作时间和所用模型。与此同时Aristra会继续工作，当它需要你的答复时，底部的一行会告诉你。
+
+| 按键 | 作用 |
+|---|---|
+| Up、Down，或`k`、`j` | 一行 |
+| Ctrl+U、Ctrl+D | 半页 |
+| Space、`b` | 向下一页、向上一页 |
+| `g`、`G` | 开头、末尾 |
+| `{`、`}` | 你的上一条消息、下一条消息 |
+| `/` | 搜索。按Enter保留搜索，之后用`n`和`N`跳到下一处和上一处匹配 |
+| `v` | 在你的编辑器中以文本形式打开对话（`$VISUAL`或`$EDITOR`） |
+| `?` | 显示这些按键 |
+| `q`、Esc、Ctrl+O | 回到对话 |
 
 ## 在一轮运行期间发送消息
 
 Aristra Code在每个对话中一次只运行一轮。在一轮运行期间：
 
 - **Enter用于引导**。你的消息会在下一步加入正在运行的这一轮。用它可以在不停止的情况下纠正方向。
-- **`/queue <message>`会等待**，在当前这一轮结束后作为新的一轮发送。
+- **`/queue <message>`会等待**，在当前这一轮结束后作为新的一轮发送。`!`命令也会等待。
 - **Esc用于停止**这一轮。正在运行的命令和钩子会连同它们启动的所有内容一起停止，等待中的审批会被取消，然后Aristra Code会询问你接下来要做什么。
+
+Aristra还没读到的内容会显示在输入框上方，并说明何时发送：在下一步、在这一轮之后，或在用量限额重置时。在那之前：
+
+- **按Up取回它**，放回输入框中，以便修改或丢弃。
+- **先按Ctrl+X再按Ctrl+S立即发送**，连同你的草稿。正在运行的命令会移到后台，Aristra会马上读取你的消息。其他情况下，当前这一轮会停止，你的消息会开始下一轮。
+
+## 当用量限额让一轮停止时
+
+当某个套餐在一段时间内没有更多可用额度时，这一轮会停止，输入框上方的一行会说明接下来会怎样：
+
+- `Continuing automatically at 2:05 PM · esc to cancel`：限额重置时，对话会自动继续。你在此期间发送的内容会等待，并最先发送。
+- `The usage limit resets at 2:05 PM · enter to continue then`：按Enter会让它等待，到时继续。或者用`/model`选择另一个模型。
+
+只有在不会产生额外费用时它才会自动继续：使用套餐（例如你的ChatGPT套餐），或使用免费模型或本地模型时。在以下情况下它会先询问你：按使用量付费时（你自己的密钥或你的Aristra余额）、距离重置超过一天时，以及连续三次之后。`autoContinueAtUsageLimit: false`会让它每次都询问。请保持对话处于打开状态，无论是在终端还是在Aristra Desktop中。
 
 ## 审批
 
-当某一步需要你的答复时，它会显示在输入框上方：这是哪一类步骤、它具体会做什么（命令、diff、地址），以及可选的答复。
+当某一步需要你的答复时，审批会占据输入框的位置：这是哪一类步骤、它具体会做什么（命令、diff、地址），以及可选的答复。如果你正在输入，它会等到你的消息发送或清空之后再出现。
 
 | 答复 | 含义 |
 |---|---|
@@ -90,19 +137,31 @@ Aristra Code在每个对话中一次只运行一轮。在一轮运行期间：
 | Yes, allow reading from `X/` | 运行它，并让对话读取该文件夹 |
 | No | 不运行它，并停止这一轮。在Yes或No上按Tab可以添加备注；选择No时，模型会把备注当作原因，然后继续 |
 
-按数字键，或移动选择后按Enter。在命令上按**Ctrl+E**会解释它：它做什么、为什么做，以及它的风险。
+按数字键，或移动选择后按Enter。审批在出现后的前半秒内不接受任何按键，所以你正在输入的按键绝不会误答它。**Ctrl+O**会显示很长的命令或diff的全部内容，在命令上按**Ctrl+E**会解释它：它做什么、为什么做，以及它的风险。
 
-**Plan模式的审批**会显示计划，并询问是否继续：使用Auto模式继续（如果Auto关闭，则自动接受编辑），手动批准编辑，或者选择“Tell Aristra what to change”继续规划。按Shift+Tab会带着你输入的内容批准。**Ctrl+G**会在你的编辑器中打开计划。
+只有当同样的命令以后可以无需询问就运行时，才会提供“Don't ask again”。无法提供时，审批会显示“Aristra asks for this every time.”
+
+**Plan模式的审批**（“Ready to code?”）出现在计划下方，计划写在对话里。它会询问是否继续：使用Auto模式继续（如果Auto关闭，则自动接受编辑），手动批准编辑（默认选中），或者选择“Tell Aristra what to change”继续规划。按Shift+Tab会带着你输入的内容批准。**Ctrl+G**会在你的编辑器中打开计划。
 
 审批会显示在每个打开的使用端中，以最先给出的答复为准。如果无人回复，30分钟后会被拒绝（`approvals.timeoutMinutes`）。
 
 ## 选择模型
 
-`/model`会列出每个模型来源以及由谁为它付费。尚未就绪的来源会说明如何设置。选择一个模型会切换当前对话，并把它设为新对话的默认模型。`/effort`设置模型的思考强度。参见[模型](/zh/code/configure/models)。
+`/model`会列出每个模型来源以及由谁为它付费。尚未就绪的来源会说明如何设置：你可以直接在那里粘贴服务商的密钥。选择一个模型会切换当前对话，并把它设为新对话的默认模型。`/effort`设置模型的思考强度。参见[模型](/zh/code/configure/models)。
 
 ## 恢复对话
 
-`/resume`（或`aristra resume`）会列出来自每个使用端的对话：终端、Aristra Desktop、脚本和编辑器。输入即可搜索，Tab在这个文件夹和所有文件夹之间切换，Right预览，Enter打开。仍在运行的对话在你打开时会继续运行。
+`/resume`（或`aristra resume`）会列出来自每个使用端的对话：终端、Aristra Desktop、脚本和编辑器。仍在运行的对话在你打开时会继续运行。
+
+| 按键 | 作用 |
+|---|---|
+| 输入文字 | 按名称或对话中说过的内容查找对话 |
+| Up、Down | 选择。向下移动时会加载更多对话 |
+| Enter | 打开对话 |
+| Right，或在输入文字之前按Space | 查看对话的末尾而不打开它 |
+| Ctrl+R | 重命名 |
+| Ctrl+D | 永久删除，删除前会先询问 |
+| Tab | 这个文件夹的对话，或所有文件夹的对话 |
 
 ## 回到之前的消息
 
@@ -124,11 +183,41 @@ Aristra Code在每个对话中一次只运行一轮。在一轮运行期间：
 
 - 较长的粘贴内容会完整保留，并以一个简短的占位符显示。
 - 拖到终端中的文件会作为附件，而不是被输入为文字。如果模型接受图片，图片会发送给模型。
+- 凡是Aristra请你输入的地方都可以粘贴，例如`/model`中的密钥。
 - `@path`会把一个文件连同你的话一起交给智能体；`@app.py#L10-20`则只给出其中的部分行。`.env`这类凭据文件会被排除。
 
 ## 退出
 
 `/exit`（或`/quit`）、在空输入框上按Ctrl+D，或者按两次Ctrl+C。如果还有工作在运行，Aristra Code会询问你是停止它、把它转到后台然后退出，还是留下。后台工作会在运行时中继续运行，`aristra resume <id>`可以让你回到它。
+
+## Vim按键
+
+在`/config`中开启**Editor mode**（或设置`"editorMode": "vim"`），即可用Vim的按键书写。输入框从Insert模式开始；Esc进入Normal模式，`i`返回。页脚会显示你处于哪种模式。
+
+- 在每种模式下，Enter都会发送，Ctrl+C都会停止回复。
+- Esc会先退出Insert或Visual模式。在Normal模式下，它会停止回复。
+- 在Normal模式下，`/`会搜索你之前的提示。要输入命令，请先按`i`再按`/`。
+- 移动、计数、文本对象（`ciw`、`da"`）、Visual模式、`.`和`u`都可以使用。没有重做、宏和`:`命令。
+- `"vimInsertModeRemaps": {"jj": "<Esc>"}`可以让两个键退出Insert模式。
+
+## 颜色和动态效果
+
+`/theme`用于选择颜色，并用示例展示每个选项：
+
+| 主题 | 说明 |
+|---|---|
+| **Auto** | 默认：深色或浅色，与你终端的背景一致 |
+| **Dark**、**Light** | 当Auto判断错误时自己选择 |
+| **Dark**、**Light**（适合色觉障碍） | 用蓝色表示新增的行，用橙色表示删除的行，代替绿色和红色 |
+| **Dark**、**Light**（16种颜色） | 只使用你终端自己的颜色 |
+
+设置`NO_COLOR`后，所有内容都没有颜色。当你的系统要求减少动态效果时，没有任何东西会自己动；`/config`中的**Reduce motion**可以只为Aristra设置。
+
+## 使用屏幕阅读器
+
+`aristra --ax-screen-reader`会把对话写成纯文本行，每行开头说明它是什么：`you:`、`aristra:`、`tool:`、`permission needed:`。当回复结束以及需要你答复时，终端会响铃。列表和问题的末尾会说明如何作答，在你选择之前不会选中任何内容。
+
+要每次都使用它，请在`/config`中开启**Screen reader**，或设置`ARISTRA_AX_SCREEN_READER=1`。它始终使用经典渲染器，不会自动开启。少数列表（例如模型和设置）只能用方向键浏览。
 
 ## 通知和回顾
 
@@ -143,5 +232,5 @@ Aristra Code在每个对话中一次只运行一轮。在一轮运行期间：
 在全屏模式下：
 - PgUp和PgDn每次滚动半屏；Ctrl+Home和Ctrl+End跳到顶部和末尾。鼠标滚轮也可以滚动。
 - 拖动即可选择；松开鼠标时会复制所选内容（`copyOnSelect: false`可以关闭此行为）。按住Shift（在iTerm2和Mac上的VS Code中为Option，在Apple的终端应用中为Fn）可以使用终端自身的选择功能。
-- **Ctrl+O**会打开对话记录界面：显示每一步及其完整输出，可以用`/`搜索。
+- **Ctrl+O**会打开[整个对话](/zh/code/terminal)，与经典渲染器中相同。
 - **`/diff`**：在对话记录旁边显示已修改的文件。参见[Git与拉取请求](/zh/code/guides/git)。

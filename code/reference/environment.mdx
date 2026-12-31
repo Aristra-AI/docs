@@ -79,7 +79,7 @@ Variables reach the runtime when it starts, from whichever app starts it (the Ar
 | `ARISTRA_TMPDIR` | The folder whose `aristra-tmp-<uid>` subfolder is every command's `$TMPDIR` |
 | `OLLAMA_HOST` | Where Ollama listens |
 | `BROWSER` | The program that opens sign-in pages (`wslview` on WSL) |
-| `VISUAL`, `EDITOR`, `PAGER` | Your editor, and what Ctrl+O opens output in |
+| `VISUAL`, `EDITOR` | Your editor, for a draft, a plan, your settings and the whole conversation as text (`vi` with neither set) |
 | `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE`, `NODE_EXTRA_CA_CERTS` and similar | `SSL_CERT_FILE` and the proxy variables are honored for the runtime's own requests, such as to models and MCP servers, through an HTTP proxy or SOCKS5 (`socks5://`, `socks5h://`; `socks://` is read as SOCKS5). With a proxy set, this computer is always reached directly, so a model server on it never goes through the proxy. A SOCKS4 proxy stops the runtime from starting, with the reason. A `socks5://` proxy that does not answer as SOCKS5, such as an HTTP proxy's port, fails each request with a proxy error, or with a timeout when it never answers. The `web_fetch` and `web_search` tools use the proxy too, and each page's address is still checked first. Through `socks5://` a name is resolved on this computer and the proxy is sent the address; through `socks5h://` or an HTTP proxy, the proxy resolves the name. `NODE_EXTRA_CA_CERTS` is passed on to commands |
 
 ### The terminal
@@ -88,6 +88,8 @@ Variables reach the runtime when it starts, from whichever app starts it (the Ar
 |---|---|
 | `ARISTRA_NO_NOTIFY` | Any value: no terminal notifications |
 | `ARISTRA_NO_FLICKER` | `1`: the fullscreen renderer for this launch; `0` keeps the classic one |
+| `ARISTRA_AX_SCREEN_READER` | `1`: the chat as plain lines for a screen reader, for this launch; `0` keeps it off over the setting |
+| `NO_COLOR` | Any value: no colors. `FORCE_COLOR` puts them where output isn't a terminal |
 | `IS_SANDBOX` | `1`: Bypass permissions may run as root, in a container you trust |
 | `ARISTRA_REMOTE` | A host to run on, as `--remote <host>` sets it |
 | `NO_COLOR`, `FORCE_COLOR` | Turn the terminal's colors off, or force them on |

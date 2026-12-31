@@ -22,7 +22,7 @@ description: "Aristra Code的设置保存在哪里、各层如何合并、哪些
 
 只有在你[信任该文件夹](/zh/code/configure/permissions)之后，项目的文件才会生效。在此之前，只会读取其中的拒绝和询问规则。
 
-有些键只从你自己的文件中读取，无论文件夹是否受信任，所以仓库无法修改它们：`projects`、`mcp`、`review`、`credentials`、`auxiliary`和`model.fallback`。钩子从你的文件和受信任项目的`settings.json`中读取，绝不从`settings.local.json`中读取。`runtime`、`approvals`、`telemetry`、`web`和`permissions.trustedMcpServers`只从你的文件和托管策略中读取。项目的`settings.json`不能设置`autoMode`以及Auto和Bypass提示相关的键（`settings.local.json`可以），两个项目文件都不能设置`pluginConfigs`，项目也只能关闭工作流。
+有些键只从你自己的文件中读取，无论文件夹是否受信任，所以仓库无法修改它们：`projects`、`mcp`、`review`、`credentials`、`auxiliary`、`axScreenReader`、`vimInsertModeRemaps`、`autoContinueAtUsageLimit`和`model.fallback`。钩子从你的文件和受信任项目的`settings.json`中读取，绝不从`settings.local.json`中读取。`runtime`、`approvals`、`telemetry`、`web`和`permissions.trustedMcpServers`只从你的文件和托管策略中读取。项目的`settings.json`不能设置`autoMode`以及Auto和Bypass提示相关的键（`settings.local.json`可以），两个项目文件都不能设置`pluginConfigs`，项目也只能关闭工作流。
 
 ## 读取和修改设置
 
@@ -35,7 +35,7 @@ aristra config set permissions.allow '["shell(npm test *)"]' --project   # in th
 aristra config edit                             # your file in your editor
 ```
 
-在对话中，`/config`会显示当前生效的设置以及每项设置来自哪个文件。你也可以让Aristra Code修改某项设置：内置的`/update-config`技能会完成这件事。
+在对话中，`/config`会列出人们常改的设置：输入文字即可查找，用Enter或方向键修改，修改会立即保存到你自己的文件中。`/config <key>=<value>`可以设置其他任何一项。你也可以让Aristra Code修改某项设置：内置的`/update-config`技能会完成这件事。
 
 设置会立即生效：每当文件发生变化，运行时都会重新读取它。手动编辑`runtime`、`approvals`或`credentials.store`之后，请运行`aristra runtime stop`让它们生效。不符合格式的部分会被忽略，并给出一条注明该部分的警告，其余部分仍然生效。`aristra doctor`、`/config`和`aristra config get`会显示这些警告。
 

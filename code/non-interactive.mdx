@@ -3,7 +3,7 @@ title: "Non-interactive mode"
 description: "Run Aristra Code from scripts and CI with aristra run or aristra -p: one turn, text or JSON output, and exit statuses you can act on."
 ---
 
-`aristra run` (or `aristra -p`) runs one turn and exits. It never waits on a prompt: a step that would ask for approval is declined, the model is told why, and the run exits with status 3.
+`aristra run` (or `aristra -p`) runs one turn and exits. It never waits on a prompt: a step that would ask for approval is declined, the model is told why, and the run exits with status 3 (or 0, with `--exit-status lenient`).
 
 ```sh
 aristra run "fix the failing test"
@@ -15,17 +15,22 @@ Text piped on stdin is added after the prompt, separated by a blank line. With a
 
 A new chat from `aristra run` trusts its folder, so the folder's `.aristra` settings apply, as Claude Code's `-p` does.
 
+- **What the model is told.** Before it begins, that nobody can approve a step or answer a question, and what runs without asking. It does the rest, and says at the end what was not done.
+- **When the run ends.** With its turn, which stays open until the agents, workflows and monitors it started have reported, so their results reach the reply. It doesn't wait for background commands, wakeups or scheduled prompts.
+
 ## Options
 
 | Option | Meaning |
 |---|---|
 | `-o, --output text\|json\|stream-json` | `text` prints the final reply. `json` prints one `result` object. `stream-json` prints events as they happen, one JSON object per line (also `--output-format`) |
-| `--partial` | With `stream-json`, also `delta` events as text is written |
+| `--partial` | With `stream-json`, also what is being written: `delta` events (text) and `writing` events (the file or command a step is about) |
 | `-m, --model <id>`, `--source <id>` | The model and where it comes from. Without them, your default |
+| `--effort <level>` | How hard the model thinks: a level it has, such as `low`, `medium` or `high`. One it lacks is refused, naming those it has |
 | `--permission-mode <mode>` | `manual` (or `default`), `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` or `read_only` |
 | `--permission-prompts host\|none` | Where a step that would ask goes: both decline it, as nobody is there to answer |
 | `--allow-dangerously-skip-permissions` | Let the chat switch to `bypassPermissions` later |
-| `--allow <rule>`, `--deny <rule>` | Permission rules for this run only, such as `shell(npm test *)`. Repeatable. A deny anywhere still wins |
+| `--allow <rule>`, `--deny <rule>` | Permission rules for this run and the agents it starts, such as `shell(npm test *)`. Repeatable. A deny anywhere still wins |
+| `--exit-status strict\|lenient` | What a finished run exits with when a step was declined because nobody could approve it: 3 (`strict`, the default) or 0 (`lenient`) |
 | `--add-dir <path>` | Another folder the chat may work in. Repeatable |
 | `--folder <path>` | The folder to work in; default, the current one |
 | `--plugin-dir <path>` | Load a plugin from a folder or `.zip` for this run only; a folder of plugins loads each one. Repeatable. A path that is missing or holds no plugin is named on stderr, and the run goes on without it |
@@ -34,17 +39,17 @@ A new chat from `aristra run` trusts its folder, so the folder's `.aristra` sett
 | `--no-session-persistence` | Keep nothing: the run's chat is deleted when it ends |
 | `-w, --worktree [name]` | Work in a git worktree of the repository, made or reused, kept afterwards |
 | `--max-turns <n>` | End after `n` model rounds (also `ARISTRA_MAX_TURNS`) |
-| `--run-budget <seconds>` | At 80% of this time, tell the agent to stop exploring and deliver what it has |
+| `--run-budget <seconds>` | At 80% of this time, tell the agent to stop exploring and deliver what it has, and stop waiting for agents, workflows and monitors. Nothing is cut off at 100% |
 | `--json-schema <schema>` | The reply must be a value matching this JSON Schema; it is returned as `structuredOutput` |
 | `--system-prompt <text>`, `--system-prompt-file <path>` | Replace Aristra's system prompt for a new chat. Your `AGENTS.md` still applies |
 | `--append-system-prompt <text>`, `--append-system-prompt-file <path>` | Add to the end of a new chat's system prompt |
 | `--agent <agent>` | Run a new chat as one of your [custom agents](/code/guides/subagents#custom-agents) |
-| `--settings <file-or-json>` | Extra settings for this run only, over your own and the project's |
-| `--setting-sources <list>` | Which settings files to read: `user`, `project`, `local`, comma-separated; `""` for none |
-| `--mcp-config <config>` | MCP servers for this run, as JSON or a file: `{"mcpServers": {...}}`. Repeatable |
+| `--settings <file-or-json>` | Extra settings for this run and its agents, over your own and the project's |
+| `--setting-sources <list>` | Which settings files the run and its agents read: `user`, `project`, `local`, comma-separated; `""` for none |
+| `--mcp-config <config>` | MCP servers for this run and its agents, as JSON or a file: `{"mcpServers": {...}}`. Repeatable |
 | `--strict-mcp-config` | Only the `--mcp-config` servers |
 | `--input-format stream-json` | Read user messages from stdin, one JSON object a line; each starts a turn |
-| `--usage-file <path>` | Write the run's token usage there as JSON |
+| `--usage-file <path>` | Write the run's usage there as JSON: tokens, rounds, time and about what it cost |
 | `--no-daemon` | Use a runtime of its own that ends with the run |
 | `--dangerously-skip-sandbox` | Run commands outside the sandbox. Only where the machine itself is the boundary: a CI runner, a container, a VM |
 | `--dangerously-skip-permissions` | Start in `bypassPermissions`. Refused to root unless `IS_SANDBOX=1` |
@@ -61,7 +66,14 @@ export ARISTRA_TOKEN=...   # from aristra setup-token
 aristra run --source aristra "summarize the failing tests" < test-output.txt
 ```
 
-Revoke it by signing its device out on the Aristra website.
+Revoke it by signing its device out on the Aristra website. A run whose `ARISTRA_TOKEN` is refused stops: it never falls back to a key of yours.
+
+To run on a model of your own, no account is needed. Give the job its provider key on stdin, then name the source:
+
+```sh
+printf '%s\n' "$ANTHROPIC_API_KEY" | aristra keys add anthropic
+aristra run --source anthropic "summarize the failing tests" < test-output.txt
+```
 
 <Warning>
 In CI there is nobody to approve steps. Allow exactly what the job needs with `--allow`, or use `--permission-mode auto` to let Aristra's reviewer decide, and check the exit status.
@@ -74,8 +86,10 @@ In CI there is nobody to approve steps. Allow exactly what the job needs with `-
 | 0 | The turn completed |
 | 1 | It failed: an error, the runtime unreachable, `--max-turns` reached, or no matching `--json-schema` value |
 | 2 | A usage mistake: an unknown option, no prompt |
-| 3 | It completed, but at least one step was declined because nobody could approve it |
+| 3 | It completed, but at least one step was declined because nobody could approve it. 0 with `--exit-status lenient` |
 | 130 | Ctrl+C stopped it |
+
+`strict` is the default so that a run that couldn't do all it was asked doesn't pass for one that did. With `lenient` it does; `result.unanswered` and `result.permissionDenials` say the same either way.
 
 With `--permission-mode dontAsk`, what would ask is refused and doesn't count, so the status stays 0.
 
@@ -106,7 +120,7 @@ Every `stream-json` event has `"schema": "aristra.run.v1"` and a `type`. Fields 
     `payer` is `aristra_credits` (your Aristra balance; the name is kept for scripts), `own_key`, `subscription`, `local` or `none`.
   </Accordion>
   <Accordion title="item: something in the turn finished">
-    `item.kind` is `user`, `reply`, `reasoning`, `step`, `notice` or `compaction`. A step has its `tool`, `type`, `title`, `status`, `output`, `durationMs`, the file `changes` it made, `attachments` (the full output when it was longer), and in Auto mode the reviewer's `review`.
+    `item.kind` is `user`, `reply`, `reasoning`, `step`, `notice` or `compaction`. A `user` item with `notification` true is what an agent, a workflow or a monitor of the run reported. A step has its `tool`, `type`, `title`, `status`, `output`, `durationMs`, the file `changes` it made, `attachments` (the full output when it was longer), and in Auto mode the reviewer's `review`.
 
     ```json
     {"schema":"aristra.run.v1","type":"item","item":{"kind":"step","id":"itm_51a2…","tool":"shell","type":"command","title":"npm test","status":"completed","output":"Tests: 42 passed","durationMs":5120}}
@@ -117,6 +131,13 @@ Every `stream-json` event has `"schema": "aristra.run.v1"` and a `type`. Fields 
 
     ```json
     {"schema":"aristra.run.v1","type":"delta","item":"itm_9c0e…","stream":"text","text":"The test failed because "}
+    ```
+  </Accordion>
+  <Accordion title="writing: the file or command being written (with --partial)">
+    Sent once writing a step takes half a second, and at most twice a second then. `tool` is the step's tool, `path` its file once the model has named one, and `chars` how many characters of steps the reply holds so far. A provider that sends such a step whole at its end, as Gemini does, gives none.
+
+    ```json
+    {"schema":"aristra.run.v1","type":"writing","tool":"write_file","path":"docs/notes.md","chars":1840}
     ```
   </Accordion>
   <Accordion title="approval: a step that asked, and how it was decided">
@@ -132,7 +153,7 @@ Every `stream-json` event has `"schema": "aristra.run.v1"` and a `type`. Fields 
   </Accordion>
   <Accordion title="result: last (the only line with --output json)">
     ```json
-    {"schema":"aristra.run.v1","type":"result","status":"completed","exitCode":0,"session":"ses_8f1c…","turn":"trn_2d4a…","result":"The test now passes: …","usage":{"input":18234,"output":912,"cached":12000,"cacheWrite":0,"reasoning":256},"payer":"aristra_credits","durationMs":48211,"unanswered":0,"permissionDenials":[]}
+    {"schema":"aristra.run.v1","type":"result","status":"completed","exitCode":0,"session":"ses_8f1c…","turn":"trn_2d4a…","result":"The test now passes: …","usage":{"input":6234,"output":912,"cached":12000,"cacheWrite":0,"reasoning":256},"payer":"aristra_credits","rounds":3,"costUsd":0.018375,"models":[{"source":"aristra","model":"gemini-helium","payer":"aristra_credits","calls":4,"failed":0,"usage":{"input":6810,"output":968,"cached":12000,"cacheWrite":0,"reasoning":256},"costUsd":0.018375}],"durationMs":48211,"firstTextMs":2140,"unanswered":0,"permissionDenials":[]}
     ```
 
     | Field | Meaning |
@@ -141,11 +162,15 @@ Every `stream-json` event has `"schema": "aristra.run.v1"` and a `type`. Fields 
     | `exitCode` | The process's exit status |
     | `session`, `turn` | Ids, for `--resume` and `aristra attach` |
     | `result` | The final reply |
-    | `usage` | Tokens: `input`, `output`, `cached`, `cacheWrite`, `reasoning` |
+    | `usage` | Tokens of the turn's own model calls, each counted once: `input` (read for the first time), `cached` (read again from the provider's cache), `cacheWrite` (put into that cache) and `output` (written, thinking included; `reasoning` says how much of it was thinking) |
+    | `rounds` | How often the turn asked the model and got its answer |
+    | `costUsd` | About what the whole run cost, in US dollars, at the providers' list prices. Left out when a price isn't known, as for a model server of your own or the ChatGPT plan |
+    | `models` | What was used on each model, by the run's agents and side calls too: `source`, `model`, `payer`, `calls`, `failed`, `usage` and `costUsd` |
     | `unanswered` | Steps declined because nobody could approve them |
     | `permissionDenials` | Each declined step: `step`, `tool`, `title`, `reason` |
     | `payer` | Who paid |
     | `durationMs` | How long the turn ran |
+    | `firstTextMs` | How long it took to the first word of a reply |
     | `error` | Why it failed or stopped |
     | `errorKind` | When a model call failed it: `auth`, `entitlement`, `rate_limited`, `overloaded`, `context_overflow`, `invalid_request`, `network`, `refused` or `unknown` |
     | `retryAt` | When the provider said it may be asked again (Unix milliseconds) |

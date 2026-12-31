@@ -3,7 +3,7 @@ title: "Aristra Desktop"
 description: "L'app Aristra pour Mac : un onglet Chat pour vos conversations et un onglet Code pour Aristra Code, sur ce Mac, Aristra Cloud ou votre ordinateur cloud, avec Files, Artifacts, la saisie rapide, la dictée et votre compte."
 ---
 
-Aristra Desktop est l'app Aristra pour Mac (Apple silicon et Intel). Elle n'est pas encore disponible au téléchargement. Les nouveaux comptes ouvrent par vagues : [demandez un accès anticipé](https://app.aristralabs.com/sign-up). Vous vous y connectez dans votre navigateur ou avec un code. Sa barre latérale a deux onglets :
+Aristra Desktop est l'app Aristra pour Mac (Apple silicon et Intel). Elle n'est pas encore disponible au téléchargement. Les nouveaux comptes ouvrent par vagues : [demandez un accès anticipé](https://app.aristralabs.com/sign-up). La première fois, choisissez **Sign in** (dans votre navigateur ou avec un code), **Use your own model** ou **Create an account**. Sa barre latérale a deux onglets :
 
 - **Chat** : vos [chats](/fr/chats) sans dossier, avec Files et Artifacts. Les chats sur Aristra Cloud sont conservés dans votre compte : ce sont donc les mêmes chats que sur le site web et sur votre téléphone. Ils sont payés depuis votre [solde](/fr/account/credits) : le crédit de bienvenue d'un nouveau compte, la consommation mensuelle de votre forfait, puis les recharges.
 - **Code** : [Aristra Code](/fr/code/desktop). Vos dossiers avec leurs chats, et tout ce que vous utilisez pour coder, à côté du chat.
@@ -11,6 +11,14 @@ Aristra Desktop est l'app Aristra pour Mac (Apple silicon et Intel). Elle n'est 
 Passez de l'un à l'autre dans la barre latérale, ou avec **⌥⌘←** et **⌥⌘→**. L'onglet sur lequel vous n'êtes pas affiche un point quand un chat y attend votre réponse (ambre) ou travaille (vert), ou quand l'onglet Code a des exécutions planifiées que vous n'avez pas lues (couleur d'accent). Ouvrir un chat, depuis la recherche, une notification ou le Dock, bascule sur son onglet.
 
 Aristra Desktop inclut Aristra Code : vous n'avez donc pas besoin d'installer l'Aristra CLI séparément. Les deux utilisent le même runtime et le même dossier `~/.aristra` : un chat démarré dans le terminal apparaît dans l'onglet Code, et inversement.
+
+## Sans compte
+
+**Use your own model** sur le premier écran ouvre l'app sans compte : ajoutez votre forfait ChatGPT, une clé API ou un modèle sur ce Mac, et commencez. Les chats, les dossiers, les commandes, les serveurs MCP, les tâches planifiées et la mémoire fonctionnent sur ce Mac, tout comme les documents, les présentations et les autres fichiers qu'Aristra crée ici. Rien n'est envoyé à Aristra.
+
+Il vous faut un compte pour les modèles d'Aristra, les tableaux blancs, la publication, le partage, l'édition à plusieurs, les fichiers conservés dans votre compte, les apps connectées, les chats dans le cloud, et les chats de ce Mac sur votre téléphone et le web. Là où il en faut un, l'app le dit et propose **Sign in to Aristra**.
+
+Quand vous vous connectez plus tard, vos chats, vos dossiers et vos tâches rejoignent le compte et restent sur ce Mac. Rien n'est envoyé, et Aristra demande avant d'ajouter ce qu'il retient ici à la mémoire de votre compte. Si une connexion expire après 30 jours sans utilisation, vos chats restent, et vous pouvez continuer avec votre propre modèle ou choisir **Sign in again**. Plus de détails dans [Utiliser votre propre modèle](/fr/own-models).
 
 ## Où s'exécutent les chats
 
@@ -45,7 +53,7 @@ Sur un nouveau chat de l'onglet Chat :
 
 **Files** liste les fichiers que vos chats sur ce Mac ont partagés, produits ou modifiés et, une fois connecté, les fichiers de votre compte. Consultez [Fichiers](/fr/files).
 
-**Artifacts** contient vos documents, rédigés avec Aristra ou vous-même. Ils sont conservés dans votre compte. Un document créé quand Aristra Desktop ne peut pas joindre votre compte est conservé sur ce Mac jusqu'à ce que vous le déplaciez. Consultez [Artifacts](/fr/artifacts).
+**Artifacts** liste ce qu'Aristra crée avec vous : vos documents, vos pages et sites, et les fichiers qu'il vous a remis sur ce Mac. Quand vous êtes connecté, les documents sont conservés dans votre compte. Sans compte, ou tant qu'Aristra Desktop ne peut pas le joindre, un nouveau document est conservé **On this Mac**, où il s'ouvre, se modifie, garde ses versions et s'exporte ; **Move to your account** le met aussi sur le web et sur votre téléphone. Consultez [Artifacts](/fr/artifacts).
 
 ## Retrouver quelque chose que vous avez dit
 
@@ -68,8 +76,12 @@ Appuyez sur **⌘K** et tapez. Sous les chats et les commandes dont le nom corre
 | ⌘K | Chercher dans les chats, leurs messages et les commandes |
 | ⌘B | Afficher ou masquer la barre latérale |
 | ⌘J | Terminal |
-| ⌥⌘B | Review |
+| ⌥⌘B | Panneau latéral |
+| ⇧⌘D | Changes |
 | ⇧⌘B | Browser |
+| ⇧⌘F | Files |
+| ⌘P | Aller à un fichier par son nom |
+| ⇧⌘Y | Afficher ou masquer le dossier à côté d'un fichier |
 | ⌘, | Settings |
 | ⌥Space | Saisie rapide, de n'importe où (configurable) |
 | ⌘W | Fermer une fenêtre de chat |

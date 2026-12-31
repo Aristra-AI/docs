@@ -1,6 +1,6 @@
 ---
 title: "终端设置"
-description: "为Aristra Code设置你的终端：换行、按键绑定、你自己的状态行、全屏渲染器和显示设置。"
+description: "为Aristra Code设置你的终端：换行、按键绑定、Vim按键、颜色、屏幕阅读器、你自己的状态行、全屏渲染器和显示设置。"
 ---
 
 ## 换行
@@ -30,8 +30,8 @@ Shift+Enter在Ghostty、kitty和WezTerm中开箱即可换行。在其他终端�
 
 | 上下文 | 何时 | 操作（默认按键） |
 |---|---|---|
-| `Global` | 始终 | `app:interrupt`（Ctrl+C）、`app:exit`（Ctrl+D）、`app:redraw`（Ctrl+L）、`app:toggleTodos`（Ctrl+T）、`app:toggleTranscript`（Ctrl+O）、`history:search`（Ctrl+R）、`abovePrompt:focus`（Ctrl+X Tab）、`app:diffFileListUp`（Ctrl+Up、Alt+Up）、`app:diffFileListDown`（Ctrl+Down、Alt+Down） |
-| `Chat` | 输入框 | `chat:cancel`（Esc）、`chat:cycleMode`（Shift+Tab）、`chat:modelPicker`（Alt+P）、`chat:submit`（Enter）、`history:previous`（Up）、`history:next`（Down）、`chat:externalEditor`（Ctrl+G、Ctrl+X Ctrl+E）、`chat:stash`（Ctrl+S）、`chat:imagePaste`（Ctrl+V） |
+| `Global` | 始终 | `app:interrupt`（Ctrl+C）、`app:exit`（Ctrl+D）、`app:redraw`（Ctrl+L）、`app:toggleTodos`（Ctrl+T）、`app:toggleTranscript`（Ctrl+O，整个对话）、`history:search`（Ctrl+R）、`abovePrompt:focus`（Ctrl+X Tab）、`app:diffFileListUp`（Ctrl+Up、Alt+Up）、`app:diffFileListDown`（Ctrl+Down、Alt+Down） |
+| `Chat` | 输入框 | `chat:cancel`（Esc）、`chat:cycleMode`（Shift+Tab）、`chat:modelPicker`（Alt+P）、`chat:submit`（Enter）、`history:previous`（Up）、`history:next`（Down）、`chat:sendNow`（Ctrl+X Ctrl+S、Ctrl+Enter）、`chat:externalEditor`（Ctrl+G、Ctrl+X Ctrl+E）、`chat:stash`（Ctrl+S）、`chat:undo`（Ctrl+_）、`chat:imagePaste`（Ctrl+V） |
 | `HistorySearch` | Ctrl+R的搜索 | `historySearch:next`（Ctrl+R）、`historySearch:accept`（Esc、Tab）、`historySearch:execute`（Enter）、`historySearch:cancel`（Ctrl+C，固定） |
 | `Task` | 有命令正在运行 | `task:background`（Ctrl+B） |
 | `Confirmation` | 审批 | `confirm:yes`（Enter）、`confirm:no`（Esc）、`confirm:previous`（Up）、`confirm:next`（Down）、`confirm:nextField`（Tab）、`confirm:cycleMode`（Shift+Tab）、`confirm:toggleExplanation`（Ctrl+E） |
@@ -39,7 +39,13 @@ Shift+Enter在Ghostty、kitty和WezTerm中开箱即可换行。在其他终端�
 | `DiffPanel` | 全屏模式的diff面板 | `app:cycleDiffBase`（Ctrl+X B） |
 | `Pane` | diff面板获得按键时 | `pane:grow`（Ctrl+X Left、Ctrl+X Up）、`pane:shrink`（Ctrl+X Right、Ctrl+X Down）、`pane:close`（Ctrl+X X） |
 
-行编辑按键（Ctrl+A、Ctrl+E、Ctrl+K、Ctrl+U、Ctrl+W、Ctrl+Y）遵循readline，不在该文件中。
+行编辑按键（Ctrl+A、Ctrl+E、Ctrl+K、Ctrl+U、Ctrl+W、Ctrl+Y）遵循readline，不在该文件中。在空输入框上按`?`，或使用`/help`，可以查看你当前的按键。
+
+设置`"editorMode": "vim"`后，输入框会使用[Vim的按键](/zh/code/terminal)。在这里绑定的带Ctrl或Alt的按键，在每种模式下仍会执行它的操作。
+
+## 颜色、动态效果和屏幕阅读器
+
+`/theme`用于选择颜色，其中有适合色觉障碍的主题、适合浅色窗口的主题，以及只用你终端自己的16种颜色的主题。**Reduce motion**、**Editor mode**和**Screen reader**在`/config`中。各项的作用见[终端](/zh/code/terminal)。
 
 ## 你自己的状态行
 
@@ -51,7 +57,7 @@ Shift+Enter在Ghostty、kitty和WezTerm中开箱即可换行。在其他终端�
 }
 ```
 
-该命令通过stdin以JSON形式读取对话（`session_id`、`cwd`、`permission_mode`、`session_name`、`model`、`workspace`、`version`、`context_window`、`effort`等），在对话发生变化时以及每隔`refreshInterval`秒重新运行，并有5秒时间作答。它的颜色会被保留。
+该命令通过stdin以JSON形式读取对话（`session_id`、`cwd`、`permission_mode`、`session_name`、`model`、`workspace`、`version`、`context_window`、`effort`，使用Vim按键时还有`vim`及其`mode`等），在对话发生变化时以及每隔`refreshInterval`秒重新运行，并有5秒时间作答。它的颜色会被保留。
 
 `subagentStatusLine`（`{"type": "command", "command": …}`）对`/tasks`中的智能体行做同样的事。它读取同样的JSON，外加`columns`和`tasks`，并为每一行打印一行`{"id", "content"}`；`""`会隐藏某一行。
 
@@ -62,13 +68,20 @@ Shift+Enter在Ghostty、kitty和WezTerm中开箱即可换行。在其他终端�
 /tui default         # back to the classic renderer
 ```
 
-`aristra --fullscreen`只在一次启动中使用它。全屏模式会占满整个屏幕，提供可滚动的对话记录、鼠标选择、对话记录界面（Ctrl+O）和diff面板（`/diff`）。参见[终端](/zh/code/terminal)。
+`aristra --fullscreen`只在一次启动中使用它。全屏模式会占满整个屏幕，提供可滚动的对话记录、鼠标选择和diff面板（`/diff`）。参见[终端](/zh/code/terminal)。
 
 ## 显示设置
 
 | 设置 | 默认值 | 作用 |
 |---|---|---|
 | `tui` | `"default"` | 设为`"fullscreen"`使用全屏渲染器 |
+| `theme` | `"auto"` | 颜色：`auto`（深色或浅色，与你的终端一致）、`dark`、`light`、`dark-daltonized`和`light-daltonized`（适合色觉障碍）、`dark-ansi`和`light-ansi`（16种颜色） |
+| `prefersReducedMotion` | 跟随你的系统 | `true`：没有任何东西会自己动。`false`：可以动，无论系统如何设置 |
+| `editorMode` | `"normal"` | `"vim"`：输入框使用Vim的按键 |
+| `vimInsertModeRemaps` | 无 | `{"jj": "<Esc>"}`：在一秒内连续按下时退出Insert模式的两个键 |
+| `axScreenReader` | `false` | `true`：启动时以纯文本行显示，供屏幕阅读器使用 |
+| `terminalTitleEnabled` | `true` | `false`：不改动终端标签页的标题 |
+| `autoContinueAtUsageLimit` | `true` | `false`：因[用量限额](/zh/code/terminal)而停止的对话会先询问再继续 |
 | `copyOnSelect` | `true` | 在全屏模式下，松开鼠标时复制所选内容 |
 | `promptSuggestionEnabled` | `true` | 在回复之后建议你的下一条消息 |
 | `awaySummaryEnabled` | `true` | 在你回到的对话中留下回顾 |
@@ -79,4 +92,4 @@ Shift+Enter在Ghostty、kitty和WezTerm中开箱即可换行。在其他终端�
 | `copyFullResponse` | `false` | `/copy`直接复制整条回复，而不询问要复制哪个代码块 |
 | `prUrlTemplate` | 无 | 页脚中拉取请求链接打开的位置，可使用`{host}`、`{owner}`、`{repo}`、`{number}`和`{url}` |
 
-终端相关的环境变量（`ARISTRA_NO_NOTIFY`、`ARISTRA_DISABLE_MOUSE`、`ARISTRA_SCROLL_SPEED`等）列在[环境变量](/zh/code/reference/environment)中。
+`/config`可以在应用中修改其中的大部分，并立即保存每一项。终端相关的环境变量（`ARISTRA_NO_NOTIFY`、`ARISTRA_DISABLE_MOUSE`、`ARISTRA_SCROLL_SPEED`等）列在[环境变量](/zh/code/reference/environment)中。

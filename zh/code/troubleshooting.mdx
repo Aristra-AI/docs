@@ -19,13 +19,13 @@ aristra logs -n 200     # the runtime's log; -f follows it
 
 <AccordionGroup>
   <Accordion title="开始对话时提示“Sign in first”">
-    每个对话都需要登录Aristra，包括使用你自己的密钥和本地模型的对话。运行`aristra login`，或在对话中输入`/login`。
+    这个对话使用的是Aristra的模型，需要账户。运行`aristra login`，或在对话中使用`/login`，或者用`/model`选择[你自己的模型](/zh/own-models)，它不需要账户。在以下情况下也会要求登录：这台设备在网站上被退出登录、你的组织要求登录，或者设置了`ARISTRA_TOKEN`但它已失效。
   </Accordion>
   <Accordion title="浏览器没有打开，或者我在另一台机器上">
     在等待浏览器登录时，按`c`（或在对话中输入`/login code`）切换为验证码，并在10分钟内到任意设备上的app.aristralabs.com/desktop/device输入它。`aristra login --device-code`会直接从验证码开始。通过SSH时，默认使用验证码。在WSL上，请设置`BROWSER=wslview`。
   </Accordion>
   <Accordion title="我被自动退出了登录">
-    该设备已被撤销（在网站的设备列表中），或者登录在30天未使用后已过期：`aristra status`会显示“revoked”或“signed out”。请重新登录。
+    该设备已被撤销（在网站的设备列表中），或者登录在30天未使用后已过期：`aristra status`会说明是哪一种。请重新登录。登录过期后，你的对话会留在这里，你可以用自己的模型继续这些对话。
   </Accordion>
 </AccordionGroup>
 
@@ -51,10 +51,10 @@ aristra logs -n 200     # the runtime's log; -f follows it
 
 <AccordionGroup>
   <Accordion title="&quot;No model source is ready&quot;">
-    登录Aristra，从`/model`登录你的ChatGPT套餐，或者用`aristra keys add <provider>`添加一个密钥。
+    在`/model`中粘贴服务商的密钥（或运行`aristra keys add <provider>`），在那里登录你的ChatGPT套餐，启动本地模型，或者登录Aristra以使用Aristra的模型。除最后一种外，都不需要账户。
   </Accordion>
   <Accordion title="余额已用完，或超出套餐限额">
-    这一轮会说明这一点以及限额何时重置。`/usage`会显示你以美元计的余额和你的限额，`/model`可以切换到另一个来源。`model.fallback`列表可以替你做这件事，在由另一个付费方付费之前会先询问你。要为余额充值，可以[充值](/zh/account/credits)，$10起。
+    这一轮会说明这一点以及限额何时重置；使用套餐时，对话会[到时自动继续](/zh/code/terminal)。`/usage`会显示你以美元计的余额和你的限额，`/model`可以切换到另一个来源。`model.fallback`列表可以替你做这件事，在由另一个付费方付费之前会先询问你。要为余额充值，可以[充值](/zh/account/credits)，$10起。
   </Accordion>
   <Accordion title="&quot;This needs an Aristra plan&quot;">
     搭配你自己的模型时，在你的电脑上使用Aristra是免费的。Aristra托管的其他内容随[套餐](/zh/account/plans)提供：Remote Control与共享对话。每个账户都有账户记忆、Artifacts和连接器。没有套餐时，云端对话从你的[余额](/zh/account/credits)中扣费（新账户自带$1），云电脑使用充值运行。`/status`会显示你的套餐；各个套餐在你账户的Billing页面上。
@@ -63,7 +63,7 @@ aristra logs -n 200     # the runtime's log; -f follows it
     在Aristra One刚推出期间，套餐分批开放。你没有被扣费，你的账户也没有变化。稍后请从Billing再试一次。
   </Accordion>
   <Accordion title="网页搜索提示你的余额已用完">
-    在你的电脑上，使用Aristra的搜索每次从你的余额中扣除$0.0075。你可以[充值](/zh/account/credits)，在你的电脑上设置你自己的Brave密钥，或者保持免费公共搜索回退开启（`web.keylessFallback`），在你的余额用完时由它来回答。
+    在你的电脑上，使用Aristra的搜索每次从你的余额中扣除$0.0075。你可以[充值](/zh/account/credits)，在你的电脑上设置你自己的Brave密钥，或者保持免费公共搜索回退开启（`web.keylessFallback`），在你的余额用完或没有人登录时由它来回答。
   </Accordion>
   <Accordion title="&quot;Web search is set to your own Brave key&quot;">
     你在这台电脑上设置了自己的Brave密钥，但现在无法读取它。在没有得到你明确指示的情况下，Aristra不会切换到从你余额中扣费的搜索。请在**Settings › Tools & keys**中重新添加密钥（或运行`aristra keys add brave`），或者在那里删除它（`aristra keys remove brave`），改用Aristra的搜索。
@@ -96,11 +96,14 @@ aristra logs -n 200     # the runtime's log; -f follows it
 ## 审批
 
 <AccordionGroup>
+  <Accordion title="没有“don't ask again”选项">
+    只有当同样的命令以后可以无需询问就运行时，Aristra才会提供它。改动受保护文件的命令，或Aristra无法确切理解的命令，每次都会询问，审批中会说明这一点。
+  </Accordion>
   <Accordion title="审批消失了">
     另一个使用端先回复了它，或者它在30分钟后超时并被拒绝。
   </Accordion>
   <Accordion title="脚本运行以状态3退出">
-    有操作请求批准，但没有人可以回复。为本次运行允许它（`--allow "shell(npm test *)"`），选择一种模式（`--permission-mode auto`），或者在你的设置中添加规则。`result.permissionDenials`会列出被拒绝的内容。
+    有操作请求批准，但没有人可以回复。为本次运行允许它（`--allow "shell(npm test *)"`），选择一种模式（`--permission-mode auto`），或者在你的设置中添加规则。`result.permissionDenials`会列出被拒绝的内容。如果你的脚本应把这样的运行当作已完成，请添加`--exit-status lenient`。
   </Accordion>
   <Accordion title="Auto模式一直在询问">
     它的审核模型在连续阻止3步或在一个对话中累计阻止20步后会暂停；批准一步会让它重新开启。`/retry`会让被阻止的步骤运行一次。

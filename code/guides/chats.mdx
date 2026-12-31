@@ -12,12 +12,12 @@ A chat is one conversation with Aristra Code: a folder, a model, a mode and its 
 | A new chat in this folder | `aristra`, or `/new` in a chat |
 | This folder's newest chat | `aristra -c` |
 | A chat by id | `aristra resume <id>`, or `aristra attach <id>` |
-| A picker | `aristra resume`, or `/resume` |
-| A list | `aristra sessions` (this folder), `--all` (every folder), `--json` |
+| A list to choose from | `aristra resume`, or `/resume`: find a chat by its name or by what was said in it, look at its end, rename or delete it |
+| A printed list | `aristra sessions` (this folder), `--all` (every folder), `--json` |
 
 A chat keeps the folder it started in, unless you move it into a [worktree](/code/guides/git#worktrees). Its id is printed when you leave a chat, by `aristra sessions`, and in the result of `aristra run --output json`.
 
-Several chats can run at once. Each runs one turn at a time: a message sent while a turn runs joins it at its next step (Enter) or waits for it to end (`/queue`).
+Several chats can run at once. Each runs one turn at a time: a message sent while a turn runs joins it at its next step (Enter) or waits for it to end (`/queue`). Until Aristra Code has read it, you can [take it back or send it now](/code/terminal#sending-while-a-turn-runs).
 
 ## Branch, fork and side questions
 
@@ -45,7 +45,7 @@ Checkpoints track changes made by Aristra Code's file tools. Changes made by com
 
 ## Titles
 
-A chat's title is written by a model while the first turn runs, or set with `/rename <title>`. `auxiliary.title` in your settings picks the model that writes titles, or `"off"` to keep the first words of your message.
+A chat's title is written by a model while the first turn runs, or set with `/rename <title>`. The small model of the chat's own source writes it, unless `auxiliary.title` in your settings names another, or is `"off"` to keep the first words of your message.
 
 ## Export and delete
 

@@ -12,7 +12,7 @@ Chaque chat fonctionne sur un modèle provenant d'une **source**, et chaque sour
 | Vous, avec votre propre clé | your key | Une clé de fournisseur que vous avez ajoutée, un endpoint personnalisé |
 | Personne | this computer (**This Mac** dans Aristra Desktop) | Ollama, LM Studio, un endpoint personnalisé sur votre ordinateur ou votre réseau |
 
-Chaque chat nécessite une connexion à Aristra, quelle que soit sa source : votre compte conserve votre mémoire et vos paramètres d'un appareil à l'autre. La configuration pas à pas de chaque source se trouve dans [Utiliser votre propre modèle](/fr/own-models).
+Les modèles d'Aristra nécessitent un compte Aristra. Les autres sources fonctionnent [sans compte](/fr/own-models), dans les chats sur votre ordinateur. La configuration pas à pas de chaque source se trouve dans [Utiliser votre propre modèle](/fr/own-models).
 
 ## Sources
 
@@ -27,7 +27,7 @@ Chaque chat nécessite une connexion à Aristra, quelle que soit sa source : vot
   </Accordion>
   <Accordion title="Vos propres clés de fournisseur">
     ```sh
-    aristra keys add openai        # asks for the key, hidden
+    aristra keys add openai        # asks for the key, hidden (or paste it in /model)
     aristra keys list              # which are set, never the key itself
     aristra keys remove openai
     ```
@@ -95,7 +95,7 @@ Une erreur du serveur, une surcharge ou une connexion interrompue est retentée 
 | Échec | Ce qui suit |
 |---|---|
 | Surcharge, réseau | Nouvelle tentative, puis le modèle suivant de votre liste de repli |
-| Limite de débit | Le modèle suivant de la liste ; sinon le tour échoue et indique quand la limite se réinitialise |
+| Limite de débit | Le modèle suivant de la liste ; sinon le tour s'arrête et indique quand la limite se réinitialise. Avec un forfait, ou un modèle gratuit ou local, le chat [reprend alors de lui-même](/fr/code/terminal) |
 | Déconnecté, solde épuisé | Le modèle suivant de la liste provenant d'une autre source |
 | Contexte trop long | Résumé puis nouvelle tentative |
 | Requête rejetée, autres erreurs | Le modèle suivant de votre liste de repli |
@@ -122,11 +122,11 @@ La liste de repli est `model.fallback` dans vos propres paramètres :
 Les titres, les résumés des longs chats et le filet de sécurité de la mémoire appellent aussi un modèle. Ils utilisent, dans l'ordre :
 
 1. Le vôtre, défini par `auxiliary.title`, `auxiliary.summary` et `auxiliary.memory` dans vos paramètres, chacun sous la forme `{"source": ..., "model": ...}` provenant de l'une de vos propres sources (pas `aristra`) (`auxiliary.title: "off"` garde vos premiers mots comme titre).
-2. Sur les modèles d'Aristra, le modèle d'arrière-plan d'Aristra : un modèle moins cher et plus rapide, pour les titres et le filet de sécurité de la mémoire. Les résumés utilisent le modèle du chat.
-3. Le modèle du chat.
+2. Pour les titres et le filet de sécurité de la mémoire, le petit modèle, moins cher, de la source du chat : le modèle d'arrière-plan d'Aristra avec les modèles d'Aristra, Claude Haiku avec votre clé Anthropic, et ainsi de suite.
+3. Le modèle du chat, qui rédige aussi les résumés.
 
 Sur un modèle local, les titres attendent la fin du tour. Un modèle annexe qui échoue ne fait jamais échouer le chat. Le relecteur du mode Auto a son propre modèle ; consultez [Autorisations](/fr/code/configure/permissions).
 
 ## Consommation
 
-`/usage` affiche les tokens de ce chat par modèle et qui les a payés, le taux de remplissage du contexte, et chaque forfait auquel vous êtes connecté : votre solde Aristra en dollars et sa date de renouvellement, ainsi que les limites de votre forfait ChatGPT. Il montre aussi ce qui contribue à votre consommation sur le dernier jour et la dernière semaine. `aristra run --usage-file <path>` écrit la consommation d'une exécution de script.
+`/usage` affiche ce que ce chat et ses agents ont utilisé sur chaque modèle, qui a payé et le coût approximatif, le taux de remplissage du contexte, et chaque forfait auquel vous êtes connecté : votre solde Aristra en dollars et sa date de renouvellement, ainsi que les limites de votre forfait ChatGPT. Le coût est une estimation aux prix publics des fournisseurs. Il est omis quand le prix n'est pas connu, comme pour un serveur à vous ou le forfait ChatGPT. `/usage` montre aussi ce qui contribue à votre consommation sur le dernier jour et la dernière semaine. `aristra run --usage-file <path>` écrit la consommation d'une exécution de script.

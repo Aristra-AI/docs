@@ -3,7 +3,7 @@ title: "非交互模式"
 description: "用aristra run或aristra -p从脚本和CI运行Aristra Code：运行一轮，输出文本或JSON，并返回你可以据此处理的退出状态。"
 ---
 
-`aristra run`（或`aristra -p`）运行一轮后退出。它从不等待提示：需要审批的步骤会被拒绝，模型会被告知原因，运行以状态3退出。
+`aristra run`（或`aristra -p`）运行一轮后退出。它从不等待提示：需要审批的步骤会被拒绝，模型会被告知原因，运行以状态3退出（使用`--exit-status lenient`时为0）。
 
 ```sh
 aristra run "fix the failing test"
@@ -15,17 +15,22 @@ aristra run -o stream-json --partial --permission-mode auto --allow "shell(npm t
 
 由`aristra run`开始的新对话会信任它的文件夹，所以文件夹的`.aristra`设置会生效，这与Claude Code的`-p`相同。
 
+- **模型会被告知什么**。开始之前，它会得知没有人能批准步骤或回答问题，以及哪些操作无需询问即可运行。它会完成其余的工作，并在最后说明哪些没有做。
+- **运行何时结束**。随着它那一轮结束；这一轮会一直保持，直到它启动的智能体、工作流和监视器都给出了结果，这样它们的结果就能写进回复。它不会等待后台命令、唤醒或定时提示。
+
 ## 选项
 
 | 选项 | 含义 |
 |---|---|
 | `-o, --output text\|json\|stream-json` | `text`打印最终回复。`json`打印一个`result`对象。`stream-json`在事件发生时打印它们，每行一个JSON对象（也可以写作`--output-format`） |
-| `--partial` | 与`stream-json`一起使用时，还会在写出文字时输出`delta`事件 |
+| `--partial` | 与`stream-json`一起使用时，还会输出正在写的内容：`delta`事件（文字）和`writing`事件（某个步骤涉及的文件或命令） |
 | `-m, --model <id>`, `--source <id>` | 模型及其来源。不指定时使用你的默认值 |
+| `--effort <level>` | 模型的思考强度：它支持的某个级别，例如`low`、`medium`或`high`。它不支持的级别会被拒绝，并列出它支持的级别 |
 | `--permission-mode <mode>` | `manual`（或`default`）、`acceptEdits`、`plan`、`auto`、`dontAsk`、`bypassPermissions`或`read_only` |
 | `--permission-prompts host\|none` | 需要询问的步骤发往哪里：两者都会拒绝它，因为没有人在场回答 |
 | `--allow-dangerously-skip-permissions` | 允许对话之后切换到`bypassPermissions` |
-| `--allow <rule>`, `--deny <rule>` | 只用于本次运行的权限规则，例如`shell(npm test *)`。可重复使用。任何地方的拒绝规则仍然优先 |
+| `--allow <rule>`, `--deny <rule>` | 用于本次运行及其启动的智能体的权限规则，例如`shell(npm test *)`。可重复使用。任何地方的拒绝规则仍然优先 |
+| `--exit-status strict\|lenient` | 当某一步因为没有人可以批准而被拒绝时，已完成的运行以什么状态退出：3（`strict`，默认）或0（`lenient`） |
 | `--add-dir <path>` | 对话可以工作的另一个文件夹。可重复使用 |
 | `--folder <path>` | 要工作的文件夹；默认为当前文件夹 |
 | `--plugin-dir <path>` | 只在本次运行中从文件夹或`.zip`加载插件；如果是一个包含多个插件的文件夹，会逐一加载。可重复使用。路径不存在或其中没有插件时，会在stderr上说明，运行照常进行，不加载它 |
@@ -34,17 +39,17 @@ aristra run -o stream-json --partial --permission-mode auto --allow "shell(npm t
 | `--no-session-persistence` | 不保留任何内容：运行结束时删除本次运行的对话 |
 | `-w, --worktree [name]` | 在仓库的git工作树中工作，新建或复用，之后保留 |
 | `--max-turns <n>` | 在`n`轮模型调用后结束（也可用`ARISTRA_MAX_TURNS`） |
-| `--run-budget <seconds>` | 达到这个时间的80%时，告诉智能体停止探索并交付已有的成果 |
+| `--run-budget <seconds>` | 达到这个时间的80%时，告诉智能体停止探索并交付已有的成果，并且不再等待智能体、工作流和监视器。到100%时不会强行中断任何内容 |
 | `--json-schema <schema>` | 回复必须是符合这个JSON Schema的值；它会作为`structuredOutput`返回 |
 | `--system-prompt <text>`, `--system-prompt-file <path>` | 替换新对话的Aristra系统提示词。你的`AGENTS.md`仍然生效 |
 | `--append-system-prompt <text>`, `--append-system-prompt-file <path>` | 追加到新对话系统提示词的末尾 |
 | `--agent <agent>` | 以你的某个[自定义智能体](/zh/code/guides/subagents)身份运行新对话 |
-| `--settings <file-or-json>` | 只用于本次运行的额外设置，优先于你自己的设置和项目设置 |
-| `--setting-sources <list>` | 要读取哪些设置文件：`user`、`project`、`local`，以逗号分隔；`""`表示都不读取 |
-| `--mcp-config <config>` | 本次运行使用的MCP服务器，以JSON或文件形式提供：`{"mcpServers": {...}}`。可重复使用 |
+| `--settings <file-or-json>` | 用于本次运行及其智能体的额外设置，优先于你自己的设置和项目设置 |
+| `--setting-sources <list>` | 本次运行及其智能体要读取哪些设置文件：`user`、`project`、`local`，以逗号分隔；`""`表示都不读取 |
+| `--mcp-config <config>` | 本次运行及其智能体使用的MCP服务器，以JSON或文件形式提供：`{"mcpServers": {...}}`。可重复使用 |
 | `--strict-mcp-config` | 只使用`--mcp-config`中的服务器 |
 | `--input-format stream-json` | 从stdin读取用户消息，每行一个JSON对象；每条消息开始一轮 |
-| `--usage-file <path>` | 把本次运行的token用量以JSON格式写入该文件 |
+| `--usage-file <path>` | 把本次运行的用量以JSON格式写入该文件：token、轮数、时间和大约的费用 |
 | `--no-daemon` | 使用一个独立的运行时，随运行结束而结束 |
 | `--dangerously-skip-sandbox` | 在沙箱之外运行命令。只在机器本身就是边界的地方使用：CI运行器、容器、虚拟机 |
 | `--dangerously-skip-permissions` | 以`bypassPermissions`启动。除非设置了`IS_SANDBOX=1`，否则对root用户拒绝 |
@@ -61,7 +66,14 @@ export ARISTRA_TOKEN=...   # from aristra setup-token
 aristra run --source aristra "summarize the failing tests" < test-output.txt
 ```
 
-在Aristra网站上让它对应的设备退出登录，即可撤销它。
+在Aristra网站上让它对应的设备退出登录，即可撤销它。如果`ARISTRA_TOKEN`被拒绝，运行会停止：它绝不会改用你自己的密钥。
+
+使用你自己的模型运行时不需要账户。通过stdin把服务商密钥交给任务，然后指定来源：
+
+```sh
+printf '%s\n' "$ANTHROPIC_API_KEY" | aristra keys add anthropic
+aristra run --source anthropic "summarize the failing tests" < test-output.txt
+```
 
 <Warning>
 在CI中没有人可以批准步骤。请用`--allow`精确允许任务所需的操作，或者用`--permission-mode auto`让Aristra的审核模型来决定，并检查退出状态。
@@ -74,8 +86,10 @@ aristra run --source aristra "summarize the failing tests" < test-output.txt
 | 0 | 这一轮已完成 |
 | 1 | 失败：出错、无法访问运行时、达到`--max-turns`，或者没有符合`--json-schema`的值 |
 | 2 | 用法错误：未知选项、没有提示词 |
-| 3 | 已完成，但至少有一步因为没有人可以批准而被拒绝 |
+| 3 | 已完成，但至少有一步因为没有人可以批准而被拒绝。使用`--exit-status lenient`时为0 |
 | 130 | 被Ctrl+C停止 |
+
+默认使用`strict`，这样没能完成全部要求的运行就不会被当作已完成。使用`lenient`时则会；无论哪种方式，`result.unanswered`和`result.permissionDenials`的内容都相同。
 
 使用`--permission-mode dontAsk`时，原本需要询问的操作会被拒绝且不计入，所以状态仍为0。
 
@@ -106,7 +120,7 @@ aristra run --source aristra "summarize the failing tests" < test-output.txt
     `payer`为`aristra_credits`（你的Aristra余额；为兼容脚本保留了这个名称）、`own_key`、`subscription`、`local`或`none`。
   </Accordion>
   <Accordion title="item：这一轮中某项内容已完成">
-    `item.kind`为`user`、`reply`、`reasoning`、`step`、`notice`或`compaction`。步骤包含它的`tool`、`type`、`title`、`status`、`output`、`durationMs`、它做出的文件改动`changes`、`attachments`（输出较长时的完整输出），在Auto模式下还有审核模型的`review`。
+    `item.kind`为`user`、`reply`、`reasoning`、`step`、`notice`或`compaction`。`notification`为true的`user`条目，是本次运行的某个智能体、工作流或监视器报告的内容。步骤包含它的`tool`、`type`、`title`、`status`、`output`、`durationMs`、它做出的文件改动`changes`、`attachments`（输出较长时的完整输出），在Auto模式下还有审核模型的`review`。
 
     ```json
     {"schema":"aristra.run.v1","type":"item","item":{"kind":"step","id":"itm_51a2…","tool":"shell","type":"command","title":"npm test","status":"completed","output":"Tests: 42 passed","durationMs":5120}}
@@ -117,6 +131,13 @@ aristra run --source aristra "summarize the failing tests" < test-output.txt
 
     ```json
     {"schema":"aristra.run.v1","type":"delta","item":"itm_9c0e…","stream":"text","text":"The test failed because "}
+    ```
+  </Accordion>
+  <Accordion title="writing：正在写的文件或命令（使用--partial时）">
+    当写一个步骤的时间达到半秒时发送，此后每秒最多两次。`tool`是该步骤的工具，`path`是模型说出文件名之后的文件，`chars`是这次回复到目前为止包含多少个字符的步骤内容。如果服务商在最后才一次性发送整个步骤（例如Gemini），则不会有此事件。
+
+    ```json
+    {"schema":"aristra.run.v1","type":"writing","tool":"write_file","path":"docs/notes.md","chars":1840}
     ```
   </Accordion>
   <Accordion title="approval：需要询问的步骤，以及它是如何决定的">
@@ -132,7 +153,7 @@ aristra run --source aristra "summarize the failing tests" < test-output.txt
   </Accordion>
   <Accordion title="result：最后一个事件（使用--output json时唯一的一行）">
     ```json
-    {"schema":"aristra.run.v1","type":"result","status":"completed","exitCode":0,"session":"ses_8f1c…","turn":"trn_2d4a…","result":"The test now passes: …","usage":{"input":18234,"output":912,"cached":12000,"cacheWrite":0,"reasoning":256},"payer":"aristra_credits","durationMs":48211,"unanswered":0,"permissionDenials":[]}
+    {"schema":"aristra.run.v1","type":"result","status":"completed","exitCode":0,"session":"ses_8f1c…","turn":"trn_2d4a…","result":"The test now passes: …","usage":{"input":6234,"output":912,"cached":12000,"cacheWrite":0,"reasoning":256},"payer":"aristra_credits","rounds":3,"costUsd":0.018375,"models":[{"source":"aristra","model":"gemini-helium","payer":"aristra_credits","calls":4,"failed":0,"usage":{"input":6810,"output":968,"cached":12000,"cacheWrite":0,"reasoning":256},"costUsd":0.018375}],"durationMs":48211,"firstTextMs":2140,"unanswered":0,"permissionDenials":[]}
     ```
 
     | 字段 | 含义 |
@@ -141,11 +162,15 @@ aristra run --source aristra "summarize the failing tests" < test-output.txt
     | `exitCode` | 进程的退出状态 |
     | `session`, `turn` | ID，用于`--resume`和`aristra attach` |
     | `result` | 最终回复 |
-    | `usage` | token数：`input`、`output`、`cached`、`cacheWrite`、`reasoning` |
+    | `usage` | 这一轮自己的模型调用所用的token，每个只计一次：`input`（首次读取）、`cached`（从服务商的缓存中再次读取）、`cacheWrite`（写入该缓存）和`output`（写出的内容，包括思考；`reasoning`说明其中有多少是思考） |
+    | `rounds` | 这一轮向模型提问并得到回答的次数 |
+    | `costUsd` | 整次运行的大约费用，以美元计，按服务商标价计算。价格未知时不提供，例如你自己的模型服务器或ChatGPT套餐 |
+    | `models` | 每个模型的用量，包括本次运行的智能体和附带调用：`source`、`model`、`payer`、`calls`、`failed`、`usage`和`costUsd` |
     | `unanswered` | 因为没有人可以批准而被拒绝的步骤数 |
     | `permissionDenials` | 每个被拒绝的步骤：`step`、`tool`、`title`、`reason` |
     | `payer` | 由谁付费 |
     | `durationMs` | 这一轮运行了多长时间 |
+    | `firstTextMs` | 到回复的第一个字出现所用的时间 |
     | `error` | 失败或停止的原因 |
     | `errorKind` | 当模型调用导致失败时：`auth`、`entitlement`、`rate_limited`、`overloaded`、`context_overflow`、`invalid_request`、`network`、`refused`或`unknown` |
     | `retryAt` | 服务商表示可以再次请求的时间（Unix毫秒） |

@@ -3,7 +3,7 @@ title: "Commandes"
 description: "Toutes les commandes que vous pouvez taper dans Aristra Code dans le terminal, de /help à /remote-control."
 ---
 
-Dans le terminal, tapez `/` au début de la zone de saisie pour ouvrir le menu des commandes : les commandes et vos [skills](/fr/code/extend/skills), filtrés au fil de la saisie. Up et Down choisissent, Tab complète, Enter exécute (une commande qui nécessite un argument attend que vous en tapiez un), et Esc ferme le menu et efface la zone de saisie. Une commande inconnue n'est pas envoyée. Pour envoyer un message qui commence par `/`, commencez-le par une espace.
+Dans le terminal, tapez `/` au début de la zone de saisie pour ouvrir le menu des commandes : les commandes et vos [skills](/fr/code/extend/skills), filtrés au fil de la saisie. Up et Down choisissent, Tab complète, Enter exécute (une commande qui nécessite un argument attend que vous en tapiez un), et Esc ferme le menu et efface la zone de saisie. Une commande inconnue n'est pas envoyée, et une faute de frappe est signalée : « Did you mean /model? » Pour envoyer un message qui commence par `/`, commencez-le par une espace.
 
 Le menu `/` d'Aristra Desktop a sa propre liste courte ; consultez [L'onglet Code de Desktop](/fr/code/desktop). Pour les sous-commandes et les options d'`aristra`, consultez la [référence du CLI](/fr/code/reference/cli).
 
@@ -12,7 +12,7 @@ Le menu `/` d'Aristra Desktop a sa propre liste courte ; consultez [L'onglet Cod
 | Commande | Effet |
 |---|---|
 | `/new` (ou `/clear`, `/reset`) | Démarrer un nouveau chat dans ce dossier |
-| `/resume` | Revenir à un chat précédent |
+| `/resume` | Revenir à un chat précédent : trouvez-le par son nom ou par ce qui s'y est dit, regardez sa fin, renommez-le ou supprimez-le |
 | `/search <words>` | Chercher des mots dans les messages de tous les chats de cet ordinateur. `/search #2` ouvre le chat du deuxième résultat |
 | `/rename <title>` | Renommer ce chat |
 | `/branch [name]` | Copier ce chat tel qu'il est dans un nouveau chat et continuer dans la copie |
@@ -88,10 +88,11 @@ Consultez [Travail en arrière-plan](/fr/code/guides/background).
 
 | Commande | Effet |
 |---|---|
-| `/help` | Toutes les commandes, vos skills et les raccourcis |
+| `/help` | Comment utiliser Aristra, vos raccourcis actuels, toutes les commandes et vos skills |
 | `/status` | Votre compte et son forfait, le runtime et les sources de modèles |
-| `/usage` | Les tokens utilisés par ce chat et qui les a payés, votre solde Aristra en dollars et les limites de vos forfaits, et ce qui contribue à votre consommation. Sans forfait Aristra, ce qui paie quoi |
-| `/config` | Vos paramètres en vigueur, et le fichier d'où vient chacun |
+| `/usage` | Les tokens utilisés par ce chat et ses agents, sur quels modèles, qui a payé et le coût approximatif, votre solde Aristra en dollars et les limites de vos forfaits, et ce qui contribue à votre consommation. Sans forfait Aristra, ce qui paie quoi |
+| `/config [<words> \| <key>=<value>]` | Les paramètres que l'on change le plus : tapez pour en trouver un, changez-le avec Enter ou les flèches, et il est enregistré aussitôt dans votre propre fichier. `<words>` l'ouvre sur une recherche, et `<key>=<value>` définit n'importe quel paramètre |
+| `/theme` | Choisir les couleurs, chacune montrée sur un exemple |
 | `/login [code]`, `/logout` | Se connecter à Aristra (`code` : avec un code, sur un autre appareil), ou se déconnecter sur cet ordinateur |
 | `/remote-control [off]` (ou `/rc`) | Poursuivre ce chat sur votre téléphone et le web. Inclus avec un forfait. Consultez [Remote Control](/fr/code/remote-control) |
 | `/remote-control computer [on\|off]` | Permettre au web et à votre téléphone de démarrer des chats sur cet ordinateur. Désactivé par défaut |

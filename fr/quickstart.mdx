@@ -5,7 +5,7 @@ description: "Créez votre compte Aristra, lancez votre premier chat sur le web,
 
 <div className="aristra-band aristra-band-meadow" aria-hidden="true"></div>
 
-Ce guide vous mène de l'absence de compte à un premier chat, puis à Aristra sur votre Mac et sur votre téléphone. [Se connecter](/fr/quickstart) donne les étapes pour chaque point d'entrée. Pour commencer plutôt par du code dans un terminal, consultez le [démarrage rapide d'Aristra Code](/fr/code/quickstart).
+Ce guide vous mène de l'absence de compte à un premier chat, puis à Aristra sur votre Mac et sur votre téléphone. Sur votre propre ordinateur, Aristra fonctionne aussi [sans compte](/fr/own-models), avec un modèle à vous. [Se connecter](/fr/quickstart) donne les étapes pour chaque point d'entrée. Pour commencer plutôt par du code dans un terminal, consultez le [démarrage rapide d'Aristra Code](/fr/code/quickstart).
 
 <Steps>
   <Step title="Créez votre compte">
@@ -39,7 +39,7 @@ Ce guide vous mène de l'absence de compte à un premier chat, puis à Aristra s
 
     L'app a deux onglets. **Chat** contient les mêmes chats que le site web. **Code** est Aristra Code, pour travailler dans des dossiers de votre Mac. Consultez [Aristra Desktop](/fr/surfaces/desktop).
 
-    Sur votre Mac, Aristra peut aussi fonctionner avec votre forfait ChatGPT, votre propre clé API ou un modèle sur votre ordinateur, comme Ollama. Consultez [Utiliser votre propre modèle](/fr/own-models).
+    Sur votre Mac, Aristra peut aussi fonctionner avec votre forfait ChatGPT, votre propre clé API ou un modèle sur votre ordinateur, comme Ollama, avec ou sans compte. Consultez [Utiliser votre propre modèle](/fr/own-models).
   </Step>
 
   <Step title="Utilisez-le sur votre téléphone">
@@ -77,7 +77,7 @@ Aristra Desktop, le terminal et vos éditeurs partagent une seule connexion sur 
   </Tab>
 
   <Tab title="Aristra Desktop">
-    Aristra Desktop s'ouvre sur **Sign in to Aristra** tant que vous n'êtes pas connecté. Si vous n'avez pas encore de compte, **Create an account** ouvre la page d'inscription dans votre navigateur.
+    La première fois, Aristra Desktop s'ouvre sur **Welcome to Aristra**. Si vous n'avez pas encore de compte, **Create an account** ouvre la page d'inscription dans votre navigateur, et **Use your own model** démarre sans compte ; le menu en bas à gauche de la barre latérale propose **Sign in to Aristra** pour plus tard.
 
     **Dans votre navigateur**
 
@@ -100,7 +100,7 @@ Aristra Desktop, le terminal et vos éditeurs partagent une seule connexion sur 
   </Tab>
 
   <Tab title="Terminal">
-    Installez d'abord Aristra Code : consultez le [démarrage rapide d'Aristra Code](/fr/code/quickstart). La première fois que vous lancez `aristra` sans être connecté, il vous demande de vous connecter. Vous pouvez aussi vous connecter à tout moment :
+    Installez d'abord Aristra Code : consultez le [démarrage rapide d'Aristra Code](/fr/code/quickstart). La première fois que vous lancez `aristra`, il vous demande comment vous voulez commencer : **Sign in to Aristra**, ou **Use your own model**, qui ne nécessite aucun compte. Vous pouvez aussi vous connecter à tout moment :
 
     ```sh
     aristra login
@@ -136,7 +136,7 @@ Aristra Desktop, le terminal et vos éditeurs partagent une seule connexion sur 
   <Tab title="Éditeurs">
     Zed et les autres éditeurs qui parlent l'Agent Client Protocol exécutent Aristra Code avec `aristra acp`. Ajoutez-le d'abord à votre éditeur : consultez [Éditeurs](/fr/code/editors).
 
-    1. Démarrez un fil Aristra dans le panneau d'agent de l'éditeur. Si cet ordinateur n'est pas encore connecté, l'éditeur vous demande de vous connecter.
+    1. Démarrez un fil Aristra dans le panneau d'agent de l'éditeur. Si cet ordinateur n'est pas connecté et n'a pas de modèle à lui, l'éditeur vous demande de vous connecter.
     2. Choisissez **Sign in to Aristra**. Votre navigateur ouvre la page **Authorize Aristra**.
     3. Vérifiez les lignes **Computer** et **Account**, puis choisissez **Approve**. L'éditeur continue.
 
@@ -171,7 +171,7 @@ Un ordinateur connecté le reste tant que vous l'utilisez. Un ordinateur inutili
 | Tous les ordinateurs d'un coup | Dans Aristra Desktop, **Settings › Account › Sign out all**. Tous les ordinateurs et les jetons de script se déconnectent, ce Mac compris. Votre ordinateur cloud et vos sessions web restent tels quels |
 | Votre forfait ChatGPT | `aristra logout chatgpt` dans un terminal (ou `/logout chatgpt` dans un chat), ou **Sign out** sur **ChatGPT plan** dans **Settings › Models** d'Aristra Desktop. Aristra reste connecté |
 
-Se déconnecter d'Aristra conserve votre connexion ChatGPT et vos clés API sur cet ordinateur. Les chats d'un ordinateur réapparaissent quand le même compte se reconnecte.
+Se déconnecter d'Aristra conserve votre connexion ChatGPT et vos clés API sur cet ordinateur. Les chats du compte présents sur cet ordinateur sont mis de côté, et réapparaissent quand le même compte se reconnecte. En attendant, vous pouvez continuer avec un modèle à vous.
 
 ### Si la connexion ne fonctionne pas
 

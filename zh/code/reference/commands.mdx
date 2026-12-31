@@ -3,7 +3,7 @@ title: "命令"
 description: "你可以在终端的Aristra Code中输入的所有命令，从/help到/remote-control。"
 ---
 
-在终端中，在输入框开头输入`/`即可打开命令菜单：其中包括命令和你的[技能](/zh/code/extend/skills)，会随着你的输入进行筛选。Up和Down用于选择，Tab补全，Enter运行（需要参数的命令会等你输入参数），Esc关闭菜单并清空输入框。未知的命令不会被发送。如果要发送一条以`/`开头的消息，请在开头加一个空格。
+在终端中，在输入框开头输入`/`即可打开命令菜单：其中包括命令和你的[技能](/zh/code/extend/skills)，会随着你的输入进行筛选。Up和Down用于选择，Tab补全，Enter运行（需要参数的命令会等你输入参数），Esc关闭菜单并清空输入框。未知的命令不会被发送，手误会得到提示：“Did you mean /model?”如果要发送一条以`/`开头的消息，请在开头加一个空格。
 
 Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code标签页](/zh/code/desktop)。对于`aristra`子命令和参数，参见[CLI参考](/zh/code/reference/cli)。
 
@@ -12,7 +12,7 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 | 命令 | 作用 |
 |---|---|
 | `/new`（或`/clear`、`/reset`） | 在这个文件夹中开始新对话 |
-| `/resume` | 回到之前的对话 |
+| `/resume` | 回到之前的对话：按名称或对话中说过的内容查找，查看它的末尾，重命名或删除它 |
 | `/search <words>` | 在这台电脑上所有对话的消息中查找文字。`/search #2`会打开第二个结果所在的对话 |
 | `/rename <title>` | 重命名这个对话 |
 | `/branch [name]` | 把这个对话按当前状态复制为一个新对话，并在副本中继续 |
@@ -88,10 +88,11 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 
 | 命令 | 作用 |
 |---|---|
-| `/help` | 所有命令、你的技能和快捷键 |
+| `/help` | 如何使用Aristra、你当前的快捷键、所有命令和你的技能 |
 | `/status` | 你的账户及其套餐、运行时和模型来源 |
-| `/usage` | 这个对话使用的token以及由谁付费、你以美元计的Aristra余额和你的套餐限额，以及哪些内容占用了你的用量。没有Aristra套餐时，显示各项费用由什么支付 |
-| `/config` | 当前生效的设置，以及每项来自哪个文件 |
+| `/usage` | 这个对话及其智能体使用的token、用在哪些模型上、由谁付费以及大约花了多少钱，你以美元计的Aristra余额和你的套餐限额，以及哪些内容占用了你的用量。没有Aristra套餐时，显示各项费用由什么支付 |
+| `/config [<words> \| <key>=<value>]` | 人们常改的设置：输入文字即可查找，用Enter或方向键修改，修改会立即保存到你自己的文件中。`<words>`会打开它并直接搜索，`<key>=<value>`可以设置任何一项 |
+| `/theme` | 选择颜色，每种都会用示例展示 |
 | `/login [code]`, `/logout` | 登录Aristra（`code`：使用验证码，在另一台设备上），或在这台电脑上退出登录 |
 | `/remote-control [off]`（或`/rc`） | 在手机和网页版上继续这个对话。随套餐提供。参见[Remote Control](/zh/code/remote-control) |
 | `/remote-control computer [on\|off]` | 允许网页版和手机在这台电脑上开始对话。默认关闭 |

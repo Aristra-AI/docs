@@ -39,4 +39,4 @@ Starting a new chat for a new task is the cheapest way to keep context small. Wh
 
 ## Who writes the summary
 
-Your summary model, if you set one (`auxiliary.summary`), else the chat's own model, which writes the summary inside the chat so it reuses the chat's prompt cache. See [Models](/code/configure/models#models-for-work-around-a-chat).
+Your summary model, if you set one (`auxiliary.summary`), else the chat's own model, never a smaller one, which writes the summary inside the chat so it reuses the chat's prompt cache. See [Models](/code/configure/models#models-for-work-around-a-chat).

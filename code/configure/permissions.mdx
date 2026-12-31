@@ -54,7 +54,9 @@ A rule is `tool` or `tool(specifier)`. Claude Code's tool names work too (`Bash(
 
 - **Path patterns** use gitignore style: `//abs/path` from the root, `~/path` from your home folder, `/path` from the project folder in a project's settings, or from `~/.aristra` in yours, anything else from the chat's folder. `**` crosses folders, `*` does not.
 - **Compound commands** (`;`, `&&`, `|`, redirections): an allow rule must cover each part; a deny or ask rule matching any part is enough. Wrappers such as `timeout` and `nohup` are looked through. A loop or a condition (`for`, `while`, `if`) is checked as the commands inside it.
-- **A deny anywhere beats an allow anywhere.**
+- **Read-only commands** (`ls`, `cat`, `git status`, `grep` and so on) run without asking, with a wildcard too when every file it stands for may be read: `cat src/*.ts`.
+- **A deny anywhere beats an allow anywhere.** Every path a command names is checked, and the strictest answer counts.
+- **A `read` deny rule holds for the files commands read** as well, in every mode, Bypass included: inside brackets, `$(...)` and loops, after a `cd`, through a link, and for what `cp`, `mv` and `sed` take in. It doesn't see inside a program: `grep -r` over a folder reads what is in it, and a script opens what it wants once it may run. To keep a file from every command, turn on the [sandbox](/code/configure/sandbox), which holds the same rules.
 
 `aristra doctor` and `/config` point out rules that can't be read or can never apply.
 
@@ -93,9 +95,10 @@ When a call asks, every open surface shows it with what it would do and why it a
 | Answer | Effect |
 |---|---|
 | **Yes** | This call runs |
-| **Yes, and don't ask again for** `rule` | Saves the rule (editable first, for commands) to the folder's `settings.local.json` |
+| **Yes, and don't ask again for** `rule` | Saves the rule (editable first, for commands) to the folder's `settings.local.json`. Offered only when the same command would then run without asking |
 | **Yes, and don't ask again for** `X, Y, and Z` **commands in** `folder` | For a command of several parts: saves a rule for each part, every one named in the answer |
-| **Yes, allow reading from** `X/` | Lets the chat read that folder for the rest of the chat |
+| **Yes, allow reading from** `X/` **for this session** | Lets the chat read that folder for the rest of the chat |
+| **Yes, and allow edits in** `X/` **for this session** | For a command that writes outside the chat's folders: adds that folder to the chat. The answer names whatever else it allows |
 | **Yes, and don't ask again for** `host` | For a sandboxed command reaching a new host: saves `web_fetch(domain:host)` |
 | **Yes, and switch to accept edits** | Switches the chat to Accept edits |
 | **Yes, allow all edits in** `X/` **during this session** | Adds that folder to the chat and switches it to Accept edits |
@@ -115,7 +118,7 @@ Aristra Code enters plan mode itself for a task worth planning, or you choose it
 - **Yes, manually approve edits:** leaves for Manual.
 - **Tell Aristra what to change:** it revises the plan.
 
-Ctrl+G opens the plan in your editor; what you save is the plan you approve.
+In the terminal, the plan is written into the chat, and the approval under it ("Ready to code?") starts on **Yes, manually approve edits**. Ctrl+G opens the plan in your editor; what you save is the plan you approve.
 
 ## Auto mode's reviewer
 

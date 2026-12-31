@@ -43,6 +43,10 @@ Aristra Code は、ポリシーを持つ最初のソースを読み込みます�
 - **許可ルール**は、すべてのフォルダーで、ユーザーのルールと同じように扱われます。
 - **`permissions.allowManagedPermissionRulesOnly: true`** にすると、ポリシーのルールだけが有効になります。その場合、承認には Yes と No だけが表示されます。
 
+## サインイン
+
+- **`requireSignIn: true`**：誰かが Aristra にサインインするまで、このコンピューターでは何も実行されません。設定しない場合は、[自分のモデルをアカウントなしで](/ja/own-models)使えます。
+
 ## モード
 
 - **`permissions.disableAutoMode: "disable"`** は、すべての場所で Auto モードをオフにします。既定のモードが Auto の新しいチャットは Manual で始まり、すでに Auto のチャットは、次のターンから通知とともに確認を求めるようになります。

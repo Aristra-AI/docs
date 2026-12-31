@@ -23,7 +23,7 @@ aristra <command> ...
 | `-h`、`--help` | サブコマンドを一覧表示します |
 | `--help-agent` | 対話モードのオプションを一覧表示します |
 
-サブコマンドは、成功すると `0`、失敗すると `1`（メッセージは標準エラー出力）、使い方の誤りでは `2` で終了します。`aristra run` では `3` と `130` が加わります。[非対話モード](/ja/code/non-interactive)を参照してください。`aristra serve` はランタイム自体のステータスで終了します（`3`：このホームですでにランタイムが動いている）。`aristra` は、「No, exit」の場合と同じく、初回の画面を抜けると `130` で終了します。
+サブコマンドは、成功すると `0`、失敗すると `1`（メッセージは標準エラー出力）、使い方の誤りでは `2` で終了します。`aristra run` では `3`（`--exit-status lenient` の場合は `0`）と `130` が加わります。[非対話モード](/ja/code/non-interactive)を参照してください。`aristra serve` はランタイム自体のステータスで終了します（`3`：このホームですでにランタイムが動いている）。`aristra` は、「No, exit」の場合と同じく、初回の画面を抜けると `130` で終了します。
 
 ## チャットを始める
 
@@ -39,6 +39,7 @@ aristra attach <id>
 | `-r`、`--resume <id>` | 指定したチャットを続けます |
 | `-m`、`--model <id>` | チャットのモデル |
 | `--source <id>` | モデルの提供元。`aristra`、`chatgpt`、`openai`、`anthropic`、`gemini`、`ollama`、`lmstudio`、`custom` など |
+| `--effort <level>` | モデルがどの程度深く考えるか。`low`、`medium`、`high` など、モデルが対応するレベルを指定します。対応していないレベルは拒否され、対応しているレベルが示されます |
 | `--agent <agent>` | チャットを、自分の[カスタムエージェント](/ja/code/guides/subagents)の 1 つとして実行します |
 | `-w`、`--worktree [name]` | git のワークツリーで作業します。[ワークツリー](/ja/code/guides/git)を参照してください |
 | `--permission-mode <mode>` | 開始時のモード。`manual`（または `default`）、`acceptEdits`、`plan`、`auto`、`dontAsk`、`bypassPermissions`、`read_only` |
@@ -47,16 +48,17 @@ aristra attach <id>
 | `--add-dir <path>` | チャットが作業してよい追加のフォルダー。繰り返し指定できます |
 | `--plugin-dir <path>` | このチャットに限り、フォルダーか `.zip` からプラグインを読み込みます。繰り返し指定できます。存在しないパスや、プラグインのないパスはチャットで知らされ、チャットはそれなしで開きます |
 | `--fullscreen` | この起動に限り、フルスクリーンレンダラーを使います |
+| `--ax-screen-reader` | 今回だけ[スクリーンリーダー向け](/ja/code/terminal)に起動します。飾りのないテキストを 1 行ずつ表示します |
 | `--folder <path>` | 作業するフォルダー |
 | `--cloud` | Aristra のクラウドエージェントが実行する[クラウドチャット](/ja/code/cloud-chats) |
 | `--incognito` | `--cloud` と一緒に使うと、アカウントの一覧に含めません |
 | `--project <name>` | `--cloud` と一緒に使うと、そのプロジェクトでチャットを始めます |
-| `--repo <owner/name[@branch]>` | その GitHub リポジトリで[クラウドセッション](/ja/code/cloud-sessions)を始めます。デフォルトブランチか、`@` のあとのブランチから始まります。`--cloud`、`--folder`、`--source`、`--worktree`、`--resume`、`--continue`、`--add-dir`、`--plugin-dir`、`--agent`、`--permission-mode`、`--dangerously-skip-permissions`、`--allow-dangerously-skip-permissions`、`--remote`、`--computer` とは一緒に使えません |
+| `--repo <owner/name[@branch]>` | その GitHub リポジトリで[クラウドセッション](/ja/code/cloud-sessions)を始めます。デフォルトブランチか、`@` のあとのブランチから始まります。`--cloud`、`--folder`、`--source`、`--effort`、`--worktree`、`--resume`、`--continue`、`--add-dir`、`--plugin-dir`、`--agent`、`--permission-mode`、`--dangerously-skip-permissions`、`--allow-dangerously-skip-permissions`、`--remote`、`--computer` とは一緒に使えません |
 | `--environment <name>` | `--repo` と一緒に使うと、セッションが始まる[クラウド環境](/ja/code/cloud-environments)を指定します。指定しなければ、リポジトリが最後に使った環境、それもなければ Default を使います |
 
 ID を指定せずに `aristra resume` を実行すると、選択画面が開きます。`aristra resume <id>` と `aristra attach <id>` は、チャットがアイドル状態、実行中、承認待ちのいずれであっても、そのチャットを開きます。
 
-既存のチャット（`--continue`、`--resume`、または選んだチャット）も、新しいチャットと同じように、一緒に指定したオプションを受け取ります。権限モード（`--permission-mode`、`--dangerously-skip-permissions`）、`--allow-dangerously-skip-permissions`、`--model`（`--source` で別のものを指定しない限り、チャット自身のソースから）、`--plugin-dir`（チャット自身のプラグインの代わりに）、`--add-dir` です。これらはまとめて反映されるか、まったく反映されないかのどちらかです。存在しないフォルダーなど、チャットが受け取れないオプションがあると、アプリは理由を示して終了し、何も送信されません。`--agent` は新しいチャットにだけ適用されます。チャットは開始時のエージェントのままです。
+既存のチャット（`--continue`、`--resume`、または選んだチャット）も、新しいチャットと同じように、一緒に指定したオプションを受け取ります。権限モード（`--permission-mode`、`--dangerously-skip-permissions`）、`--allow-dangerously-skip-permissions`、`--model`（`--source` で別のものを指定しない限り、チャット自身のソースから）、`--effort`、`--plugin-dir`（チャット自身のプラグインの代わりに）、`--add-dir` です。これらはまとめて反映されるか、まったく反映されないかのどちらかです。存在しないフォルダーなど、チャットが受け取れないオプションがあると、アプリは理由を示して終了し、何も送信されません。`--agent` は新しいチャットにだけ適用されます。チャットは開始時のエージェントのままです。
 
 ## 非対話の実行
 
@@ -106,9 +108,9 @@ aristra pull <session> [--folder <path>]
 | コマンド | 動作 |
 |---|---|
 | `aristra login [--device-code \| --browser]` | ブラウザーかコードでサインインします（SSH 経由やブラウザーがない場合は、コードが既定です）。ブラウザーでのサインインを待っている間に c を押すと、代わりにコードを使えます |
-| `aristra logout` | サインアウトし、このコンピューターをアカウントから外します |
+| `aristra logout` | サインアウトし、このコンピューターをアカウントから外します。このコンピューターにあるアカウントのチャットは、再びサインインするまでしまわれます。その間は自分のモデルで続けられます |
 | `aristra setup-token [--name <name>]` | 1 年間、Aristra の残高でモデルを実行できる CI 用のトークンを表示します。[CI で使う](/ja/code/non-interactive)を参照してください |
-| `aristra status [--json]` | アカウント、ランタイム、モデルのソース |
+| `aristra status [--json]` | アカウント（またはアカウントなしで使っていること）、ランタイム、モデルのソース |
 
 ## モデルとキー
 

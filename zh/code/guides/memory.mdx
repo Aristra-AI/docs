@@ -66,7 +66,7 @@ See @docs/testing.md for how to run the test suites.
 
 ## 文件中的记忆
 
-你账户的记忆需要你登录：未登录时，Aristra Code不会保留关于你的任何记忆。设为**Kept on the computer only**的[云电脑](/zh/surfaces/cloud-computer)则会把记忆保存在它自己磁盘上的文件中：
+你账户的记忆需要你登录。没有账户时，以及在设为**Kept on the computer only**的[云电脑](/zh/surfaces/cloud-computer)上，Aristra Code会改为把记忆保存在那台电脑上的文件中：
 
 ```text
 ~/.aristra/memory/
@@ -76,6 +76,8 @@ See @docs/testing.md for how to run the test suites.
 ```
 
 每个对话都会读取索引以及有帮助的笔记，Aristra Code会像处理任何文件一样编写和修正它们。你也可以自己阅读和编辑它们。它们留在那台电脑上：不会发送任何内容到你的账户。
+
+如果你在没有账户的情况下用过一段时间后再登录，Aristra会先询问，再把这些笔记添加到你账户的记忆中。如果你选择不添加，它们会留在这台电脑上。
 
 在每个账户都有记忆功能之前就用文件保存记忆的电脑，会在它第一次以登录状态开始对话时，把这些笔记导入你账户的记忆中（第一天最多500条）。
 

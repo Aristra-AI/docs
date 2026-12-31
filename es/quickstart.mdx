@@ -5,7 +5,7 @@ description: "Crea tu cuenta de Aristra, inicia tu primer chat en la web, inicia
 
 <div className="aristra-band aristra-band-meadow" aria-hidden="true"></div>
 
-Esta guía te lleva de no tener cuenta a un primer chat, y después a Aristra en tu Mac y en tu teléfono. [Iniciar sesión](/es/quickstart) tiene los pasos para cada forma de entrar. Para empezar con código en una terminal, consulta el [inicio rápido de Aristra Code](/es/code/quickstart).
+Esta guía te lleva de no tener cuenta a un primer chat, y después a Aristra en tu Mac y en tu teléfono. En tu propia computadora, Aristra también funciona [sin cuenta](/es/own-models), con un modelo tuyo. [Iniciar sesión](/es/quickstart) tiene los pasos para cada forma de entrar. Para empezar con código en una terminal, consulta el [inicio rápido de Aristra Code](/es/code/quickstart).
 
 <Steps>
   <Step title="Crea tu cuenta">
@@ -39,7 +39,7 @@ Esta guía te lleva de no tener cuenta a un primer chat, y después a Aristra en
 
     La app tiene dos pestañas. **Chat** tiene los mismos chats que el sitio web. **Code** es Aristra Code, para trabajar en carpetas de tu Mac. Consulta [Aristra Desktop](/es/surfaces/desktop).
 
-    En tu Mac, Aristra también puede funcionar con tu plan de ChatGPT, tu propia clave de API o un modelo en tu computadora, como Ollama. Consulta [Usar tu propio modelo](/es/own-models).
+    En tu Mac, Aristra también puede funcionar con tu plan de ChatGPT, tu propia clave de API o un modelo en tu computadora, como Ollama, con o sin cuenta. Consulta [Usar tu propio modelo](/es/own-models).
   </Step>
 
   <Step title="Úsalo en tu teléfono">
@@ -77,7 +77,7 @@ Aristra Desktop, la terminal y tus editores en una misma computadora comparten u
   </Tab>
 
   <Tab title="Aristra Desktop">
-    Aristra Desktop se abre en **Sign in to Aristra** hasta que inicias sesión. Si todavía no tienes cuenta, **Create an account** abre la página de registro en tu navegador.
+    La primera vez, Aristra Desktop se abre en **Welcome to Aristra**. Si todavía no tienes cuenta, **Create an account** abre la página de registro en tu navegador, y **Use your own model** empieza sin ella; el menú de la parte inferior izquierda de la barra lateral tiene **Sign in to Aristra** para más adelante.
 
     **En tu navegador**
 
@@ -100,7 +100,7 @@ Aristra Desktop, la terminal y tus editores en una misma computadora comparten u
   </Tab>
 
   <Tab title="Terminal">
-    Primero instala Aristra Code: consulta el [inicio rápido de Aristra Code](/es/code/quickstart). La primera vez que ejecutas `aristra` sin sesión iniciada, te pide que inicies sesión. También puedes iniciar sesión en cualquier momento:
+    Primero instala Aristra Code: consulta el [inicio rápido de Aristra Code](/es/code/quickstart). La primera vez que ejecutas `aristra`, te pregunta cómo quieres empezar: **Sign in to Aristra**, o **Use your own model**, que no necesita cuenta. También puedes iniciar sesión en cualquier momento:
 
     ```sh
     aristra login
@@ -136,7 +136,7 @@ Aristra Desktop, la terminal y tus editores en una misma computadora comparten u
   <Tab title="Editores">
     Zed y otros editores compatibles con el Agent Client Protocol ejecutan Aristra Code con `aristra acp`. Primero añádelo a tu editor: consulta [Editores](/es/code/editors).
 
-    1. Inicia un hilo de Aristra en el panel del agente del editor. Si esta computadora todavía no tiene la sesión iniciada, el editor te pide que inicies sesión.
+    1. Inicia un hilo de Aristra en el panel del agente del editor. Si esta computadora no tiene la sesión iniciada ni un modelo propio, el editor te pide que inicies sesión.
     2. Elige **Sign in to Aristra**. Tu navegador abre la página **Authorize Aristra**.
     3. Comprueba las filas **Computer** y **Account** y luego elige **Approve**. El editor continúa.
 
@@ -171,7 +171,7 @@ Una computadora con la sesión iniciada la mantiene mientras la uses. Si no se u
 | Todas las computadoras a la vez | En Aristra Desktop, **Settings › Account › Sign out all**. Todas las computadoras y los tokens de scripts cierran sesión, este Mac incluido. Tu computadora en la nube y tus sesiones web se quedan como están |
 | Tu plan de ChatGPT | `aristra logout chatgpt` en una terminal (o `/logout chatgpt` en un chat), o **Sign out** en **ChatGPT plan** en **Settings › Models** de Aristra Desktop. Aristra mantiene la sesión iniciada |
 
-Cerrar sesión en Aristra conserva en esa computadora tu inicio de sesión de ChatGPT y tus claves de API. Los chats de una computadora vuelven a aparecer cuando la misma cuenta inicia sesión de nuevo.
+Cerrar sesión en Aristra conserva en esa computadora tu inicio de sesión de ChatGPT y tus claves de API. Los chats de la cuenta en esa computadora se guardan aparte, y vuelven a aparecer cuando la misma cuenta inicia sesión de nuevo. Mientras tanto, puedes seguir con un modelo propio.
 
 ### Si no puedes iniciar sesión
 

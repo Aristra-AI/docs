@@ -43,6 +43,10 @@ The policy's values win over every user's and folder's settings.
 - **Allow rules** count like the user's, in every folder.
 - **`permissions.allowManagedPermissionRulesOnly: true`** makes the policy's rules the only ones that count. Approvals then offer only Yes and No.
 
+## Sign-in
+
+- **`requireSignIn: true`**: nothing runs on the computer until someone signs in to Aristra. Without it, people can work with [their own models and no account](/own-models).
+
 ## Modes
 
 - **`permissions.disableAutoMode: "disable"`** turns Auto mode off everywhere. A new chat whose default mode is Auto starts in Manual, and a chat already in Auto asks from its next turn, with a notice.

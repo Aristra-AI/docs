@@ -12,12 +12,12 @@ Un chat est une conversation avec Aristra Code : un dossier, un modèle, un mode
 | Un nouveau chat dans ce dossier | `aristra`, ou `/new` dans un chat |
 | Le chat le plus récent de ce dossier | `aristra -c` |
 | Un chat par son identifiant | `aristra resume <id>`, ou `aristra attach <id>` |
-| Un sélecteur | `aristra resume`, ou `/resume` |
-| Une liste | `aristra sessions` (ce dossier), `--all` (tous les dossiers), `--json` |
+| Une liste où choisir | `aristra resume`, ou `/resume` : trouvez un chat par son nom ou par ce qui s'y est dit, regardez sa fin, renommez-le ou supprimez-le |
+| Une liste imprimée | `aristra sessions` (ce dossier), `--all` (tous les dossiers), `--json` |
 
 Un chat garde le dossier dans lequel il a démarré, sauf si vous le déplacez dans un [worktree](/fr/code/guides/git). Son identifiant est affiché quand vous quittez un chat, par `aristra sessions`, et dans le résultat de `aristra run --output json`.
 
-Plusieurs chats peuvent s'exécuter en même temps. Chacun exécute un seul tour à la fois : un message envoyé pendant qu'un tour s'exécute le rejoint à sa prochaine étape (Enter) ou attend sa fin (`/queue`).
+Plusieurs chats peuvent s'exécuter en même temps. Chacun exécute un seul tour à la fois : un message envoyé pendant qu'un tour s'exécute le rejoint à sa prochaine étape (Enter) ou attend sa fin (`/queue`). Tant qu'Aristra Code ne l'a pas lu, vous pouvez [le reprendre ou l'envoyer tout de suite](/fr/code/terminal).
 
 ## Branches, duplications et questions annexes
 
@@ -45,7 +45,7 @@ Les points de contrôle suivent les modifications faites par les outils de fichi
 
 ## Titres
 
-Le titre d'un chat est rédigé par un modèle pendant le premier tour, ou défini avec `/rename <title>`. `auxiliary.title` dans vos paramètres choisit le modèle qui rédige les titres, ou `"off"` pour garder les premiers mots de votre message.
+Le titre d'un chat est rédigé par un modèle pendant le premier tour, ou défini avec `/rename <title>`. Le petit modèle de la source du chat le rédige, sauf si `auxiliary.title` dans vos paramètres en nomme un autre, ou vaut `"off"` pour garder les premiers mots de votre message.
 
 ## Exporter et supprimer
 

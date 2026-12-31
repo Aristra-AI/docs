@@ -3,7 +3,7 @@ title: "Use your own model"
 description: "Run Aristra on your ChatGPT plan, your own provider key, or a model on your computer with Ollama, LM Studio or another server: where each works, and step-by-step setup in Aristra Desktop and the terminal."
 ---
 
-Aristra's models are ready as soon as you sign in, paid from your balance. You can also bring your own model: your **ChatGPT plan**, an **API key** from a provider, or a **model on your computer**. A model of your own costs nothing on Aristra, and you still sign in to Aristra, which keeps your memory and settings.
+Aristra's models are ready as soon as you sign in, paid from your balance. You can also bring your own model: your **ChatGPT plan**, an **API key** from a provider, or a **model on your computer**. A model of your own costs nothing on Aristra, and on your computer you don't need an Aristra account to use it.
 
 ## Where your own model works
 
@@ -17,6 +17,16 @@ A model of your own runs in chats on your computer, where Aristra calls it direc
 | Your [cloud computer](/surfaces/cloud-computer/use#its-own-model) | Aristra's models, or your ChatGPT plan |
 
 Aristra Desktop is for Mac. The terminal runs on macOS, Linux, and Windows through WSL2; see the [Aristra Code quickstart](/code/quickstart) to install it.
+
+## Without an account
+
+Choose **Use your own model** the first time you open Aristra Desktop or run `aristra`. On your computer, with no account:
+
+- **What works:** chats, files and commands, MCP servers, plugins, hooks, scheduled tasks, the docs and other files Aristra makes, web search (free public search, or your own Brave key), and memory, kept in files on your computer. Nothing is sent to Aristra. Your messages go to the model you chose.
+- **What needs an account:** Aristra's models, whiteboards, published pages, sharing, editing with other people, files kept in your account, connected apps, chats and sessions in the cloud, a cloud computer, and your computer's chats on your phone and the web. An account is free.
+- **When you sign in later:** your chats, folders and tasks join the account and stay on your computer. Nothing is uploaded, and Aristra asks before it adds what it remembers here to your account's memory. Signing out puts them away until you sign in again.
+
+Your organization can require a sign-in; see [Managed policy](/code/configure/managed-policy#sign-in).
 
 ## Set it up
 
@@ -53,7 +63,7 @@ Aristra Desktop is for Mac. The terminal runs on macOS, Linux, and Windows throu
 
     **In the terminal**
 
-    1. Run `aristra keys add` with the provider's source (`openai`, `anthropic`, `gemini`, `openrouter`, `fireworks`, `deepseek`, `xai`, `moonshot`, `zai` or `minimax`), for example:
+    1. Run `/model` in a chat, choose the provider and paste its key. Or run `aristra keys add` with the provider's source (`openai`, `anthropic`, `gemini`, `openrouter`, `fireworks`, `deepseek`, `xai`, `moonshot`, `zai` or `minimax`), for example:
 
        ```sh
        aristra keys add anthropic

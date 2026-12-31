@@ -3,7 +3,7 @@ title: "Comandos"
 description: "Todos los comandos que puedes escribir en Aristra Code en la terminal, de /help a /remote-control."
 ---
 
-En la terminal, escribe `/` al principio del compositor para abrir el menú de comandos: los comandos y tus [skills](/es/code/extend/skills), filtrados a medida que escribes. Up y Down eligen, Tab completa, Enter lo ejecuta (un comando que necesita un argumento espera a que lo escribas) y Esc cierra el menú y vacía el compositor. Un comando desconocido no se envía. Para enviar un mensaje que empieza por `/`, empiézalo con un espacio.
+En la terminal, escribe `/` al principio del compositor para abrir el menú de comandos: los comandos y tus [skills](/es/code/extend/skills), filtrados a medida que escribes. Up y Down eligen, Tab completa, Enter lo ejecuta (un comando que necesita un argumento espera a que lo escribas) y Esc cierra el menú y vacía el compositor. Un comando desconocido no se envía, y un error al teclear se señala: "Did you mean /model?" Para enviar un mensaje que empieza por `/`, empiézalo con un espacio.
 
 El menú `/` de Aristra Desktop tiene su propia lista breve; consulta [La pestaña Code de Desktop](/es/code/desktop). Para los subcomandos y flags de `aristra`, consulta la [referencia de la CLI](/es/code/reference/cli).
 
@@ -12,7 +12,7 @@ El menú `/` de Aristra Desktop tiene su propia lista breve; consulta [La pesta�
 | Comando | Hace |
 |---|---|
 | `/new` (o `/clear`, `/reset`) | Iniciar un chat nuevo en esta carpeta |
-| `/resume` | Volver a un chat anterior |
+| `/resume` | Volver a un chat anterior: encuéntralo por su nombre o por lo que se dijo en él, mira su final, cámbiale el nombre o elimínalo |
 | `/search <words>` | Buscar palabras en los mensajes de todos los chats de esta computadora. `/search #2` abre el chat del segundo resultado |
 | `/rename <title>` | Cambiar el nombre de este chat |
 | `/branch [name]` | Copiar este chat tal como está en un chat nuevo y seguir en la copia |
@@ -88,10 +88,11 @@ Consulta [Trabajo en segundo plano](/es/code/guides/background).
 
 | Comando | Hace |
 |---|---|
-| `/help` | Todos los comandos, tus skills y las teclas |
+| `/help` | Cómo usar Aristra, las teclas tal como las tienes, todos los comandos y tus skills |
 | `/status` | Tu cuenta y su plan, el runtime y los orígenes de modelos |
-| `/usage` | Los tokens que usó este chat y quién pagó, tu saldo de Aristra en dólares y los límites de tus planes, y qué contribuye a tu uso. Sin un plan de Aristra, qué paga cada cosa |
-| `/config` | Tu configuración en vigor y de qué archivo sale cada ajuste |
+| `/usage` | Los tokens que usaron este chat y sus agentes, en qué modelos, quién pagó y cuánto costó aproximadamente, tu saldo de Aristra en dólares y los límites de tus planes, y qué contribuye a tu uso. Sin un plan de Aristra, qué paga cada cosa |
+| `/config [<words> \| <key>=<value>]` | Los ajustes que más se cambian: escribe para encontrar uno, cámbialo con Enter o las flechas, y se guarda al momento en tu propio archivo. `<words>` lo abre con una búsqueda, y `<key>=<value>` fija cualquier ajuste |
+| `/theme` | Elegir los colores, cada uno mostrado en un ejemplo |
 | `/login [code]`, `/logout` | Iniciar sesión en Aristra (`code`: con un código, en otro dispositivo) o cerrarla en esta computadora |
 | `/remote-control [off]` (o `/rc`) | Continuar este chat en tu teléfono y en la web. Viene con un plan. Consulta [Remote Control](/es/code/remote-control) |
 | `/remote-control computer [on\|off]` | Permitir que la web y tu teléfono inicien chats en esta computadora. Desactivado de forma predeterminada |

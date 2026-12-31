@@ -15,7 +15,8 @@ Les paramètres se trouvent dans `~/.aristra/settings.json` (les vôtres), `<fol
 | `model.fallback` | `[]` | Jusqu'à 10 `{source, model, effort}` essayés dans l'ordre quand un appel échoue. *Votre fichier uniquement* |
 | `autoCompactWindow` | La fenêtre du modèle | Le taux de remplissage du contexte avant son résumé : `"auto"` ou de 100 000 à 1 000 000 tokens |
 | `modelSettings.<model>.autoCompactWindow` | aucun | La même chose, pour un seul modèle. `/autocompact` l'écrit |
-| `auxiliary.title`, `auxiliary.summary`, `auxiliary.memory` | Le modèle d'arrière-plan du forfait, sinon celui du chat | `{source, model}` provenant de l'une de vos propres sources (pas `aristra`) pour les titres, les résumés et le filet de sécurité de la mémoire. `auxiliary.title: "off"` garde vos premiers mots. *Votre fichier uniquement* |
+| `auxiliary.title`, `auxiliary.memory` | Le petit modèle de la source du chat, sinon celui du chat | `{source, model}` provenant de l'une de vos propres sources (pas `aristra`) pour les titres et le filet de sécurité de la mémoire. `auxiliary.title: "off"` garde vos premiers mots. *Votre fichier uniquement* |
+| `auxiliary.summary` | Le modèle du chat | `{source, model}` pour les résumés des longs chats. *Votre fichier uniquement* |
 
 ## Autorisations
 
@@ -98,6 +99,13 @@ Les paramètres se trouvent dans `~/.aristra/settings.json` (les vôtres), `<fol
 | Clé | Par défaut | Effet |
 |---|---|---|
 | `tui` | `"default"` | `"fullscreen"` pour le rendu plein écran |
+| `theme` | `"auto"` | Les couleurs du terminal : `auto`, `dark`, `light`, `dark-daltonized`, `light-daltonized`, `dark-ansi`, `light-ansi` (`/theme`) |
+| `prefersReducedMotion` | celui de votre système | `true` : rien ne bouge tout seul ; `false` : c'est possible |
+| `editorMode` | `"normal"` | `"vim"` : la zone de saisie utilise [les touches de Vim](/fr/code/terminal) |
+| `vimInsertModeRemaps` | aucun | `{"jj": "<Esc>"}` : deux touches qui quittent le mode Insert. *Votre fichier uniquement* |
+| `axScreenReader` | `false` | `true` : démarrer [pour un lecteur d'écran](/fr/code/terminal). *Votre fichier uniquement* |
+| `autoContinueAtUsageLimit` | `true` | `false` : un chat arrêté par une [limite de consommation](/fr/code/terminal) demande avant de reprendre. *Votre fichier uniquement* |
+| `terminalTitleEnabled` | `true` | `false` : ne pas toucher au titre de l'onglet du terminal |
 | `statusLine` | aucun | `{"type": "command", "command": "...", "padding": 1, "refreshInterval": 10}` : [votre propre ligne d'état](/fr/code/configure/terminal) |
 | `subagentStatusLine` | aucun | `{"type": "command", "command": "..."}` : une ligne pour chaque agent en cours dans `/tasks` |
 | `copyOnSelect` | `true` | En plein écran, copier une sélection quand vous relâchez |
@@ -120,16 +128,16 @@ Les paramètres se trouvent dans `~/.aristra/settings.json` (les vôtres), `<fol
 | `runtime.maxRunningTurns` | aucune limite | Le nombre de tours qui peuvent s'exécuter en même temps ; les autres attendent |
 | `runtime.notifications` | `true` | Afficher une notification quand aucune surface connectée ne peut le faire |
 | `memory.enabled` | `true` | Les nouveaux chats démarrent avec la mémoire activée |
-| `web.keylessFallback` | `true` | Quand la recherche d'Aristra n'est pas disponible (solde épuisé, ou service en panne), les recherches passent par la recherche publique gratuite d'Exa, Parallel, Firecrawl ou Keenable, avec seulement les mots de la recherche envoyés (ces services peuvent les conserver). `false` les garde sur votre clé ou sur Aristra |
+| `web.keylessFallback` | `true` | Quand la recherche d'Aristra n'est pas disponible (personne n'est connecté, solde épuisé, ou service en panne), les recherches passent par la recherche publique gratuite d'Exa, Parallel, Firecrawl ou Keenable, avec seulement les mots de la recherche envoyés (ces services peuvent les conserver). `false` les garde sur votre clé ou sur Aristra |
 | `web.browser` | non défini | Le navigateur qu'utilise `browser_exec` dans le terminal. Non défini : votre propre compte Browserbase ou Browser Use si vous avez défini une clé pour l'un d'eux (`aristra keys add browser_use` ou `browserbase`, ou `BROWSER_USE_API_KEY` / `BROWSERBASE_API_KEY` dans l'environnement), qui vous le facture ; les pages de cet ordinateur ou d'un réseau privé s'ouvrent toujours dans le Chromium sans interface ci-dessous. Sans clé, ce Chromium. `"chromium"` : toujours un Chromium sans interface qu'Aristra télécharge à la première utilisation (environ 110 Mo, vérifié par rapport à la version qu'il fixe) et lance avec un profil jetable, arrêté après 10 minutes sans usage. `"chrome"` : votre propre Chrome avec vos connexions (Edge, Brave et Arc fonctionnent aussi) : dans Chrome, ouvrez `chrome://inspect/#remote-debugging`, activez le débogage à distance et gardez Chrome ouvert ; Chrome vous demande d'autoriser Aristra la première fois. Aristra travaille dans un onglet à lui et ne ferme jamais votre navigateur. *Votre fichier uniquement* |
 | `remoteControl.allowStart` | `false` | Permettre au web et au téléphone de démarrer des chats sur cet ordinateur (nécessite un forfait Aristra). *Votre fichier uniquement* |
 | `remoteControl.startFolders` | `[]` | Les dossiers de confiance dans lesquels ils peuvent démarrer des chats ; jamais le dossier personnel, un dossier caché qu'il contient ou la racine. *Votre fichier uniquement* |
 | `telemetry.usage` | `true` | Des événements d'utilisation sans contenu |
 | `telemetry.errors` | `true` | Les rapports d'erreurs |
 | `credentials.store` | `auto` | Où sont conservés les secrets : `auto`, `keychain`, `file`. *Votre fichier uniquement* |
-| `ui.theme` | `system` | L'apparence d'Aristra Desktop : `system`, `light`, `dark` |
+| `ui.theme` | `system` | L'apparence d'Aristra Desktop : `system`, `light`, `dark` (le terminal a `theme`) |
 | `ui.notifications` | `true` | Les notifications d'Aristra Desktop |
 
 ## Politique gérée uniquement
 
-Ces clés ne comptent que dans une [politique gérée](/fr/code/configure/managed-policy) : `permissions.allowManagedPermissionRulesOnly`, `permissions.disableBypassPermissionsMode`, `sandbox.network.allowManagedDomainsOnly`, `sandbox.filesystem.allowManagedReadPathsOnly`, `allowedMcpServers`, `deniedMcpServers`, `allowManagedHooksOnly`, `strictKnownMarketplaces` (ou `allowedMarketplaces`), `blockedMarketplaces`, `pluginTrustMessage` et `disableSideloadFlags`.
+Ces clés ne comptent que dans une [politique gérée](/fr/code/configure/managed-policy) : `requireSignIn`, `permissions.allowManagedPermissionRulesOnly`, `permissions.disableBypassPermissionsMode`, `sandbox.network.allowManagedDomainsOnly`, `sandbox.filesystem.allowManagedReadPathsOnly`, `allowedMcpServers`, `deniedMcpServers`, `allowManagedHooksOnly`, `strictKnownMarketplaces` (ou `allowedMarketplaces`), `blockedMarketplaces`, `pluginTrustMessage` et `disableSideloadFlags`.

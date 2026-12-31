@@ -1,7 +1,7 @@
 ---
 title: "Aristra Desktop's Code tab"
 sidebarTitle: "Aristra Desktop"
-description: "Use Aristra Code in the Code tab of Aristra Desktop for Mac: chats grouped by folder, with a terminal, a browser, the changes and the pull request beside the chat."
+description: "Use Aristra Code in the Code tab of Aristra Desktop for Mac: chats grouped by folder, and a side panel with tabs for terminals, files, changes, a browser and the pull request."
 ---
 
 The **Code** tab of [Aristra Desktop](/surfaces/desktop) is Aristra Code on your Mac: your folders with their chats, and everything you use while coding beside the chat. It uses the same runtime and `~/.aristra` folder as the terminal, so a chat started in one shows in the other.
@@ -22,24 +22,33 @@ Under the box, a new chat shows the folder's branch and how many files changed; 
 
 ## Beside the chat
 
-The header of a Code chat has the panels you use while coding. One side panel shows at a time, and the terminal opens below the chat. Terminal, Review, Open in and Pull request are for chats on this Mac.
+One side panel stands beside the chat, with tabs. The button at the top right (or ⌥⌘B) shows and hides it, and **+** opens another tab. Each chat keeps its own tabs. Drag the panel's edge to size it, or choose **Full width**. Terminal, Changes, Commands and Pull request are for chats on this Mac.
 
-| Panel | Opens with | What it shows |
+| Tab | Opens with | What it shows |
 |---|---|---|
-| **Terminal** | ⌘J | A real shell in the chat's folder (its worktree's, for a chat in one). Each chat keeps its own shells, in tabs, running while the panel is hidden |
-| **Review** | ⌥⌘B | The folder's changes: uncommitted, all changes against the default branch or another branch, one commit, or the last turn's own edits. Each file opens in your editor at its first change |
-| **Browser** | ⇧⌘B, or a link in a reply | A real browser with tabs. The agent can use it too, with your consent per site |
-| **Files** | The header, or a file card in the chat | The chat's files, with previews of text, PDFs, images and Office files |
+| **Changes** | ⇧⌘D, or **Review changes** in the branch's menu | The folder's changes: uncommitted, all changes against the default branch or another branch, one commit, or the last turn's own edits. Each file opens in your editor at its first change |
+| **Files** | ⇧⌘F | The chat's files, and its folder as a tree |
+| A file | A file card in the chat, the tree, or ⌘P | Code in color with line numbers, and previews of text, PDFs, images and Office files |
+| **Terminal** | ⌘J | A real shell in the chat's folder (its worktree's, for a chat in one). It keeps running while the panel is hidden |
+| **Commands** | A command in the chat | What Aristra runs, with its output as it comes, and what runs in the background, with Stop |
+| **Browser** | ⇧⌘B, or a link in a reply | A real browser. Each page is a tab. Aristra can use it too, with your consent per site |
 | **Pull request** | The header's **PR #N** | The chat's pull request: status, checks, files, commits and the conversation, with Merge, Approve and re-running checks |
-| **Open in** | The header's editor button | The folder in VS Code, Cursor, Zed, Windsurf or Xcode (those you have installed), Finder, or the chat's Terminal panel |
+| A doc | Its card, or by itself as Aristra writes one | The doc, live |
 
-On a branch without a pull request, the header offers **Create PR**, **Create draft PR** or **Manually create PR**. In the Pull request panel, on your own open pull request, the **Auto-fix CI & address comments** switch wakes the chat when checks fail, conflicts appear or reviewers comment. See [Git and pull requests](/code/guides/git).
+- **Nothing jumps in front of you.** A tab Aristra opens waits behind the one you are looking at, with a dot. When you ask it to show you something, that tab comes forward.
+- **Aristra's terminals.** For something you may want to watch or use, such as a dev server, Aristra opens a terminal tab with a name of its own and uses it again for the same job. You can type in it and stop it. Aristra can read your own terminals of the chat, but types only in its own.
+- **The folder's tree** marks what is new, changed, deleted or in conflict in git. Type to find a file by name, or `?` and then words to search inside the files. ⇧⌘Y shows or hides it beside a file.
+- **Open in**, in the header, opens the folder in VS Code, Cursor, Zed, Windsurf or Xcode (those you have installed), Finder, or the chat's terminal.
+
+On a branch without a pull request, the header offers **Create PR**, **Create draft PR** or **Manually create PR**. In the **Pull request** tab, on your own open pull request, the **Auto-fix CI & address comments** switch wakes the chat when checks fail, conflicts appear or reviewers comment. See [Git and pull requests](/code/guides/git).
 
 ## In the chat
 
-- **Steps** fold into a one-line summary that opens to each command, edit and read. Edits show their diffs.
+- **Steps** fold into a one-line summary that opens to each command, edit and read. Edits show their diffs. While a command runs, its last lines show under it; choose them to see all of it in **Commands**.
+- **The line at the end of the chat** says what Aristra is doing, such as "Writing an edit to app.py", and for how long.
 - **Approvals** appear in the chat with the exact command or diff. An approval can be answered from any surface, and the first answer wins.
-- **While a reply runs** in a chat on this Mac, Enter sends your message into it at its next step, and ⌘Enter (or the send button) queues it for after. A message with files always waits in the queue. Queued messages wait above the box, where you can send one now, reorder or remove them.
+- **While a reply runs** in a chat on this Mac, Enter sends your message into it at its next step, and ⌘Enter (or the send button) queues it for after. A message with files always waits in the queue. What waits stands above the box: a message marked **Next step** goes into the reply, and each other one starts a turn of its own. Drag them into another order, choose **Send now**, or remove one.
+- **When a usage limit stops a reply**, a line above the box says when it resets. On a plan, or with a free or local model, Aristra goes on by itself then, unless you choose **Cancel**. When you pay by use, or the reset is more than a day away, choose **Continue then**. **Settings › General › Continue after a usage limit** turns this off.
 - **The / menu** has Add files or photos, the + menu's choices, New doc (beside the chat) and Mention a doc, and in a chat on this Mac, Context usage, Compact and Goal. (Your skills are in the terminal's `/` menu, and Aristra Code uses them in every surface.) Type `!` to run a command yourself in the chat's folder.
 - **Restore to here** on one of your messages, in a chat on this Mac, goes back to before it: the code and the conversation, or just one of them.
 - **Background commands** and the chat's agents are listed above the message box while they run, each with its output and a Stop button.
@@ -67,7 +76,11 @@ A scheduled task on this Mac runs a prompt in a folder on a schedule (once, hour
 | Keys | Action |
 |---|---|
 | ⌘J | Terminal |
-| ⌥⌘B | Review |
+| ⌥⌘B | Side panel |
+| ⇧⌘D | Changes |
+| ⇧⌘F | Files |
+| ⌘P | Go to a file by name |
+| ⇧⌘Y | Show or hide the folder beside a file |
 | ⇧⌘B | Browser |
 
 The rest are on [Aristra Desktop](/surfaces/desktop#keyboard-shortcuts).

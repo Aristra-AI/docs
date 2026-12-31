@@ -19,13 +19,13 @@ Pour le support, `aristra diagnostics export` écrit un paquet dans `~/.aristra/
 
 <AccordionGroup>
   <Accordion title="&quot;Sign in first&quot; au démarrage d'un chat">
-    Chaque chat nécessite une connexion à Aristra, y compris les chats avec vos propres clés et les modèles locaux. Lancez `aristra login`, ou `/login` dans un chat.
+    Le modèle du chat est l'un de ceux d'Aristra, qui nécessitent un compte. Lancez `aristra login`, ou `/login` dans un chat, ou choisissez [un modèle à vous](/fr/own-models) avec `/model`, qui n'en nécessite aucun. Une connexion est aussi demandée quand cet appareil a été déconnecté depuis le site web, quand votre organisation l'exige, et quand `ARISTRA_TOKEN` est défini mais n'est plus valide.
   </Accordion>
   <Accordion title="Le navigateur ne s'ouvre pas, ou je suis sur une autre machine">
     Pendant que la connexion par navigateur attend, appuyez sur `c` (ou tapez `/login code` dans un chat) pour passer à un code à saisir sur app.aristralabs.com/desktop/device depuis n'importe quel appareil, dans les 10 minutes. `aristra login --device-code` commence directement par le code. Par SSH, le code est le choix par défaut. Sous WSL, définissez `BROWSER=wslview`.
   </Accordion>
   <Accordion title="J'ai été déconnecté tout seul">
-    L'appareil a été révoqué (depuis la liste des appareils du site web), ou la connexion a expiré après 30 jours sans utilisation : `aristra status` affiche « revoked » ou « signed out ». Reconnectez-vous.
+    L'appareil a été révoqué (depuis la liste des appareils du site web), ou la connexion a expiré après 30 jours sans utilisation : `aristra status` indique lequel des deux. Reconnectez-vous. Après une connexion expirée, vos chats restent ici, et vous pouvez les continuer avec un modèle à vous.
   </Accordion>
 </AccordionGroup>
 
@@ -51,10 +51,10 @@ Pour le support, `aristra diagnostics export` écrit un paquet dans `~/.aristra/
 
 <AccordionGroup>
   <Accordion title="&quot;No model source is ready&quot;">
-    Connectez-vous à Aristra, connectez-vous à votre forfait ChatGPT depuis `/model`, ou ajoutez une clé avec `aristra keys add <provider>`.
+    Collez la clé d'un fournisseur dans `/model` (ou lancez `aristra keys add <provider>`), connectez-y votre forfait ChatGPT, démarrez un modèle local, ou connectez-vous à Aristra pour ses modèles. Tout sauf cette dernière option fonctionne sans compte.
   </Accordion>
   <Accordion title="Solde épuisé, ou limite d'un forfait dépassée">
-    Le tour l'indique, ainsi que le moment où la limite se réinitialise. `/usage` affiche votre solde en dollars et vos limites, et `/model` permet de passer à une autre source. Une liste `model.fallback` peut le faire pour vous, en demandant votre accord avant qu'un autre payeur ne paie. Pour alimenter votre solde, [rechargez](/fr/account/credits) à partir de $10.
+    Le tour l'indique, ainsi que le moment où la limite se réinitialise ; avec un forfait, le chat [reprend alors de lui-même](/fr/code/terminal). `/usage` affiche votre solde en dollars et vos limites, et `/model` permet de passer à une autre source. Une liste `model.fallback` peut le faire pour vous, en demandant votre accord avant qu'un autre payeur ne paie. Pour alimenter votre solde, [rechargez](/fr/account/credits) à partir de $10.
   </Accordion>
   <Accordion title="&quot;This needs an Aristra plan&quot;">
     Aristra sur votre ordinateur est gratuit avec un modèle à vous. Le reste de ce qu'Aristra héberge est inclus avec un [forfait](/fr/account/plans) : Remote Control et les chats partagés. La mémoire de votre compte, Artifacts et les connecteurs sont inclus avec chaque compte. Sans forfait, les chats dans le cloud sont payés depuis votre [solde](/fr/account/credits) (un nouveau compte démarre avec $1), et un ordinateur cloud fonctionne avec des recharges. `/status` affiche votre forfait ; les forfaits se trouvent sur la page Billing de votre compte.
@@ -63,7 +63,7 @@ Pour le support, `aristra diagnostics export` écrit un paquet dans `~/.aristra/
     Les forfaits ouvrent par vagues tant qu'Aristra One est récent. Rien ne vous a été facturé et votre compte est inchangé. Réessayez plus tard depuis Billing.
   </Accordion>
   <Accordion title="La recherche web indique que votre solde est épuisé">
-    Depuis votre ordinateur, une recherche via la recherche d'Aristra coûte $0.0075 sur votre solde. [Rechargez](/fr/account/credits), définissez votre propre clé Brave sur votre ordinateur, ou laissez activée la recherche publique gratuite de repli (`web.keylessFallback`), qui répond quand votre solde est épuisé.
+    Depuis votre ordinateur, une recherche via la recherche d'Aristra coûte $0.0075 sur votre solde. [Rechargez](/fr/account/credits), définissez votre propre clé Brave sur votre ordinateur, ou laissez activée la recherche publique gratuite de repli (`web.keylessFallback`), qui répond quand votre solde est épuisé ou que personne n'est connecté.
   </Accordion>
   <Accordion title="&quot;Web search is set to your own Brave key&quot;">
     Vous avez défini une clé Brave à vous sur cet ordinateur et elle ne peut pas être lue pour l'instant. Aristra ne bascule pas vers une recherche payée depuis votre solde sans qu'on le lui dise. Ajoutez de nouveau la clé dans **Settings › Tools & keys** (ou `aristra keys add brave`), ou supprimez-la à cet endroit (`aristra keys remove brave`) pour chercher avec Aristra.
@@ -96,11 +96,14 @@ Pour le support, `aristra diagnostics export` écrit un paquet dans `~/.aristra/
 ## Approbations
 
 <AccordionGroup>
+  <Accordion title="Il n'y a pas de « don't ask again »">
+    Aristra ne le propose que lorsque la même commande s'exécuterait ensuite sans demander. Une commande qui modifie un fichier protégé, ou qu'Aristra ne peut pas lire avec certitude, demande à chaque fois, et l'approbation l'indique.
+  </Accordion>
   <Accordion title="Une demande d'approbation a disparu">
     Une autre surface y a répondu en premier, ou elle a expiré au bout de 30 minutes et a été refusée.
   </Accordion>
   <Accordion title="Une exécution de script se termine avec le code 3">
-    Quelque chose a demandé une approbation et personne ne pouvait répondre. Autorisez-le pour l'exécution (`--allow "shell(npm test *)"`), choisissez un mode (`--permission-mode auto`), ou ajoutez des règles à vos paramètres. `result.permissionDenials` liste ce qui a été refusé.
+    Quelque chose a demandé une approbation et personne ne pouvait répondre. Autorisez-le pour l'exécution (`--allow "shell(npm test *)"`), choisissez un mode (`--permission-mode auto`), ou ajoutez des règles à vos paramètres. `result.permissionDenials` liste ce qui a été refusé. Si votre script doit considérer une telle exécution comme terminée, ajoutez `--exit-status lenient`.
   </Accordion>
   <Accordion title="Le mode Auto n'arrête pas de demander">
     Son relecteur se met en pause après avoir bloqué 3 étapes d'affilée ou 20 dans un chat ; en approuver une le réactive. `/retry` laisse les étapes bloquées s'exécuter une fois.

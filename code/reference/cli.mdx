@@ -23,7 +23,7 @@ Anything that isn't a subcommand is a prompt: `aristra fix the build` starts a c
 | `-h`, `--help` | List the subcommands |
 | `--help-agent` | List the interactive options |
 
-Subcommands exit `0` on success, `1` on failure (the message on stderr) and `2` for a usage mistake. `aristra run` adds `3` and `130`; see [Non-interactive mode](/code/non-interactive#exit-status). `aristra serve` exits with the runtime's own status (`3`: a runtime already runs for this home). `aristra` exits `130` when you leave the first-run screens, as with "No, exit".
+Subcommands exit `0` on success, `1` on failure (the message on stderr) and `2` for a usage mistake. `aristra run` adds `3` (`0` with `--exit-status lenient`) and `130`; see [Non-interactive mode](/code/non-interactive#exit-status). `aristra serve` exits with the runtime's own status (`3`: a runtime already runs for this home). `aristra` exits `130` when you leave the first-run screens, as with "No, exit".
 
 ## Start a chat
 
@@ -39,6 +39,7 @@ aristra attach <id>
 | `-r`, `--resume <id>` | Continue that chat |
 | `-m`, `--model <id>` | The model for the chat |
 | `--source <id>` | Where the model comes from: `aristra`, `chatgpt`, `openai`, `anthropic`, `gemini`, `ollama`, `lmstudio`, `custom` and others |
+| `--effort <level>` | How hard the model thinks: a level it has, such as `low`, `medium` or `high`. One it lacks is refused, naming those it has |
 | `--agent <agent>` | Run the chat as one of your [custom agents](/code/guides/subagents#custom-agents) |
 | `-w`, `--worktree [name]` | Work in a git worktree. See [Worktrees](/code/guides/git#worktrees) |
 | `--permission-mode <mode>` | The starting mode: `manual` (or `default`), `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`, `read_only` |
@@ -47,16 +48,17 @@ aristra attach <id>
 | `--add-dir <path>` | Another folder the chat may work in. Repeatable |
 | `--plugin-dir <path>` | Load a plugin from a folder or `.zip` for this chat. Repeatable. A path that is missing or holds no plugin is named in the chat, which opens without it |
 | `--fullscreen` | Use the fullscreen renderer for this launch |
+| `--ax-screen-reader` | Start [for a screen reader](/code/terminal#with-a-screen-reader) this time: plain text, line by line |
 | `--folder <path>` | The folder to work in |
 | `--cloud` | A [cloud chat](/code/cloud-chats), run by Aristra's cloud agent |
 | `--incognito` | With `--cloud`: kept out of your account's lists |
 | `--project <name>` | With `--cloud`: start the chat in that project |
-| `--repo <owner/name[@branch]>` | A [cloud session](/code/cloud-sessions) on that GitHub repository, from its default branch or the one after `@`. Not with `--cloud`, `--folder`, `--source`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--agent`, `--permission-mode`, `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions`, `--remote` or `--computer` |
+| `--repo <owner/name[@branch]>` | A [cloud session](/code/cloud-sessions) on that GitHub repository, from its default branch or the one after `@`. Not with `--cloud`, `--folder`, `--source`, `--effort`, `--worktree`, `--resume`, `--continue`, `--add-dir`, `--plugin-dir`, `--agent`, `--permission-mode`, `--dangerously-skip-permissions`, `--allow-dangerously-skip-permissions`, `--remote` or `--computer` |
 | `--environment <name>` | With `--repo`: the [cloud environment](/code/cloud-environments) the session starts in. Without it, the one the repository used last, else Default |
 
 `aristra resume` with no id opens a picker. `aristra resume <id>` and `aristra attach <id>` open that chat, whether it is idle, running or waiting for an approval.
 
-A chat that already exists (`--continue`, `--resume`, or one you pick) takes the options given with it, as a new chat does: the permission mode (`--permission-mode`, `--dangerously-skip-permissions`), `--allow-dangerously-skip-permissions`, `--model` (from the chat's own source unless `--source` names another), `--plugin-dir` (in place of the chat's own plugins) and `--add-dir`. They take effect together or not at all: an option the chat cannot take, such as a folder that is not there, ends the app with the reason, and nothing is sent. `--agent` applies only to a new chat; a chat keeps the agent it started as.
+A chat that already exists (`--continue`, `--resume`, or one you pick) takes the options given with it, as a new chat does: the permission mode (`--permission-mode`, `--dangerously-skip-permissions`), `--allow-dangerously-skip-permissions`, `--model` (from the chat's own source unless `--source` names another), `--effort`, `--plugin-dir` (in place of the chat's own plugins) and `--add-dir`. They take effect together or not at all: an option the chat cannot take, such as a folder that is not there, ends the app with the reason, and nothing is sent. `--agent` applies only to a new chat; a chat keeps the agent it started as.
 
 ## Non-interactive runs
 
@@ -106,9 +108,9 @@ See [Cloud sessions](/code/cloud-sessions).
 | Command | Does |
 |---|---|
 | `aristra login [--device-code \| --browser]` | Sign in, in a browser or with a code (a code is the default over SSH or without a browser). While the browser sign-in waits, press c to use a code instead |
-| `aristra logout` | Sign out and remove this computer from your account |
+| `aristra logout` | Sign out and remove this computer from your account. The account's chats here are put away until it signs in again; you can go on with a model of your own |
 | `aristra setup-token [--name <name>]` | Print a token for CI that runs models on your Aristra balance for a year. See [In CI](/code/non-interactive#in-ci) |
-| `aristra status [--json]` | Your account, the runtime and the model sources |
+| `aristra status [--json]` | Your account, or that you work without one, the runtime and the model sources |
 
 ## Models and keys
 

@@ -12,12 +12,12 @@ description: "开始、恢复、分支、派生、导出和删除对话，用检
 | 在这个文件夹中新建对话 | `aristra`，或在对话中输入`/new` |
 | 这个文件夹最新的对话 | `aristra -c` |
 | 按ID打开对话 | `aristra resume <id>`，或`aristra attach <id>` |
-| 选择器 | `aristra resume`，或`/resume` |
-| 列表 | `aristra sessions`（这个文件夹）、`--all`（所有文件夹）、`--json` |
+| 可供选择的列表 | `aristra resume`，或`/resume`：按名称或对话中说过的内容查找对话，查看它的末尾，重命名或删除它 |
+| 打印出的列表 | `aristra sessions`（这个文件夹）、`--all`（所有文件夹）、`--json` |
 
 对话会保留它开始时所在的文件夹，除非你把它移到一个[工作树](/zh/code/guides/git)中。它的ID会在你离开对话时打印出来，也会出现在`aristra sessions`中，以及`aristra run --output json`的结果中。
 
-多个对话可以同时运行。每个对话一次运行一轮：在一轮运行期间发送的消息会在下一步加入它（Enter），或等待它结束（`/queue`）。
+多个对话可以同时运行。每个对话一次运行一轮：在一轮运行期间发送的消息会在下一步加入它（Enter），或等待它结束（`/queue`）。在Aristra Code读到它之前，你可以[收回它或立即发送](/zh/code/terminal)。
 
 ## 分支、派生和附带提问
 
@@ -45,7 +45,7 @@ description: "开始、恢复、分支、派生、导出和删除对话，用检
 
 ## 标题
 
-对话的标题由模型在第一轮运行时撰写，或者用`/rename <title>`设置。设置中的`auxiliary.title`用于选择撰写标题的模型，设为`"off"`则保留你消息的开头几个字作为标题。
+对话的标题由模型在第一轮运行时撰写，或者用`/rename <title>`设置。标题由对话自己来源的小模型撰写，除非设置中的`auxiliary.title`指定了另一个模型，或设为`"off"`以保留你消息的开头几个字。
 
 ## 导出和删除
 

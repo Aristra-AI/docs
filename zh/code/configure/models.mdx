@@ -12,7 +12,7 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
 | 你，使用你自己的密钥 | your key | 你添加的服务商密钥、自定义端点 |
 | 无人付费 | this computer（在Aristra Desktop中为**This Mac**） | Ollama、LM Studio、你电脑或网络上的自定义端点 |
 
-无论来源是什么，每个对话都需要登录Aristra：你的账户会在各设备之间保存你的记忆和设置。每个来源的分步设置见[使用你自己的模型](/zh/own-models)。
+Aristra的模型需要Aristra账户。在你电脑上的对话中，其他来源[无需账户](/zh/own-models)即可使用。每个来源的分步设置见[使用你自己的模型](/zh/own-models)。
 
 ## 来源
 
@@ -27,7 +27,7 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
   </Accordion>
   <Accordion title="你自己的服务商密钥">
     ```sh
-    aristra keys add openai        # asks for the key, hidden
+    aristra keys add openai        # asks for the key, hidden (or paste it in /model)
     aristra keys list              # which are set, never the key itself
     aristra keys remove openai
     ```
@@ -95,7 +95,7 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
 | 失败 | 接下来 |
 |---|---|
 | 过载、网络 | 重试，然后使用你回退列表中的下一个模型 |
-| 速率限制 | 使用列表中的下一个模型；否则这一轮失败，并说明限制何时重置 |
+| 速率限制 | 使用列表中的下一个模型；否则这一轮停止，并说明限制何时重置。使用套餐、免费模型或本地模型时，对话会[到时自动继续](/zh/code/terminal) |
 | 已退出登录、余额用完 | 使用列表中来自其他来源的下一个模型 |
 | 上下文太长 | 总结后重试 |
 | 请求被拒绝、其他错误 | 使用你回退列表中的下一个模型 |
@@ -122,11 +122,11 @@ description: "选择Aristra Code运行所用的模型以及由谁付费：从你
 标题、长对话的摘要和记忆兜底也会调用模型。它们依次使用：
 
 1. 你自己设置的模型：来自设置中的`auxiliary.title`、`auxiliary.summary`和`auxiliary.memory`，每一项都是`{"source": ..., "model": ...}`，来自你自己的某个来源（不能是`aristra`）（`auxiliary.title: "off"`会保留你消息的开头几个字作为标题）。
-2. 使用Aristra的模型时，Aristra的后台模型：一个更便宜、更快的模型，用于标题和记忆兜底。摘要使用对话自己的模型。
-3. 对话自己的模型。
+2. 对于标题和记忆兜底，使用对话自己来源中较小、较便宜的模型：使用Aristra的模型时是Aristra的后台模型，使用你的Anthropic密钥时是Claude Haiku，依此类推。
+3. 对话自己的模型，它也负责撰写摘要。
 
 使用本地模型时，标题会等到这一轮结束后再生成。辅助模型失败绝不会导致对话失败。Auto模式的审核模型有它自己的模型；参见[权限](/zh/code/configure/permissions)。
 
 ## 用量
 
-`/usage`会显示这个对话按模型划分的token用量以及由谁付费、上下文已用多少，以及你登录的每个套餐：你以美元计的Aristra余额及其续期时间，以及你的ChatGPT套餐的限额。它还会显示过去一天和一周内哪些内容占用了你的用量。`aristra run --usage-file <path>`会写出一次脚本运行的用量。
+`/usage`会显示这个对话及其智能体在每个模型上用了什么、由谁付费、大约花了多少钱，上下文已用多少，以及你登录的每个套餐：你以美元计的Aristra余额及其续期时间，以及你的ChatGPT套餐的限额。费用是按服务商标价估算的；价格未知时不显示，例如你自己的服务器或ChatGPT套餐。`/usage`还会显示过去一天和一周内哪些内容占用了你的用量。`aristra run --usage-file <path>`会写出一次脚本运行的用量。

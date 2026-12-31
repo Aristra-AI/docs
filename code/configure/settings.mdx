@@ -22,7 +22,7 @@ Permission rules add up across files too, and a deny anywhere wins. See [Permiss
 
 A project's files count only once you [trust the folder](/code/configure/permissions#trust-a-folder). Until then, only their deny and ask rules are read.
 
-Some keys are read only from your own file, trusted folder or not, so a repository can't change them: `projects`, `mcp`, `review`, `credentials`, `auxiliary` and `model.fallback`. Hooks are read from your file and a trusted project's `settings.json`, never from `settings.local.json`. `runtime`, `approvals`, `telemetry`, `web` and `permissions.trustedMcpServers` are read from your file and a managed policy only. A project's `settings.json` can't set `autoMode` or the Auto and Bypass prompt keys (`settings.local.json` can), neither project file can set `pluginConfigs`, and a project can only turn workflows off.
+Some keys are read only from your own file, trusted folder or not, so a repository can't change them: `projects`, `mcp`, `review`, `credentials`, `auxiliary`, `axScreenReader`, `vimInsertModeRemaps`, `autoContinueAtUsageLimit` and `model.fallback`. Hooks are read from your file and a trusted project's `settings.json`, never from `settings.local.json`. `runtime`, `approvals`, `telemetry`, `web` and `permissions.trustedMcpServers` are read from your file and a managed policy only. A project's `settings.json` can't set `autoMode` or the Auto and Bypass prompt keys (`settings.local.json` can), neither project file can set `pluginConfigs`, and a project can only turn workflows off.
 
 ## Read and change settings
 
@@ -35,7 +35,7 @@ aristra config set permissions.allow '["shell(npm test *)"]' --project   # in th
 aristra config edit                             # your file in your editor
 ```
 
-In a chat, `/config` shows your settings in effect and the file each comes from. You can also ask Aristra Code to change a setting: the built-in `/update-config` skill does it.
+In a chat, `/config` lists the settings people change: type to find one, change it with Enter or the arrows, and it is saved at once in your own file. `/config <key>=<value>` sets any other. You can also ask Aristra Code to change a setting: the built-in `/update-config` skill does it.
 
 Settings take effect at once: the runtime reads a file again whenever it changes. After editing `runtime`, `approvals` or `credentials.store` by hand, run `aristra runtime stop` so they apply. A section that doesn't fit is ignored with a warning naming it, and the rest still apply. `aristra doctor`, `/config` and `aristra config get` show the warnings.
 
