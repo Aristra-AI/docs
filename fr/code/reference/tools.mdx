@@ -62,6 +62,7 @@ Une modification qui casse la syntaxe d'un fichier Python, JSON ou TOML est sign
 | `agent` | Lancer un [sous-agent](/fr/code/guides/subagents) ou un fork en arrière-plan |
 | `send_message` | Envoyer un message à un sous-agent, ou à un autre de vos chats actifs sur cet ordinateur par son nom (*à la demande*) |
 | `list_agents` | Lister les agents de ce chat et vos autres chats actifs |
+| `start_session`, `stop_session` | Lancer une [session](/fr/code/guides/subagents) pour une tâche à part, et arrêter ou fermer une session que ce chat a lancée (*à la demande*) |
 | `workflow` | Exécuter un script de [workflow](/fr/code/guides/subagents), ou un workflow enregistré par son nom |
 | `skill` | Charger l'un de vos [skills](/fr/code/extend/skills) |
 | `task_create`, `task_get`, `task_update`, `task_list` | Tenir la liste de tâches du chat, pour les modèles qui en ont besoin (pas les modèles Claude actuels, sauf avec `ARISTRA_ENABLE_TODO_TOOLS=1`) ; `todo_write` les remplace avec `ARISTRA_ENABLE_TASKS=false` (*à la demande*) |

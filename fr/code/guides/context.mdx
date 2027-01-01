@@ -26,10 +26,13 @@ La ligne d'état indique le taux de remplissage du contexte : jaune à 60 %, rou
 
 ## Le résumé (compactage)
 
-Quand un chat approche de la limite du modèle, les anciennes sorties de commandes et d'outils sont d'abord enregistrées dans un fichier et retirées du contexte. Si cela ne suffit pas, Aristra Code résume les messages les plus anciens et le modèle continue à partir du résumé. Le dernier échange reste mot pour mot (`/compact` résume tout), et jusqu'à cinq des fichiers sur lesquels il a travaillé le plus récemment sont relus. La ligne d'état affiche un compte à rebours à l'approche de ce moment.
+Quand un chat approche de sa limite, les anciennes sorties de commandes et d'outils sont d'abord enregistrées dans un fichier et retirées du contexte. Si cela ne suffit pas, Aristra Code résume les messages les plus anciens et le modèle continue à partir du résumé. Le dernier échange reste mot pour mot (`/compact` résume tout), et jusqu'à cinq des fichiers sur lesquels il a travaillé le plus récemment sont relus. La ligne d'état affiche un compte à rebours à l'approche de ce moment.
+
+Sur un modèle Claude qui contient un million de tokens, un chat en utilise 400 000. C'est la taille recommandée : chaque étape renvoie tout le chat, donc un chat plus rempli coûte plus cher à chaque fois. Les autres modèles utilisent toute leur capacité. Les pourcentages portent sur ce que le chat peut utiliser : 90 % signifie donc qu'un résumé est proche.
 
 - `/compact` résume tout de suite. Ajoutez des instructions pour dire ce que le résumé doit conserver : `/compact keep the API decisions`.
-- `/autocompact <tokens>` fixe le taux de remplissage du contexte avant le résumé, pour le modèle du chat : de 100k à 1M (`500k`, `200000`), ou `auto` pour la fenêtre propre au modèle. `/autocompact` seul affiche le réglage actuel. Il est enregistré par modèle dans vos paramètres (`modelSettings.<model>.autoCompactWindow`) ; `ARISTRA_AUTO_COMPACT_WINDOW` le remplace.
+- `/autocompact <tokens>` fixe le taux de remplissage du contexte avant le résumé, pour le modèle du chat : de 100k à 1M (`500k`, `200000`), ou `auto`, qui est recommandé. `/autocompact` seul affiche le réglage actuel. Il est enregistré par modèle dans vos paramètres (`modelSettings.<model>.autoCompactWindow`) ; `ARISTRA_AUTO_COMPACT_WINDOW` le remplace.
+- Dans Aristra Desktop, choisissez le pourcentage à côté du modèle. La carte montre ce qui remplit le chat, et **Context size** fixe ce qu'il peut utiliser.
 
 Toutes les surfaces affichent toujours la conversation complète ; seul le modèle travaille à partir du résumé. Vos fichiers d'instructions sont relus après un résumé.
 

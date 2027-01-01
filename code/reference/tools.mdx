@@ -62,6 +62,7 @@ An edit that breaks a Python, JSON or TOML file's syntax is reported back to the
 | `agent` | Start a [subagent](/code/guides/subagents) or a fork in the background |
 | `send_message` | Message a subagent, or another of your live chats on this computer by name (*on demand*) |
 | `list_agents` | List this chat's agents and your other live chats |
+| `start_session`, `stop_session` | Start a [session](/code/guides/subagents#sessions-for-a-task-of-its-own) for a task of its own, and stop or close one this chat started (*on demand*) |
 | `workflow` | Run a [workflow](/code/guides/subagents#workflows) script, or a saved workflow by name |
 | `skill` | Load one of your [skills](/code/extend/skills) |
 | `task_create`, `task_get`, `task_update`, `task_list` | Keep the chat's task list, for models that need one (not current Claude models unless `ARISTRA_ENABLE_TODO_TOOLS=1`); `todo_write` takes their place with `ARISTRA_ENABLE_TASKS=false` (*on demand*) |

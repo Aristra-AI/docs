@@ -39,6 +39,7 @@ aristra run -o stream-json --partial --permission-mode auto --allow "shell(npm t
 | `--no-session-persistence` | 不保留任何内容：运行结束时删除本次运行的对话 |
 | `-w, --worktree [name]` | 在仓库的git工作树中工作，新建或复用，之后保留 |
 | `--max-turns <n>` | 在`n`轮模型调用后结束（也可用`ARISTRA_MAX_TURNS`） |
+| `--max-budget-usd <amount>` | 当运行的用量大约达到这个美元金额时结束，按标价计算，并包括其智能体的用量。每轮模型调用之前都会检查，所以最后一轮可能超出这个金额；已经完成的回复仍算完成。达到80%时，会告诉智能体用现有的内容收尾。如果某个模型的价格未知，运行会结束 |
 | `--run-budget <seconds>` | 达到这个时间的80%时，告诉智能体停止探索并交付已有的成果，并且不再等待智能体、工作流、监视器和后台命令。到100%时不会强行中断任何内容 |
 | `--json-schema <schema>` | 回复必须是符合这个JSON Schema的值；它会作为`structuredOutput`返回 |
 | `--system-prompt <text>`, `--system-prompt-file <path>` | 替换新对话的Aristra系统提示词。你的`AGENTS.md`仍然生效 |
@@ -84,7 +85,7 @@ aristra run --source anthropic "summarize the failing tests" < test-output.txt
 | 状态 | 何时 |
 |---|---|
 | 0 | 这一轮已完成 |
-| 1 | 失败：出错、无法访问运行时、达到`--max-turns`，或者没有符合`--json-schema`的值 |
+| 1 | 失败：出错、无法访问运行时、达到`--max-turns`或`--max-budget-usd`，或者没有符合`--json-schema`的值 |
 | 2 | 用法错误：未知选项、没有提示词 |
 | 3 | 已完成，但至少有一步因为没有人可以批准而被拒绝。使用`--exit-status lenient`时为0 |
 | 130 | 被Ctrl+C停止 |
@@ -175,6 +176,6 @@ aristra run --source anthropic "summarize the failing tests" < test-output.txt
     | `errorKind` | 当模型调用导致失败时：`auth`、`entitlement`、`rate_limited`、`overloaded`、`context_overflow`、`invalid_request`、`network`、`refused`或`unknown` |
     | `retryAt` | 服务商表示可以再次请求的时间（Unix毫秒） |
     | `structuredOutput` | 使用`--json-schema`时，模型给出的值 |
-    | `terminalReason` | 当某个限制结束了这一轮时，为`max_turns`或`structured_output_retries` |
+    | `terminalReason` | 当某个限制结束了这一轮时，为`max_turns`、`max_budget_usd`或`structured_output_retries` |
   </Accordion>
 </AccordionGroup>

@@ -62,6 +62,7 @@ description: "Aristra Code可以使用的所有工具：文件、命令、后台
 | `agent` | 在后台启动一个[子智能体](/zh/code/guides/subagents)或派生 |
 | `send_message` | 向子智能体，或按名称向你这台电脑上另一个活动对话发送消息（*按需*） |
 | `list_agents` | 列出这个对话的智能体以及你其他的活动对话 |
+| `start_session`、`stop_session` | 为单独的任务启动一个[会话](/zh/code/guides/subagents)，以及停止或关闭这个对话启动的会话（*按需*） |
 | `workflow` | 运行一个[工作流](/zh/code/guides/subagents)脚本，或按名称运行已保存的工作流 |
 | `skill` | 加载你的某个[技能](/zh/code/extend/skills) |
 | `task_create`, `task_get`, `task_update`, `task_list` | 为需要任务列表的模型维护对话的任务列表（当前的Claude模型不使用，除非设置了`ARISTRA_ENABLE_TODO_TOOLS=1`）；设置`ARISTRA_ENABLE_TASKS=false`时，由`todo_write`代替它们（*按需*） |

@@ -13,7 +13,7 @@ Les paramètres se trouvent dans `~/.aristra/settings.json` (les vôtres), `<fol
 | `model.model` | Celui du forfait | L'identifiant du modèle |
 | `model.effort` | Celui du modèle | Le niveau de raisonnement, pour les modèles qui en acceptent un |
 | `model.fallback` | `[]` | Jusqu'à 10 `{source, model, effort}` essayés dans l'ordre quand un appel échoue. *Votre fichier uniquement* |
-| `autoCompactWindow` | La fenêtre du modèle | Le taux de remplissage du contexte avant son résumé : `"auto"` ou de 100 000 à 1 000 000 tokens |
+| `autoCompactWindow` | `"auto"` | Le taux de remplissage du contexte avant son résumé : de 100 000 à 1 000 000 tokens, ou `"auto"` : 400 000 sur un modèle Claude qui en contient davantage, sinon la fenêtre du modèle |
 | `modelSettings.<model>.autoCompactWindow` | aucun | La même chose, pour un seul modèle. `/autocompact` l'écrit |
 | `auxiliary.title`, `auxiliary.memory` | Le petit modèle de la source du chat, sinon celui du chat | `{source, model}` provenant de l'une de vos propres sources (pas `aristra`) pour les titres et le filet de sécurité de la mémoire. `auxiliary.title: "off"` garde vos premiers mots. *Votre fichier uniquement* |
 | `auxiliary.summary` | Le modèle du chat | `{source, model}` pour les résumés des longs chats. *Votre fichier uniquement* |

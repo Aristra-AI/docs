@@ -11,9 +11,11 @@ aristra status          # your account, the runtime, the model sources
 aristra logs -n 200     # the runtime's log; -f follows it
 ```
 
-`aristra doctor` checks the versions, your account, the model sources, the sandbox, the credential store, MCP servers, your settings files, git, the managed policy, telemetry, the installation and the terminal. Each line is `ok` or `fix`, with what to do.
+`aristra doctor` checks the versions, your account, the model sources, the sandbox, the credential store, MCP servers, your settings files, git, the managed policy, telemetry, the installation and the terminal. Each line is `ok` or `fix`, with what to do. In a chat, `/doctor` shows the same.
 
 For support, `aristra diagnostics export` writes a bundle to `~/.aristra/diagnostics/` with secrets and email addresses removed and no messages. Nothing is sent; look inside before you share it. In a chat, the `/debug` skill reads the log for you.
+
+To write to us, type `/feedback` in a chat. It opens a draft in your mail app, for you to send. Without a mail app, or over SSH, the report is copied and the address shown.
 
 ## Signing in
 

@@ -12,15 +12,15 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 | 命令 | 作用 |
 |---|---|
 | `/new`（或`/clear`、`/reset`） | 在这个文件夹中开始新对话 |
-| `/resume` | 回到之前的对话：按名称或对话中说过的内容查找，查看它的末尾，重命名或删除它 |
+| `/resume`（或`/continue`） | 回到之前的对话：按名称或对话中说过的内容查找，查看它的末尾，重命名或删除它 |
 | `/search <words>` | 在这台电脑上所有对话的消息中查找文字。`/search #2`会打开第二个结果所在的对话 |
 | `/rename <title>` | 重命名这个对话 |
 | `/branch [name]` | 把这个对话按当前状态复制为一个新对话，并在副本中继续 |
 | `/move [environment]` | 把这个会话作为[云端会话](/zh/code/cloud-sessions)继续，连同它的代码和完整历史，使用你指定的云端环境，否则使用该仓库上次用过的环境，再否则使用Default。这个对话会变为只读 |
 | `/fork <directive>` | 启动一个带有这个对话完整上下文的后台智能体，让它执行指令并汇报结果 |
-| `/btw <question>` | 在不打断正在运行的一轮的情况下问一个附带问题；答案不会加入对话 |
+| `/btw [question]` | 在不打断正在运行的一轮的情况下问一个附带问题；答案不会加入对话。可以接着再问，单独输入`/btw`则会显示这个对话之前的附带问题。参见[对话](/zh/code/guides/chats) |
 | `/queue <message>` | 在正在运行的一轮结束后发送这条消息 |
-| `/rewind`（或`/checkpoint`） | 把代码和/或对话恢复到你某条消息之前的状态 |
+| `/rewind`（或`/checkpoint`、`/undo`） | 把代码和/或对话恢复到你某条消息之前的状态 |
 | `/export [md\|json]` | 把这个对话保存到`~/.aristra/exports/`中的文件 |
 | `/copy [N]` | 把最新的回复（或倒数第N条）复制到剪贴板 |
 | `/files [words \| find WORDS \| open N \| save PATH \| update N]` | 你的对话共享、生成或修改过的文件、你附加的文件，以及登录后你账户中的文件，最新的在前；输入文字会搜索名称、文件夹和对话标题，`find WORDS`在文件内容中搜索（对于PDF还会给出所在页），`open N`在对应的应用中打开一个文件（账户中的文件会先下载），`save PATH`把这里的某个文件的副本保存到你的账户，`update N [replace\|keep-both]`在文件改动后替换已保存的副本。使用`--remote`、`--computer`或`--repo`时，`open N`不会打开文件，而是说明它在那台机器上的位置，`save PATH`接受那台机器上的路径，从对话的文件夹开始 |
@@ -33,7 +33,7 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 |---|---|
 | `/context [all]` | 以网格形式显示占用模型上下文的内容，并给出建议 |
 | `/compact [instructions]` | 总结到目前为止的对话，保留指令中要求保留的内容 |
-| `/autocompact [auto\|<tokens>]` | 为这个模型设置上下文用到多满时开始总结 |
+| `/autocompact [auto\|<tokens>]` | 为这个模型设置上下文用到多满时开始总结。推荐使用`auto`。参见[上下文](/zh/code/guides/context) |
 | `/memory` | 编辑你的指令文件（`AGENTS.md`），或打开仓库的笔记。使用`--remote`或`--computer`时不可用：请在那台机器上编辑这些文件。在[云端会话](/zh/code/cloud-sessions)中，请让Aristra编辑它们 |
 | `/init` | 根据代码编写这个文件夹的`AGENTS.md` |
 | `/goal [<condition> \| clear]` | 设置一个Aristra Code在停止之前检查的条件。参见[目标](/zh/code/guides/goals) |
@@ -48,6 +48,7 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 | `/permissions` | 按来源列出的规则、对话的文件夹，以及Auto模式最近阻止的步骤 |
 | `/sandbox [exclude <pattern>]` | 在[沙箱](/zh/code/configure/sandbox)中运行命令（默认关闭）：with auto-allow、with regular permissions，或者完全不使用。`exclude`会添加一个总是在沙箱之外运行的命令 |
 | `/add-dir <path>` | 让这个对话可以在另一个文件夹中工作。相对路径从对话的文件夹开始。使用`--remote`、`--computer`或`--repo`时，它是那台机器上的文件夹 |
+| `/cd <path>` | 在另一个文件夹中继续这个对话。从你的下一条消息起，生效的是那个文件夹的指令、设置、技能和MCP服务器，之前说过的内容会保留。对于你尚未信任的文件夹，会先询问你。不能在[云端会话](/zh/code/cloud-sessions)中使用 |
 | `/retry` | 让Auto模式的审核模型刚刚阻止的步骤按原样运行一次 |
 | `/folder` | 这个对话的文件夹，以及它是否受信任 |
 
@@ -67,7 +68,7 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 
 | 命令 | 作用 |
 |---|---|
-| `/tasks`（或`/bashes`） | 所有在后台运行的内容：智能体、工作流、命令。按x停止其中一个 |
+| `/tasks`（或`/bashes`） | 所有在后台运行的内容：智能体、会话、工作流、命令。按x停止其中一个 |
 | `/schedule [pause\|resume\|run\|remove N]`（或`/scheduled`） | 保存在这台电脑上的[定时任务](/zh/code/guides/background)，带有编号；按编号修改其中一个。要创建定时任务，用平常的话提出要求即可 |
 | `/workflows` | 正在运行和已完成的工作流：它们的阶段和智能体 |
 
@@ -89,9 +90,12 @@ Aristra Desktop的`/`菜单有它自己的简短列表；参见[Desktop的Code�
 | 命令 | 作用 |
 |---|---|
 | `/help` | 如何使用Aristra、你当前的快捷键、所有命令和你的技能 |
+| `/skills`、`/agents` | 你的技能，以及Aristra可以把工作交给哪些智能体，并注明每一项的来源 |
 | `/status` | 你的账户及其套餐、运行时和模型来源 |
-| `/usage` | 这个对话及其智能体使用的token、用在哪些模型上、由谁付费以及大约花了多少钱，你以美元计的Aristra余额和你的套餐限额，以及哪些内容占用了你的用量。没有Aristra套餐时，显示各项费用由什么支付 |
-| `/config [<words> \| <key>=<value>]` | 人们常改的设置：输入文字即可查找，用Enter或方向键修改，修改会立即保存到你自己的文件中。`<words>`会打开它并直接搜索，`<key>=<value>`可以设置任何一项 |
+| `/usage`（或`/cost`、`/stats`） | 这个对话及其智能体使用的token、用在哪些模型上、由谁付费以及大约花了多少钱，你以美元计的Aristra余额和你的套餐限额，以及哪些内容占用了你的用量。没有Aristra套餐时，显示各项费用由什么支付 |
+| `/config [<words> \| <key>=<value>]`（或`/settings`） | 人们常改的设置：输入文字即可查找，用Enter或方向键修改，修改会立即保存到你自己的文件中。`<words>`会打开它并直接搜索，`<key>=<value>`可以设置任何一项 |
+| `/doctor` | 像`aristra doctor`一样检查你的环境，并说明每个问题该怎么处理。按`f`会写好一条请求帮助的消息，由你发送 |
+| `/feedback [what happened]`（或`/bug`） | 给我们写信。它会显示附带的信息（版本、你的系统、终端和模型；不包含对话、文件或密钥的任何内容），然后在你的邮件应用中打开一份草稿，由你发送 |
 | `/theme` | 选择颜色，每种都会用示例展示 |
 | `/login [code]`, `/logout` | 登录Aristra（`code`：使用验证码，在另一台设备上），或在这台电脑上退出登录 |
 | `/remote-control [off]`（或`/rc`） | 在手机和网页版上继续这个对话。随套餐提供。参见[Remote Control](/zh/code/remote-control) |

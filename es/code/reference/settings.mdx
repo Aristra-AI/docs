@@ -13,7 +13,7 @@ La configuración vive en `~/.aristra/settings.json` (la tuya), `<folder>/.arist
 | `model.model` | El predeterminado del plan | El id del modelo |
 | `model.effort` | El del propio modelo | El nivel de razonamiento, en los modelos que lo admiten |
 | `model.fallback` | `[]` | Hasta 10 `{source, model, effort}` que se prueban por orden cuando falla una llamada. *Solo tu archivo* |
-| `autoCompactWindow` | La ventana del modelo | Cuánto se llena el contexto antes de resumirlo: `"auto"` o de 100,000 a 1,000,000 tokens |
+| `autoCompactWindow` | `"auto"` | Cuánto se llena el contexto antes de resumirlo: de 100,000 a 1,000,000 tokens, o `"auto"`: 400,000 en un modelo Claude con más capacidad y, si no, la ventana del modelo |
 | `modelSettings.<model>.autoCompactWindow` | ninguno | Lo mismo, para un modelo. `/autocompact` lo escribe |
 | `auxiliary.title`, `auxiliary.memory` | El modelo pequeño del origen del propio chat o, si no, el del chat | `{source, model}` de uno de tus propios orígenes (no `aristra`) para los títulos y el respaldo de la memoria. `auxiliary.title: "off"` conserva tus primeras palabras. *Solo tu archivo* |
 | `auxiliary.summary` | El propio modelo del chat | `{source, model}` para los resúmenes de los chats largos. *Solo tu archivo* |

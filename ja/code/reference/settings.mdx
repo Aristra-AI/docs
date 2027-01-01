@@ -13,7 +13,7 @@ description: "Aristra Code の設定ファイルのすべてのキーと、そ�
 | `model.model` | プランの既定 | モデルの ID |
 | `model.effort` | モデル自体の既定 | 推論のレベル（対応するモデルの場合） |
 | `model.fallback` | `[]` | 呼び出しが失敗したときに順に試す、最大 10 個の `{source, model, effort}`。*自分のファイルのみ* |
-| `autoCompactWindow` | モデルのウィンドウ | 要約を始めるまでにコンテキストをどこまで使うか。`"auto"`、または 100,000 から 1,000,000 トークン |
+| `autoCompactWindow` | `"auto"` | 要約を始めるまでにコンテキストをどこまで使うか。100,000 から 1,000,000 トークン、または `"auto"`（それより多く保持できる Claude のモデルでは 400,000、それ以外ではモデルのウィンドウ） |
 | `modelSettings.<model>.autoCompactWindow` | なし | 上と同じ設定を 1 つのモデルに対して行います。`/autocompact` が書き込みます |
 | `auxiliary.title`、`auxiliary.memory` | チャット自体のソースの小さなモデル、なければチャットのモデル | タイトルとメモリの補完に使う、自分のソース（`aristra` 以外）の `{source, model}`。`auxiliary.title: "off"` にすると最初の語句がタイトルになります。*自分のファイルのみ* |
 | `auxiliary.summary` | チャット自体のモデル | 長いチャットの要約に使う `{source, model}`。*自分のファイルのみ* |

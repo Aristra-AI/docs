@@ -62,6 +62,7 @@ Una edición que rompe la sintaxis de un archivo Python, JSON o TOML se comunica
 | `agent` | Iniciar un [subagente](/es/code/guides/subagents) o una bifurcación en segundo plano |
 | `send_message` | Enviar un mensaje a un subagente, o a otro de tus chats activos en esta computadora por su nombre (*bajo demanda*) |
 | `list_agents` | Listar los agentes de este chat y tus otros chats activos |
+| `start_session`, `stop_session` | Iniciar una [sesión](/es/code/guides/subagents) para una tarea propia, y detener o cerrar una que inició este chat (*bajo demanda*) |
 | `workflow` | Ejecutar un script de [flujo de trabajo](/es/code/guides/subagents), o un flujo de trabajo guardado por su nombre |
 | `skill` | Cargar una de tus [skills](/es/code/extend/skills) |
 | `task_create`, `task_get`, `task_update`, `task_list` | Llevar la lista de tareas del chat, para los modelos que la necesitan (no los modelos de Claude actuales salvo con `ARISTRA_ENABLE_TODO_TOOLS=1`); `todo_write` ocupa su lugar con `ARISTRA_ENABLE_TASKS=false` (*bajo demanda*) |

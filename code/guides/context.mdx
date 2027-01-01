@@ -26,10 +26,13 @@ The status line shows how full the context is: yellow at 60%, red at 80%.
 
 ## Summarizing (compaction)
 
-When a chat gets close to the model's limit, older command and tool outputs are first saved to a file and cleared from the context. If that isn't enough, Aristra Code summarizes the older messages and the model continues from the summary. The latest exchange stays word for word (`/compact` summarizes everything), and up to five of the files it worked with most recently are read again. The status line counts down as the point approaches.
+When a chat gets close to its limit, older command and tool outputs are first saved to a file and cleared from the context. If that isn't enough, Aristra Code summarizes the older messages and the model continues from the summary. The latest exchange stays word for word (`/compact` summarizes everything), and up to five of the files it worked with most recently are read again. The status line counts down as the point approaches.
+
+On a Claude model that holds a million tokens, a chat uses 400,000 of them. That is the recommended size: every step sends the whole chat again, so a fuller chat costs more each time. Other models use all they hold. Percentages are of what the chat may use, so 90% means a summary is near.
 
 - `/compact` summarizes now. Add instructions to say what the summary should keep: `/compact keep the API decisions`.
-- `/autocompact <tokens>` sets how full the context gets before summarizing, for the chat's model: 100k to 1M (`500k`, `200000`), or `auto` for the model's own window. `/autocompact` alone shows the current setting. It is saved per model in your settings (`modelSettings.<model>.autoCompactWindow`); `ARISTRA_AUTO_COMPACT_WINDOW` overrides it.
+- `/autocompact <tokens>` sets how full the context gets before summarizing, for the chat's model: 100k to 1M (`500k`, `200000`), or `auto`, which is recommended. `/autocompact` alone shows the current setting. It is saved per model in your settings (`modelSettings.<model>.autoCompactWindow`); `ARISTRA_AUTO_COMPACT_WINDOW` overrides it.
+- In Aristra Desktop, choose the percentage beside the model. The card shows what fills the chat, and **Context size** sets how much it may use.
 
 Every surface still shows the whole conversation; only the model works from the summary. Your instruction files are read again after a summary.
 

@@ -62,6 +62,7 @@ Python、JSON、TOML のファイルの構文を壊す編集は、モデルに�
 | `agent` | [サブエージェント](/ja/code/guides/subagents)かフォークをバックグラウンドで起動します |
 | `send_message` | サブエージェント、またはこのコンピューター上で動いている自分の別のチャットに、名前を指定してメッセージを送ります（*オンデマンド*） |
 | `list_agents` | このチャットのエージェントと、動いている自分の他のチャットを一覧表示します |
+| `start_session`、`stop_session` | 独立したタスクのための[セッション](/ja/code/guides/subagents)を開始し、このチャットが開始したセッションを停止または終了します（*オンデマンド*） |
 | `workflow` | [ワークフロー](/ja/code/guides/subagents)のスクリプト、または名前で指定した保存済みのワークフローを実行します |
 | `skill` | 自分の[スキル](/ja/code/extend/skills)を 1 つ読み込みます |
 | `task_create`、`task_get`、`task_update`、`task_list` | タスクリストが必要なモデルのために、チャットのタスクリストを管理します（`ARISTRA_ENABLE_TODO_TOOLS=1` でない限り、現行の Claude のモデルには渡されません）。`ARISTRA_ENABLE_TASKS=false` の場合は、代わりに `todo_write` を使います（*オンデマンド*） |

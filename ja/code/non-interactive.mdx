@@ -39,6 +39,7 @@ aristra run -o stream-json --partial --permission-mode auto --allow "shell(npm t
 | `--no-session-persistence` | 何も保存しません。実行が終わると、実行のチャットは削除されます |
 | `-w, --worktree [name]` | リポジトリの git ワークツリーで作業します。作成または再利用し、終了後も残します |
 | `--max-turns <n>` | モデルのラウンドが `n` 回に達したら終了します（`ARISTRA_MAX_TURNS` も使えます） |
+| `--max-budget-usd <amount>` | 定価で計算した使用額（エージェントの分を含む）がおよそこの米ドルの金額に達したら、実行を終了します。モデルの各ラウンドの前に確認するため、最後のラウンドで金額を超えることがあります。完了した返信は完了として扱われます。80% に達すると、手元のものでまとめるようエージェントに伝えられます。価格がわからないモデルでは実行が終了します |
 | `--run-budget <seconds>` | この時間の 80% に達すると、エージェントに調査をやめて今ある成果を提出するよう伝えます。エージェント、ワークフロー、モニター、バックグラウンドのコマンドを待つのもやめます。100% になっても途中で打ち切られるものはありません |
 | `--json-schema <schema>` | 返信は、この JSON Schema に一致する値でなければなりません。値は `structuredOutput` として返されます |
 | `--system-prompt <text>`、`--system-prompt-file <path>` | 新しいチャットで、Aristra のシステムプロンプトを置き換えます。`AGENTS.md` は引き続き適用されます |
@@ -84,7 +85,7 @@ CI にはステップを承認する人がいません。`--allow` でジョブ�
 | ステータス | 条件 |
 |---|---|
 | 0 | ターンが完了した |
-| 1 | 失敗した。エラー、ランタイムに接続できない、`--max-turns` に達した、`--json-schema` に一致する値がない |
+| 1 | 失敗した。エラー、ランタイムに接続できない、`--max-turns` または `--max-budget-usd` に達した、`--json-schema` に一致する値がない |
 | 2 | 使い方の誤り。不明なオプション、プロンプトがない |
 | 3 | 完了したが、承認できる人がいなかったため、少なくとも 1 つのステップが拒否された。`--exit-status lenient` の場合は 0 |
 | 130 | Ctrl+C で停止した |
@@ -175,6 +176,6 @@ CI にはステップを承認する人がいません。`--allow` でジョブ�
     | `errorKind` | モデルの呼び出しが原因で失敗した場合の種類。`auth`、`entitlement`、`rate_limited`、`overloaded`、`context_overflow`、`invalid_request`、`network`、`refused`、`unknown` のいずれか |
     | `retryAt` | プロバイダーが再試行してよいとした時刻（Unix ミリ秒） |
     | `structuredOutput` | `--json-schema` を使った場合に、モデルが返した値 |
-    | `terminalReason` | 上限によってターンが終了した場合の `max_turns` または `structured_output_retries` |
+    | `terminalReason` | 上限によってターンが終了した場合の `max_turns`、`max_budget_usd`、または `structured_output_retries` |
   </Accordion>
 </AccordionGroup>

@@ -22,7 +22,7 @@ Sous la zone, un nouveau chat affiche la branche du dossier et le nombre de fich
 
 ## À côté du chat
 
-Un seul panneau latéral, avec des onglets, se tient à côté du chat. Le bouton en haut à droite (ou ⌥⌘B) l'affiche et le masque, et **+** ouvre un autre onglet. Chaque chat garde ses propres onglets. Faites glisser le bord du panneau pour régler sa largeur, ou choisissez **Full width**. Terminal, Changes, Commands et Pull request concernent les chats sur ce Mac.
+Un seul panneau latéral, avec des onglets, se tient à côté du chat. Le bouton en haut à droite (ou ⌥⌘B) l'affiche et le masque, et **+** ouvre un autre onglet. Chaque chat garde ses propres onglets. Faites glisser le bord du panneau pour régler sa largeur, ou choisissez **Full width**. Terminal, Changes, Commands, Side chat et Pull request concernent les chats sur ce Mac.
 
 | Onglet | S'ouvre avec | Ce qu'il affiche |
 |---|---|---|
@@ -31,6 +31,8 @@ Un seul panneau latéral, avec des onglets, se tient à côté du chat. Le bouto
 | Un fichier | Une carte de fichier dans le chat, l'arborescence, ou ⌘P | Le code en couleur avec les numéros de ligne, et des aperçus du texte, des PDF, des images et des fichiers Office |
 | **Terminal** | ⌘J | Un vrai shell dans le dossier du chat (celui de son worktree, pour un chat qui en a un). Il continue de tourner quand le panneau est masqué |
 | **Commands** | Une commande dans le chat | Ce qu'Aristra exécute, avec la sortie en direct, et ce qui tourne en arrière-plan, avec un bouton Stop |
+| Un agent | Sa ligne au-dessus de la zone de message, ou l'étape qui l'a lancé | Ce qui a été demandé à l'un des [agents](/fr/code/guides/subagents) du chat et ce qu'il fait, en direct. Écrivez-lui, ou arrêtez-le |
+| **Side chat** | ⌘;, ou `/btw` dans la zone de message | Des questions sur le chat, posées à côté de lui |
 | **Browser** | ⇧⌘B, ou un lien dans une réponse | Un vrai navigateur. Chaque page est un onglet. Aristra peut aussi l'utiliser, avec votre consentement site par site |
 | **Pull request** | Le bouton **PR #N** de l'en-tête | La pull request du chat : statut, vérifications, fichiers, commits et conversation, avec Merge, Approve et la relance des vérifications |
 | Un document | Sa carte, ou tout seul quand Aristra en rédige un | Le document, en direct |
@@ -42,21 +44,37 @@ Un seul panneau latéral, avec des onglets, se tient à côté du chat. Le bouto
 
 Sur une branche sans pull request, l'en-tête propose **Create PR**, **Create draft PR** ou **Manually create PR**. Dans l'onglet **Pull request**, sur votre propre pull request ouverte, l'interrupteur **Auto-fix CI & address comments** réveille le chat quand des vérifications échouent, que des conflits apparaissent ou que des relecteurs commentent. Consultez [Git et pull requests](/fr/code/guides/git).
 
+## Chats annexes
+
+Posez des questions sur un chat sans l'interrompre. Appuyez sur ⌘;, ou tapez `/btw` et votre question : un chat annexe s'ouvre à côté, même pendant qu'Aristra travaille.
+
+- Il sait ce que le chat savait quand le chat annexe a commencé, et vous pouvez poursuivre autant que vous le voulez.
+- Il peut lire des fichiers, chercher et consulter le web. Il ne modifie rien.
+- Rien de ce qui s'y dit n'arrive dans le chat. **Add to message**, sous une réponse, la place dans la zone de message du chat, pour que vous l'envoyiez.
+- La flèche en haut liste les chats annexes du chat. **Keep as its own chat** en fait un chat normal, qui peut alors modifier des fichiers.
+
+Les chats annexes concernent les chats sur ce Mac, à partir du premier message. Un chat sur un doc, ou un chat dans sa propre fenêtre, n'en a pas.
+
 ## Dans le chat
 
-- **Les étapes** se replient en un résumé d'une ligne qui se déplie sur chaque commande, modification et lecture. Les modifications affichent leurs diffs. Pendant qu'une commande s'exécute, ses dernières lignes s'affichent dessous ; choisissez-les pour tout voir dans **Commands**.
+- **Les étapes** qui se suivent tiennent en une ligne qui dit ce qu'elles ont fait, par exemple « Read 3 files, ran 2 commands, edited 1 file », et combien ont échoué. Dépliez-la pour voir chacune ; les modifications affichent leurs diffs. Pendant qu'une commande s'exécute, ses dernières lignes s'affichent dessous ; choisissez-les pour tout voir dans **Commands**. Une fois la réponse terminée, tout ce qui la précède se replie en une ligne de ce type.
+- **Les fichiers modifiés.** Une réponse qui a modifié des fichiers se termine par une carte qui les liste, avec les lignes ajoutées et supprimées. Ouvrez-y un fichier pour voir sa modification, ou choisissez **Review** pour l'onglet **Changes**. La carte liste ce qu'Aristra a modifié, pas ce qu'une commande a fait à un fichier.
 - **La ligne à la fin du chat** dit ce que fait Aristra, par exemple « Writing an edit to app.py », et depuis combien de temps.
-- **Les demandes d'approbation** apparaissent dans le chat avec la commande ou le diff exact. Une demande d'approbation peut recevoir une réponse depuis n'importe quelle surface, et la première réponse l'emporte.
+- **Les demandes d'approbation** apparaissent dans le chat avec la commande exacte, les modifications en couleur ou le plan, et la raison pour laquelle Aristra demande. Choisissez **Approve once**, ou **Decline…**, où vous pouvez dire pourquoi. Quand une réponse peut autoriser davantage, elle se trouve dans un menu : **Don't ask again** ou **Allow for this chat**. Une demande d'approbation peut recevoir une réponse depuis n'importe quelle surface, et la première réponse l'emporte.
 - **Pendant qu'une réponse s'exécute** dans un chat sur ce Mac, Enter envoie votre message dans le tour à sa prochaine étape, et ⌘Enter (ou le bouton d'envoi) le met en file d'attente pour après. Un message avec des fichiers attend toujours dans la file. Ce qui attend s'affiche au-dessus de la zone : un message marqué **Next step** rejoint la réponse, et chacun des autres commence son propre tour. Faites-les glisser pour changer l'ordre, choisissez **Send now**, ou supprimez-en un.
 - **Quand une limite de consommation arrête une réponse**, une ligne au-dessus de la zone indique quand elle se réinitialise. Avec un forfait, ou un modèle gratuit ou local, Aristra reprend alors de lui-même, sauf si vous choisissez **Cancel**. Quand vous payez à l'usage, ou que la réinitialisation est à plus d'un jour, choisissez **Continue then**. **Settings › General › Continue after a usage limit** désactive ce comportement.
-- **Le menu /** contient Add files or photos, les choix du menu +, New doc (à côté du chat) et Mention a doc, ainsi que, dans un chat sur ce Mac, Context usage, Compact et Goal. (Vos skills se trouvent dans le menu `/` du terminal, et Aristra Code les utilise sur toutes les surfaces.) Tapez `!` pour exécuter vous-même une commande dans le dossier du chat.
+- **Le menu /** contient Add files or photos, les choix du menu +, New doc (à côté du chat) et Mention a doc, ainsi que, dans un chat sur ce Mac, Context usage, Compact, Goal et Side chat. (Vos skills se trouvent dans le menu `/` du terminal, et Aristra Code les utilise sur toutes les surfaces.) Tapez `!` pour exécuter vous-même une commande dans le dossier du chat.
 - **Restore to here** sur l'un de vos messages, dans un chat sur ce Mac, revient à l'état d'avant ce message : le code et la conversation, ou seulement l'un des deux.
-- **Les commandes en arrière-plan** et les agents du chat sont listés au-dessus de la zone de message pendant qu'ils tournent, chacun avec sa sortie et un bouton Stop.
+- **Un long message de votre part** se replie sur ses premières lignes. **Show full message** le déplie.
+- **Le pourcentage à côté du modèle** indique le taux de remplissage du chat. Choisissez-le pour voir ce qui le remplit et pour fixer ce que le chat peut utiliser. Consultez [Contexte](/fr/code/guides/context).
+- **Les commandes en arrière-plan**, les agents du chat et les [sessions](/fr/code/guides/subagents) qu'il a lancées sont listés au-dessus de la zone de message pendant qu'ils tournent, chacun avec un bouton Stop. Choisissez-en un pour voir ce qu'il fait.
 
 ## Dossiers
 
 Chaque dossier de la barre latérale liste ses chats, du plus récent au plus ancien. Son menu contient **New chat here**, **Open terminal**, **Review changes**, **Use from other devices** et **Open in Finder**.
 
+- La ligne de chaque chat se termine par le temps écoulé depuis sa dernière utilisation, un cercle qui tourne pendant qu'il travaille ou attend votre réponse, ou un point bleu quand il a terminé et que vous ne l'avez pas encore ouvert.
+- Une session lancée par Aristra figure sous le chat qui l'a lancée.
 - Un dossier est suivi quand vous le renommez ou le déplacez. Si Aristra ne le trouve pas, la barre latérale le signale et propose **Locate folder…**.
 - **Use from other devices** permet au site web et à votre téléphone de lire le dossier, ou de le lire et le modifier, dans les chats démarrés avec lui sur ce Mac : **Off**, **Read only** ou **Read and edit**. Chaque modification demandée depuis un autre appareil nécessite une nouvelle vérification de connexion sur cet appareil, ou votre réponse sur ce Mac. **Activity from other devices…** liste ce qu'ils ont fait. Read only et Read and edit sont inclus avec un [forfait](/fr/account/plans).
 - Les chats de code dont le dossier se trouve sur un autre Mac sont listés sous **On other devices**.
@@ -82,5 +100,6 @@ Une tâche planifiée sur ce Mac exécute un prompt dans un dossier selon un cal
 | ⌘P | Aller à un fichier par son nom |
 | ⇧⌘Y | Afficher ou masquer le dossier à côté d'un fichier |
 | ⇧⌘B | Browser |
+| ⌘; | Chat annexe |
 
 Les autres se trouvent sur [Aristra Desktop](/fr/surfaces/desktop).

@@ -39,6 +39,7 @@ Un chat nuevo de `aristra run` confía en su carpeta, así que se aplica la conf
 | `--no-session-persistence` | No guardar nada: el chat de la ejecución se elimina al terminar |
 | `-w, --worktree [name]` | Trabajar en un worktree de git del repositorio, creado o reutilizado, que se conserva después |
 | `--max-turns <n>` | Terminar después de `n` rondas del modelo (también `ARISTRA_MAX_TURNS`) |
+| `--max-budget-usd <amount>` | Terminar la ejecución cuando haya usado más o menos esta cantidad en dólares estadounidenses, a precios de lista y contando el uso de sus agentes. Se comprueba antes de cada ronda del modelo, así que la última puede superar la cantidad; una respuesta ya terminada cuenta como completada. Al 80% se le dice al agente que acabe con lo que tiene. Un modelo cuyo precio no se conoce termina la ejecución |
 | `--run-budget <seconds>` | Al 80% de este tiempo, decirle al agente que deje de explorar y entregue lo que tenga, y que deje de esperar a los agentes, flujos de trabajo, monitores y comandos en segundo plano. Nada se corta al 100% |
 | `--json-schema <schema>` | La respuesta debe ser un valor que cumpla este JSON Schema; se devuelve como `structuredOutput` |
 | `--system-prompt <text>`, `--system-prompt-file <path>` | Sustituir el prompt del sistema de Aristra en un chat nuevo. Tu `AGENTS.md` sigue aplicándose |
@@ -84,7 +85,7 @@ En CI no hay nadie para aprobar pasos. Permite exactamente lo que necesita el tr
 | Código | Cuándo |
 |---|---|
 | 0 | El turno se completó |
-| 1 | Falló: un error, el runtime inaccesible, se alcanzó `--max-turns` o no hay un valor que cumpla `--json-schema` |
+| 1 | Falló: un error, el runtime inaccesible, se alcanzó `--max-turns` o `--max-budget-usd` o no hay un valor que cumpla `--json-schema` |
 | 2 | Un error de uso: una opción desconocida, falta el prompt |
 | 3 | Se completó, pero al menos un paso se rechazó porque nadie podía aprobarlo. 0 con `--exit-status lenient` |
 | 130 | Lo detuvo Ctrl+C |
@@ -175,6 +176,6 @@ Cada evento de `stream-json` tiene `"schema": "aristra.run.v1"` y un `type`. En 
     | `errorKind` | Cuando lo hizo fallar una llamada al modelo: `auth`, `entitlement`, `rate_limited`, `overloaded`, `context_overflow`, `invalid_request`, `network`, `refused` o `unknown` |
     | `retryAt` | Cuándo dijo el proveedor que se puede volver a intentar (milisegundos Unix) |
     | `structuredOutput` | Con `--json-schema`, el valor que dio el modelo |
-    | `terminalReason` | `max_turns` o `structured_output_retries`, cuando un límite terminó el turno |
+    | `terminalReason` | `max_turns`, `max_budget_usd` o `structured_output_retries`, cuando un límite terminó el turno |
   </Accordion>
 </AccordionGroup>

@@ -13,7 +13,7 @@ description: "Aristra Code设置文件中的每个键，以及它的默认值和
 | `model.model` | 套餐的默认模型 | 模型的ID |
 | `model.effort` | 模型自己的默认值 | 推理级别，适用于支持推理级别的模型 |
 | `model.fallback` | `[]` | 最多10个`{source, model, effort}`，在调用失败时按顺序尝试。*仅限你自己的文件* |
-| `autoCompactWindow` | 模型的窗口 | 上下文用到多满时开始总结：`"auto"`或100,000到1,000,000个token |
+| `autoCompactWindow` | `"auto"` | 上下文用到多满时开始总结：100,000到1,000,000个token，或者`"auto"`：在能容纳更多的Claude模型上为400,000，否则为模型的窗口 |
 | `modelSettings.<model>.autoCompactWindow` | 无 | 同上，针对某一个模型。`/autocompact`会写入它 |
 | `auxiliary.title`, `auxiliary.memory` | 对话自己来源的小模型，否则为对话的模型 | 来自你自己的某个来源（不能是`aristra`）的`{source, model}`，用于标题和记忆兜底。`auxiliary.title: "off"`会保留你消息的开头几个字。*仅限你自己的文件* |
 | `auxiliary.summary` | 对话自己的模型 | 用于长对话摘要的`{source, model}`。*仅限你自己的文件* |

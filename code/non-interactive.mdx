@@ -39,6 +39,7 @@ A new chat from `aristra run` trusts its folder, so the folder's `.aristra` sett
 | `--no-session-persistence` | Keep nothing: the run's chat is deleted when it ends |
 | `-w, --worktree [name]` | Work in a git worktree of the repository, made or reused, kept afterwards |
 | `--max-turns <n>` | End after `n` model rounds (also `ARISTRA_MAX_TURNS`) |
+| `--max-budget-usd <amount>` | End the run once it has used about this much in US dollars, at list prices and with its agents' use counted. It is checked before each model round, so the last round can pass the amount; a reply that was finished still counts as done. At 80% the agent is told to finish with what it has. A model whose price isn't known ends the run |
 | `--run-budget <seconds>` | At 80% of this time, tell the agent to stop exploring and deliver what it has, and stop waiting for agents, workflows, monitors and background commands. Nothing is cut off at 100% |
 | `--json-schema <schema>` | The reply must be a value matching this JSON Schema; it is returned as `structuredOutput` |
 | `--system-prompt <text>`, `--system-prompt-file <path>` | Replace Aristra's system prompt for a new chat. Your `AGENTS.md` still applies |
@@ -84,7 +85,7 @@ In CI there is nobody to approve steps. Allow exactly what the job needs with `-
 | Status | When |
 |---|---|
 | 0 | The turn completed |
-| 1 | It failed: an error, the runtime unreachable, `--max-turns` reached, or no matching `--json-schema` value |
+| 1 | It failed: an error, the runtime unreachable, `--max-turns` or `--max-budget-usd` reached, or no matching `--json-schema` value |
 | 2 | A usage mistake: an unknown option, no prompt |
 | 3 | It completed, but at least one step was declined because nobody could approve it. 0 with `--exit-status lenient` |
 | 130 | Ctrl+C stopped it |
@@ -175,6 +176,6 @@ Every `stream-json` event has `"schema": "aristra.run.v1"` and a `type`. Fields 
     | `errorKind` | When a model call failed it: `auth`, `entitlement`, `rate_limited`, `overloaded`, `context_overflow`, `invalid_request`, `network`, `refused` or `unknown` |
     | `retryAt` | When the provider said it may be asked again (Unix milliseconds) |
     | `structuredOutput` | With `--json-schema`, the value the model gave |
-    | `terminalReason` | `max_turns` or `structured_output_retries`, when a limit ended the turn |
+    | `terminalReason` | `max_turns`, `max_budget_usd` or `structured_output_retries`, when a limit ended the turn |
   </Accordion>
 </AccordionGroup>

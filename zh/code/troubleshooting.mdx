@@ -11,9 +11,11 @@ aristra status          # your account, the runtime, the model sources
 aristra logs -n 200     # the runtime's log; -f follows it
 ```
 
-`aristra doctor`会检查版本、你的账户、模型来源、沙箱、凭据存储、MCP服务器、你的设置文件、git、托管策略、遥测、安装和终端。每一行都是`ok`或`fix`，并说明该怎么做。
+`aristra doctor`会检查版本、你的账户、模型来源、沙箱、凭据存储、MCP服务器、你的设置文件、git、托管策略、遥测、安装和终端。每一行都是`ok`或`fix`，并说明该怎么做。在对话中，`/doctor`会显示同样的内容。
 
 如需支持，`aristra diagnostics export`会把一个支持包写入`~/.aristra/diagnostics/`，其中去除了机密信息和邮箱地址，也不包含任何消息。它不会发送任何内容；在分享之前请先查看其中的内容。在对话中，`/debug`技能会替你读取日志。
+
+要给我们写信，请在对话中输入`/feedback`。它会在你的邮件应用中打开一份草稿，由你发送。如果没有邮件应用，或者通过SSH使用，则会复制报告内容并显示地址。
 
 ## 登录
 

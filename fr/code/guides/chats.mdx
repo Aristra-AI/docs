@@ -15,7 +15,7 @@ Un chat est une conversation avec Aristra Code : un dossier, un modèle, un mode
 | Une liste où choisir | `aristra resume`, ou `/resume` : trouvez un chat par son nom ou par ce qui s'y est dit, regardez sa fin, renommez-le ou supprimez-le |
 | Une liste imprimée | `aristra sessions` (ce dossier), `--all` (tous les dossiers), `--json` |
 
-Un chat garde le dossier dans lequel il a démarré, sauf si vous le déplacez dans un [worktree](/fr/code/guides/git). Son identifiant est affiché quand vous quittez un chat, par `aristra sessions`, et dans le résultat de `aristra run --output json`.
+Un chat garde le dossier dans lequel il a démarré, sauf si vous le déplacez dans un [worktree](/fr/code/guides/git) ou si vous continuez dans un autre dossier avec `/cd <path>`. Son identifiant est affiché quand vous quittez un chat, par `aristra sessions`, et dans le résultat de `aristra run --output json`.
 
 Plusieurs chats peuvent s'exécuter en même temps. Chacun exécute un seul tour à la fois : un message envoyé pendant qu'un tour s'exécute le rejoint à sa prochaine étape (Enter) ou attend sa fin (`/queue`). Tant qu'Aristra Code ne l'a pas lu, vous pouvez [le reprendre ou l'envoyer tout de suite](/fr/code/terminal).
 
@@ -25,7 +25,24 @@ Plusieurs chats peuvent s'exécuter en même temps. Chacun exécute un seul tour
 |---|---|
 | `/branch [name]` | Copier ce chat tel qu'il est dans un nouveau chat et continuer dans la copie. L'original reste tel quel |
 | `/fork <directive>` | Lancer un agent en arrière-plan avec tout le contexte de ce chat pour exécuter la directive et rendre compte, pendant que vous continuez à travailler ici |
-| `/btw <question>` | Poser une petite question annexe sur le chat sans interrompre un tour en cours. La réponse s'affiche au-dessus de la zone de saisie et n'est jamais ajoutée au chat |
+| `/btw [question]` | Poser une petite question annexe sur le chat sans interrompre un tour en cours. La réponse s'affiche au-dessus de la zone de saisie et n'est jamais ajoutée au chat |
+
+### Questions annexes
+
+Une question annexe reçoit une réponse tirée de ce que le chat sait déjà, y compris pendant qu'Aristra Code travaille. Elle n'ouvre aucun fichier et n'exécute rien, et le chat ne la voit jamais. Elle fonctionne à partir de la première réponse du chat.
+
+Dans le terminal, `/btw which port did we choose?` affiche la réponse au-dessus de la zone de saisie. Posez-en une autre pour poursuivre.
+
+| Touche | Effet |
+|---|---|
+| `c` | Copier la réponse |
+| `f` | Confier la question à un agent en arrière-plan, qui peut lire des fichiers et utiliser des outils. Son résultat arrive dans le chat |
+| Gauche, Droite | Parcourir les questions annexes du chat, les 20 dernières au plus, tant que ce terminal est ouvert |
+| Haut, Bas | Faire défiler une longue réponse |
+| `x` | Oublier les questions annexes du chat |
+| Espace, Enter, Esc | Fermer la réponse |
+
+Dans Aristra Desktop, `/btw` ou ⌘; ouvre un chat annexe dans le panneau latéral, qui peut aussi lire des fichiers et chercher. Consultez [Aristra Desktop](/fr/code/desktop).
 
 ## Points de contrôle
 
@@ -55,7 +72,7 @@ aristra sessions export <id> --format json
 aristra sessions delete <id>                 # asks first; --yes to skip
 ```
 
-Dans un chat, `/export` et `/export json` l'enregistrent, et `/copy` copie la réponse la plus récente (`/copy 2` celle d'avant). Quand la réponse contient des blocs de code, il demande lequel copier, sauf si `copyFullResponse` est activé. Supprimer un chat supprime son historique et ses fichiers.
+Dans un chat, `/export` et `/export json` l'enregistrent, et `/copy` copie la réponse la plus récente (`/copy 2` celle d'avant). Quand la réponse contient des blocs de code, il demande lequel copier, sauf si `copyFullResponse` est activé. Supprimer un chat supprime son historique et ses fichiers. Si le chat a lancé des [sessions](/fr/code/guides/subagents), il vous est demandé si elles restent.
 
 ## Où les chats sont conservés
 

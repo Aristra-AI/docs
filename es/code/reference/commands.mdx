@@ -12,15 +12,15 @@ El menú `/` de Aristra Desktop tiene su propia lista breve; consulta [La pesta�
 | Comando | Hace |
 |---|---|
 | `/new` (o `/clear`, `/reset`) | Iniciar un chat nuevo en esta carpeta |
-| `/resume` | Volver a un chat anterior: encuéntralo por su nombre o por lo que se dijo en él, mira su final, cámbiale el nombre o elimínalo |
+| `/resume` (o `/continue`) | Volver a un chat anterior: encuéntralo por su nombre o por lo que se dijo en él, mira su final, cámbiale el nombre o elimínalo |
 | `/search <words>` | Buscar palabras en los mensajes de todos los chats de esta computadora. `/search #2` abre el chat del segundo resultado |
 | `/rename <title>` | Cambiar el nombre de este chat |
 | `/branch [name]` | Copiar este chat tal como está en un chat nuevo y seguir en la copia |
 | `/move [environment]` | Continuar esta sesión como [sesión en la nube](/es/code/cloud-sessions), con su código y todo su historial, en el entorno en la nube que indiques o, si no, en el que el repositorio usó por última vez o en Default. Este chat pasa a ser de solo lectura |
 | `/fork <directive>` | Iniciar un agente en segundo plano con todo el contexto de este chat para que cumpla la instrucción e informe |
-| `/btw <question>` | Hacer una pregunta al margen sin interrumpir el turno en curso; la respuesta no se añade al chat |
+| `/btw [question]` | Hacer una pregunta al margen sin interrumpir el turno en curso; la respuesta no se añade al chat. Haz otra para seguir con el tema, o escribe solo `/btw` para ver las anteriores del chat. Consulta [Chats](/es/code/guides/chats) |
 | `/queue <message>` | Enviar esto cuando termine el turno en curso |
-| `/rewind` (o `/checkpoint`) | Restaurar el código, la conversación o ambos a antes de uno de tus mensajes |
+| `/rewind` (o `/checkpoint`, `/undo`) | Restaurar el código, la conversación o ambos a antes de uno de tus mensajes |
 | `/export [md\|json]` | Guardar este chat en un archivo en `~/.aristra/exports/` |
 | `/copy [N]` | Copiar al portapapeles la respuesta más reciente (o la N-ésima más reciente) |
 | `/files [words \| find WORDS \| open N \| save PATH \| update N]` | Los archivos que tus chats compartieron, crearon o cambiaron, los archivos que adjuntaste y, con la sesión iniciada, los archivos de tu cuenta, del más reciente al más antiguo; las palabras buscan en los nombres, las carpetas y los títulos de los chats, `find WORDS` busca dentro de los archivos (con la página de un PDF), `open N` abre uno en su app (un archivo de tu cuenta se descarga primero), `save PATH` guarda en tu cuenta una copia de un archivo de aquí, y `update N [replace\|keep-both]` sustituye la copia de un archivo guardado después de que cambiara. Con `--remote`, `--computer` o `--repo`, `open N` indica dónde está el archivo en esa máquina en lugar de abrirlo, y `save PATH` acepta una ruta de esa máquina, a partir de la carpeta del chat |
@@ -33,7 +33,7 @@ El menú `/` de Aristra Desktop tiene su propia lista breve; consulta [La pesta�
 |---|---|
 | `/context [all]` | Lo que ocupa el contexto del modelo, como una cuadrícula, con sugerencias |
 | `/compact [instructions]` | Resumir la conversación hasta ahora, conservando lo que digan las instrucciones |
-| `/autocompact [auto\|<tokens>]` | Fijar cuánto se llena el contexto antes de resumirlo, para este modelo |
+| `/autocompact [auto\|<tokens>]` | Fijar cuánto se llena el contexto antes de resumirlo, para este modelo. `auto` es el tamaño recomendado. Consulta [Contexto](/es/code/guides/context) |
 | `/memory` | Editar tus archivos de instrucciones (`AGENTS.md`) o abrir las notas del repositorio. No con `--remote` ni `--computer`: edita los archivos en esa máquina. En una [sesión en la nube](/es/code/cloud-sessions), pídele a Aristra que los edite |
 | `/init` | Escribir el `AGENTS.md` de esta carpeta a partir del código |
 | `/goal [<condition> \| clear]` | Fijar una condición que Aristra Code comprueba antes de detenerse. Consulta [Objetivos](/es/code/guides/goals) |
@@ -48,6 +48,7 @@ El menú `/` de Aristra Desktop tiene su propia lista breve; consulta [La pesta�
 | `/permissions` | Las reglas por origen, las carpetas del chat y los pasos que el modo Auto bloqueó recientemente |
 | `/sandbox [exclude <pattern>]` | Ejecutar los comandos en el [sandbox](/es/code/configure/sandbox) (desactivado de forma predeterminada): con permiso automático, con los permisos normales o sin sandbox. `exclude` añade un comando que siempre se ejecuta fuera de él |
 | `/add-dir <path>` | Permitir que este chat trabaje en otra carpeta. Una ruta relativa parte de la carpeta del chat. Con `--remote`, `--computer` o `--repo`, es una carpeta de esa máquina |
+| `/cd <path>` | Seguir con este chat en otra carpeta. Desde tu siguiente mensaje cuentan las instrucciones, los ajustes, las skills y los servidores MCP de esa carpeta, y lo dicho se conserva. Antes se te pregunta por una carpeta en la que aún no confías. No está disponible en una [sesión en la nube](/es/code/cloud-sessions) |
 | `/retry` | Dejar que los pasos que acaba de bloquear el revisor del modo Auto se ejecuten una vez, tal como estaban |
 | `/folder` | La carpeta de este chat y si es de confianza |
 
@@ -67,7 +68,7 @@ Consulta [Git y pull requests](/es/code/guides/git).
 
 | Comando | Hace |
 |---|---|
-| `/tasks` (o `/bashes`) | Todo lo que se ejecuta en segundo plano: agentes, flujos de trabajo, comandos. Detén uno con x |
+| `/tasks` (o `/bashes`) | Todo lo que se ejecuta en segundo plano: agentes, sesiones, flujos de trabajo, comandos. Detén uno con x |
 | `/schedule [pause\|resume\|run\|remove N]` (o `/scheduled`) | Las [tareas programadas](/es/code/guides/background) guardadas en esta computadora, numeradas; cambia una por su número. Para crear una, pídela con palabras normales |
 | `/workflows` | Los flujos de trabajo en ejecución y terminados: sus fases y sus agentes |
 
@@ -89,9 +90,12 @@ Consulta [Trabajo en segundo plano](/es/code/guides/background).
 | Comando | Hace |
 |---|---|
 | `/help` | Cómo usar Aristra, las teclas tal como las tienes, todos los comandos y tus skills |
+| `/skills`, `/agents` | Tus skills, y los agentes a los que Aristra puede delegar trabajo, con el origen de cada uno |
 | `/status` | Tu cuenta y su plan, el runtime y los orígenes de modelos |
-| `/usage` | Los tokens que usaron este chat y sus agentes, en qué modelos, quién pagó y cuánto costó aproximadamente, tu saldo de Aristra en dólares y los límites de tus planes, y qué contribuye a tu uso. Sin un plan de Aristra, qué paga cada cosa |
-| `/config [<words> \| <key>=<value>]` | Los ajustes que más se cambian: escribe para encontrar uno, cámbialo con Enter o las flechas, y se guarda al momento en tu propio archivo. `<words>` lo abre con una búsqueda, y `<key>=<value>` fija cualquier ajuste |
+| `/usage` (o `/cost`, `/stats`) | Los tokens que usaron este chat y sus agentes, en qué modelos, quién pagó y cuánto costó aproximadamente, tu saldo de Aristra en dólares y los límites de tus planes, y qué contribuye a tu uso. Sin un plan de Aristra, qué paga cada cosa |
+| `/config [<words> \| <key>=<value>]` (o `/settings`) | Los ajustes que más se cambian: escribe para encontrar uno, cámbialo con Enter o las flechas, y se guarda al momento en tu propio archivo. `<words>` lo abre con una búsqueda, y `<key>=<value>` fija cualquier ajuste |
+| `/doctor` | Revisar tu configuración, como `aristra doctor`, con qué hacer ante cada problema. `f` escribe una petición de ayuda con ellos, para que la envíes tú |
+| `/feedback [what happened]` (o `/bug`) | Escribirnos. Muestra lo que va incluido (la versión, tu sistema, tu terminal y el modelo; nada del chat, de tus archivos ni de tus claves) y abre un borrador en tu app de correo para que lo envíes tú |
 | `/theme` | Elegir los colores, cada uno mostrado en un ejemplo |
 | `/login [code]`, `/logout` | Iniciar sesión en Aristra (`code`: con un código, en otro dispositivo) o cerrarla en esta computadora |
 | `/remote-control [off]` (o `/rc`) | Continuar este chat en tu teléfono y en la web. Viene con un plan. Consulta [Remote Control](/es/code/remote-control) |
