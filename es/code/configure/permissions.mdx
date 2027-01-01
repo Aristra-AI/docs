@@ -53,8 +53,10 @@ Una regla es `tool` o `tool(specifier)`. Los nombres de herramientas de Claude C
 ```
 
 - **Los patrones de ruta** usan el estilo de gitignore: `//abs/path` desde la raíz, `~/path` desde tu carpeta personal, `/path` desde la carpeta del proyecto en la configuración de un proyecto, o desde `~/.aristra` en la tuya, y cualquier otra cosa desde la carpeta del chat. `**` atraviesa carpetas; `*` no.
-- **Comandos compuestos** (`;`, `&&`, `|`, redirecciones): una regla de permitir debe cubrir cada parte; basta con que una regla de denegación o de pregunta coincida con cualquier parte. Los envoltorios como `timeout` y `nohup` se miran por dentro. Un bucle o una condición (`for`, `while`, `if`) se comprueba como los comandos que contiene.
-- **Una denegación en cualquier lugar gana a un permiso en cualquier lugar.**
+- **Comandos compuestos** (`;`, `&&`, `|`, redirecciones): una regla de permitir debe cubrir cada parte; basta con que una regla de denegación o de pregunta coincida con cualquier parte. Los envoltorios como `timeout` y `nohup` se miran por dentro. Las reglas de denegación y de pregunta también valen, en todos los modos incluido Bypass, para un comando dentro de otro: en `( )`, `$(...)`, comillas invertidas, `sh -c` o `eval`, y detrás de `sudo`, `env`, `xargs` o `find -exec`. `/bin/rm` cuenta como `rm`. Lo que hace un script una vez en marcha no lo ve ninguna regla: para eso usa el [sandbox](/es/code/configure/sandbox). Un bucle o una condición (`for`, `while`, `if`) se comprueba como los comandos que contiene.
+- **Los comandos de solo lectura** (`ls`, `cat`, `git status`, `grep`, etc.) se ejecutan sin preguntar, también con un comodín cuando se puede leer cada archivo que representa: `cat src/*.ts`.
+- **Una denegación en cualquier lugar gana a un permiso en cualquier lugar.** Se comprueba cada ruta que nombra un comando, y cuenta la respuesta más estricta.
+- **Una regla de denegación `read` también vale para los archivos que leen los comandos**, en todos los modos, incluido Bypass: entre paréntesis, en `$(...)` y en bucles, después de un `cd`, a través de un enlace, y para lo que leen `cp`, `mv` y `sed`. No ve dentro de un programa: `grep -r` sobre una carpeta lee lo que contiene, y un script abre lo que quiera una vez que puede ejecutarse. Para proteger un archivo de todos los comandos, activa el [sandbox](/es/code/configure/sandbox), que aplica las mismas reglas.
 
 `aristra doctor` y `/config` señalan las reglas que no se pueden leer o que nunca pueden aplicarse.
 
@@ -93,9 +95,10 @@ Cuando una llamada pregunta, todas las superficies abiertas la muestran con lo q
 | Respuesta | Efecto |
 |---|---|
 | **Yes** | Se ejecuta esta llamada |
-| **Yes, and don't ask again for** `rule` | Guarda la regla (que puedes editar antes, en los comandos) en el `settings.local.json` de la carpeta |
+| **Yes, and don't ask again for** `rule` | Guarda la regla (que puedes editar antes, en los comandos) en el `settings.local.json` de la carpeta. Solo se ofrece cuando el mismo comando se ejecutaría después sin preguntar |
 | **Yes, and don't ask again for** `X, Y, and Z` **commands in** `folder` | Para un comando de varias partes: guarda una regla para cada parte, todas indicadas en la respuesta |
-| **Yes, allow reading from** `X/` | Permite que el chat lea esa carpeta durante el resto del chat |
+| **Yes, allow reading from** `X/` **for this session** | Permite que el chat lea esa carpeta durante el resto del chat |
+| **Yes, and allow edits in** `X/` **for this session** | Para un comando que escribe fuera de las carpetas del chat: añade esa carpeta al chat. La respuesta nombra cualquier otra cosa que permita |
 | **Yes, and don't ask again for** `host` | Para un comando en el sandbox que llega a un host nuevo: guarda `web_fetch(domain:host)` |
 | **Yes, and switch to accept edits** | Cambia el chat a Accept edits |
 | **Yes, allow all edits in** `X/` **during this session** | Añade esa carpeta al chat y lo cambia a Accept edits |
@@ -115,7 +118,7 @@ Aristra Code entra por sí mismo en el modo Plan cuando una tarea merece planifi
 - **Yes, manually approve edits:** sale a Manual.
 - **Tell Aristra what to change:** revisa el plan.
 
-Ctrl+G abre el plan en tu editor; lo que guardes es el plan que apruebas.
+En la terminal, el plan se escribe en el chat, y la aprobación que aparece debajo ("Ready to code?") empieza en **Yes, manually approve edits**. Ctrl+G abre el plan en tu editor; lo que guardes es el plan que apruebas.
 
 ## El revisor del modo Auto
 

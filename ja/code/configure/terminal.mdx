@@ -1,6 +1,6 @@
 ---
 title: "ターミナルの設定"
-description: "Aristra Code 用にターミナルを設定します。改行、キーの割り当て、独自のステータス行、フルスクリーンレンダラー、表示の設定について説明します。"
+description: "Aristra Code 用にターミナルを設定します。改行、キーの割り当て、Vim のキー、色、スクリーンリーダー、独自のステータス行、フルスクリーンレンダラー、表示の設定について説明します。"
 ---
 
 ## 改行
@@ -30,8 +30,8 @@ VS Code、Cursor、Windsurf では、キーの割り当てをバックアップ�
 
 | コンテキスト | 有効なとき | 操作（既定のキー） |
 |---|---|---|
-| `Global` | 常に | `app:interrupt`（Ctrl+C）、`app:exit`（Ctrl+D）、`app:redraw`（Ctrl+L）、`app:toggleTodos`（Ctrl+T）、`app:toggleTranscript`（Ctrl+O）、`history:search`（Ctrl+R）、`abovePrompt:focus`（Ctrl+X Tab）、`app:diffFileListUp`（Ctrl+Up、Alt+Up）、`app:diffFileListDown`（Ctrl+Down、Alt+Down） |
-| `Chat` | 入力欄 | `chat:cancel`（Esc）、`chat:cycleMode`（Shift+Tab）、`chat:modelPicker`（Alt+P）、`chat:submit`（Enter）、`history:previous`（Up）、`history:next`（Down）、`chat:externalEditor`（Ctrl+G、Ctrl+X Ctrl+E）、`chat:stash`（Ctrl+S）、`chat:imagePaste`（Ctrl+V） |
+| `Global` | 常に | `app:interrupt`（Ctrl+C）、`app:exit`（Ctrl+D）、`app:redraw`（Ctrl+L）、`app:toggleTodos`（Ctrl+T）、`app:toggleTranscript`（Ctrl+O、会話全体）、`history:search`（Ctrl+R）、`abovePrompt:focus`（Ctrl+X Tab）、`app:diffFileListUp`（Ctrl+Up、Alt+Up）、`app:diffFileListDown`（Ctrl+Down、Alt+Down） |
+| `Chat` | 入力欄 | `chat:cancel`（Esc）、`chat:cycleMode`（Shift+Tab）、`chat:modelPicker`（Alt+P）、`chat:submit`（Enter）、`history:previous`（Up）、`history:next`（Down）、`chat:sendNow`（Ctrl+X Ctrl+S、Ctrl+Enter）、`chat:externalEditor`（Ctrl+G、Ctrl+X Ctrl+E）、`chat:stash`（Ctrl+S）、`chat:undo`（Ctrl+_）、`chat:imagePaste`（Ctrl+V） |
 | `HistorySearch` | Ctrl+R の検索 | `historySearch:next`（Ctrl+R）、`historySearch:accept`（Esc、Tab）、`historySearch:execute`（Enter）、`historySearch:cancel`（Ctrl+C。固定） |
 | `Task` | コマンドの実行中 | `task:background`（Ctrl+B） |
 | `Confirmation` | 承認 | `confirm:yes`（Enter）、`confirm:no`（Esc）、`confirm:previous`（Up）、`confirm:next`（Down）、`confirm:nextField`（Tab）、`confirm:cycleMode`（Shift+Tab）、`confirm:toggleExplanation`（Ctrl+E） |
@@ -39,7 +39,13 @@ VS Code、Cursor、Windsurf では、キーの割り当てをバックアップ�
 | `DiffPanel` | フルスクリーンの差分パネル | `app:cycleDiffBase`（Ctrl+X B） |
 | `Pane` | キー操作を受け取っている差分パネル | `pane:grow`（Ctrl+X Left、Ctrl+X Up）、`pane:shrink`（Ctrl+X Right、Ctrl+X Down）、`pane:close`（Ctrl+X X） |
 
-行編集のキー（Ctrl+A、Ctrl+E、Ctrl+K、Ctrl+U、Ctrl+W、Ctrl+Y）は readline に従い、このファイルには含まれません。
+行編集のキー（Ctrl+A、Ctrl+E、Ctrl+K、Ctrl+U、Ctrl+W、Ctrl+Y）は readline に従い、このファイルには含まれません。空の入力欄で `?` を押すか、`/help` を実行すると、現在のキーの割り当てが表示されます。
+
+`"editorMode": "vim"` を設定すると、入力欄で [Vim のキー](/ja/code/terminal)が使えます。ここで割り当てた Ctrl や Alt を使うキーは、どのモードでもその操作を行います。
+
+## 色、動き、スクリーンリーダー
+
+`/theme` で色を選びます。色覚の違いに配慮したテーマ、明るいウィンドウ用のテーマ、ターミナル自体の 16 色だけを使うテーマがあります。**Reduce motion**、**Editor mode**、**Screen reader** は `/config` にあります。それぞれの働きは[ターミナル](/ja/code/terminal)で説明しています。
 
 ## 独自のステータス行
 
@@ -51,7 +57,7 @@ VS Code、Cursor、Windsurf では、キーの割り当てをバックアップ�
 }
 ```
 
-コマンドは、標準入力からチャットを JSON（`session_id`、`cwd`、`permission_mode`、`session_name`、`model`、`workspace`、`version`、`context_window`、`effort` など）として読み、チャットが変わったときと `refreshInterval` 秒ごとに再実行され、5 秒以内に応答する必要があります。出力の色は保持されます。
+コマンドは、標準入力からチャットを JSON（`session_id`、`cwd`、`permission_mode`、`session_name`、`model`、`workspace`、`version`、`context_window`、`effort`、Vim のキーを使っている間は `vim` とその `mode` など）として読み、チャットが変わったときと `refreshInterval` 秒ごとに再実行され、5 秒以内に応答する必要があります。出力の色は保持されます。
 
 `subagentStatusLine`（`{"type": "command", "command": …}`）は、`/tasks` のエージェントの行について同じことをします。同じ JSON に `columns` と `tasks` を加えたものを読み、行ごとに `{"id", "content"}` を 1 行出力します。`""` を出力すると行が非表示になります。
 
@@ -62,13 +68,20 @@ VS Code、Cursor、Windsurf では、キーの割り当てをバックアップ�
 /tui default         # back to the classic renderer
 ```
 
-`aristra --fullscreen` を使うと、1 回の起動に限りフルスクリーンになります。フルスクリーンは画面全体を使って描画し、スクロールできるトランスクリプト、マウスでの選択、トランスクリプト画面（Ctrl+O）、差分パネル（`/diff`）を備えています。[ターミナル](/ja/code/terminal)を参照してください。
+`aristra --fullscreen` を使うと、1 回の起動に限りフルスクリーンになります。フルスクリーンは画面全体を使って描画し、スクロールできるトランスクリプト、マウスでの選択、差分パネル（`/diff`）を備えています。[ターミナル](/ja/code/terminal)を参照してください。
 
 ## 表示の設定
 
 | 設定 | 既定値 | 動作 |
 |---|---|---|
 | `tui` | `"default"` | `"fullscreen"` でフルスクリーンレンダラーを使います |
+| `theme` | `"auto"` | 色。`auto`（ターミナルに合わせて暗い色または明るい色）、`dark`、`light`、`dark-daltonized` と `light-daltonized`（色覚の違いに配慮）、`dark-ansi` と `light-ansi`（16 色） |
+| `prefersReducedMotion` | システムの設定 | `true`：何もひとりでに動きません。`false`：システムの設定にかかわらず動きます |
+| `editorMode` | `"normal"` | `"vim"`：入力欄で Vim のキーを使います |
+| `vimInsertModeRemaps` | なし | `{"jj": "<Esc>"}`：1 秒以内に続けて押すと Insert モードを抜ける 2 つのキー |
+| `axScreenReader` | `false` | `true`：スクリーンリーダー向けの、飾りのない行で起動します |
+| `terminalTitleEnabled` | `true` | `false`：ターミナルのタブのタイトルを変更しません |
+| `autoContinueAtUsageLimit` | `true` | `false`：[使用量の上限](/ja/code/terminal)で止まったチャットは、再開する前に確認します |
 | `copyOnSelect` | `true` | フルスクリーンで、選択を離したときにコピーします |
 | `promptSuggestionEnabled` | `true` | 返信のあとに、次のメッセージの候補を表示します |
 | `awaySummaryEnabled` | `true` | 戻ってきたチャットに要約を残します |
@@ -79,4 +92,4 @@ VS Code、Cursor、Windsurf では、キーの割り当てをバックアップ�
 | `copyFullResponse` | `false` | `/copy` で、どのコードブロックかを尋ねずに返信全体をコピーします |
 | `prUrlTemplate` | なし | フッターのプルリクエストのリンクを開く場所。`{host}`、`{owner}`、`{repo}`、`{number}`、`{url}` を使えます |
 
-ターミナル用の環境変数（`ARISTRA_NO_NOTIFY`、`ARISTRA_DISABLE_MOUSE`、`ARISTRA_SCROLL_SPEED` など）は、[ファイルと環境変数](/ja/code/reference/environment)に記載されています。
+`/config` を使うと、これらのほとんどをアプリの中で変更でき、変更はそのつどすぐに保存されます。ターミナル用の環境変数（`ARISTRA_NO_NOTIFY`、`ARISTRA_DISABLE_MOUSE`、`ARISTRA_SCROLL_SPEED` など）は、[ファイルと環境変数](/ja/code/reference/environment)に記載されています。

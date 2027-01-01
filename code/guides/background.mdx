@@ -7,19 +7,19 @@ description: "Keep work going while you do something else: background commands, 
 
 A long command doesn't hold up the chat:
 
-- **At its timeout** (2 minutes by default, up to 10 if the model asks), a command still running moves to the background instead of being stopped, and Aristra Code gets its output so far.
+- **At its timeout** (2 minutes by default, up to 10 if the model asks), a command still running moves to the background instead of being stopped, and Aristra Code gets its output so far. A command that asks for longer than 10 minutes starts in the background.
 - **Ctrl+B** (twice inside tmux) while a command runs sends it to the background yourself.
 - **Dev servers and watchers** start in the background when Aristra Code asks for it.
 
-Background commands keep running between turns. When one ends, the chat is told, and Aristra Code reads its output. They stop with their chat and with the runtime, and stopping one ends everything it started.
+Background commands keep running between turns. When one ends, the chat is told, and Aristra Code reads its output. They stop with their chat and with the runtime, and stopping one ends everything it started. When you leave the terminal while something runs, Aristra Code asks whether to stop it, move it to the background and leave, or stay.
 
-Aristra Code runs a server as a background command of its own. A command ending in `&` becomes one. A command that backgrounds part of itself with `&`, `nohup`, `disown` or `setsid` is sent back to be split up, since what it leaves running would end with it.
+Aristra Code runs a server as a background command of its own. A server or a watcher run as an ordinary command is sent back, to be started that way. What a command leaves running (`server &`, `nohup`, a script that starts one) isn't stopped with it: it keeps going as a background command of its own, with its output in `/tasks`. Only a program that starts a session of its own (`setsid`, a daemon) isn't listed there.
 
 ```text
 /tasks
 ```
 
-lists everything running in the background: commands, monitors, [agents](/code/guides/subagents) and workflows. Enter opens an agent (what you type there goes to it) or a workflow, and x stops any of them. The status line counts them ("1 shell", "2 local agents"). In Aristra Desktop they're listed above the message box, each with its output and a Stop button.
+lists everything running in the background: commands, monitors, [agents](/code/guides/subagents), [sessions](/code/guides/subagents#sessions-for-a-task-of-its-own) and workflows. Enter opens an agent or a session (what you type there goes to it) or a workflow, and x stops any of them. The status line counts them ("1 shell", "2 local agents"). In Aristra Desktop they're listed above the message box and in the side panel's **Commands** tab, each with its output and a Stop button.
 
 ## Monitors
 
@@ -69,7 +69,7 @@ What a run can and cannot do:
 - With a [plan](/account/plans), a task can also send you each result by email, through your Aristra account: add `--send email` in the terminal, choose **Also send each result to** in Aristra Desktop, or ask in the chat ("email me the result"). A failed run is sent too; a run with nothing to report sends nothing. A result that could not be sent says why in the task's list.
 - Runs missed while the computer was asleep or off are made up by one run when it is back, or skipped if you chose that for the task.
 
-Scheduled tasks run on time with every window closed when the background service is on. Without it, a task runs when Aristra Code is next running. A run more than two minutes late counts as missed: one run makes up for it, or it is skipped if you chose that. Tasks run while this computer is signed in to Aristra. Aristra says so once, the first time you have a task and the service is off.
+Scheduled tasks run on time with every window closed when the background service is on. Without it, a task runs when Aristra Code is next running. A run more than two minutes late counts as missed: one run makes up for it, or it is skipped if you chose that. Tasks need no account on a model of your own; an account's tasks run while this computer is signed in to it. Aristra says so once, the first time you have a task and the service is off.
 
 With a [plan](/account/plans), a task can run in Aristra's cloud instead, with your computer off. See [Scheduled tasks](/scheduled-tasks).
 

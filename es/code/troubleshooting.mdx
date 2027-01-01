@@ -11,21 +11,23 @@ aristra status          # your account, the runtime, the model sources
 aristra logs -n 200     # the runtime's log; -f follows it
 ```
 
-`aristra doctor` revisa las versiones, tu cuenta, los orígenes de modelos, el sandbox, el almacén de credenciales, los servidores MCP, tus archivos de configuración, git, la política gestionada, la telemetría, la instalación y la terminal. Cada línea es `ok` o `fix`, con lo que hay que hacer.
+`aristra doctor` revisa las versiones, tu cuenta, los orígenes de modelos, el sandbox, el almacén de credenciales, los servidores MCP, tus archivos de configuración, git, la política gestionada, la telemetría, la instalación y la terminal. Cada línea es `ok` o `fix`, con lo que hay que hacer. En un chat, `/doctor` muestra lo mismo.
 
 Para el soporte, `aristra diagnostics export` escribe un paquete en `~/.aristra/diagnostics/` sin secretos, sin direcciones de correo y sin mensajes. No se envía nada; revisa su contenido antes de compartirlo. En un chat, la skill `/debug` lee el registro por ti.
+
+Para escribirnos, escribe `/feedback` en un chat. Abre un borrador en tu app de correo, para que lo envíes tú. Sin una app de correo, o por SSH, el informe se copia y se muestra la dirección.
 
 ## Inicio de sesión
 
 <AccordionGroup>
   <Accordion title="&quot;Sign in first&quot; al iniciar un chat">
-    Todos los chats necesitan un inicio de sesión en Aristra, incluidos los chats con tus propias claves y con modelos locales. Ejecuta `aristra login`, o `/login` en un chat.
+    El modelo del chat es uno de los de Aristra, que necesitan una cuenta. Ejecuta `aristra login`, o `/login` en un chat, o elige [un modelo propio](/es/own-models) con `/model`, que no necesita ninguna. También se pide iniciar sesión cuando se cerró la sesión de este dispositivo desde el sitio web, cuando tu organización lo exige y cuando `ARISTRA_TOKEN` está definido y ya no es válido.
   </Accordion>
   <Accordion title="El navegador no se abre, o estoy en otra máquina">
     Mientras espera el inicio de sesión en el navegador, pulsa `c` (o escribe `/login code` en un chat) para cambiar a un código que escribes en app.aristralabs.com/desktop/device en cualquier dispositivo, en un plazo de 10 minutos. `aristra login --device-code` empieza con el código. Por SSH, el código es lo predeterminado. En WSL, define `BROWSER=wslview`.
   </Accordion>
   <Accordion title="Se cerró mi sesión sola">
-    Se revocó el dispositivo (desde la lista de dispositivos del sitio web), o el inicio de sesión caducó tras 30 días sin uso: `aristra status` indica "revoked" o "signed out". Vuelve a iniciar sesión.
+    Se revocó el dispositivo (desde la lista de dispositivos del sitio web), o el inicio de sesión caducó tras 30 días sin uso: `aristra status` indica cuál de los dos. Vuelve a iniciar sesión. Cuando un inicio de sesión caduca, tus chats se quedan aquí, y puedes seguir en ellos con un modelo propio.
   </Accordion>
 </AccordionGroup>
 
@@ -51,10 +53,10 @@ Para el soporte, `aristra diagnostics export` escribe un paquete en `~/.aristra/
 
 <AccordionGroup>
   <Accordion title="&quot;No model source is ready&quot;">
-    Inicia sesión en Aristra, inicia sesión en tu plan de ChatGPT desde `/model` o añade una clave con `aristra keys add <provider>`.
+    Pega la clave de un proveedor en `/model` (o ejecuta `aristra keys add <provider>`), inicia sesión ahí en tu plan de ChatGPT, arranca un modelo local o inicia sesión en Aristra para usar sus modelos. Todo menos lo último funciona sin cuenta.
   </Accordion>
   <Accordion title="Saldo agotado, o por encima del límite de un plan">
-    El turno lo indica, junto con cuándo se restablece el límite. `/usage` muestra tu saldo en dólares y tus límites, y `/model` cambia a otro origen. Una lista `model.fallback` puede hacerlo por ti, preguntando antes de que pague otro pagador. Para añadir a tu saldo, [recarga](/es/account/credits) desde $10.
+    El turno lo indica, junto con cuándo se restablece el límite; con un plan, el chat [continúa solo en ese momento](/es/code/terminal). `/usage` muestra tu saldo en dólares y tus límites, y `/model` cambia a otro origen. Una lista `model.fallback` puede hacerlo por ti, preguntando antes de que pague otro pagador. Para añadir a tu saldo, [recarga](/es/account/credits) desde $10.
   </Accordion>
   <Accordion title="&quot;This needs an Aristra plan&quot;">
     Aristra en tu computadora es gratis con un modelo propio. El resto de lo que Aristra aloja viene con un [plan](/es/account/plans): Remote Control y los chats compartidos. La memoria de tu cuenta, Artifacts y los conectores vienen con todas las cuentas. Sin plan, los chats en la nube se pagan con tu [saldo](/es/account/credits) (una cuenta nueva empieza con $1), y una computadora en la nube funciona con recargas. `/status` muestra tu plan; los planes están en Billing, en tu cuenta.
@@ -63,7 +65,7 @@ Para el soporte, `aristra diagnostics export` escribe un paquete en `~/.aristra/
     Los planes se abren por tandas mientras Aristra One es nuevo. No se te cobró nada y tu cuenta no ha cambiado. Vuelve a intentarlo más tarde desde Billing.
   </Accordion>
   <Accordion title="La búsqueda web dice que tu saldo está agotado">
-    Desde tu computadora, una búsqueda con la búsqueda de Aristra cuesta $0.0075 de tu saldo. [Recarga](/es/account/credits), configura tu propia clave de Brave en tu computadora o deja activada la búsqueda pública gratuita de respaldo (`web.keylessFallback`), que responde cuando tu saldo está agotado.
+    Desde tu computadora, una búsqueda con la búsqueda de Aristra cuesta $0.0075 de tu saldo. [Recarga](/es/account/credits), configura tu propia clave de Brave en tu computadora o deja activada la búsqueda pública gratuita de respaldo (`web.keylessFallback`), que responde cuando tu saldo está agotado o nadie tiene la sesión iniciada.
   </Accordion>
   <Accordion title="&quot;Web search is set to your own Brave key&quot;">
     Configuraste una clave de Brave propia en esta computadora y ahora no se puede leer. Aristra no cambia a una búsqueda pagada con tu saldo sin que se lo digas. Vuelve a añadir la clave en **Settings › Tools & keys** (o `aristra keys add brave`), o elimínala allí (`aristra keys remove brave`) para buscar con Aristra.
@@ -96,11 +98,14 @@ Para el soporte, `aristra diagnostics export` escribe un paquete en `~/.aristra/
 ## Aprobaciones
 
 <AccordionGroup>
+  <Accordion title="No aparece «don't ask again»">
+    Aristra solo lo ofrece cuando el mismo comando se ejecutaría después sin preguntar. Un comando que cambia un archivo protegido, o uno que Aristra no puede leer con certeza, pregunta cada vez, y la aprobación lo indica.
+  </Accordion>
   <Accordion title="Una aprobación desapareció">
     Otra superficie la respondió antes, o se agotó su tiempo de 30 minutos y se rechazó.
   </Accordion>
   <Accordion title="Una ejecución de script sale con el código 3">
-    Algo pidió aprobación y nadie podía responder. Permítelo para la ejecución (`--allow "shell(npm test *)"`), elige un modo (`--permission-mode auto`) o añade reglas a tu configuración. `result.permissionDenials` muestra lo que se rechazó.
+    Algo pidió aprobación y nadie podía responder. Permítelo para la ejecución (`--allow "shell(npm test *)"`), elige un modo (`--permission-mode auto`) o añade reglas a tu configuración. `result.permissionDenials` muestra lo que se rechazó. Si tu script debe dar por terminada una ejecución así, añade `--exit-status lenient`.
   </Accordion>
   <Accordion title="El modo Auto no deja de preguntar">
     Su revisor se pausa después de bloquear 3 pasos seguidos o 20 en un chat; aprobar uno lo reactiva. `/retry` deja que los pasos bloqueados se ejecuten una vez.

@@ -3,7 +3,7 @@ title: "Utiliser votre propre modèle"
 description: "Faites fonctionner Aristra avec votre forfait ChatGPT, votre propre clé de fournisseur, ou un modèle sur votre ordinateur avec Ollama, LM Studio ou un autre serveur : où chaque option fonctionne, et la configuration pas à pas dans Aristra Desktop et le terminal."
 ---
 
-Les modèles d'Aristra sont prêts dès que vous vous connectez, payés depuis votre solde. Vous pouvez aussi apporter votre propre modèle : votre **forfait ChatGPT**, une **clé API** d'un fournisseur ou un **modèle sur votre ordinateur**. Un modèle à vous ne coûte rien sur Aristra, et vous vous connectez quand même à Aristra, qui conserve votre mémoire et vos paramètres.
+Les modèles d'Aristra sont prêts dès que vous vous connectez, payés depuis votre solde. Vous pouvez aussi apporter votre propre modèle : votre **forfait ChatGPT**, une **clé API** d'un fournisseur ou un **modèle sur votre ordinateur**. Un modèle à vous ne coûte rien sur Aristra, et sur votre ordinateur, vous n'avez pas besoin d'un compte Aristra pour l'utiliser.
 
 ## Où fonctionne votre propre modèle
 
@@ -17,6 +17,16 @@ Un modèle à vous fonctionne dans les chats sur votre ordinateur, où Aristra l
 | Votre [ordinateur cloud](/fr/surfaces/cloud-computer/use) | Les modèles d'Aristra, ou votre forfait ChatGPT |
 
 Aristra Desktop est pour Mac. Le terminal fonctionne sous macOS, Linux et Windows via WSL2 ; consultez le [démarrage rapide d'Aristra Code](/fr/code/quickstart) pour l'installer.
+
+## Sans compte
+
+Choisissez **Use your own model** la première fois que vous ouvrez Aristra Desktop ou que vous lancez `aristra`. Sur votre ordinateur, sans compte :
+
+- **Ce qui fonctionne :** les chats, les fichiers et les commandes, les serveurs MCP, les plugins, les hooks, les tâches planifiées, les documents et autres fichiers que crée Aristra, la recherche web (la recherche publique gratuite, ou votre propre clé Brave) et la mémoire, conservée dans des fichiers sur votre ordinateur. Rien n'est envoyé à Aristra. Vos messages vont au modèle que vous avez choisi.
+- **Ce qui nécessite un compte :** les modèles d'Aristra, les tableaux blancs, les pages publiées, le partage, l'édition à plusieurs, les fichiers conservés dans votre compte, les apps connectées, les chats et les sessions dans le cloud, un ordinateur cloud, et les chats de votre ordinateur sur votre téléphone et le web. Un compte est gratuit.
+- **Quand vous vous connectez plus tard :** vos chats, vos dossiers et vos tâches rejoignent le compte et restent sur votre ordinateur. Rien n'est envoyé, et Aristra demande avant d'ajouter ce qu'il retient ici à la mémoire de votre compte. Se déconnecter les met de côté jusqu'à ce que vous vous reconnectiez.
+
+Votre organisation peut exiger une connexion ; consultez [Politique gérée](/fr/code/configure/managed-policy).
 
 ## Le configurer
 
@@ -53,7 +63,7 @@ Aristra Desktop est pour Mac. Le terminal fonctionne sous macOS, Linux et Window
 
     **Dans le terminal**
 
-    1. Lancez `aristra keys add` avec la source du fournisseur (`openai`, `anthropic`, `gemini`, `openrouter`, `fireworks`, `deepseek`, `xai`, `moonshot`, `zai` ou `minimax`), par exemple :
+    1. Lancez `/model` dans un chat, choisissez le fournisseur et collez sa clé. Ou lancez `aristra keys add` avec la source du fournisseur (`openai`, `anthropic`, `gemini`, `openrouter`, `fireworks`, `deepseek`, `xai`, `moonshot`, `zai` ou `minimax`), par exemple :
 
        ```sh
        aristra keys add anthropic

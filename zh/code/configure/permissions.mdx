@@ -53,8 +53,10 @@ description: "控制Aristra Code哪些操作可以自行执行、哪些需要先
 ```
 
 - **路径模式**采用gitignore风格：`//abs/path`从根目录开始，`~/path`从你的主文件夹开始，`/path`在项目设置中从项目文件夹开始、在你自己的设置中从`~/.aristra`开始，其他写法从对话所在的文件夹开始。`**`可以跨越文件夹，`*`不能。
-- **复合命令**（`;`、`&&`、`|`、重定向）：允许规则必须涵盖每个部分；拒绝或询问规则只要匹配任何一个部分就足够了。`timeout`和`nohup`这类包装命令会被穿透检查。循环或条件语句（`for`、`while`、`if`）按其中的命令来检查。
-- **任何地方的拒绝都优先于任何地方的允许**。
+- **复合命令**（`;`、`&&`、`|`、重定向）：允许规则必须涵盖每个部分；拒绝或询问规则只要匹配任何一个部分就足够了。`timeout`和`nohup`这类包装命令会被穿透检查。拒绝和询问规则在所有模式下（包括Bypass）也适用于另一个命令里面的命令：在`( )`、`$(...)`、反引号、`sh -c`或`eval`里面，以及在`sudo`、`env`、`xargs`或`find -exec`后面。`/bin/rm`按`rm`处理。脚本运行后做了什么，任何规则都看不到：这种情况请使用[沙盒](/zh/code/configure/sandbox)。循环或条件语句（`for`、`while`、`if`）按其中的命令来检查。
+- **只读命令**（`ls`、`cat`、`git status`、`grep`等）无需询问即可运行；带通配符时，只要它所代表的每个文件都允许读取，也是如此：`cat src/*.ts`。
+- **任何地方的拒绝都优先于任何地方的允许**。命令中提到的每个路径都会检查，以最严格的结果为准。
+- **`read`拒绝规则对命令读取的文件同样有效**，在每种模式下都是如此，包括Bypass：在括号、`$(...)`和循环中，在`cd`之后，通过链接，以及`cp`、`mv`和`sed`读入的内容。它看不到程序内部：对一个文件夹运行`grep -r`会读取其中的内容，脚本一旦获准运行，就可以打开它想打开的文件。要让所有命令都读不到某个文件，请开启[沙箱](/zh/code/configure/sandbox)，它遵守同样的规则。
 
 `aristra doctor`和`/config`会指出无法读取或永远不会生效的规则。
 
@@ -93,9 +95,10 @@ description: "控制Aristra Code哪些操作可以自行执行、哪些需要先
 | 答复 | 效果 |
 |---|---|
 | **Yes** | 运行这次调用 |
-| **Yes, and don't ask again for** `rule` | 把该规则（对于命令，可以先编辑）保存到文件夹的`settings.local.json`中 |
+| **Yes, and don't ask again for** `rule` | 把该规则（对于命令，可以先编辑）保存到文件夹的`settings.local.json`中。只有当同样的命令以后可以无需询问就运行时，才会提供此选项 |
 | **Yes, and don't ask again for** `X, Y, and Z` **commands in** `folder` | 对于由多个部分组成的命令：为每个部分保存一条规则，每条都会在答复中列出 |
-| **Yes, allow reading from** `X/` | 在本对话剩余时间内允许读取该文件夹 |
+| **Yes, allow reading from** `X/` **for this session** | 在本对话剩余时间内允许读取该文件夹 |
+| **Yes, and allow edits in** `X/` **for this session** | 用于会写入对话文件夹之外的命令：把该文件夹添加到对话中。选项会写明它还允许什么 |
 | **Yes, and don't ask again for** `host` | 对于访问新主机的沙箱命令：保存`web_fetch(domain:host)` |
 | **Yes, and switch to accept edits** | 把对话切换到Accept edits |
 | **Yes, allow all edits in** `X/` **during this session** | 把该文件夹添加到对话中，并切换到Accept edits |
@@ -115,7 +118,7 @@ Aristra Code可以向你提出多选题：一次一到四个，每个都有选�
 - **Yes, manually approve edits**：退出到Manual模式。
 - **Tell Aristra what to change**：它会修改计划。
 
-Ctrl+G会在你的编辑器中打开计划；你保存的内容就是你批准的计划。
+在终端中，计划会写在对话里，它下面的审批（“Ready to code?”）默认选中**Yes, manually approve edits**。Ctrl+G会在你的编辑器中打开计划；你保存的内容就是你批准的计划。
 
 ## Auto模式的审核模型
 

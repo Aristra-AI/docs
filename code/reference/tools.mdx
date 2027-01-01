@@ -26,7 +26,7 @@ An edit that breaks a Python, JSON or TOML file's syntax is reported back to the
 
 | Tool | Does |
 |---|---|
-| `shell` | Run a command, in the [sandbox](/code/configure/sandbox) when it's on (off by default). It may run in the background, or ask to run outside the sandbox with a reason |
+| `shell` | Run a command, in the [sandbox](/code/configure/sandbox) when it's on (off by default). It may run in the background, or ask to run outside the sandbox with a reason. What the model reads of its output begins with the exit code |
 | `process_list`, `process_read`, `process_stop` | List, read and stop background commands, agents, workflow runs and monitors |
 | `monitor` | Run a script whose output lines arrive in the chat as events, for up to 30 minutes (5 by default) (*on demand*) |
 | `cron_create`, `cron_delete`, `cron_list` | Schedule prompts in this chat, once or on a cron schedule (*on demand*) |
@@ -49,9 +49,11 @@ An edit that breaks a Python, JSON or TOML file's syntax is reported back to the
 | Tool | Does |
 |---|---|
 | `web_fetch` | Read a page, fetched from your computer. Pages are cached for 15 minutes |
-| `web_search` | Search the web: with your own Brave key if you set one, else through Aristra's search ($0.0075 a search from your balance; see [Usage and prices](/account/usage)). When Aristra's search cannot serve (your balance used up, or the service down), the free public search of Exa, Parallel, Firecrawl or Keenable answers, with only the search words sent (those services may keep them); turn that off with `web.keylessFallback: false` in settings. Up to 200 searches per chat |
+| `web_search` | Search the web: with your own Brave key if you set one, else through Aristra's search ($0.0075 a search from your balance; see [Usage and prices](/account/usage)). When Aristra's search cannot serve (nobody signed in, your balance used up, or the service down), the free public search of Exa, Parallel, Firecrawl or Keenable answers, with only the search words sent (those services may keep them); turn that off with `web.keylessFallback: false` in settings. Up to 200 searches per chat |
 | `browser_*` | Aristra Desktop's browser panel: navigate, go back, read, find, click, type, press keys, scroll, select and manage tabs, with your consent per site |
-| `browser_exec` | A browser the agent drives with Python: it opens pages, reads them, clicks, types and takes screenshots, which come back as pictures. In the terminal it runs on your own computer: a headless Chromium Aristra downloads on first use (about 110 MB) and runs with a throwaway profile, or your own Chrome with `web.browser: "chrome"` (see [Settings](/code/reference/settings#runtime-and-privacy)). With your own Browserbase or Browser Use key (`aristra keys add browser_use`), it runs on that account instead, and pages on your computer or a private network still open locally. Its code runs outside the sandbox, so it is refused while the sandbox is on, and while Aristra Desktop is open its browser panel serves the chat instead. On a cloud computer it is the computer's own Chromium, which reaches its `localhost` and can run on your own Browserbase or Browser Use account. See [Its browser](/surfaces/cloud-computer/system#its-browser) |
+| `terminal_run`, `terminal_read`, `terminal_stop` | In Aristra Desktop: run a command in a terminal tab beside the chat that you can watch and type in, read one, or stop what runs in it. Each command is checked as one outside the sandbox |
+| `panel_show`, `panel_tabs` | In Aristra Desktop: bring up the changes, a file or an open tab beside the chat, and see which tabs are open |
+| `browser_exec` | A browser the agent drives with Python: it opens pages, reads them, clicks, types and takes screenshots, which come back as pictures. In the terminal it runs on your own computer: a headless Chromium Aristra downloads on first use (about 110 MB) and runs with a throwaway profile, or your own Chrome with `web.browser: "chrome"` (see [Settings](/code/reference/settings#runtime-and-privacy)). On a Linux server or container that lacks libraries or fonts the browser needs, Aristra names everything missing at once, with the command that installs it, and installs nothing itself. With your own Browserbase or Browser Use key (`aristra keys add browser_use`), it runs on that account instead, and pages on your computer or a private network still open locally. Its code runs outside the sandbox, so it is refused while the sandbox is on, and while Aristra Desktop is open its browser panel serves the chat instead. On a cloud computer it is the computer's own Chromium, which reaches its `localhost` and can run on your own Browserbase or Browser Use account. See [Its browser](/surfaces/cloud-computer/system#its-browser) |
 
 ## Agents and workflows
 
@@ -60,6 +62,7 @@ An edit that breaks a Python, JSON or TOML file's syntax is reported back to the
 | `agent` | Start a [subagent](/code/guides/subagents) or a fork in the background |
 | `send_message` | Message a subagent, or another of your live chats on this computer by name (*on demand*) |
 | `list_agents` | List this chat's agents and your other live chats |
+| `start_session`, `stop_session` | Start a [session](/code/guides/subagents#sessions-for-a-task-of-its-own) for a task of its own, and stop or close one this chat started (*on demand*) |
 | `workflow` | Run a [workflow](/code/guides/subagents#workflows) script, or a saved workflow by name |
 | `skill` | Load one of your [skills](/code/extend/skills) |
 | `task_create`, `task_get`, `task_update`, `task_list` | Keep the chat's task list, for models that need one (not current Claude models unless `ARISTRA_ENABLE_TODO_TOOLS=1`); `todo_write` takes their place with `ARISTRA_ENABLE_TASKS=false` (*on demand*) |
@@ -73,7 +76,7 @@ An edit that breaks a Python, JSON or TOML file's syntax is reported back to the
 | `library_search`, `library_read` | The files in your account (**Files** on the website) |
 | `library_save` | Save a copy of a file on this computer to your account's files, only when you ask; saving it again replaces that copy |
 | `craft_list`, `craft_create`, `craft_read`, `craft_edit`, `craft_comment` | Your docs, in Aristra Desktop |
-| `present_files` | Show files to you as cards |
+| `present_files` | Show files to you as cards. A file outside the chat's folders asks first, as reading it does |
 | `send_user_file` | Send files to your phone or the web, in a chat shared with [Remote Control](/code/remote-control) (*on demand*) |
 
 ## MCP, connectors and code intelligence

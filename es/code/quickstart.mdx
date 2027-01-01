@@ -1,6 +1,6 @@
 ---
 title: "Inicio rápido"
-description: "Instala Aristra Code, inicia sesión, elige tu modelo y termina una primera tarea en un proyecto tuyo."
+description: "Instala Aristra Code, inicia sesión o usa un modelo propio, y termina una primera tarea en un proyecto tuyo."
 ---
 
 Esta guía te lleva de no tener nada instalado a un primer cambio terminado. Usa la terminal; el mismo chat también funciona en [Aristra Desktop](/es/code/desktop).
@@ -29,8 +29,10 @@ Esta guía te lleva de no tener nada instalado a un primer cambio terminado. Usa
 
     La primera ejecución solo pregunta lo que todavía necesita, una pantalla cada vez:
 
-    1. **Sign in to Aristra.** Todos los chats necesitan una cuenta de Aristra, incluidos los chats con tus propias claves o con un modelo local. La cuenta es gratis: consulta [qué es gratis y qué añade un plan](/es/account/overview). Pulsa Enter para iniciar sesión **In your browser**: tu navegador abre la página de inicio de sesión (si no se abre, abre el enlace que muestra la terminal) y eliges **Approve**. Sin navegador (por SSH, por ejemplo), aparece primero **With a code, on another device**: abre app.aristralabs.com/desktop/device en cualquier dispositivo y escribe el código. Mientras espera el inicio de sesión en el navegador, pulsa c para cambiar a un código. Esc lo omite, y `/login` inicia sesión más tarde. Todos los pasos están en [Iniciar sesión](/es/quickstart).
-    2. **Choose the model new chats start with.** Cada opción indica quién paga: tu saldo de Aristra, tu plan de ChatGPT, tu propia clave o "runs on this computer". Cámbialo cuando quieras con `/model`. Para usar tu plan de ChatGPT, una clave o un modelo local, consulta [Usar tu propio modelo](/es/own-models).
+    1. **How do you want to start?**
+       - **Sign in to Aristra**, para los modelos de Aristra, tu memoria en todos los dispositivos y tus apps conectadas. La cuenta es gratis: consulta [qué es gratis y qué añade un plan](/es/account/overview). Tu navegador abre la página de inicio de sesión (si no se abre, abre el enlace que muestra la terminal) y eliges **Approve**. Sin navegador (por SSH, por ejemplo), aparece primero **With a code, on another device**: abre app.aristralabs.com/desktop/device en cualquier dispositivo y escribe el código. Mientras espera el inicio de sesión en el navegador, pulsa c para cambiar a un código. Todos los pasos están en [Iniciar sesión](/es/quickstart).
+       - **Use your own model**, sin cuenta: tu plan de ChatGPT, la clave de un proveedor o un modelo en esta computadora. `/login` inicia sesión más tarde. Consulta [Usar tu propio modelo](/es/own-models).
+    2. **Choose the model new chats start with.** Cada opción indica quién paga: tu saldo de Aristra, tu plan de ChatGPT, tu propia clave o "runs on this computer". Si un proveedor todavía no tiene su clave configurada, pégala ahí mismo. Cambia de modelo cuando quieras con `/model`. Cada tipo se explica en [Usar tu propio modelo](/es/own-models).
     3. **Confía en la carpeta.** Aristra Code lee, edita y ejecuta archivos en una carpeta en la que confías. "No, exit" aparece seleccionado primero; pulsa la flecha abajo y luego Enter para confiar en ella. La respuesta se guarda para el repositorio y sus subcarpetas. Tu carpeta personal se considera de confianza solo para esta ejecución.
     4. **Servidores MCP nuevos.** Si el `.mcp.json` de la carpeta tiene servidores que todavía no has respondido, pregunta cuáles usar. Si empiezas en Bypass permissions, primero aparece una advertencia que debes aceptar.
   </Step>
@@ -44,8 +46,8 @@ Esta guía te lleva de no tener nada instalado a un primer cambio terminado. Usa
 
     Verás:
     - La respuesta llegando en streaming como Markdown.
-    - Cada paso en una línea: `Read src/date.ts`, `Search for leap`, `Edit src/date.ts`, `$ npm test`.
-    - El diff de cada edición y la salida de cada comando, recortados a unas pocas líneas. Ctrl+O abre la salida completa del paso más reciente.
+    - Cada paso en una línea: `Read src/date.ts`, `Search for leap`, `Edit src/date.ts +1 -1`, `$ npm test`.
+    - Las líneas que cambió cada edición, y el final de la salida de cada comando. Ctrl+O muestra toda la conversación, con cada paso completo.
     - La línea de estado, con lo que está haciendo y cuánto se ha llenado el contexto del modelo, y el pie, con el modo, el pull request de la rama, el modelo y quién paga.
   </Step>
 
@@ -64,7 +66,7 @@ Esta guía te lleva de no tener nada instalado a un primer cambio terminado. Usa
 
 ## Configura tu modelo
 
-Los modelos de Aristra están listos en cuanto inicias sesión. Para usar tu plan de ChatGPT, tu propia clave de un proveedor o un modelo en tu computadora (Ollama, LM Studio u otro servidor), sigue [Usar tu propio modelo](/es/own-models): cada uno tiene pasos para Aristra Desktop y para la terminal. Después elígelo con `/model`; pasará a ser el predeterminado para los chats nuevos.
+Los modelos de Aristra están listos en cuanto inicias sesión. Para usar tu plan de ChatGPT, tu propia clave de un proveedor o un modelo en tu computadora (Ollama, LM Studio u otro servidor), con o sin cuenta, sigue [Usar tu propio modelo](/es/own-models): cada uno tiene pasos para Aristra Desktop y para la terminal. Después elígelo con `/model`; pasará a ser el predeterminado para los chats nuevos.
 
 ## Uso diario
 
@@ -79,16 +81,17 @@ Los modelos de Aristra están listos en cuanto inicias sesión. Para usar tu pla
 | Ver los chats de esta carpeta | `aristra sessions` (`--all` para todas las carpetas) |
 | Elegir otro modelo | `/model`, o `aristra models` para listarlos |
 | Añadir una clave de un proveedor | `aristra keys add openai` (o `anthropic`, `gemini`, `openrouter`) |
-| Cambiar un ajuste | `aristra config set permissions.defaultMode acceptEdits` |
+| Cambiar un ajuste | `/config` en un chat, o `aristra config set permissions.defaultMode acceptEdits` |
+| Cambiar los colores | `/theme` |
 | Traer tu configuración de Claude Code o Codex | `aristra import claude-code` (o `codex`), con una vista previa primero |
-| Revisar tu configuración | `aristra doctor` |
+| Revisar tu configuración | `aristra doctor`, o `/doctor` en un chat |
 
-En un chat, `/help` muestra todos los comandos y teclas.
+En un chat, `?` con el compositor vacío muestra las teclas, y `/help` muestra todos los comandos y teclas.
 
 ## Próximos pasos
 
 <CardGroup cols={2}>
-  <Card title="La app de terminal" icon="terminal" href="/es/code/terminal">Teclas, redirigir un turno en curso, poner mensajes en cola, volver atrás.</Card>
+  <Card title="La app de terminal" icon="terminal" href="/es/code/terminal">Teclas, mensajes enviados mientras trabaja, volver atrás, las teclas de Vim y los colores.</Card>
   <Card title="Instrucciones y memoria" icon="brain" href="/es/code/guides/memory">Enséñale tu proyecto con `AGENTS.md`.</Card>
   <Card title="Git y pull requests" icon="code-branch" href="/es/code/guides/git">Worktrees, diffs, `/pr` y corrección automática.</Card>
   <Card title="Aristra Desktop" icon="desktop" href="/es/code/desktop">Los mismos chats en la pestaña Code de la app para Mac.</Card>

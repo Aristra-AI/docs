@@ -1,6 +1,6 @@
 ---
 title: "快速入门"
-description: "安装Aristra Code、登录、选择模型，并在你自己的项目中完成第一个任务。"
+description: "安装Aristra Code，登录或使用你自己的模型，并在你自己的项目中完成第一个任务。"
 ---
 
 本指南带你从什么都没安装开始，到完成第一个改动。它使用终端；同样的对话在[Aristra Desktop](/zh/code/desktop)中也可以进行。
@@ -29,8 +29,10 @@ description: "安装Aristra Code、登录、选择模型，并在你自己的项
 
     第一次运行时，它只会询问它还需要的信息，每次一个页面：
 
-    1. **登录Aristra**。每个对话都需要一个Aristra账户，包括使用你自己的密钥或本地模型的对话。账户是免费的：参见[哪些是免费的、套餐会增加什么](/zh/account/overview)。按Enter选择**In your browser**登录：浏览器会打开登录页面（如果没有打开，请打开终端打印出的链接），然后你选择**Approve**。没有浏览器时（例如通过SSH），会先显示**With a code, on another device**：在任意设备上打开app.aristralabs.com/desktop/device并输入验证码。在等待浏览器登录时，按c可以切换为验证码。按Esc可以跳过，之后再用`/login`登录。所有步骤都在[登录](/zh/quickstart)中。
-    2. **选择新对话默认使用的模型**。每个选项都会标明由谁付费：你的Aristra余额、你的ChatGPT套餐、你自己的密钥，或“runs on this computer”。你可以随时用`/model`更改。要使用你的ChatGPT套餐、密钥或本地模型，参见[使用你自己的模型](/zh/own-models)。
+    1. **How do you want to start?**
+       - **Sign in to Aristra**：用于Aristra的模型、你在每台设备上的记忆和你连接的应用。账户是免费的：参见[哪些是免费的、套餐会增加什么](/zh/account/overview)。浏览器会打开登录页面（如果没有打开，请打开终端打印出的链接），然后你选择**Approve**。没有浏览器时（例如通过SSH），会先显示**With a code, on another device**：在任意设备上打开app.aristralabs.com/desktop/device并输入验证码。在等待浏览器登录时，按c可以切换为验证码。所有步骤都在[登录](/zh/quickstart)中。
+       - **Use your own model**：无需账户，使用你的ChatGPT套餐、服务商的密钥，或这台电脑上的模型。之后可以用`/login`登录。参见[使用你自己的模型](/zh/own-models)。
+    2. **选择新对话默认使用的模型**。每个选项都会标明由谁付费：你的Aristra余额、你的ChatGPT套餐、你自己的密钥，或“runs on this computer”。如果某个服务商还没有设置密钥，可以直接在那里粘贴。你可以随时用`/model`更改模型。每一种的说明见[使用你自己的模型](/zh/own-models)。
     3. **信任这个文件夹**。Aristra Code会在你信任的文件夹中读取、编辑和运行文件。默认选中的是“No, exit”；按Down，然后按Enter，即可信任它。这个答复会对该仓库及其子文件夹保存。你的主文件夹只在本次运行中受信任。
     4. **新的MCP服务器**。如果文件夹的`.mcp.json`中有你还没有答复过的服务器，它会询问你要使用哪些。以Bypass permissions模式启动时，会先显示一个需要你接受的警告。
   </Step>
@@ -44,8 +46,8 @@ description: "安装Aristra Code、登录、选择模型，并在你自己的项
 
     你会看到：
     - 回复以Markdown格式流式显示。
-    - 每一步显示为一行：`Read src/date.ts`、`Search for leap`、`Edit src/date.ts`、`$ npm test`。
-    - 每次编辑的diff和每条命令的输出，截取为几行。Ctrl+O可以打开最新一步的完整输出。
+    - 每一步显示为一行：`Read src/date.ts`、`Search for leap`、`Edit src/date.ts +1 -1`、`$ npm test`。
+    - 每次编辑改动的行，以及每条命令输出的末尾。Ctrl+O会显示整个对话，每一步都完整显示。
     - 状态行显示它正在做什么以及模型的上下文已用多少，页脚显示模式、当前分支的拉取请求、模型以及由谁付费。
   </Step>
 
@@ -64,7 +66,7 @@ description: "安装Aristra Code、登录、选择模型，并在你自己的项
 
 ## 设置你的模型
 
-登录后即可使用Aristra的模型。要使用你的ChatGPT套餐、你自己的服务商密钥或你电脑上的模型（Ollama、LM Studio或其他服务器）运行，请按照[使用你自己的模型](/zh/own-models)操作：每种方式都有Aristra Desktop和终端的步骤。然后用`/model`选择它；它会成为新对话的默认模型。
+登录后即可使用Aristra的模型。要使用你的ChatGPT套餐、你自己的服务商密钥或你电脑上的模型（Ollama、LM Studio或其他服务器）运行，无论有没有账户，请按照[使用你自己的模型](/zh/own-models)操作：每种方式都有Aristra Desktop和终端的步骤。然后用`/model`选择它；它会成为新对话的默认模型。
 
 ## 日常使用
 
@@ -79,16 +81,17 @@ description: "安装Aristra Code、登录、选择模型，并在你自己的项
 | 查看这个文件夹的对话 | `aristra sessions`（加`--all`查看所有文件夹） |
 | 选择另一个模型 | `/model`，或用`aristra models`列出模型 |
 | 添加服务商密钥 | `aristra keys add openai`（或`anthropic`、`gemini`、`openrouter`） |
-| 修改设置 | `aristra config set permissions.defaultMode acceptEdits` |
+| 修改设置 | 在对话中使用`/config`，或`aristra config set permissions.defaultMode acceptEdits` |
+| 更改颜色 | `/theme` |
 | 迁移你的Claude Code或Codex配置 | `aristra import claude-code`（或`codex`），会先显示预览 |
-| 检查你的环境配置 | `aristra doctor` |
+| 检查你的环境配置 | `aristra doctor`，或在对话中使用`/doctor` |
 
-在对话中，`/help`会列出所有命令和快捷键。
+在对话中，在空输入框上按`?`会显示快捷键，`/help`会列出所有命令和快捷键。
 
 ## 后续步骤
 
 <CardGroup cols={2}>
-  <Card title="终端应用" icon="terminal" href="/zh/code/terminal">快捷键、引导正在运行的一轮、排队、回退。</Card>
+  <Card title="终端应用" icon="terminal" href="/zh/code/terminal">快捷键、在它工作时发送的消息、回退、Vim按键和颜色。</Card>
   <Card title="记忆与指令" icon="brain" href="/zh/code/guides/memory">用`AGENTS.md`让它了解你的项目。</Card>
   <Card title="Git与拉取请求" icon="code-branch" href="/zh/code/guides/git">工作树、diff、`/pr`和自动修复。</Card>
   <Card title="Aristra Desktop" icon="desktop" href="/zh/code/desktop">在Mac应用的Code标签页中使用同样的对话。</Card>

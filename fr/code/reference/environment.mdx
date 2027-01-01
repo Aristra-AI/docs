@@ -79,7 +79,7 @@ Les variables parviennent au runtime à son démarrage, depuis l'app qui le dém
 | `ARISTRA_TMPDIR` | Le dossier dont le sous-dossier `aristra-tmp-<uid>` sert de `$TMPDIR` à chaque commande |
 | `OLLAMA_HOST` | L'adresse où Ollama écoute |
 | `BROWSER` | Le programme qui ouvre les pages de connexion (`wslview` sous WSL) |
-| `VISUAL`, `EDITOR`, `PAGER` | Votre éditeur, et le programme dans lequel Ctrl+O ouvre la sortie |
+| `VISUAL`, `EDITOR` | Votre éditeur, pour un brouillon, un plan, vos paramètres et toute la conversation sous forme de texte (`vi` si aucun n'est défini) |
 | `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE`, `NODE_EXTRA_CA_CERTS` et similaires | `SSL_CERT_FILE` et les variables de proxy sont respectées pour les requêtes propres au runtime, par exemple vers les modèles et les serveurs MCP, via un proxy HTTP ou SOCKS5 (`socks5://`, `socks5h://` ; `socks://` est lu comme SOCKS5). Avec un proxy, cet ordinateur est toujours joint directement : un serveur de modèles qui s'y trouve ne passe jamais par le proxy. Un proxy SOCKS4 empêche le runtime de démarrer, en indiquant la raison. Un proxy `socks5://` qui ne répond pas en SOCKS5, comme le port d'un proxy HTTP, fait échouer chaque requête avec une erreur de proxy, ou à l'expiration du délai s'il ne répond jamais. Les outils `web_fetch` et `web_search` passent aussi par le proxy, et l'adresse de chaque page est toujours vérifiée d'abord. Avec `socks5://`, le nom est résolu sur cet ordinateur et le proxy reçoit l'adresse ; avec `socks5h://` ou un proxy HTTP, c'est le proxy qui résout le nom. `NODE_EXTRA_CA_CERTS` est transmise aux commandes |
 
 ### Le terminal
@@ -88,6 +88,8 @@ Les variables parviennent au runtime à son démarrage, depuis l'app qui le dém
 |---|---|
 | `ARISTRA_NO_NOTIFY` | N'importe quelle valeur : aucune notification du terminal |
 | `ARISTRA_NO_FLICKER` | `1` : le rendu plein écran pour ce lancement ; `0` garde le rendu classique |
+| `ARISTRA_AX_SCREEN_READER` | `1` : le chat en lignes de texte simple pour un lecteur d'écran, pour ce lancement ; `0` le laisse désactivé, quel que soit le paramètre |
+| `NO_COLOR` | N'importe quelle valeur : aucune couleur. `FORCE_COLOR` en met là où la sortie n'est pas un terminal |
 | `IS_SANDBOX` | `1` : Bypass permissions peut s'exécuter en root, dans un conteneur de confiance |
 | `ARISTRA_REMOTE` | Un hôte sur lequel s'exécuter, comme le définit `--remote <host>` |
 | `NO_COLOR`, `FORCE_COLOR` | Désactiver les couleurs du terminal, ou les forcer |

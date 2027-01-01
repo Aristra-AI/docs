@@ -12,12 +12,12 @@ Un chat es una conversación con Aristra Code: una carpeta, un modelo, un modo y
 | Un chat nuevo en esta carpeta | `aristra`, o `/new` en un chat |
 | El chat más reciente de esta carpeta | `aristra -c` |
 | Un chat por su id | `aristra resume <id>`, o `aristra attach <id>` |
-| Un selector | `aristra resume`, o `/resume` |
-| Una lista | `aristra sessions` (esta carpeta), `--all` (todas las carpetas), `--json` |
+| Una lista para elegir | `aristra resume`, o `/resume`: encuentra un chat por su nombre o por lo que se dijo en él, mira su final, cámbiale el nombre o elimínalo |
+| Una lista impresa | `aristra sessions` (esta carpeta), `--all` (todas las carpetas), `--json` |
 
-Un chat conserva la carpeta en la que empezó, salvo que lo muevas a un [worktree](/es/code/guides/git). Su id se muestra cuando sales de un chat, con `aristra sessions` y en el resultado de `aristra run --output json`.
+Un chat conserva la carpeta en la que empezó, salvo que lo muevas a un [worktree](/es/code/guides/git) o sigas en otra carpeta con `/cd <path>`. Su id se muestra cuando sales de un chat, con `aristra sessions` y en el resultado de `aristra run --output json`.
 
-Pueden ejecutarse varios chats a la vez. Cada uno ejecuta un turno a la vez: un mensaje enviado mientras se ejecuta un turno se une a él en su siguiente paso (Enter) o espera a que termine (`/queue`).
+Pueden ejecutarse varios chats a la vez. Cada uno ejecuta un turno a la vez: un mensaje enviado mientras se ejecuta un turno se une a él en su siguiente paso (Enter) o espera a que termine (`/queue`). Hasta que Aristra Code lo lea, puedes [recuperarlo o enviarlo ya](/es/code/terminal).
 
 ## Ramas, bifurcaciones y preguntas al margen
 
@@ -25,7 +25,24 @@ Pueden ejecutarse varios chats a la vez. Cada uno ejecuta un turno a la vez: un 
 |---|---|
 | `/branch [name]` | Copiar este chat tal como está en un chat nuevo y seguir en la copia. El original se queda como estaba |
 | `/fork <directive>` | Iniciar un agente en segundo plano con todo el contexto de este chat para que cumpla la instrucción e informe, mientras sigues trabajando aquí |
-| `/btw <question>` | Hacer una pregunta rápida al margen sobre el chat sin interrumpir un turno en curso. La respuesta aparece encima del compositor y nunca se añade al chat |
+| `/btw [question]` | Hacer una pregunta rápida al margen sobre el chat sin interrumpir un turno en curso. La respuesta aparece encima del compositor y nunca se añade al chat |
+
+### Preguntas al margen
+
+Una pregunta al margen se responde con lo que el chat ya sabe, también mientras Aristra Code trabaja. No abre archivos ni ejecuta nada, y el chat nunca la ve. Funciona a partir de la primera respuesta del chat.
+
+En la terminal, `/btw which port did we choose?` muestra la respuesta encima del compositor. Haz otra para seguir con el tema.
+
+| Tecla | Hace |
+|---|---|
+| `c` | Copiar la respuesta |
+| `f` | Pasar la pregunta a un agente en segundo plano, que puede leer archivos y usar herramientas. Su resultado llega al chat |
+| Izquierda, Derecha | Recorrer las preguntas al margen del chat, hasta las últimas 20, mientras esta terminal siga abierta |
+| Arriba, Abajo | Desplazarte por una respuesta larga |
+| `x` | Olvidar las preguntas al margen del chat |
+| Espacio, Enter, Esc | Cerrar la respuesta |
+
+En Aristra Desktop, `/btw` o ⌘; abre un chat lateral en el panel lateral, que también puede leer archivos y buscar. Consulta [Aristra Desktop](/es/code/desktop).
 
 ## Puntos de control
 
@@ -45,7 +62,7 @@ Los puntos de control registran los cambios hechos por las herramientas de archi
 
 ## Títulos
 
-Un modelo escribe el título de un chat mientras se ejecuta el primer turno, o lo fijas con `/rename <title>`. `auxiliary.title` en tu configuración elige el modelo que escribe los títulos, o `"off"` para conservar las primeras palabras de tu mensaje.
+Un modelo escribe el título de un chat mientras se ejecuta el primer turno, o lo fijas con `/rename <title>`. Lo escribe el modelo pequeño del origen del propio chat, salvo que `auxiliary.title` en tu configuración indique otro, o sea `"off"` para conservar las primeras palabras de tu mensaje.
 
 ## Exportar y eliminar
 
@@ -55,7 +72,7 @@ aristra sessions export <id> --format json
 aristra sessions delete <id>                 # asks first; --yes to skip
 ```
 
-En un chat, `/export` y `/export json` lo guardan, y `/copy` copia la respuesta más reciente (`/copy 2`, la anterior). Cuando la respuesta tiene bloques de código, pregunta cuál copiar, salvo que `copyFullResponse` esté activado. Eliminar un chat elimina su historial y sus archivos.
+En un chat, `/export` y `/export json` lo guardan, y `/copy` copia la respuesta más reciente (`/copy 2`, la anterior). Cuando la respuesta tiene bloques de código, pregunta cuál copiar, salvo que `copyFullResponse` esté activado. Eliminar un chat elimina su historial y sus archivos. Si el chat inició [sesiones](/es/code/guides/subagents), se te pregunta si se conservan.
 
 ## Dónde se guardan los chats
 

@@ -26,7 +26,7 @@ Une modification qui casse la syntaxe d'un fichier Python, JSON ou TOML est sign
 
 | Outil | Effet |
 |---|---|
-| `shell` | Exécuter une commande, dans le [bac à sable](/fr/code/configure/sandbox) quand il est activé (désactivé par défaut). Elle peut s'exécuter en arrière-plan, ou demander à s'exécuter hors du bac à sable avec une raison |
+| `shell` | Exécuter une commande, dans le [bac à sable](/fr/code/configure/sandbox) quand il est activé (désactivé par défaut). Elle peut s'exécuter en arrière-plan, ou demander à s'exécuter hors du bac à sable avec une raison. Ce que le modèle lit de sa sortie commence par le code de sortie |
 | `process_list`, `process_read`, `process_stop` | Lister, lire et arrêter les commandes en arrière-plan, les agents, les exécutions de workflows et les moniteurs |
 | `monitor` | Exécuter un script dont les lignes de sortie arrivent dans le chat sous forme d'événements, pendant 30 minutes au plus (5 par défaut) (*à la demande*) |
 | `cron_create`, `cron_delete`, `cron_list` | Planifier des prompts dans ce chat, une fois ou selon un calendrier cron (*à la demande*) |
@@ -49,9 +49,11 @@ Une modification qui casse la syntaxe d'un fichier Python, JSON ou TOML est sign
 | Outil | Effet |
 |---|---|
 | `web_fetch` | Lire une page, récupérée depuis votre ordinateur. Les pages sont mises en cache pendant 15 minutes |
-| `web_search` | Chercher sur le web : avec votre propre clé Brave si vous en avez défini une, sinon via la recherche d'Aristra ($0.0075 par recherche sur votre solde ; consultez [Consommation et prix](/fr/account/usage)). Quand la recherche d'Aristra n'est pas disponible (solde épuisé, ou service en panne), la recherche publique gratuite d'Exa, Parallel, Firecrawl ou Keenable répond, avec seulement les mots de la recherche envoyés (ces services peuvent les conserver) ; désactivez ce comportement avec `web.keylessFallback: false` dans les paramètres. Jusqu'à 200 recherches par chat |
+| `web_search` | Chercher sur le web : avec votre propre clé Brave si vous en avez défini une, sinon via la recherche d'Aristra ($0.0075 par recherche sur votre solde ; consultez [Consommation et prix](/fr/account/usage)). Quand la recherche d'Aristra n'est pas disponible (personne n'est connecté, solde épuisé, ou service en panne), la recherche publique gratuite d'Exa, Parallel, Firecrawl ou Keenable répond, avec seulement les mots de la recherche envoyés (ces services peuvent les conserver) ; désactivez ce comportement avec `web.keylessFallback: false` dans les paramètres. Jusqu'à 200 recherches par chat |
 | `browser_*` | Le panneau navigateur d'Aristra Desktop : naviguer, revenir en arrière, lire, chercher, cliquer, taper, appuyer sur des touches, faire défiler, sélectionner et gérer les onglets, avec votre consentement site par site |
-| `browser_exec` | Un navigateur que l'agent pilote en Python : il ouvre des pages, les lit, clique, tape et prend des captures d'écran, qui reviennent en images. Dans le terminal, il tourne sur votre propre ordinateur : un Chromium sans interface qu'Aristra télécharge à la première utilisation (environ 110 Mo) et lance avec un profil jetable, ou votre propre Chrome avec `web.browser: "chrome"` (voir [Paramètres](/fr/code/reference/settings)). Avec votre propre clé Browserbase ou Browser Use (`aristra keys add browser_use`), il tourne sur ce compte à la place, et les pages de votre ordinateur ou d'un réseau privé s'ouvrent toujours en local. Son code tourne hors du bac à sable, il est donc refusé tant que le bac à sable est actif, et tant qu'Aristra Desktop est ouvert, c'est son panneau de navigateur qui sert le chat. Sur un ordinateur cloud, c'est le Chromium propre à l'ordinateur, qui atteint son `localhost` et peut tourner sur votre propre compte Browserbase ou Browser Use. Voir « Son navigateur » dans [Ordinateur cloud](/fr/surfaces/cloud-computer/system) |
+| `terminal_run`, `terminal_read`, `terminal_stop` | Dans Aristra Desktop : exécuter une commande dans un onglet de terminal à côté du chat, que vous pouvez suivre et où vous pouvez taper, lire un terminal, ou arrêter ce qui y tourne. Chaque commande est vérifiée comme une commande hors du bac à sable |
+| `panel_show`, `panel_tabs` | Dans Aristra Desktop : afficher les modifications, un fichier ou un onglet ouvert à côté du chat, et voir quels onglets sont ouverts |
+| `browser_exec` | Un navigateur que l'agent pilote en Python : il ouvre des pages, les lit, clique, tape et prend des captures d'écran, qui reviennent en images. Dans le terminal, il tourne sur votre propre ordinateur : un Chromium sans interface qu'Aristra télécharge à la première utilisation (environ 110 Mo) et lance avec un profil jetable, ou votre propre Chrome avec `web.browser: "chrome"` (voir [Paramètres](/fr/code/reference/settings)). Sur un serveur ou un conteneur Linux auquel manquent des bibliothèques ou des polices nécessaires au navigateur, Aristra nomme d'un coup tout ce qui manque, avec la commande qui l'installe, et n'installe rien lui-même. Avec votre propre clé Browserbase ou Browser Use (`aristra keys add browser_use`), il tourne sur ce compte à la place, et les pages de votre ordinateur ou d'un réseau privé s'ouvrent toujours en local. Son code tourne hors du bac à sable, il est donc refusé tant que le bac à sable est actif, et tant qu'Aristra Desktop est ouvert, c'est son panneau de navigateur qui sert le chat. Sur un ordinateur cloud, c'est le Chromium propre à l'ordinateur, qui atteint son `localhost` et peut tourner sur votre propre compte Browserbase ou Browser Use. Voir « Son navigateur » dans [Ordinateur cloud](/fr/surfaces/cloud-computer/system) |
 
 ## Agents et workflows
 
@@ -60,6 +62,7 @@ Une modification qui casse la syntaxe d'un fichier Python, JSON ou TOML est sign
 | `agent` | Lancer un [sous-agent](/fr/code/guides/subagents) ou un fork en arrière-plan |
 | `send_message` | Envoyer un message à un sous-agent, ou à un autre de vos chats actifs sur cet ordinateur par son nom (*à la demande*) |
 | `list_agents` | Lister les agents de ce chat et vos autres chats actifs |
+| `start_session`, `stop_session` | Lancer une [session](/fr/code/guides/subagents) pour une tâche à part, et arrêter ou fermer une session que ce chat a lancée (*à la demande*) |
 | `workflow` | Exécuter un script de [workflow](/fr/code/guides/subagents), ou un workflow enregistré par son nom |
 | `skill` | Charger l'un de vos [skills](/fr/code/extend/skills) |
 | `task_create`, `task_get`, `task_update`, `task_list` | Tenir la liste de tâches du chat, pour les modèles qui en ont besoin (pas les modèles Claude actuels, sauf avec `ARISTRA_ENABLE_TODO_TOOLS=1`) ; `todo_write` les remplace avec `ARISTRA_ENABLE_TASKS=false` (*à la demande*) |
@@ -73,7 +76,7 @@ Une modification qui casse la syntaxe d'un fichier Python, JSON ou TOML est sign
 | `library_search`, `library_read` | Les fichiers de votre compte (**Files** sur le site web) |
 | `library_save` | Enregistrer une copie d'un fichier de cet ordinateur dans les fichiers de votre compte, uniquement quand vous le demandez ; l'enregistrer de nouveau remplace cette copie |
 | `craft_list`, `craft_create`, `craft_read`, `craft_edit`, `craft_comment` | Vos documents, dans Aristra Desktop |
-| `present_files` | Vous montrer des fichiers sous forme de cartes |
+| `present_files` | Vous montrer des fichiers sous forme de cartes. Un fichier hors des dossiers du chat demande d'abord votre accord, comme sa lecture |
 | `send_user_file` | Envoyer des fichiers sur votre téléphone ou le web, dans un chat partagé avec [Remote Control](/fr/code/remote-control) (*à la demande*) |
 
 ## MCP, connecteurs et intelligence du code

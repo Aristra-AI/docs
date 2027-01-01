@@ -1,6 +1,6 @@
 ---
 title: "Sous-agents et workflows"
-description: "Confiez du travail à des sous-agents qui s'exécutent dans leur propre contexte, écrivez des agents personnalisés, dupliquez un chat, envoyez des messages à d'autres chats et exécutez de nombreux agents avec les workflows."
+description: "Confiez du travail à des sous-agents qui s'exécutent dans leur propre contexte, écrivez des agents personnalisés, dupliquez un chat, lancez des sessions pour des tâches à part, envoyez des messages à d'autres chats et exécutez de nombreux agents avec les workflows."
 ---
 
 ## Sous-agents
@@ -17,6 +17,8 @@ Chaque sous-agent travaille dans le dossier du chat, avec son mode et son modèl
 
 **Ce que vous voyez.** La ligne d'état compte les agents en cours (« 2 local agents »), et `/tasks` les liste avec quelques mots sur ce que fait chacun. Enter en ouvre un, et ce que vous y tapez est envoyé à cet agent. Quand l'un d'eux se termine, le chat reçoit une ligne avec son résumé, et Aristra Code lit le résultat et continue.
 
+Dans Aristra Desktop, un agent s'ouvre dans un onglet du panneau latéral : choisissez sa ligne au-dessus de la zone de message pendant qu'il tourne, ou l'étape qui l'a lancé. Vous voyez ce qui lui a été demandé et ce qu'il fait, et vous pouvez lui écrire ou l'arrêter. Ce qui demande votre autorisation, il le demande dans le chat.
+
 ## Dupliquer un chat
 
 ```text
@@ -24,6 +26,23 @@ Chaque sous-agent travaille dans le dossier du chat, avec son mode et son modèl
 ```
 
 Un fork est un sous-agent qui démarre avec tout le contexte de ce chat : il n'a donc besoin d'aucun briefing. Il fait la seule chose que vous demandez et rend compte pendant que vous continuez à travailler ici. Pour continuer vous-même dans une copie du chat, utilisez plutôt `/branch`.
+
+## Des sessions pour une tâche à part
+
+Un sous-agent sert à obtenir une réponse. Pour un travail qui aboutit à quelque chose de distinct, comme un correctif sur sa propre branche, Aristra Code peut lancer une session à côté de votre chat. Une session est un chat complet : ouvrez-la, écrivez-y, arrêtez-la.
+
+- **Vous décidez.** Demandez-en une (« fais ça dans une session à part ») et elle démarre. Quand l'idée vient d'Aristra Code, une carte vous demande d'abord, dans tous les modes d'autorisation : **Start session**, ou **Do it here**.
+- **Sa propre copie du code.** Une session qui modifie du code travaille dans un worktree git, sur une nouvelle branche à partir de votre dernier commit. Elle y fait ses commits. Elle ne fusionne pas, ne pousse pas et n'ouvre pas de pull request, sauf si vous l'avez demandé.
+- **Elle rend compte.** Chaque fois qu'elle s'arrête, son dernier message arrive dans votre chat ; Aristra Code le lit et continue. Ce que vous seul pouvez décider ou autoriser, elle vous le demande dans la session.
+- **Vos autorisations.** Elle démarre avec le mode d'autorisation et les règles de votre chat, jamais davantage.
+- **Arrêter, fermer ou garder.** Arrêtez-en une vous-même, ou demandez-le à Aristra Code. Une session arrêtée reprend avec votre prochain message. Une session fermée quitte la liste, et un message la rouvre ; sa copie du code reste quand elle contient du travail. Gardée comme un chat à part entière, elle ne rend plus compte au vôtre.
+
+| Où | Ce que vous voyez |
+|---|---|
+| Le terminal | `/tasks` liste les sessions du chat : Enter entre dans l'une d'elles, `x` l'arrête ou ferme une session terminée, et `k` la garde comme un chat à part entière. La ligne d'état indique combien travaillent et quand l'une a besoin de vous |
+| Aristra Desktop | Les sessions figurent sous leur chat dans la barre latérale, et sous forme de carte dans le chat, avec l'état de chacune. Le menu d'une session contient **Keep as its own chat** et **Close** |
+
+Jusqu'à 5 sessions travaillent en même temps dans un chat. Une session ne peut pas en lancer d'autres, et il n'y en a pas dans un [chat cloud](/fr/code/cloud-chats), un chat incognito, `aristra run`, une tâche planifiée, ni à partir d'un message envoyé depuis le web, votre téléphone ou Telegram.
 
 ## Agents personnalisés
 

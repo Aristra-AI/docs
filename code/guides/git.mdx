@@ -21,7 +21,7 @@ A worktree is a separate checkout of your repository on its own branch, so a cha
     When you leave, a worktree with no changes is removed; otherwise you're asked whether to keep it, and the resume command names it.
   </Tab>
   <Tab title="Aristra Desktop">
-    In a new Code chat, open the **+** menu under the message box and choose **Work in a new worktree**. The chat's terminal, Review and file actions all use the worktree. The option is there only when the chat's folder is in a git repository.
+    In a new Code chat, open the **+** menu under the message box and choose **Work in a new worktree**. The chat's terminal, changes and file actions all use the worktree. The option is there only when the chat's folder is in a git repository.
 
     The branch menu under the message box lists the branches of the folder's repository. A branch that another worktree has checked out says **Open its worktree**: choosing it adds that worktree as a folder and starts a new chat there, since git switches to a branch in one worktree at a time.
   </Tab>
@@ -37,7 +37,7 @@ A new worktree starts from your origin's default branch (fetched when it's over 
 
 A new worktree gets your `.aristra/settings.local.json`, and any ignored files your repository's `.worktreeinclude` names (such as `.env`) are copied in.
 
-Subagents can work in worktrees of their own too; see [Subagents](/code/guides/subagents#worktrees). Aristra Code moves a chat into a worktree only when you or your instructions ask it to.
+Subagents can work in worktrees of their own too; see [Subagents](/code/guides/subagents#worktrees). So does a [session](/code/guides/subagents#sessions-for-a-task-of-its-own) that changes code. Aristra Code moves a chat into a worktree only when you or your instructions ask it to.
 
 ## Diffs
 
@@ -49,7 +49,7 @@ shows your uncommitted changes and what each turn changed, newest first. Left an
 
 In the [fullscreen renderer](/code/terminal#fullscreen), `/diff` opens a panel beside the chat that refreshes as Aristra Code edits: this chat's changes, uncommitted changes or the branch's (Ctrl+X B switches). Click a file to go to it, or **ask** to attach its diff to your next message.
 
-In Aristra Desktop, **Review** (⌥⌘B) shows the same: uncommitted changes, the branch against its base, or the last turn's edits, with each file one click from your editor.
+In Aristra Desktop, **Changes** (⇧⌘D) shows the same: uncommitted changes, the branch against its base, or the last turn's edits, with each file one click from your editor.
 
 ## Commits
 

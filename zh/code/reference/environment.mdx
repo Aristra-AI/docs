@@ -79,7 +79,7 @@ Aristra Code保存的所有内容都在一个文件夹中：`~/.aristra`（或`A
 | `ARISTRA_TMPDIR` | 该文件夹下的`aristra-tmp-<uid>`子文件夹会作为每条命令的`$TMPDIR` |
 | `OLLAMA_HOST` | Ollama监听的位置 |
 | `BROWSER` | 打开登录页面的程序（在WSL上为`wslview`） |
-| `VISUAL`, `EDITOR`, `PAGER` | 你的编辑器，以及Ctrl+O用来打开输出的程序 |
+| `VISUAL`, `EDITOR` | 你的编辑器，用于草稿、计划、你的设置，以及以文本形式打开整个对话（两者都未设置时为`vi`） |
 | `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`, `SSL_CERT_FILE`, `NODE_EXTRA_CA_CERTS`等 | 运行时自己的请求（例如发往模型和MCP服务器的请求）会遵循`SSL_CERT_FILE`和代理变量，可通过HTTP代理或SOCKS5（`socks5://`、`socks5h://`；`socks://`按SOCKS5处理）。设置了代理时，始终直接连接这台电脑，因此这台电脑上的模型服务器不会经过代理。SOCKS4代理会让运行时无法启动，并说明原因。不以SOCKS5应答的`socks5://`代理（例如HTTP代理的端口）会让每个请求以代理错误失败；从不应答的代理会让请求超时失败。`web_fetch`和`web_search`工具也使用代理，抓取每个页面前仍会先检查其地址。通过`socks5://`时，域名在这台电脑上解析，代理收到的是地址；通过`socks5h://`或HTTP代理时，由代理解析域名。`NODE_EXTRA_CA_CERTS`会传递给命令 |
 
 ### 终端
@@ -88,6 +88,8 @@ Aristra Code保存的所有内容都在一个文件夹中：`~/.aristra`（或`A
 |---|---|
 | `ARISTRA_NO_NOTIFY` | 任意值：不发送终端通知 |
 | `ARISTRA_NO_FLICKER` | `1`：本次启动使用全屏渲染器；`0`保留经典渲染器 |
+| `ARISTRA_AX_SCREEN_READER` | `1`：本次启动把对话显示为供屏幕阅读器使用的纯文本行；`0`则使其保持关闭，优先于设置 |
+| `NO_COLOR` | 任意值：不使用颜色。`FORCE_COLOR`会在输出不是终端时也使用颜色 |
 | `IS_SANDBOX` | `1`：在你信任的容器中，允许以root身份运行Bypass permissions |
 | `ARISTRA_REMOTE` | 要在其上运行的主机，与`--remote <host>`的设置相同 |
 | `NO_COLOR`, `FORCE_COLOR` | 关闭终端的颜色，或强制开启 |

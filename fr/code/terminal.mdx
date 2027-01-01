@@ -1,6 +1,6 @@
 ---
 title: "Terminal"
-description: "Utilisez Aristra Code dans votre terminal : l'écran, les raccourcis, les approbations, la réorientation d'un tour en cours, le retour à un message précédent et le rendu plein écran."
+description: "Utilisez Aristra Code dans votre terminal : l'écran, les raccourcis, toute la conversation, les messages envoyés pendant qu'il travaille, les approbations, les touches de Vim, les couleurs, un lecteur d'écran et le rendu plein écran."
 ---
 
 `aristra` sans sous-commande ouvre Aristra Code dans le dossier courant.
@@ -14,6 +14,7 @@ aristra resume                   # pick an earlier chat
 aristra attach <id>              # a chat that may be running elsewhere
 aristra --fullscreen             # draw on the whole screen
 aristra --folder ~/code/api      # work in another folder
+aristra --effort high "why does the build fail?"   # how hard the model thinks
 aristra --cloud "plan the launch"   # a chat run by Aristra's cloud agent
 ```
 
@@ -22,25 +23,38 @@ Toutes les options se trouvent dans la [référence du CLI](/fr/code/reference/c
 ## L'écran
 
 ```text
-aristra · gemini-helium · Aristra balance · /Users/you/code/my-project · Manual     the header
+ ⣠⣴⣾⣿⣿⣷⣦⣄
+ ⣿ ⠿  ⠿ ⣿    Aristra 1.3.0
+⢠⣈⣭⣿⣿⣿⣿⣭⣁⡄   gemini-helium · Aristra balance
+ ⢾⣛⡷  ⢾⣛⡷    ~/code/my-project · Manual                                             the header
 
 › Find why the date parser fails on leap years and fix it.                          your message
+
 ● Searched for 1 pattern, read 2 files                                              reads and searches, one line
-● Edit src/date.ts                                                                  an edit, with its diff
-  npm test                                                                          a command, with its output
-The parser treated 1900 as a leap year. ...                                         the reply
+
+● Edit src/date.ts +1 -1                                                            an edit, with its changed lines
+  12 -   return year % 4 === 0;
+  12 +   return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+
+● $ npm test                                                                        a command, with the end of its output
+  └ 42 passed
+
+● The parser treated 1900 as a leap year. ...                                       the reply
 
 ╭──────────────────────────────────────────────────────────────────────────────╮
 │ ›                                                                            │  the composer
 ╰──────────────────────────────────────────────────────────────────────────────╯
- ⠋ Working 12 s · esc to interrupt                              ████░░░░░░ 41% of the window
+ Working 12 s · writing date.ts · esc to interrupt                  ████░░░░░░ 41% of the window
  Manual · asks before changes the rules do not allow (shift+tab)       gemini-helium · Aristra balance
 ```
 
-- **Les étapes.** Chaque appel d'outil tient sur une ligne qui dit ce qu'il a fait. Les lectures et les recherches consécutives se regroupent en une seule ligne. Une modification affiche son diff, une commande le début de sa sortie ; **Ctrl+O** ouvre la sortie complète de la dernière étape.
+- **L'en-tête** ouvre un nouveau chat : la version, le modèle et qui paie, le dossier et le mode, à côté d'un petit robot. Un chat auquel vous revenez n'a qu'une ligne à la place.
+- **Les points.** Tout ce qu'Aristra dit ou fait commence par un point : vert pour une étape réussie, un ✗ rouge pour une étape qui a échoué. Vos propres messages ont un fond teinté. Un tour de 30 secondes ou plus indique à la fin combien de temps il a travaillé.
+- **Les étapes.** Chaque appel d'outil tient sur une ligne qui dit ce qu'il a fait. Les lectures et les recherches consécutives se regroupent en une seule ligne. Une modification affiche les lignes qu'elle a changées, avec leurs numéros. Une commande affiche les dernières lignes de sa sortie, et son code de sortie quand elle échoue. **Ctrl+O** affiche toute la conversation, avec chaque étape en entier.
 - **La liste de tâches** apparaît au-dessus de la zone de saisie quand l'agent en tient une. **Ctrl+T** la masque et l'affiche.
-- **La ligne d'état** indique ce que fait l'agent, ce qui tourne en arrière-plan (`/tasks` le liste), combien d'approbations attendent dans d'autres chats, et le taux de remplissage du contexte du modèle (jaune à 60 %, rouge à 80 % ; près de la limite, elle indique ce qu'il reste avant le compactage automatique). `/usage` affiche les tokens utilisés.
+- **La ligne d'état** indique ce que fait le tour (`running a command`, `writing date.ts`), depuis combien de temps et combien le modèle a écrit, ou que rien n'est venu du modèle depuis un moment. À droite : ce qui tourne en arrière-plan (`/tasks` le liste), combien d'approbations attendent dans d'autres chats, et le taux de remplissage du contexte du modèle (jaune à 60 %, rouge à 80 % ; près de la limite, elle indique ce qu'il reste avant le compactage automatique). `/usage` affiche les tokens utilisés et leur coût approximatif.
 - **Le pied de page** affiche le mode, la pull request ouverte de la branche (`PR #412`, colorée selon l'état de sa revue), le modèle et qui paie.
+- **Le titre de l'onglet** est le nom du chat, et affiche « Needs you » quand Aristra attend votre réponse.
 - **Les suggestions.** Après quelques réponses, la zone de saisie vide peut suggérer votre prochain message en gris : Tab l'accepte, Enter l'envoie, et taper l'ignore.
 
 ## Raccourcis
@@ -48,16 +62,18 @@ The parser treated 1900 as a leap year. ...                                     
 | Touche | Effet |
 |---|---|
 | Enter | Envoyer. Pendant qu'un tour s'exécute, ajouter votre message au tour à sa prochaine étape |
+| Ctrl+X puis Ctrl+S (ou Ctrl+Enter, dans les terminaux qui le signalent) | Envoyer tout de suite, avec tout ce qui attend. Consultez [Envoyer pendant qu'un tour s'exécute](/fr/code/terminal) |
 | Shift+Enter, Alt+Enter, Ctrl+J, ou `\` puis Enter | Une nouvelle ligne (lancez `/terminal-setup` si Shift+Enter ne fonctionne pas dans votre terminal) |
-| Esc | Arrêter le tour en cours. Deux fois sur une zone de saisie vide : revenir à un message précédent |
+| Esc | Arrêter le tour en cours. Deux fois avec un brouillon : le mettre de côté. Deux fois sur une zone de saisie vide : revenir à un message précédent |
 | Shift+Tab | Passer d'un mode à l'autre : Manual, Accept edits, Plan, Auto (Bypass Permissions après Plan si vous avez démarré avec une option de contournement ; dans un chat cloud, Manual et Auto) |
+| `?` dans une zone de saisie vide | Afficher vos raccourcis actuels |
 | `!` au début | Mode shell : exécuter vous-même une commande |
 | `@` | Mentionner un fichier ou un dossier ; Tab complète |
 | `/` | Les commandes et vos skills |
 | Ctrl+V | Joindre l'image du presse-papiers |
-| Ctrl+O | La sortie complète de la dernière étape |
+| Ctrl+O | [Toute la conversation](/fr/code/terminal). Sur une approbation : tout ce qui est demandé |
 | Alt+P | Choisir le modèle |
-| Ctrl+L | Effacer l'écran |
+| Ctrl+L | Un écran vide. Le chat reste dans l'historique du terminal |
 | Ctrl+X puis Tab | En plein écran avec le panneau des diffs ouvert, lui donner le clavier (Esc le rend) |
 | Ctrl+Up, Ctrl+Down (ou Alt+Up, Alt+Down) | En plein écran, parcourir les fichiers du panneau des diffs |
 | Ctrl+T | Masquer ou afficher la liste de tâches |
@@ -65,22 +81,53 @@ The parser treated 1900 as a leap year. ...                                     
 | Ctrl+R | Chercher dans vos prompts précédents |
 | Ctrl+G | Modifier le brouillon dans votre éditeur |
 | Ctrl+S | Mettre le brouillon de côté ; à nouveau sur une zone de saisie vide pour le récupérer |
-| Up, Down | Les prompts précédents, ceux de ce dossier en premier |
-| Ctrl+C | Effacer la zone de saisie ; deux fois sur une zone vide pour quitter |
+| Ctrl+_ (Ctrl+Shift+-) | Annuler la dernière modification du brouillon |
+| Up, Down | Se déplacer dans le brouillon. Au-delà de sa première ligne : les messages en attente reviennent, puis vos prompts précédents, ceux de ce dossier d'abord |
+| Ctrl+C | Arrêter le tour en cours, en gardant votre brouillon. Sinon, mettre le brouillon de côté (Up le ramène) ; deux fois dans une zone de saisie vide pour quitter |
 
-Vous pouvez réattribuer les touches dans `~/.aristra/keybindings.json` (`/keybindings` l'ouvre). Consultez [Configuration du terminal](/fr/code/configure/terminal).
+Un long collage ou un fichier joint compte comme un seul caractère du brouillon. Vous pouvez réattribuer les touches dans `~/.aristra/keybindings.json` (`/keybindings` l'ouvre), ou utiliser [les touches de Vim](/fr/code/terminal). Consultez [Configuration du terminal](/fr/code/configure/terminal).
+
+## Toute la conversation
+
+**Ctrl+O** affiche tout le chat sur un écran à part : chaque étape avec tout ce qu'elle a reçu et tout ce qu'elle a affiché, et à côté de chaque réponse, quand elle a été écrite et par quel modèle. Pendant ce temps, Aristra continue de travailler, et une ligne en bas vous dit quand il a besoin de votre réponse.
+
+| Touche | Action |
+|---|---|
+| Up, Down, ou `k`, `j` | Une ligne |
+| Ctrl+U, Ctrl+D | Une demi-page |
+| Space, `b` | Une page vers le bas, une page vers le haut |
+| `g`, `G` | Le début, la fin |
+| `{`, `}` | Votre message précédent, le suivant |
+| `/` | Chercher. Enter garde la recherche, puis `n` et `N` vont à la correspondance suivante et à la précédente |
+| `v` | Ouvrir le chat sous forme de texte dans votre éditeur (`$VISUAL` ou `$EDITOR`) |
+| `?` | Afficher ces touches |
+| `q`, Esc, Ctrl+O | Revenir au chat |
 
 ## Envoyer pendant qu'un tour s'exécute
 
 Aristra Code exécute un seul tour à la fois par chat. Pendant qu'un tour s'exécute :
 
 - **Enter réoriente.** Votre message rejoint le tour en cours à sa prochaine étape. Utilisez-le pour corriger le cap sans arrêter.
-- **`/queue <message>` attend** et est envoyé comme un nouveau tour une fois le tour en cours terminé.
+- **`/queue <message>` attend** et est envoyé comme un nouveau tour une fois le tour en cours terminé. Une commande `!` attend aussi.
 - **Esc arrête** le tour. Les commandes et les hooks en cours sont arrêtés avec tout ce qu'ils ont lancé, les approbations en attente sont annulées, et Aristra Code vous demande quoi faire à la place.
+
+Ce qu'Aristra n'a pas encore lu s'affiche au-dessus de la zone de saisie, avec le moment de l'envoi : à la prochaine étape, après ce tour, ou quand la limite de consommation se réinitialise. D'ici là :
+
+- **Up le reprend** dans la zone de saisie, pour le modifier ou l'abandonner.
+- **Ctrl+X puis Ctrl+S l'envoie tout de suite**, avec votre brouillon. Une commande en cours passe en arrière-plan et Aristra lit votre message aussitôt. Tout autre tour est arrêté, et votre message lance le suivant.
+
+## Quand une limite de consommation arrête un tour
+
+Quand un forfait n'a plus rien à donner jusqu'à une heure donnée, le tour s'arrête et une ligne au-dessus de la zone de saisie dit ce qui se passe ensuite :
+
+- `Continuing automatically at 2:05 PM · esc to cancel` : le chat reprend de lui-même quand la limite se réinitialise. Ce que vous envoyez entre-temps attend et part en premier.
+- `The usage limit resets at 2:05 PM · enter to continue then` : Enter le fait attendre puis reprendre. Ou choisissez un autre modèle avec `/model`.
+
+Il ne reprend de lui-même que là où cela ne coûte rien de plus : avec un forfait comme votre forfait ChatGPT, ou avec un modèle gratuit ou local. Il vous demande d'abord quand vous payez à l'usage (votre propre clé ou votre solde Aristra), quand la réinitialisation est à plus d'un jour, et après trois fois de suite. `autoContinueAtUsageLimit: false` le fait toujours demander. Gardez le chat ouvert, dans un terminal ou dans Aristra Desktop.
 
 ## Approbations
 
-Quand une étape a besoin de votre réponse, elle apparaît au-dessus de la zone de saisie : le type d'étape, exactement ce qu'elle ferait (la commande, le diff, l'adresse) et les réponses possibles.
+Quand une étape a besoin de votre réponse, l'approbation prend la place de la zone de saisie : le type d'étape, exactement ce qu'elle ferait (la commande, le diff, l'adresse) et les réponses possibles. Si vous êtes en train de taper, elle attend que votre message soit envoyé ou effacé.
 
 | Réponse | Signification |
 |---|---|
@@ -90,19 +137,31 @@ Quand une étape a besoin de votre réponse, elle apparaît au-dessus de la zone
 | Yes, allow reading from `X/` | L'exécuter, et laisser le chat lire ce dossier |
 | No | Ne pas l'exécuter et arrêter le tour. Tab sur Yes ou No ajoute une note ; sur No, le modèle la lit comme la raison et continue |
 
-Appuyez sur un chiffre, ou déplacez-vous et appuyez sur Enter. **Ctrl+E** sur une commande l'explique : ce qu'elle fait, pourquoi, et son risque.
+Appuyez sur un chiffre, ou déplacez-vous et appuyez sur Enter. Une approbation n'accepte aucune touche pendant sa première demi-seconde : une touche que vous étiez en train de taper n'y répond donc jamais. **Ctrl+O** affiche en entier une longue commande ou un long diff, et **Ctrl+E** sur une commande l'explique : ce qu'elle fait, pourquoi, et son risque.
 
-**L'approbation du mode Plan** affiche le plan et demande s'il faut continuer : avec le mode Auto (ou, là où Auto est désactivé, avec les modifications acceptées automatiquement), en approuvant les modifications à la main, ou avec « Tell Aristra what to change » pour continuer à planifier. Shift+Tab approuve avec ce que vous avez tapé. **Ctrl+G** ouvre le plan dans votre éditeur.
+« Don't ask again » n'est proposé que lorsque la même commande s'exécuterait ensuite sans demander. Quand ce n'est pas possible, l'approbation indique « Aristra asks for this every time. »
+
+**L'approbation du mode Plan** (« Ready to code? ») vient sous le plan, qui est écrit dans le chat. Elle demande s'il faut continuer : avec le mode Auto (ou, là où Auto est désactivé, avec les modifications acceptées automatiquement), en approuvant les modifications à la main (choisi au départ), ou avec « Tell Aristra what to change » pour continuer à planifier. Shift+Tab approuve avec ce que vous avez tapé. **Ctrl+G** ouvre le plan dans votre éditeur.
 
 Une demande d'approbation apparaît dans chaque surface ouverte, et la première réponse l'emporte. Sans réponse, elle est refusée au bout de 30 minutes (`approvals.timeoutMinutes`).
 
 ## Choisir un modèle
 
-`/model` liste toutes les sources de modèles avec qui les paie. Une source qui n'est pas prête indique comment la configurer. Choisir un modèle change celui de ce chat et en fait le modèle par défaut des nouveaux chats. `/effort` règle l'intensité de la réflexion du modèle. Consultez [Modèles](/fr/code/configure/models).
+`/model` liste toutes les sources de modèles avec qui les paie. Une source qui n'est pas prête indique comment la configurer : vous pouvez y coller directement la clé d'un fournisseur. Choisir un modèle change celui de ce chat et en fait le modèle par défaut des nouveaux chats. `/effort` règle l'intensité de la réflexion du modèle. Consultez [Modèles](/fr/code/configure/models).
 
 ## Reprendre un chat
 
-`/resume` (ou `aristra resume`) liste les chats de toutes les surfaces : le terminal, Aristra Desktop, les scripts et les éditeurs. Tapez pour chercher ; Tab bascule entre ce dossier et tous les dossiers, Right affiche un aperçu, Enter ouvre. Un chat encore en cours continue de s'exécuter quand vous l'ouvrez.
+`/resume` (ou `aristra resume`) liste les chats de toutes les surfaces : le terminal, Aristra Desktop, les scripts et les éditeurs. Un chat encore en cours continue de s'exécuter quand vous l'ouvrez.
+
+| Touche | Action |
+|---|---|
+| La saisie | Trouver un chat par son nom, ou par ce qui s'y est dit |
+| Up, Down | Choisir. D'autres chats se chargent à mesure que vous descendez |
+| Enter | Ouvrir le chat |
+| Right, ou Space avant de taper | Regarder la fin du chat sans l'ouvrir |
+| Ctrl+R | Le renommer |
+| Ctrl+D | Le supprimer définitivement, après une question |
+| Tab | Les chats de ce dossier, ou de tous les dossiers |
 
 ## Revenir à un message précédent
 
@@ -124,11 +183,41 @@ Tapez `!` au début de la zone de saisie, et Enter exécute la commande dans le 
 
 - Un long collage est conservé en entier derrière un court espace réservé.
 - Un fichier glissé dans le terminal est joint au lieu d'être tapé. Les images sont envoyées au modèle quand il les accepte.
+- Vous pouvez coller dans chaque champ où Aristra vous demande de taper, par exemple une clé dans `/model`.
 - `@path` donne un fichier à l'agent avec vos mots ; `@app.py#L10-20` en donne quelques lignes. Les fichiers d'identifiants comme `.env` sont exclus.
 
 ## Quitter
 
 `/exit` (ou `/quit`), Ctrl+D sur une zone de saisie vide, ou Ctrl+C deux fois. Quand du travail est encore en cours, Aristra Code vous demande s'il faut l'arrêter, le passer en arrière-plan et quitter, ou rester. Le travail en arrière-plan continue de s'exécuter dans le runtime, et `aristra resume <id>` vous y ramène.
+
+## Les touches de Vim
+
+Activez **Editor mode** dans `/config` (ou définissez `"editorMode": "vim"`) pour écrire avec les touches de Vim. La zone de saisie commence en mode Insert ; Esc passe en mode Normal, et `i` y revient. Le pied de page indique dans quel mode vous êtes.
+
+- Enter envoie dans tous les modes, et Ctrl+C arrête la réponse.
+- Esc quitte d'abord le mode Insert ou Visual. En mode Normal, il arrête la réponse.
+- En mode Normal, `/` cherche dans vos prompts précédents. Pour une commande, appuyez sur `i` puis sur `/`.
+- Les déplacements, les nombres, les objets texte (`ciw`, `da"`), le mode Visual, `.` et `u` fonctionnent. Il n'y a ni rétablissement, ni macros, ni commandes `:`.
+- `"vimInsertModeRemaps": {"jj": "<Esc>"}` permet à deux touches de quitter le mode Insert.
+
+## Couleurs et mouvement
+
+`/theme` choisit les couleurs et montre chaque choix sur un exemple :
+
+| Thème | Ce que c'est |
+|---|---|
+| **Auto** | Par défaut : sombre ou clair, selon le fond de votre terminal |
+| **Dark**, **Light** | Choisissez-en un vous-même quand Auto se trompe |
+| **Dark**, **Light** (adaptés au daltonisme) | Les lignes ajoutées en bleu et les lignes supprimées en orange, à la place du vert et du rouge |
+| **Dark**, **Light** (16 couleurs) | Uniquement les couleurs de votre terminal |
+
+Avec `NO_COLOR` défini, rien n'est en couleur. Quand votre système demande moins de mouvement, rien ne bouge tout seul ; **Reduce motion** dans `/config` le règle pour Aristra seulement.
+
+## Avec un lecteur d'écran
+
+`aristra --ax-screen-reader` écrit le chat en lignes de texte simple, chacune commençant par ce qu'elle est : `you:`, `aristra:`, `tool:`, `permission needed:`. La cloche du terminal sonne quand une réponse est terminée et quand une réponse de votre part est nécessaire. Les listes et les questions se terminent par la façon de répondre, et rien n'est choisi tant que vous ne choisissez pas.
+
+Pour l'avoir à chaque fois, activez **Screen reader** dans `/config`, ou définissez `ARISTRA_AX_SCREEN_READER=1`. Il utilise toujours le rendu classique et ne s'active pas tout seul. Quelques listes, comme les modèles et les paramètres, se parcourent uniquement avec les flèches.
 
 ## Notifications et récapitulatifs
 
@@ -143,5 +232,5 @@ Le rendu plein écran dessine sur tout l'écran, avec la transcription défilabl
 En plein écran :
 - PgUp et PgDn font défiler d'une demi-vue ; Ctrl+Home et Ctrl+End vont au début et à la fin. La molette de la souris fait défiler.
 - Faites glisser pour sélectionner ; la sélection est copiée quand vous relâchez (`copyOnSelect: false` désactive ce comportement). Maintenez Shift (Option dans iTerm2 et dans VS Code sur Mac, Fn dans le Terminal d'Apple) pour utiliser la sélection propre au terminal.
-- **Ctrl+O** ouvre l'écran de transcription : chaque étape avec sa sortie complète, avec une recherche par `/`.
+- **Ctrl+O** ouvre [toute la conversation](/fr/code/terminal), comme dans le rendu classique.
 - **`/diff`** affiche les fichiers modifiés à côté de la transcription. Consultez [Git et pull requests](/fr/code/guides/git).

@@ -26,10 +26,13 @@ La línea de estado muestra cuánto se ha llenado el contexto: amarillo al 60%, 
 
 ## Resumir (compactación)
 
-Cuando un chat se acerca al límite del modelo, primero las salidas antiguas de comandos y herramientas se guardan en un archivo y se quitan del contexto. Si eso no basta, Aristra Code resume los mensajes más antiguos y el modelo continúa a partir del resumen. El último intercambio se queda palabra por palabra (`/compact` lo resume todo), y se vuelven a leer hasta cinco de los archivos con los que trabajó más recientemente. La línea de estado hace una cuenta atrás a medida que se acerca ese momento.
+Cuando un chat se acerca a su límite, primero las salidas antiguas de comandos y herramientas se guardan en un archivo y se quitan del contexto. Si eso no basta, Aristra Code resume los mensajes más antiguos y el modelo continúa a partir del resumen. El último intercambio se queda palabra por palabra (`/compact` lo resume todo), y se vuelven a leer hasta cinco de los archivos con los que trabajó más recientemente. La línea de estado hace una cuenta atrás a medida que se acerca ese momento.
+
+En un modelo Claude con capacidad para un millón de tokens, un chat usa 400,000. Es el tamaño recomendado: cada paso vuelve a enviar todo el chat, así que un chat más lleno cuesta más cada vez. Los demás modelos usan toda su capacidad. Los porcentajes se refieren a lo que el chat puede usar, así que 90% significa que falta poco para un resumen.
 
 - `/compact` resume ahora. Añade instrucciones para decir qué debe conservar el resumen: `/compact keep the API decisions`.
-- `/autocompact <tokens>` fija cuánto se llena el contexto antes de resumir, para el modelo del chat: de 100k a 1M (`500k`, `200000`), o `auto` para la propia ventana del modelo. `/autocompact` solo muestra el ajuste actual. Se guarda por modelo en tu configuración (`modelSettings.<model>.autoCompactWindow`); `ARISTRA_AUTO_COMPACT_WINDOW` tiene prioridad sobre él.
+- `/autocompact <tokens>` fija cuánto se llena el contexto antes de resumir, para el modelo del chat: de 100k a 1M (`500k`, `200000`), o `auto`, que es lo recomendado. `/autocompact` solo muestra el ajuste actual. Se guarda por modelo en tu configuración (`modelSettings.<model>.autoCompactWindow`); `ARISTRA_AUTO_COMPACT_WINDOW` tiene prioridad sobre él.
+- En Aristra Desktop, elige el porcentaje que aparece junto al modelo. La tarjeta muestra qué ocupa el chat, y **Context size** fija cuánto puede usar.
 
 Todas las superficies siguen mostrando la conversación completa; solo el modelo trabaja a partir del resumen. Tus archivos de instrucciones se vuelven a leer después de un resumen.
 
@@ -39,4 +42,4 @@ Iniciar un chat nuevo para una tarea nueva es la forma más barata de mantener e
 
 ## Quién escribe el resumen
 
-Tu modelo de resúmenes, si configuraste uno (`auxiliary.summary`) o, si no, el propio modelo del chat, que escribe el resumen dentro del chat para reutilizar la caché de prompts del chat. Consulta [Modelos](/es/code/configure/models).
+Tu modelo de resúmenes, si configuraste uno (`auxiliary.summary`) o, si no, el propio modelo del chat, nunca uno más pequeño, que escribe el resumen dentro del chat para reutilizar la caché de prompts del chat. Consulta [Modelos](/es/code/configure/models).

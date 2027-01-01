@@ -21,7 +21,7 @@ Un worktree est un checkout séparé de votre dépôt sur sa propre branche : un
     Quand vous quittez, un worktree sans modifications est supprimé ; sinon, on vous demande s'il faut le garder, et la commande de reprise le nomme.
   </Tab>
   <Tab title="Aristra Desktop">
-    Dans un nouveau chat Code, ouvrez le menu **+** sous la zone de message et choisissez **Work in a new worktree**. Le terminal, Review et les actions sur les fichiers du chat utilisent tous le worktree. L'option n'apparaît que lorsque le dossier du chat se trouve dans un dépôt git.
+    Dans un nouveau chat Code, ouvrez le menu **+** sous la zone de message et choisissez **Work in a new worktree**. Le terminal, les modifications et les actions sur les fichiers du chat utilisent tous le worktree. L'option n'apparaît que lorsque le dossier du chat se trouve dans un dépôt git.
 
     Le menu des branches sous la zone de message liste les branches du dépôt du dossier. Une branche qu'un autre worktree a déjà extraite affiche **Open its worktree** : la choisir ajoute ce worktree comme dossier et y démarre un nouveau chat, puisque git ne permet d'extraire une branche que dans un seul worktree à la fois.
   </Tab>
@@ -37,7 +37,7 @@ Un nouveau worktree part de la branche par défaut de votre origin (récupérée
 
 Un nouveau worktree reçoit votre `.aristra/settings.local.json`, et les fichiers ignorés que nomme le `.worktreeinclude` de votre dépôt (comme `.env`) y sont copiés.
 
-Les sous-agents peuvent aussi travailler dans leurs propres worktrees ; consultez [Sous-agents](/fr/code/guides/subagents). Aristra Code ne déplace un chat dans un worktree que si vous ou vos instructions le lui demandez.
+Les sous-agents peuvent aussi travailler dans leurs propres worktrees ; consultez [Sous-agents](/fr/code/guides/subagents). Une session qui modifie du code fait de même. Aristra Code ne déplace un chat dans un worktree que si vous ou vos instructions le lui demandez.
 
 ## Diffs
 
@@ -49,7 +49,7 @@ affiche vos modifications non commitées et ce que chaque tour a modifié, du pl
 
 Dans le [rendu plein écran](/fr/code/terminal), `/diff` ouvre un panneau à côté du chat qui se rafraîchit à mesure qu'Aristra Code modifie des fichiers : les modifications de ce chat, les modifications non commitées ou celles de la branche (Ctrl+X B pour basculer). Cliquez sur un fichier pour y aller, ou sur **ask** pour joindre son diff à votre prochain message.
 
-Dans Aristra Desktop, **Review** (⌥⌘B) affiche la même chose : les modifications non commitées, la branche par rapport à sa base, ou les modifications du dernier tour, chaque fichier étant à un clic de votre éditeur.
+Dans Aristra Desktop, **Changes** (⇧⌘D) affiche la même chose : les modifications non commitées, la branche par rapport à sa base, ou les modifications du dernier tour, chaque fichier étant à un clic de votre éditeur.
 
 ## Commits
 

@@ -5,7 +5,7 @@ description: "Aristra のアカウントを作成してウェブで最初のチ�
 
 <div className="aristra-band aristra-band-meadow" aria-hidden="true"></div>
 
-このガイドでは、アカウントの作成から最初のチャット、さらに Mac とスマートフォンで Aristra を使うところまでを説明します。どの方法でのサインイン手順も[サインイン](/ja/quickstart)にあります。ターミナルでのコーディングから始める場合は、[Aristra Code のクイックスタート](/ja/code/quickstart)を参照してください。
+このガイドでは、アカウントの作成から最初のチャット、さらに Mac とスマートフォンで Aristra を使うところまでを説明します。自分のコンピューターでは、自分のモデルを使って[アカウントなしでも](/ja/own-models)動きます。どの方法でのサインイン手順も[サインイン](/ja/quickstart)にあります。ターミナルでのコーディングから始める場合は、[Aristra Code のクイックスタート](/ja/code/quickstart)を参照してください。
 
 <Steps>
   <Step title="アカウントを作成する">
@@ -39,7 +39,7 @@ description: "Aristra のアカウントを作成してウェブで最初のチ�
 
     アプリには 2 つのタブがあります。**Chat** にはウェブサイトと同じチャットがあります。**Code** は Aristra Code で、Mac 上のフォルダーで作業するためのものです。[Aristra Desktop](/ja/surfaces/desktop) を参照してください。
 
-    Mac では、ChatGPT のプラン、自分の API キー、Ollama などコンピューター上のモデルでも Aristra を動かせます。[自分のモデルを使う](/ja/own-models)を参照してください。
+    Mac では、ChatGPT のプラン、自分の API キー、Ollama などコンピューター上のモデルでも、アカウントの有無にかかわらず Aristra を動かせます。[自分のモデルを使う](/ja/own-models)を参照してください。
   </Step>
 
   <Step title="スマートフォンで使う">
@@ -77,7 +77,7 @@ Aristra のアカウントはどこでも同じです。ウェブサイトとス
   </Tab>
 
   <Tab title="Aristra Desktop">
-    Aristra Desktop は、サインインするまで **Sign in to Aristra** 画面で開きます。まだアカウントがない場合は、**Create an account** を選択するとブラウザーで登録ページが開きます。
+    Aristra Desktop を初めて開くと、**Welcome to Aristra** が表示されます。まだアカウントがない場合は、**Create an account** を選択するとブラウザーで登録ページが開き、**Use your own model** を選択するとアカウントなしで始められます。あとからサインインするには、サイドバー左下のメニューの **Sign in to Aristra** を使います。
 
     **ブラウザーでサインインする**
 
@@ -100,7 +100,7 @@ Aristra のアカウントはどこでも同じです。ウェブサイトとス
   </Tab>
 
   <Tab title="ターミナル">
-    まず Aristra Code をインストールします。[Aristra Code のクイックスタート](/ja/code/quickstart)を参照してください。サインアウトした状態で初めて `aristra` を実行すると、サインインを求められます。いつでも次のコマンドでサインインできます。
+    まず Aristra Code をインストールします。[Aristra Code のクイックスタート](/ja/code/quickstart)を参照してください。初めて `aristra` を実行すると、始め方を尋ねられます。**Sign in to Aristra** か、アカウントの要らない **Use your own model** を選びます。いつでも次のコマンドでサインインできます。
 
     ```sh
     aristra login
@@ -136,7 +136,7 @@ Aristra のアカウントはどこでも同じです。ウェブサイトとス
   <Tab title="エディター">
     Zed をはじめ、Agent Client Protocol に対応したエディターは、`aristra acp` で Aristra Code を実行します。まずエディターに追加してください。[エディター](/ja/code/editors)を参照してください。
 
-    1. エディターのエージェントパネルで Aristra のスレッドを開始します。このコンピューターがまだサインインしていない場合は、エディターからサインインを求められます。
+    1. エディターのエージェントパネルで Aristra のスレッドを開始します。このコンピューターがサインインしておらず、自分のモデルも設定されていない場合は、エディターからサインインを求められます。
     2. **Sign in to Aristra** を選択します。ブラウザーで **Authorize Aristra** ページが開きます。
     3. **Computer** と **Account** の行を確認し、**Approve** を選択します。エディターでの作業が続行されます。
 
@@ -171,7 +171,7 @@ Aristra のアカウントはどこでも同じです。ウェブサイトとス
 | すべてのコンピューター | Aristra Desktop で **Settings › Account › Sign out all** を選択します。この Mac を含むすべてのコンピューターとスクリプト用トークンがサインアウトします。クラウドコンピューターとウェブのセッションはそのままです |
 | ChatGPT のプラン | ターミナルで `aristra logout chatgpt` を実行する（チャットでは `/logout chatgpt`）か、Aristra Desktop の **Settings › Models** にある **ChatGPT plan** で **Sign out** を選択します。Aristra はサインインしたままです |
 
-Aristra からサインアウトしても、そのコンピューターの ChatGPT のサインインと API キーは残ります。コンピューター上のチャットは、同じアカウントで再びサインインすると、また表示されます。
+Aristra からサインアウトしても、そのコンピューターの ChatGPT のサインインと API キーは残ります。そのコンピューターにあるアカウントのチャットはしまわれ、同じアカウントで再びサインインすると、また表示されます。その間は、自分のモデルで続けられます。
 
 ### サインインできない場合
 

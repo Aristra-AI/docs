@@ -53,8 +53,10 @@ Une règle s'écrit `tool` ou `tool(specifier)`. Les noms d'outils de Claude Cod
 ```
 
 - **Les motifs de chemin** suivent le style gitignore : `//abs/path` depuis la racine, `~/path` depuis votre dossier personnel, `/path` depuis le dossier du projet dans les paramètres d'un projet, ou depuis `~/.aristra` dans les vôtres, et tout le reste depuis le dossier du chat. `**` traverse les dossiers, `*` non.
-- **Les commandes composées** (`;`, `&&`, `|`, redirections) : une règle d'autorisation doit couvrir chaque partie ; une règle de refus ou de demande qui correspond à n'importe quelle partie suffit. Les commandes enveloppes comme `timeout` et `nohup` sont traversées. Une boucle ou une condition (`for`, `while`, `if`) est vérifiée comme les commandes qu'elle contient.
-- **Un refus, où qu'il soit, l'emporte sur une autorisation, où qu'elle soit.**
+- **Les commandes composées** (`;`, `&&`, `|`, redirections) : une règle d'autorisation doit couvrir chaque partie ; une règle de refus ou de demande qui correspond à n'importe quelle partie suffit. Les commandes enveloppes comme `timeout` et `nohup` sont traversées. Les règles de refus et de demande valent aussi, dans tous les modes y compris Bypass, pour une commande à l'intérieur d'une autre : dans `( )`, `$(...)`, des accents graves, `sh -c` ou `eval`, et derrière `sudo`, `env`, `xargs` ou `find -exec`. `/bin/rm` compte comme `rm`. Ce que fait un script une fois lancé, aucune règle ne le voit : utilisez pour cela le [bac à sable](/fr/code/configure/sandbox). Une boucle ou une condition (`for`, `while`, `if`) est vérifiée comme les commandes qu'elle contient.
+- **Les commandes en lecture seule** (`ls`, `cat`, `git status`, `grep`, etc.) s'exécutent sans demander, y compris avec un caractère générique quand chaque fichier qu'il désigne peut être lu : `cat src/*.ts`.
+- **Un refus, où qu'il soit, l'emporte sur une autorisation, où qu'elle soit.** Chaque chemin qu'une commande nomme est vérifié, et la réponse la plus stricte compte.
+- **Une règle de refus `read` vaut aussi pour les fichiers que lisent les commandes**, dans tous les modes, Bypass compris : entre parenthèses, dans `$(...)` et les boucles, après un `cd`, à travers un lien, et pour ce que `cp`, `mv` et `sed` lisent. Elle ne voit pas à l'intérieur d'un programme : `grep -r` sur un dossier lit ce qu'il contient, et un script ouvre ce qu'il veut une fois qu'il peut s'exécuter. Pour protéger un fichier de toutes les commandes, activez le [bac à sable](/fr/code/configure/sandbox), qui applique les mêmes règles.
 
 `aristra doctor` et `/config` signalent les règles illisibles ou qui ne peuvent jamais s'appliquer.
 
@@ -93,9 +95,10 @@ Quand un appel vous est soumis, chaque surface ouverte l'affiche avec ce qu'il f
 | Réponse | Effet |
 |---|---|
 | **Yes** | Cet appel s'exécute |
-| **Yes, and don't ask again for** `rule` | Enregistre la règle (modifiable d'abord, pour les commandes) dans le `settings.local.json` du dossier |
+| **Yes, and don't ask again for** `rule` | Enregistre la règle (modifiable d'abord, pour les commandes) dans le `settings.local.json` du dossier. Proposé seulement quand la même commande s'exécuterait ensuite sans demander |
 | **Yes, and don't ask again for** `X, Y, and Z` **commands in** `folder` | Pour une commande en plusieurs parties : enregistre une règle pour chaque partie, chacune étant nommée dans la réponse |
-| **Yes, allow reading from** `X/` | Permet au chat de lire ce dossier pour le reste du chat |
+| **Yes, allow reading from** `X/` **for this session** | Permet au chat de lire ce dossier pour le reste du chat |
+| **Yes, and allow edits in** `X/` **for this session** | Pour une commande qui écrit hors des dossiers du chat : ajoute ce dossier au chat. La réponse nomme tout ce qu'elle autorise d'autre |
 | **Yes, and don't ask again for** `host` | Pour une commande dans le bac à sable qui joint un nouvel hôte : enregistre `web_fetch(domain:host)` |
 | **Yes, and switch to accept edits** | Fait passer le chat en Accept edits |
 | **Yes, allow all edits in** `X/` **during this session** | Ajoute ce dossier au chat et le fait passer en Accept edits |
@@ -115,7 +118,7 @@ Aristra Code passe de lui-même en mode Plan pour une tâche qui mérite d'être
 - **Yes, manually approve edits:** passe en Manual.
 - **Tell Aristra what to change:** il révise le plan.
 
-Ctrl+G ouvre le plan dans votre éditeur ; ce que vous enregistrez est le plan que vous approuvez.
+Dans le terminal, le plan est écrit dans le chat, et l'approbation qui le suit (« Ready to code? ») commence sur **Yes, manually approve edits**. Ctrl+G ouvre le plan dans votre éditeur ; ce que vous enregistrez est le plan que vous approuvez.
 
 ## Le relecteur du mode Auto
 

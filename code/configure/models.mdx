@@ -12,7 +12,7 @@ Every chat runs on a model from a **source**, and every source has a **payer**. 
 | You, with your own key | your key | A provider key you added, a custom endpoint |
 | Nobody | this computer (**This Mac** in Aristra Desktop) | Ollama, LM Studio, a custom endpoint on your computer or network |
 
-Every chat needs an Aristra sign-in, whatever its source: your account holds your memory and settings across devices. Step-by-step setup for each source is in [Use your own model](/own-models).
+Aristra's models need an Aristra account. The other sources work [without one](/own-models#without-an-account), in chats on your computer. Step-by-step setup for each source is in [Use your own model](/own-models).
 
 ## Sources
 
@@ -27,7 +27,7 @@ Every chat needs an Aristra sign-in, whatever its source: your account holds you
   </Accordion>
   <Accordion title="Your own provider keys">
     ```sh
-    aristra keys add openai        # asks for the key, hidden
+    aristra keys add openai        # asks for the key, hidden (or paste it in /model)
     aristra keys list              # which are set, never the key itself
     aristra keys remove openai
     ```
@@ -46,6 +46,8 @@ Every chat needs an Aristra sign-in, whatever its source: your account holds you
     | `minimax` | MiniMax |
 
     Keys go to Aristra's credential store, never to a settings file. A chat picks up a changed key on its next turn.
+
+    On your Anthropic key, a long command doesn't make the next step dearer. Anthropic forgets a chat's prompt 5 minutes after it was last read, and storing it again costs far more than reading it. So while the agent works on something long, Aristra has the prompt read again about every 4 minutes, at the price of a cached read. It stops when the turn ends or while you are being asked something, and `/usage` counts it.
   </Accordion>
   <Accordion title="Models on your computer">
     Ollama and LM Studio need no key. Until their server answers, the terminal says it isn't running, Aristra Desktop's Settings shows **Not running** (also for Ollama with no models), and its model menu leaves them out.
@@ -95,7 +97,7 @@ A server error, overload or dropped connection is retried before any text has st
 | Failure | What follows |
 |---|---|
 | Overloaded, network | Retried, then the next model on your fallback list |
-| Rate limited | The next model on the list; else the turn fails and says when the limit resets |
+| Rate limited | The next model on the list; else the turn stops and says when the limit resets. On a plan, or with a free or local model, the chat [goes on by itself then](/code/terminal#when-a-usage-limit-stops-a-turn) |
 | Signed out, balance used up | The next model on the list from another source |
 | Context too long | Summarized and retried |
 | Rejected request, other errors | The next model on your fallback list |
@@ -122,11 +124,11 @@ The fallback list is `model.fallback` in your own settings:
 Titles, summaries of long chats, and the memory backstop call a model too. They use, in order:
 
 1. Yours, from `auxiliary.title`, `auxiliary.summary` and `auxiliary.memory` in your settings, each `{"source": ..., "model": ...}` from one of your own sources (not `aristra`) (`auxiliary.title: "off"` keeps your first words as the title).
-2. On Aristra's models, Aristra's background model: a cheaper, faster model, for titles and the memory backstop. Summaries use the chat's own model.
-3. The chat's own model.
+2. For titles and the memory backstop, the small, cheaper model of the chat's own source: Aristra's background model on Aristra's models, Claude Haiku on your Anthropic key, and so on.
+3. The chat's own model, which also writes the summaries.
 
 On a local model, titles wait until the turn ends. A side model that fails never fails the chat. Auto mode's reviewer has its own model; see [Permissions](/code/configure/permissions#auto-mode’s-reviewer).
 
 ## Usage
 
-`/usage` shows this chat's tokens by model and who paid, how full the context is, and each plan you're signed in to: your Aristra balance in dollars and when it renews, and your ChatGPT plan's limits. It also shows what's contributing to your usage over the last day and week. `aristra run --usage-file <path>` writes a script run's usage.
+`/usage` shows what this chat and its agents used on each model, who paid and about what it cost, how full the context is, and each plan you're signed in to: your Aristra balance in dollars and when it renews, and your ChatGPT plan's limits. The cost is an estimate at the providers' list prices. It is left out where the price isn't known, as for a server of your own or the ChatGPT plan. `/usage` also shows what's contributing to your usage over the last day and week. `aristra run --usage-file <path>` writes a script run's usage.

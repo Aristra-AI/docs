@@ -3,7 +3,7 @@ title: "Commands"
 description: "Every command you can type in Aristra Code in the terminal, from /help to /remote-control."
 ---
 
-In the terminal, type `/` at the start of the composer to open the command menu: commands and your [skills](/code/extend/skills), filtered as you type. Up and Down choose, Tab completes, Enter runs it (a command that needs an argument waits for you to type one), and Esc closes the menu and clears the composer. An unknown command isn't sent. To send a message that starts with `/`, start it with a space.
+In the terminal, type `/` at the start of the composer to open the command menu: commands and your [skills](/code/extend/skills), filtered as you type. Up and Down choose, Tab completes, Enter runs it (a command that needs an argument waits for you to type one), and Esc closes the menu and clears the composer. An unknown command isn't sent, and a slip of the finger is named: "Did you mean /model?" To send a message that starts with `/`, start it with a space.
 
 Aristra Desktop's `/` menu has its own short list; see [Desktop's Code tab](/code/desktop#in-the-chat). For `aristra` subcommands and flags, see the [CLI reference](/code/reference/cli).
 
@@ -12,15 +12,15 @@ Aristra Desktop's `/` menu has its own short list; see [Desktop's Code tab](/cod
 | Command | Does |
 |---|---|
 | `/new` (or `/clear`, `/reset`) | Start a new chat in this folder |
-| `/resume` | Go back to an earlier chat |
+| `/resume` (or `/continue`) | Go back to an earlier chat: find it by its name or by what was said in it, look at its end, rename or delete it |
 | `/search <words>` | Find words in the messages of every chat on this computer. `/search #2` opens the second result's chat |
 | `/rename <title>` | Rename this chat |
 | `/branch [name]` | Copy this chat as it is now into a new chat and carry on in the copy |
 | `/move [environment]` | Continue this session as a [cloud session](/code/cloud-sessions), with its code and its whole history, in the cloud environment you name, else the one the repository used last, else Default. This chat becomes read-only |
 | `/fork <directive>` | Start a background agent with this chat's full context to do the directive and report back |
-| `/btw <question>` | Ask a side question without interrupting the running turn; the answer isn't added to the chat |
+| `/btw [question]` | Ask a side question without interrupting the running turn; the answer isn't added to the chat. Ask another to follow up, or type `/btw` alone to see the chat's earlier ones. See [Side questions](/code/guides/chats#side-questions) |
 | `/queue <message>` | Send this after the running turn finishes |
-| `/rewind` (or `/checkpoint`) | Restore the code and/or the conversation to before one of your messages |
+| `/rewind` (or `/checkpoint`, `/undo`) | Restore the code and/or the conversation to before one of your messages |
 | `/export [md\|json]` | Save this chat to a file in `~/.aristra/exports/` |
 | `/copy [N]` | Copy the newest reply (or the Nth newest) to the clipboard |
 | `/files [words \| find WORDS \| open N \| save PATH \| update N]` | The files your chats shared, made or changed, the files you attached, and signed in, the files in your account, newest first; words search names, folders and chat titles, `find WORDS` searches inside the files (with the page of a PDF), `open N` opens one in its app (a file in your account is downloaded first), `save PATH` saves a copy of a file here to your account, and `update N [replace\|keep-both]` replaces a saved file's copy after it changed. With `--remote`, `--computer` or `--repo`, `open N` says where the file is on that machine instead of opening it, and `save PATH` takes a path on that machine, from the chat's folder |
@@ -33,7 +33,7 @@ Aristra Desktop's `/` menu has its own short list; see [Desktop's Code tab](/cod
 |---|---|
 | `/context [all]` | What fills the model's context, as a grid, with suggestions |
 | `/compact [instructions]` | Summarize the conversation so far, keeping what the instructions say |
-| `/autocompact [auto\|<tokens>]` | Set how full the context gets before it is summarized, for this model |
+| `/autocompact [auto\|<tokens>]` | Set how full the context gets before it is summarized, for this model. `auto` is the recommended size. See [Context](/code/guides/context#summarizing-compaction) |
 | `/memory` | Edit your instruction files (`AGENTS.md`), or open the repository's notes. Not with `--remote` or `--computer`: edit the files on that machine. In a [cloud session](/code/cloud-sessions), ask Aristra to edit them |
 | `/init` | Write this folder's `AGENTS.md` from the code |
 | `/goal [<condition> \| clear]` | Set a condition Aristra Code checks before it stops. See [Goals](/code/guides/goals) |
@@ -48,6 +48,7 @@ Aristra Desktop's `/` menu has its own short list; see [Desktop's Code tab](/cod
 | `/permissions` | Rules by source, the chat's folders, and steps Auto mode recently blocked |
 | `/sandbox [exclude <pattern>]` | Run commands in the [sandbox](/code/configure/sandbox) (off by default): with auto-allow, with regular permissions, or not at all. `exclude` adds a command that always runs outside it |
 | `/add-dir <path>` | Let this chat work in another folder. A relative path starts at the chat's folder. With `--remote`, `--computer` or `--repo`, it's a folder on that machine |
+| `/cd <path>` | Go on with this chat in another folder. From your next message on, that folder's instructions, settings, skills and MCP servers count, and what was said stays. You're asked first about a folder you haven't trusted. Not in a [cloud session](/code/cloud-sessions) |
 | `/retry` | Let the steps Auto mode's reviewer just blocked run once, as they were |
 | `/folder` | This chat's folder, and whether it is trusted |
 
@@ -67,7 +68,7 @@ See [Git and pull requests](/code/guides/git).
 
 | Command | Does |
 |---|---|
-| `/tasks` (or `/bashes`) | Everything running in the background: agents, workflows, commands. Stop one with x |
+| `/tasks` (or `/bashes`) | Everything running in the background: agents, sessions, workflows, commands. Stop one with x |
 | `/schedule [pause\|resume\|run\|remove N]` (or `/scheduled`) | The [scheduled tasks](/code/guides/background#scheduled-tasks) saved on this computer, numbered; change one by its number. To make one, ask in plain words |
 | `/workflows` | Running and finished workflows: their phases and agents |
 
@@ -88,10 +89,14 @@ See [Background work](/code/guides/background).
 
 | Command | Does |
 |---|---|
-| `/help` | Every command, your skills and the keys |
+| `/help` | How to use Aristra, the keys as you have them, every command and your skills |
+| `/skills`, `/agents` | Your skills, and the agents Aristra can hand work to, with where each comes from |
 | `/status` | Your account and its plan, the runtime and the model sources |
-| `/usage` | Tokens this chat used and who paid, your Aristra balance in dollars and your plans' limits, and what's contributing to your usage. Without an Aristra plan, what pays for what |
-| `/config` | Your settings in effect, and which file each comes from |
+| `/usage` (or `/cost`, `/stats`) | Tokens this chat and its agents used, on which models, who paid and about what it cost, your Aristra balance in dollars and your plans' limits, and what's contributing to your usage. Without an Aristra plan, what pays for what |
+| `/config [<words> \| <key>=<value>]` (or `/settings`) | The settings people change: type to find one, change it with Enter or the arrows, and it is saved at once in your own file. `<words>` opens it on a search, and `<key>=<value>` sets any setting |
+| `/doctor` | Check your setup, as `aristra doctor` does, with what to do about each problem. `f` writes a request for help with them, for you to send |
+| `/feedback [what happened]` (or `/bug`) | Write to us. It shows what goes along (the version, your system, terminal and model; nothing of the chat, your files or your keys), then opens a draft in your mail app for you to send |
+| `/theme` | Choose the colors, each shown on a sample |
 | `/login [code]`, `/logout` | Sign in to Aristra (`code`: with a code, on another device), or out on this computer |
 | `/remote-control [off]` (or `/rc`) | Continue this chat on your phone and the web. Comes with a plan. See [Remote Control](/code/remote-control) |
 | `/remote-control computer [on\|off]` | Let the web and your phone start chats on this computer. Off by default |

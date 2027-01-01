@@ -22,7 +22,7 @@ Las reglas de permisos también se suman entre archivos, y una denegación en cu
 
 Los archivos de un proyecto solo cuentan una vez que [confías en la carpeta](/es/code/configure/permissions). Hasta entonces, solo se leen sus reglas de denegación y de pregunta.
 
-Algunas claves solo se leen de tu propio archivo, sea la carpeta de confianza o no, así que un repositorio no puede cambiarlas: `projects`, `mcp`, `review`, `credentials`, `auxiliary` y `model.fallback`. Los hooks se leen de tu archivo y del `settings.json` de un proyecto de confianza, nunca de `settings.local.json`. `runtime`, `approvals`, `telemetry`, `web` y `permissions.trustedMcpServers` solo se leen de tu archivo y de una política gestionada. El `settings.json` de un proyecto no puede fijar `autoMode` ni las claves de las preguntas de Auto y Bypass (`settings.local.json` sí puede), ninguno de los dos archivos del proyecto puede fijar `pluginConfigs`, y un proyecto solo puede desactivar los flujos de trabajo.
+Algunas claves solo se leen de tu propio archivo, sea la carpeta de confianza o no, así que un repositorio no puede cambiarlas: `projects`, `mcp`, `review`, `credentials`, `auxiliary`, `axScreenReader`, `vimInsertModeRemaps`, `autoContinueAtUsageLimit` y `model.fallback`. Los hooks se leen de tu archivo y del `settings.json` de un proyecto de confianza, nunca de `settings.local.json`. `runtime`, `approvals`, `telemetry`, `web` y `permissions.trustedMcpServers` solo se leen de tu archivo y de una política gestionada. El `settings.json` de un proyecto no puede fijar `autoMode` ni las claves de las preguntas de Auto y Bypass (`settings.local.json` sí puede), ninguno de los dos archivos del proyecto puede fijar `pluginConfigs`, y un proyecto solo puede desactivar los flujos de trabajo.
 
 ## Leer y cambiar la configuración
 
@@ -35,7 +35,7 @@ aristra config set permissions.allow '["shell(npm test *)"]' --project   # in th
 aristra config edit                             # your file in your editor
 ```
 
-En un chat, `/config` muestra tu configuración en vigor y el archivo del que sale cada ajuste. También puedes pedirle a Aristra Code que cambie un ajuste: la skill integrada `/update-config` lo hace.
+En un chat, `/config` muestra los ajustes que más se cambian: escribe para encontrar uno, cámbialo con Enter o las flechas, y se guarda al momento en tu propio archivo. `/config <key>=<value>` fija cualquier otro. También puedes pedirle a Aristra Code que cambie un ajuste: la skill integrada `/update-config` lo hace.
 
 La configuración se aplica de inmediato: el runtime vuelve a leer un archivo siempre que cambia. Después de editar a mano `runtime`, `approvals` o `credentials.store`, ejecuta `aristra runtime stop` para que se apliquen. Una sección que no encaja se ignora con una advertencia que la nombra, y el resto se sigue aplicando. `aristra doctor`, `/config` y `aristra config get` muestran las advertencias.
 

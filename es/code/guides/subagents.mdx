@@ -1,6 +1,6 @@
 ---
 title: "Subagentes y flujos de trabajo"
-description: "Delega trabajo en subagentes que se ejecutan en su propio contexto, escribe agentes personalizados, bifurca un chat, envía mensajes a otros chats y ejecuta muchos agentes con flujos de trabajo."
+description: "Delega trabajo en subagentes que se ejecutan en su propio contexto, escribe agentes personalizados, bifurca un chat, inicia sesiones para tareas aparte, envía mensajes a otros chats y ejecuta muchos agentes con flujos de trabajo."
 ---
 
 ## Subagentes
@@ -17,6 +17,8 @@ Cada subagente trabaja en la carpeta del chat, con su modo y su modelo (salvo qu
 
 **Qué ves.** La línea de estado cuenta los agentes en ejecución ("2 local agents"), y `/tasks` los muestra con unas pocas palabras sobre lo que hace cada uno. Enter abre uno, y lo que escribas ahí va a ese agente. Cuando uno termina, el chat recibe una línea con su resumen, y Aristra Code lee el resultado y continúa.
 
+En Aristra Desktop, un agente se abre en una pestaña del panel lateral: elige su fila encima del cuadro de mensaje mientras se ejecuta, o el paso que lo inició. Ves lo que se le pidió y lo que hace, y puedes escribirle o detenerlo. Lo que necesita tu permiso lo pregunta en el chat.
+
 ## Bifurcar un chat
 
 ```text
@@ -24,6 +26,23 @@ Cada subagente trabaja en la carpeta del chat, con su modo y su modelo (salvo qu
 ```
 
 Una bifurcación es un subagente que empieza con todo el contexto de este chat, así que no necesita explicaciones previas. Hace lo único que le pides e informa al terminar, mientras sigues trabajando aquí. Para seguir tú mismo en una copia del chat, usa `/branch`.
+
+## Sesiones para una tarea propia
+
+Un subagente sirve para obtener una respuesta. Para un trabajo que termina en algo propio, como una corrección en su propia rama, Aristra Code puede iniciar una sesión junto a tu chat. Una sesión es un chat completo: ábrela, escribe en ella, detenla.
+
+- **Tú decides.** Pide una ("haz eso en una sesión aparte") y empieza. Cuando la idea es de Aristra Code, primero pregunta una tarjeta, en todos los modos de permisos: **Start session** o **Do it here**.
+- **Su propia copia del código.** Una sesión que cambia código trabaja en un worktree de git, en una rama nueva a partir de tu último commit. Hace commit ahí. No fusiona, no hace push ni abre un pull request, salvo que lo hayas pedido.
+- **Informa al terminar.** Cada vez que se detiene, su último mensaje llega a tu chat, y Aristra Code lo lee y continúa. Lo que solo tú puedes responder o permitir te lo pregunta en la sesión.
+- **Tus permisos.** Empieza con el modo de permisos y las reglas de tu chat, nunca con más.
+- **Detener, cerrar o conservar.** Detén una tú mismo, o pídeselo a Aristra Code. Una sesión detenida continúa con tu siguiente mensaje. Una cerrada sale de la lista, y un mensaje la vuelve a abrir; su copia del código se conserva cuando contiene trabajo. Si la conservas como un chat propio, ya no informa al tuyo.
+
+| Dónde | Qué ves |
+|---|---|
+| La terminal | `/tasks` muestra las sesiones del chat: Enter entra en una, `x` la detiene o cierra una que ya terminó, y `k` la conserva como un chat propio. La línea de estado dice cuántas trabajan y cuándo una te necesita |
+| Aristra Desktop | Las sesiones aparecen debajo de su chat en la barra lateral, y como una tarjeta en el chat, con el estado de cada una. El menú de una sesión tiene **Keep as its own chat** y **Close** |
+
+Pueden trabajar hasta 5 sesiones a la vez en un chat. Una sesión no puede iniciar otras, y no las hay en un [chat en la nube](/es/code/cloud-chats), un chat de incógnito, `aristra run`, una tarea programada ni a partir de un mensaje que envíes desde la web, tu teléfono o Telegram.
 
 ## Agentes personalizados
 

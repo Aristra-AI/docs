@@ -1,6 +1,6 @@
 ---
 title: "Terminal setup"
-description: "Set up your terminal for Aristra Code: new lines, keybindings, your own status line, the fullscreen renderer and display settings."
+description: "Set up your terminal for Aristra Code: new lines, keybindings, Vim keys, colors, a screen reader, your own status line, the fullscreen renderer and display settings."
 ---
 
 ## New lines
@@ -30,8 +30,8 @@ Write keys as `ctrl+`, `shift+` and `meta+` (or `alt+`, `option+`) before a lett
 
 | Context | When | Actions (default keys) |
 |---|---|---|
-| `Global` | Always | `app:interrupt` (Ctrl+C), `app:exit` (Ctrl+D), `app:redraw` (Ctrl+L), `app:toggleTodos` (Ctrl+T), `app:toggleTranscript` (Ctrl+O), `history:search` (Ctrl+R), `abovePrompt:focus` (Ctrl+X Tab), `app:diffFileListUp` (Ctrl+Up, Alt+Up), `app:diffFileListDown` (Ctrl+Down, Alt+Down) |
-| `Chat` | The composer | `chat:cancel` (Esc), `chat:cycleMode` (Shift+Tab), `chat:modelPicker` (Alt+P), `chat:submit` (Enter), `history:previous` (Up), `history:next` (Down), `chat:externalEditor` (Ctrl+G, Ctrl+X Ctrl+E), `chat:stash` (Ctrl+S), `chat:imagePaste` (Ctrl+V) |
+| `Global` | Always | `app:interrupt` (Ctrl+C), `app:exit` (Ctrl+D), `app:redraw` (Ctrl+L), `app:toggleTodos` (Ctrl+T), `app:toggleTranscript` (Ctrl+O, the whole conversation), `history:search` (Ctrl+R), `abovePrompt:focus` (Ctrl+X Tab), `app:diffFileListUp` (Ctrl+Up, Alt+Up), `app:diffFileListDown` (Ctrl+Down, Alt+Down) |
+| `Chat` | The composer | `chat:cancel` (Esc), `chat:cycleMode` (Shift+Tab), `chat:modelPicker` (Alt+P), `chat:submit` (Enter), `history:previous` (Up), `history:next` (Down), `chat:sendNow` (Ctrl+X Ctrl+S, Ctrl+Enter), `chat:externalEditor` (Ctrl+G, Ctrl+X Ctrl+E), `chat:stash` (Ctrl+S), `chat:undo` (Ctrl+_), `chat:imagePaste` (Ctrl+V) |
 | `HistorySearch` | Ctrl+R's search | `historySearch:next` (Ctrl+R), `historySearch:accept` (Esc, Tab), `historySearch:execute` (Enter), `historySearch:cancel` (Ctrl+C, fixed) |
 | `Task` | A command is running | `task:background` (Ctrl+B) |
 | `Confirmation` | An approval | `confirm:yes` (Enter), `confirm:no` (Esc), `confirm:previous` (Up), `confirm:next` (Down), `confirm:nextField` (Tab), `confirm:cycleMode` (Shift+Tab), `confirm:toggleExplanation` (Ctrl+E) |
@@ -39,7 +39,13 @@ Write keys as `ctrl+`, `shift+` and `meta+` (or `alt+`, `option+`) before a lett
 | `DiffPanel` | Fullscreen's diff panel | `app:cycleDiffBase` (Ctrl+X B) |
 | `Pane` | The diff panel when it has the keys | `pane:grow` (Ctrl+X Left, Ctrl+X Up), `pane:shrink` (Ctrl+X Right, Ctrl+X Down), `pane:close` (Ctrl+X X) |
 
-Line-editing keys (Ctrl+A, Ctrl+E, Ctrl+K, Ctrl+U, Ctrl+W, Ctrl+Y) follow readline and aren't in the file.
+Line-editing keys (Ctrl+A, Ctrl+E, Ctrl+K, Ctrl+U, Ctrl+W, Ctrl+Y) follow readline and aren't in the file. `?` on an empty composer, and `/help`, show the keys as you have them now.
+
+With `"editorMode": "vim"`, the composer takes [Vim's keys](/code/terminal#vim-keys). A key with Ctrl or Alt that is bound here still does its action in every mode.
+
+## Colors, motion and a screen reader
+
+`/theme` chooses the colors, with themes for color-blind eyes, for a light window and for your terminal's own 16 colors. **Reduce motion**, **Editor mode** and **Screen reader** are in `/config`. What each one does is in [Terminal](/code/terminal#colors-and-motion).
 
 ## Your own status line
 
@@ -51,7 +57,7 @@ Line-editing keys (Ctrl+A, Ctrl+E, Ctrl+K, Ctrl+U, Ctrl+W, Ctrl+Y) follow readli
 }
 ```
 
-The command reads the chat as JSON on stdin (`session_id`, `cwd`, `permission_mode`, `session_name`, `model`, `workspace`, `version`, `context_window`, `effort` and more), runs again when the chat changes and every `refreshInterval` seconds, and has 5 seconds to answer. Its colours are kept.
+The command reads the chat as JSON on stdin (`session_id`, `cwd`, `permission_mode`, `session_name`, `model`, `workspace`, `version`, `context_window`, `effort`, `vim` with its `mode` while you use Vim's keys, and more), runs again when the chat changes and every `refreshInterval` seconds, and has 5 seconds to answer. Its colours are kept.
 
 `subagentStatusLine` (`{"type": "command", "command": …}`) does the same for the agent rows in `/tasks`. It reads the same JSON plus `columns` and `tasks`, and prints one `{"id", "content"}` line per row; `""` hides a row.
 
@@ -62,13 +68,20 @@ The command reads the chat as JSON on stdin (`session_id`, `cwd`, `permission_mo
 /tui default         # back to the classic renderer
 ```
 
-`aristra --fullscreen` uses it for one launch. Fullscreen draws on the whole screen with a scrollable transcript, mouse selection, the transcript screen (Ctrl+O) and the diff panel (`/diff`). See [Terminal](/code/terminal#fullscreen).
+`aristra --fullscreen` uses it for one launch. Fullscreen draws on the whole screen with a scrollable transcript, mouse selection and the diff panel (`/diff`). See [Terminal](/code/terminal#fullscreen).
 
 ## Display settings
 
 | Setting | Default | Does |
 |---|---|---|
 | `tui` | `"default"` | `"fullscreen"` for the fullscreen renderer |
+| `theme` | `"auto"` | The colors: `auto` (dark or light, to match your terminal), `dark`, `light`, `dark-daltonized` and `light-daltonized` (color-blind friendly), `dark-ansi` and `light-ansi` (16 colors) |
+| `prefersReducedMotion` | your system's | `true`: nothing moves by itself. `false`: it may, whatever the system says |
+| `editorMode` | `"normal"` | `"vim"`: the composer takes Vim's keys |
+| `vimInsertModeRemaps` | none | `{"jj": "<Esc>"}`: two keys that leave Insert mode when typed within a second |
+| `axScreenReader` | `false` | `true`: start as plain lines for a screen reader |
+| `terminalTitleEnabled` | `true` | `false`: leave the terminal tab's title alone |
+| `autoContinueAtUsageLimit` | `true` | `false`: a chat a [usage limit](/code/terminal#when-a-usage-limit-stops-a-turn) stopped asks before it goes on |
 | `copyOnSelect` | `true` | In fullscreen, copy a selection when you let go |
 | `promptSuggestionEnabled` | `true` | Suggest your next message after a reply |
 | `awaySummaryEnabled` | `true` | Leave a recap in a chat you come back to |
@@ -79,4 +92,4 @@ The command reads the chat as JSON on stdin (`session_id`, `cwd`, `permission_mo
 | `copyFullResponse` | `false` | `/copy` takes the whole reply without asking which code block |
 | `prUrlTemplate` | none | Where the footer's pull request link opens, with `{host}`, `{owner}`, `{repo}`, `{number}` and `{url}` |
 
-Environment variables for the terminal (`ARISTRA_NO_NOTIFY`, `ARISTRA_DISABLE_MOUSE`, `ARISTRA_SCROLL_SPEED` and others) are listed in [Environment variables](/code/reference/environment).
+`/config` changes most of these in the app, and saves each one at once. Environment variables for the terminal (`ARISTRA_NO_NOTIFY`, `ARISTRA_DISABLE_MOUSE`, `ARISTRA_SCROLL_SPEED` and others) are listed in [Environment variables](/code/reference/environment).

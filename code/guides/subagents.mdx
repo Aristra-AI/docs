@@ -1,6 +1,6 @@
 ---
 title: "Subagents and workflows"
-description: "Hand work to subagents that run in their own context, write custom agents, fork a chat, message other chats, and run many agents with workflows."
+description: "Hand work to subagents that run in their own context, write custom agents, fork a chat, start sessions for separate tasks, message other chats, and run many agents with workflows."
 ---
 
 ## Subagents
@@ -17,6 +17,8 @@ Each subagent works in the chat's folder, with its mode and model (unless the ca
 
 **What you see.** The status line counts running agents ("2 local agents"), and `/tasks` lists them with a few words on what each is doing. Enter opens one, and what you type there goes to that agent. When one finishes, the chat gets a line with its summary, and Aristra Code reads the result and carries on.
 
+In Aristra Desktop, an agent opens in a tab of the side panel: choose its row above the message box while it runs, or the step that started it. You see what it was asked and what it does, and you can write to it or stop it. What it needs your permission for, it asks in the chat.
+
 ## Fork a chat
 
 ```text
@@ -24,6 +26,23 @@ Each subagent works in the chat's folder, with its mode and model (unless the ca
 ```
 
 A fork is a subagent that starts with this chat's full context, so it needs no briefing. It does the one thing you ask and reports back while you keep working here. To carry on in a copy of the chat yourself, use `/branch` instead.
+
+## Sessions for a task of its own
+
+A subagent is for an answer. For work that ends in something of its own, such as a fix on its own branch, Aristra Code can start a session beside your chat. A session is a full chat: open it, write in it, stop it.
+
+- **You decide.** Ask for one ("do that in a session of its own") and it starts. When it is Aristra Code's idea, a card asks first, in every permission mode: **Start session**, or **Do it here**.
+- **Its own copy of the code.** A session that changes code works in a git worktree, on a new branch from your last commit. It commits there. It doesn't merge, push or open a pull request unless you asked for that.
+- **It reports back.** Each time it stops, its last message reaches your chat, and Aristra Code reads it and goes on. What only you can answer or allow, it asks you in the session.
+- **Your permissions.** It starts with your chat's permission mode and rules, never more.
+- **Stop, close or keep.** Stop one yourself, or tell Aristra Code to. A stopped session goes on with your next message. A closed one leaves the list, and a message opens it again; its copy of the code stays when it holds work. Kept as a chat of its own, it no longer reports to yours.
+
+| Where | What you see |
+|---|---|
+| The terminal | `/tasks` lists the chat's sessions: Enter goes into one, `x` stops it or closes one that is done, and `k` keeps it as a chat of its own. The status line says how many work and when one needs you |
+| Aristra Desktop | Sessions stand under their chat in the sidebar, and as a card in the chat, with how each is doing. A session's menu has **Keep as its own chat** and **Close** |
+
+Up to 5 sessions work at once in a chat. A session can't start others, and there are none in a [cloud chat](/code/cloud-chats), an incognito chat, `aristra run`, a scheduled task, or from a message you send on the web, your phone or Telegram.
 
 ## Custom agents
 

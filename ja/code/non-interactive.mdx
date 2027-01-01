@@ -3,7 +3,7 @@ title: "非対話モード"
 description: "aristra run または aristra -p で、スクリプトや CI から Aristra Code を実行します。1 つのターン、テキストまたは JSON の出力、判定に使える終了ステータスについて説明します。"
 ---
 
-`aristra run`（または `aristra -p`）は、1 つのターンを実行して終了します。確認のために待機することはありません。承認が必要なステップは拒否され、モデルにはその理由が伝えられ、実行はステータス 3 で終了します。
+`aristra run`（または `aristra -p`）は、1 つのターンを実行して終了します。確認のために待機することはありません。承認が必要なステップは拒否され、モデルにはその理由が伝えられ、実行はステータス 3（`--exit-status lenient` の場合は 0）で終了します。
 
 ```sh
 aristra run "fix the failing test"
@@ -15,17 +15,22 @@ aristra run -o stream-json --partial --permission-mode auto --allow "shell(npm t
 
 `aristra run` で始めた新しいチャットはそのフォルダーを信頼するため、Claude Code の `-p` と同じく、フォルダーの `.aristra` の設定が適用されます。
 
+- **モデルに伝えられること。** 始める前に、ステップを承認したり質問に答えたりできる人がいないことと、確認なしで実行できるものが伝えられます。モデルは残りの作業を行い、できなかったことを最後に報告します。
+- **実行が終わるとき。** ターンが終わると実行も終わります。ターンは、開始したエージェント、ワークフロー、モニター、バックグラウンドのコマンドが報告するまで続くため、その結果も返信に反映されます。ここではバックグラウンドのコマンドに制限時間があります。モデルが最後に確認してから 10 分、またはモデルが求めた時間で、最長 2 時間です。コマンドが `&` で残して動かしたもの、ウェイクアップ、スケジュールされたプロンプトは待ちません。
+
 ## オプション
 
 | オプション | 意味 |
 |---|---|
 | `-o, --output text\|json\|stream-json` | `text` は最終的な返信を出力します。`json` は 1 つの `result` オブジェクトを出力します。`stream-json` は、イベントを発生した順に 1 行 1 つの JSON オブジェクトで出力します（`--output-format` も使えます） |
-| `--partial` | `stream-json` と一緒に使うと、テキストが書かれるたびに `delta` イベントも出力します |
+| `--partial` | `stream-json` と一緒に使うと、書かれている途中の内容も出力します。`delta` イベント（テキスト）と `writing` イベント（ステップの対象となるファイルやコマンド）です |
 | `-m, --model <id>`、`--source <id>` | モデルとその提供元。指定しない場合は既定のものを使います |
+| `--effort <level>` | モデルがどの程度深く考えるか。`low`、`medium`、`high` など、モデルが対応するレベルを指定します。対応していないレベルは拒否され、対応しているレベルが示されます |
 | `--permission-mode <mode>` | `manual`（または `default`）、`acceptEdits`、`plan`、`auto`、`dontAsk`、`bypassPermissions`、`read_only` |
 | `--permission-prompts host\|none` | 確認が必要なステップの扱い。どちらも、応答する人がいないため拒否します |
 | `--allow-dangerously-skip-permissions` | あとからチャットを `bypassPermissions` に切り替えられるようにします |
-| `--allow <rule>`、`--deny <rule>` | この実行だけに適用する権限のルール。`shell(npm test *)` などです。繰り返し指定できます。どこかに拒否があれば、それが優先されます |
+| `--allow <rule>`、`--deny <rule>` | この実行と、そこから起動するエージェントに適用する権限のルール。`shell(npm test *)` などです。繰り返し指定できます。どこかに拒否があれば、それが優先されます |
+| `--exit-status strict\|lenient` | 承認できる人がいないためにステップが拒否されたとき、完了した実行がどのステータスで終了するか。3（`strict`、既定）または 0（`lenient`） |
 | `--add-dir <path>` | チャットが作業してよい追加のフォルダー。繰り返し指定できます |
 | `--folder <path>` | 作業するフォルダー。既定は現在のフォルダーです |
 | `--plugin-dir <path>` | この実行に限り、フォルダーか `.zip` からプラグインを読み込みます。複数のプラグインを含むフォルダーなら、それぞれを読み込みます。繰り返し指定できます。存在しないパスや、プラグインのないパスは stderr で知らされ、実行はそれなしで続きます |
@@ -34,17 +39,18 @@ aristra run -o stream-json --partial --permission-mode auto --allow "shell(npm t
 | `--no-session-persistence` | 何も保存しません。実行が終わると、実行のチャットは削除されます |
 | `-w, --worktree [name]` | リポジトリの git ワークツリーで作業します。作成または再利用し、終了後も残します |
 | `--max-turns <n>` | モデルのラウンドが `n` 回に達したら終了します（`ARISTRA_MAX_TURNS` も使えます） |
-| `--run-budget <seconds>` | この時間の 80% に達すると、エージェントに調査をやめて今ある成果を提出するよう伝えます |
+| `--max-budget-usd <amount>` | 定価で計算した使用額（エージェントの分を含む）がおよそこの米ドルの金額に達したら、実行を終了します。モデルの各ラウンドの前に確認するため、最後のラウンドで金額を超えることがあります。完了した返信は完了として扱われます。80% に達すると、手元のものでまとめるようエージェントに伝えられます。価格がわからないモデルでは実行が終了します |
+| `--run-budget <seconds>` | この時間の 80% に達すると、エージェントに調査をやめて今ある成果を提出するよう伝えます。エージェント、ワークフロー、モニター、バックグラウンドのコマンドを待つのもやめます。100% になっても途中で打ち切られるものはありません |
 | `--json-schema <schema>` | 返信は、この JSON Schema に一致する値でなければなりません。値は `structuredOutput` として返されます |
 | `--system-prompt <text>`、`--system-prompt-file <path>` | 新しいチャットで、Aristra のシステムプロンプトを置き換えます。`AGENTS.md` は引き続き適用されます |
 | `--append-system-prompt <text>`、`--append-system-prompt-file <path>` | 新しいチャットのシステムプロンプトの末尾に追加します |
 | `--agent <agent>` | 新しいチャットを、自分の[カスタムエージェント](/ja/code/guides/subagents)の 1 つとして実行します |
-| `--settings <file-or-json>` | この実行だけに使う追加の設定。自分の設定とプロジェクトの設定より優先されます |
-| `--setting-sources <list>` | 読み込む設定ファイル。`user`、`project`、`local` をカンマ区切りで指定します。何も読まない場合は `""` |
-| `--mcp-config <config>` | この実行で使う MCP サーバー。JSON かファイルで `{"mcpServers": {...}}` を指定します。繰り返し指定できます |
+| `--settings <file-or-json>` | この実行とそのエージェントに使う追加の設定。自分の設定とプロジェクトの設定より優先されます |
+| `--setting-sources <list>` | この実行とそのエージェントが読み込む設定ファイル。`user`、`project`、`local` をカンマ区切りで指定します。何も読まない場合は `""` |
+| `--mcp-config <config>` | この実行とそのエージェントで使う MCP サーバー。JSON かファイルで `{"mcpServers": {...}}` を指定します。繰り返し指定できます |
 | `--strict-mcp-config` | `--mcp-config` のサーバーだけを使います |
 | `--input-format stream-json` | 標準入力から、1 行 1 つの JSON オブジェクトでユーザーメッセージを読み込みます。それぞれがターンを始めます |
-| `--usage-file <path>` | 実行のトークン使用量を JSON でそこに書き込みます |
+| `--usage-file <path>` | 実行の使用量を JSON でそこに書き込みます。トークン数、ラウンド数、時間、およその費用です |
 | `--no-daemon` | 実行とともに終了する独自のランタイムを使います |
 | `--dangerously-skip-sandbox` | サンドボックスの外でコマンドを実行します。CI のランナー、コンテナー、VM など、マシン自体が境界になっている場合にだけ使ってください |
 | `--dangerously-skip-permissions` | `bypassPermissions` で開始します。`IS_SANDBOX=1` でない限り、root では拒否されます |
@@ -61,7 +67,14 @@ export ARISTRA_TOKEN=...   # from aristra setup-token
 aristra run --source aristra "summarize the failing tests" < test-output.txt
 ```
 
-取り消すには、Aristra のウェブサイトでそのデバイスをサインアウトします。
+取り消すには、Aristra のウェブサイトでそのデバイスをサインアウトします。`ARISTRA_TOKEN` が拒否された実行は停止します。自分のキーに切り替わることはありません。
+
+自分のモデルで実行する場合、アカウントは必要ありません。ジョブにプロバイダーキーを標準入力で渡し、ソースを指定します。
+
+```sh
+printf '%s\n' "$ANTHROPIC_API_KEY" | aristra keys add anthropic
+aristra run --source anthropic "summarize the failing tests" < test-output.txt
+```
 
 <Warning>
 CI にはステップを承認する人がいません。`--allow` でジョブに必要なものだけを正確に許可するか、`--permission-mode auto` で Aristra のレビュアーに判断を任せ、終了ステータスを確認してください。
@@ -72,10 +85,12 @@ CI にはステップを承認する人がいません。`--allow` でジョブ�
 | ステータス | 条件 |
 |---|---|
 | 0 | ターンが完了した |
-| 1 | 失敗した。エラー、ランタイムに接続できない、`--max-turns` に達した、`--json-schema` に一致する値がない |
+| 1 | 失敗した。エラー、ランタイムに接続できない、`--max-turns` または `--max-budget-usd` に達した、`--json-schema` に一致する値がない |
 | 2 | 使い方の誤り。不明なオプション、プロンプトがない |
-| 3 | 完了したが、承認できる人がいなかったため、少なくとも 1 つのステップが拒否された |
+| 3 | 完了したが、承認できる人がいなかったため、少なくとも 1 つのステップが拒否された。`--exit-status lenient` の場合は 0 |
 | 130 | Ctrl+C で停止した |
+
+既定が `strict` なのは、頼まれたことをすべてはできなかった実行が、できた実行として扱われないようにするためです。`lenient` ではそのように扱われます。`result.unanswered` と `result.permissionDenials` の内容は、どちらでも同じです。
 
 `--permission-mode dontAsk` では、確認が必要なものは拒否されますが数に入らないため、ステータスは 0 のままです。
 
@@ -106,7 +121,7 @@ CI にはステップを承認する人がいません。`--allow` でジョブ�
     `payer` は、`aristra_credits`（Aristra の残高。スクリプトのためにこの名前のままです）、`own_key`、`subscription`、`local`、`none` のいずれかです。
   </Accordion>
   <Accordion title="item：ターン内の何かが完了した">
-    `item.kind` は、`user`、`reply`、`reasoning`、`step`、`notice`、`compaction` のいずれかです。ステップには、`tool`、`type`、`title`、`status`、`output`、`durationMs`、加えたファイルの `changes`、`attachments`（出力が長かった場合の出力全体）、Auto モードではレビュアーの `review` があります。
+    `item.kind` は、`user`、`reply`、`reasoning`、`step`、`notice`、`compaction` のいずれかです。`notification` が true の `user` アイテムは、この実行のエージェント、ワークフロー、モニターが報告した内容です。ステップには、`tool`、`type`、`title`、`status`、`output`、`durationMs`、加えたファイルの `changes`、`attachments`（出力が長かった場合の出力全体）、Auto モードではレビュアーの `review` があります。
 
     ```json
     {"schema":"aristra.run.v1","type":"item","item":{"kind":"step","id":"itm_51a2…","tool":"shell","type":"command","title":"npm test","status":"completed","output":"Tests: 42 passed","durationMs":5120}}
@@ -117,6 +132,13 @@ CI にはステップを承認する人がいません。`--allow` でジョブ�
 
     ```json
     {"schema":"aristra.run.v1","type":"delta","item":"itm_9c0e…","stream":"text","text":"The test failed because "}
+    ```
+  </Accordion>
+  <Accordion title="writing：書かれている途中のファイルまたはコマンド（--partial を使う場合）">
+    ステップを書くのに 0.5 秒かかった時点で送られ、その後は 1 秒に最大 2 回送られます。`tool` はステップのツール、`path` はモデルがファイル名を示したあとのそのファイル、`chars` はその時点までに返信に含まれるステップの文字数です。Gemini のように、ステップを最後にまとめて送るプロバイダーでは送られません。
+
+    ```json
+    {"schema":"aristra.run.v1","type":"writing","tool":"write_file","path":"docs/notes.md","chars":1840}
     ```
   </Accordion>
   <Accordion title="approval：確認が必要だったステップと、その判断">
@@ -132,7 +154,7 @@ CI にはステップを承認する人がいません。`--allow` でジョブ�
   </Accordion>
   <Accordion title="result：最後に出力（--output json では唯一の行）">
     ```json
-    {"schema":"aristra.run.v1","type":"result","status":"completed","exitCode":0,"session":"ses_8f1c…","turn":"trn_2d4a…","result":"The test now passes: …","usage":{"input":18234,"output":912,"cached":12000,"cacheWrite":0,"reasoning":256},"payer":"aristra_credits","durationMs":48211,"unanswered":0,"permissionDenials":[]}
+    {"schema":"aristra.run.v1","type":"result","status":"completed","exitCode":0,"session":"ses_8f1c…","turn":"trn_2d4a…","result":"The test now passes: …","usage":{"input":6234,"output":912,"cached":12000,"cacheWrite":0,"reasoning":256},"payer":"aristra_credits","rounds":3,"costUsd":0.018375,"models":[{"source":"aristra","model":"gemini-helium","payer":"aristra_credits","calls":4,"failed":0,"usage":{"input":6810,"output":968,"cached":12000,"cacheWrite":0,"reasoning":256},"costUsd":0.018375}],"durationMs":48211,"firstTextMs":2140,"unanswered":0,"permissionDenials":[]}
     ```
 
     | フィールド | 意味 |
@@ -141,15 +163,19 @@ CI にはステップを承認する人がいません。`--allow` でジョブ�
     | `exitCode` | プロセスの終了ステータス |
     | `session`、`turn` | `--resume` と `aristra attach` に使う ID |
     | `result` | 最終的な返信 |
-    | `usage` | トークン。`input`、`output`、`cached`、`cacheWrite`、`reasoning` |
+    | `usage` | ターン自体のモデル呼び出しのトークン数。それぞれ 1 回だけ数えます。`input`（初めて読んだもの）、`cached`（プロバイダーのキャッシュから再び読んだもの）、`cacheWrite`（そのキャッシュに書き込んだもの）、`output`（書いたもの。思考を含みます。`reasoning` はそのうちの思考の量）です |
+    | `rounds` | ターンがモデルに問い合わせて回答を得た回数 |
+    | `costUsd` | 実行全体のおよその費用（米ドル）。プロバイダーの定価で計算します。自分のモデルサーバーや ChatGPT のプランのように価格がわからない場合は省かれます |
+    | `models` | 各モデルの使用量。実行のエージェントや付随する呼び出しも含みます。`source`、`model`、`payer`、`calls`、`failed`、`usage`、`costUsd` です |
     | `unanswered` | 承認できる人がいなかったため拒否されたステップの数 |
     | `permissionDenials` | 拒否された各ステップ。`step`、`tool`、`title`、`reason` |
     | `payer` | 支払い元 |
     | `durationMs` | ターンの実行時間 |
+    | `firstTextMs` | 返信の最初の語が出るまでの時間 |
     | `error` | 失敗または停止した理由 |
     | `errorKind` | モデルの呼び出しが原因で失敗した場合の種類。`auth`、`entitlement`、`rate_limited`、`overloaded`、`context_overflow`、`invalid_request`、`network`、`refused`、`unknown` のいずれか |
     | `retryAt` | プロバイダーが再試行してよいとした時刻（Unix ミリ秒） |
     | `structuredOutput` | `--json-schema` を使った場合に、モデルが返した値 |
-    | `terminalReason` | 上限によってターンが終了した場合の `max_turns` または `structured_output_retries` |
+    | `terminalReason` | 上限によってターンが終了した場合の `max_turns`、`max_budget_usd`、または `structured_output_retries` |
   </Accordion>
 </AccordionGroup>

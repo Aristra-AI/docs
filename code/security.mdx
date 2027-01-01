@@ -41,17 +41,17 @@ Signed in, what Aristra remembers about you is kept in your Aristra account, wit
 | Notes about a repository | Files on this computer, copied one way to your account | The same |
 | Files | On this computer, unless you save a copy to your account | The same |
 
-Signed out, Aristra keeps no memory of you. A computer that kept memory in files before memory came with every account sends those notes to your account once, the first time it starts a chat signed in.
+With no account, nothing is sent to Aristra: chats, files and what Aristra remembers about you stay in files on this computer, and what the model reads goes to the model you chose. When you sign in, your chats stay on this computer, and Aristra asks before it adds that memory to your account. A computer that kept memory in files before memory came with every account sends those notes to your account once, the first time it starts a chat signed in.
 
 ## Signing in
 
-`aristra login` (or the first run) adds this computer as a device of your Aristra account, in your browser or with a code to enter on any device (over SSH, or with `--device-code`). It creates:
+You don't need to sign in to work with [a model of your own](/own-models#without-an-account). `aristra login` (or **Sign in to Aristra** on the first run) adds this computer as a device of your Aristra account, in your browser or with a code to enter on any device (over SSH, or with `--device-code`). It creates:
 
 - **A device** on your account, which the website's device list shows and can revoke.
 - **A device key.** On a Mac it is made in the Secure Enclave, so it can't be copied off the chip; on Linux, it is a software key in the credential store. Every renewal of the sign-in is signed with it, so a stolen token is useless elsewhere. A Mac without a Secure Enclave (an Intel Mac without a T2 chip, a virtual machine) signs in without a device key.
 - **Tokens**: an access token that lives 15 minutes, and a refresh token that lives 30 days, kept in the credential store.
 
-`aristra logout` signs out here and revokes the device. Signing the device out from the website revokes it too.
+`aristra logout` signs out here and revokes the device. The account's chats on this computer are put away until it signs in again. Signing the device out from the website revokes it too.
 
 ## Where secrets are kept
 

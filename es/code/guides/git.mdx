@@ -21,7 +21,7 @@ Un worktree es un checkout aparte de tu repositorio en su propia rama, para que 
     Al salir, un worktree sin cambios se elimina; si tiene cambios, se te pregunta si quieres conservarlo, y el comando para reanudar lo indica.
   </Tab>
   <Tab title="Aristra Desktop">
-    En un chat nuevo de Code, abre el menú **+** debajo del cuadro de mensaje y elige **Work in a new worktree**. La terminal del chat, Review y las acciones de archivos usan todos el worktree. La opción solo aparece cuando la carpeta del chat está en un repositorio git.
+    En un chat nuevo de Code, abre el menú **+** debajo del cuadro de mensaje y elige **Work in a new worktree**. La terminal del chat, los cambios y las acciones de archivos usan todos el worktree. La opción solo aparece cuando la carpeta del chat está en un repositorio git.
 
     El menú de ramas debajo del cuadro de mensaje muestra las ramas del repositorio de la carpeta. Una rama que tiene en checkout otro worktree indica **Open its worktree**: al elegirla, se añade ese worktree como carpeta y se inicia allí un chat nuevo, ya que git cambia a una rama en un solo worktree a la vez.
   </Tab>
@@ -37,7 +37,7 @@ Un worktree nuevo parte de la rama predeterminada de tu origin (que se actualiza
 
 Un worktree nuevo recibe tu `.aristra/settings.local.json`, y se copian en él los archivos ignorados que indique el `.worktreeinclude` de tu repositorio (como `.env`).
 
-Los subagentes también pueden trabajar en sus propios worktrees; consulta [Subagentes](/es/code/guides/subagents). Aristra Code solo mueve un chat a un worktree cuando tú o tus instrucciones se lo piden.
+Los subagentes también pueden trabajar en sus propios worktrees; consulta [Subagentes](/es/code/guides/subagents). Lo mismo hace una sesión que cambia código. Aristra Code solo mueve un chat a un worktree cuando tú o tus instrucciones se lo piden.
 
 ## Diffs
 
@@ -49,7 +49,7 @@ muestra tus cambios sin commit y lo que cambió cada turno, del más reciente al
 
 En el [renderizador a pantalla completa](/es/code/terminal), `/diff` abre junto al chat un panel que se actualiza a medida que Aristra Code edita: los cambios de este chat, los cambios sin commit o los de la rama (Ctrl+X B cambia entre ellos). Haz clic en un archivo para ir a él, o en **ask** para adjuntar su diff a tu siguiente mensaje.
 
-En Aristra Desktop, **Review** (⌥⌘B) muestra lo mismo: los cambios sin commit, la rama respecto a su base o las ediciones del último turno, con cada archivo a un clic de tu editor.
+En Aristra Desktop, **Changes** (⇧⌘D) muestra lo mismo: los cambios sin commit, la rama respecto a su base o las ediciones del último turno, con cada archivo a un clic de tu editor.
 
 ## Commits
 

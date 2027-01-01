@@ -5,7 +5,7 @@ description: "Make your Aristra account, start your first chat on the web, sign 
 
 <div className="aristra-band aristra-band-meadow" aria-hidden="true"></div>
 
-This guide takes you from no account to a first chat, then to Aristra on your Mac and your phone. [Sign in](#sign-in) has the steps for every way in. To start with code in a terminal instead, see the [Aristra Code quickstart](/code/quickstart).
+This guide takes you from no account to a first chat, then to Aristra on your Mac and your phone. On your own computer, Aristra also works [without an account](/own-models#without-an-account), on a model of yours. [Sign in](#sign-in) has the steps for every way in. To start with code in a terminal instead, see the [Aristra Code quickstart](/code/quickstart).
 
 <Steps>
   <Step title="Make your account">
@@ -39,7 +39,7 @@ This guide takes you from no account to a first chat, then to Aristra on your Ma
 
     The app has two tabs. **Chat** has the same chats as the website. **Code** is Aristra Code, for work in folders on your Mac. See [Aristra Desktop](/surfaces/desktop).
 
-    On your Mac, Aristra can also run on your ChatGPT plan, your own API key, or a model on your computer such as Ollama. See [Use your own model](/own-models).
+    On your Mac, Aristra can also run on your ChatGPT plan, your own API key, or a model on your computer such as Ollama, with or without an account. See [Use your own model](/own-models).
   </Step>
 
   <Step title="Use it on your phone">
@@ -77,7 +77,7 @@ Aristra Desktop, the terminal and your editors on one computer share one sign-in
   </Tab>
 
   <Tab title="Aristra Desktop">
-    Aristra Desktop opens on **Sign in to Aristra** until you sign in. With no account yet, **Create an account** opens the sign-up page in your browser.
+    The first time, Aristra Desktop opens on **Welcome to Aristra**. With no account yet, **Create an account** opens the sign-up page in your browser, and **Use your own model** starts without one; the menu at the bottom left of the sidebar has **Sign in to Aristra** for later.
 
     **In your browser**
 
@@ -100,7 +100,7 @@ Aristra Desktop, the terminal and your editors on one computer share one sign-in
   </Tab>
 
   <Tab title="Terminal">
-    Install Aristra Code first: see the [Aristra Code quickstart](/code/quickstart). The first time you run `aristra` while signed out, it asks you to sign in. You can also sign in at any time:
+    Install Aristra Code first: see the [Aristra Code quickstart](/code/quickstart). The first time you run `aristra`, it asks how you want to start: **Sign in to Aristra**, or **Use your own model**, which needs no account. You can also sign in at any time:
 
     ```sh
     aristra login
@@ -136,7 +136,7 @@ Aristra Desktop, the terminal and your editors on one computer share one sign-in
   <Tab title="Editors">
     Zed and other editors that speak the Agent Client Protocol run Aristra Code with `aristra acp`. Add it to your editor first: see [Editors](/code/editors).
 
-    1. Start an Aristra thread in the editor's agent panel. If this computer isn't signed in yet, the editor asks you to sign in.
+    1. Start an Aristra thread in the editor's agent panel. If this computer isn't signed in and has no model of its own, the editor asks you to sign in.
     2. Choose **Sign in to Aristra**. Your browser opens the **Authorize Aristra** page.
     3. Check the **Computer** and **Account** rows, then choose **Approve**. The editor continues.
 
@@ -171,7 +171,7 @@ A signed-in computer stays signed in while you use it. One that isn't used for 3
 | Every computer at once | In Aristra Desktop, **Settings › Account › Sign out all**. Every computer and token for scripts signs out, this Mac included. Your cloud computer and web sessions stay as they are |
 | Your ChatGPT plan | `aristra logout chatgpt` in a terminal (or `/logout chatgpt` in a chat), or **Sign out** on **ChatGPT plan** in Aristra Desktop's **Settings › Models**. Aristra stays signed in |
 
-Signing out of Aristra keeps your ChatGPT sign-in and API keys on that computer. Chats on a computer show again when the same account signs back in.
+Signing out of Aristra keeps your ChatGPT sign-in and API keys on that computer. The account's chats on that computer are put away, and show again when the same account signs back in. Meanwhile you can go on with a model of your own.
 
 ### If signing in doesn't work
 

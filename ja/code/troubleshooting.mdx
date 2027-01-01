@@ -11,21 +11,23 @@ aristra status          # your account, the runtime, the model sources
 aristra logs -n 200     # the runtime's log; -f follows it
 ```
 
-`aristra doctor` は、バージョン、アカウント、モデルのソース、サンドボックス、認証情報ストア、MCP サーバー、設定ファイル、git、管理ポリシー、テレメトリー、インストール、ターミナルを確認します。各行には `ok` か `fix` と、何をすればよいかが表示されます。
+`aristra doctor` は、バージョン、アカウント、モデルのソース、サンドボックス、認証情報ストア、MCP サーバー、設定ファイル、git、管理ポリシー、テレメトリー、インストール、ターミナルを確認します。各行には `ok` か `fix` と、何をすればよいかが表示されます。チャットでは `/doctor` で同じものを表示できます。
 
 サポートを受ける場合は、`aristra diagnostics export` で、シークレットとメールアドレスを取り除き、メッセージを含まないバンドルを `~/.aristra/diagnostics/` に書き出します。何も送信されないので、共有する前に中身を確認してください。チャットでは、`/debug` スキルがログを読んでくれます。
+
+Aristra に連絡するには、チャットで `/feedback` と入力します。メールアプリに下書きが開くので、自分で送信します。メールアプリがない場合や SSH 経由の場合は、内容がコピーされ、宛先が表示されます。
 
 ## サインイン
 
 <AccordionGroup>
   <Accordion title="チャットを始めると「Sign in first」と表示される">
-    自分のキーやローカルモデルを使うチャットも含め、すべてのチャットで Aristra へのサインインが必要です。`aristra login` を実行するか、チャットで `/login` を実行してください。
+    チャットのモデルが Aristra のモデルで、アカウントが必要です。`aristra login` を実行するか、チャットで `/login` を使うか、`/model` でアカウントの要らない[自分のモデル](/ja/own-models)を選んでください。このデバイスがウェブサイトでサインアウトされたとき、組織がサインインを必須にしているとき、`ARISTRA_TOKEN` が設定されていて無効になっているときにも、サインインを求められます。
   </Accordion>
   <Accordion title="ブラウザーが開かない、または別のマシンにいる">
     ブラウザーでのサインインを待っている間に `c` を押すと（チャットでは `/login code` と入力すると）、コードに切り替わります。10 分以内に、任意のデバイスで app.aristralabs.com/desktop/device を開いてコードを入力します。`aristra login --device-code` では最初からコードを使います。SSH 経由ではコードが既定です。WSL では `BROWSER=wslview` を設定してください。
   </Accordion>
   <Accordion title="勝手にサインアウトされた">
-    デバイスが（ウェブサイトのデバイスの一覧から）取り消されたか、30 日間使わなかったためにサインインの期限が切れています。`aristra status` には「revoked」または「signed out」と表示されます。もう一度サインインしてください。
+    デバイスが（ウェブサイトのデバイスの一覧から）取り消されたか、30 日間使わなかったためにサインインの期限が切れています。どちらであるかは `aristra status` に表示されます。もう一度サインインしてください。サインインの期限が切れても、チャットはここに残り、自分のモデルで続けられます。
   </Accordion>
 </AccordionGroup>
 
@@ -51,10 +53,10 @@ aristra logs -n 200     # the runtime's log; -f follows it
 
 <AccordionGroup>
   <Accordion title="「No model source is ready」">
-    Aristra にサインインするか、`/model` から ChatGPT のプランにサインインするか、`aristra keys add <provider>` でキーを追加してください。
+    `/model` でプロバイダーのキーを貼り付ける（または `aristra keys add <provider>` を実行する）、そこで ChatGPT のプランにサインインする、ローカルモデルを起動する、または Aristra のモデルを使うために Aristra にサインインしてください。最後の方法以外は、アカウントなしで使えます。
   </Accordion>
   <Accordion title="残高を使い切った、またはプランの上限を超えた">
-    ターンにその旨と、上限がリセットされる時刻が表示されます。`/usage` でドル建ての残高と上限を確認でき、`/model` で別のソースに切り替えられます。`model.fallback` のリストを設定しておけば、これを自動で行えます。別の支払い元が支払う場合は先に確認を求めます。残高を追加するには、$10 から[チャージ](/ja/account/credits)してください。
+    ターンにその旨と、上限がリセットされる時刻が表示されます。プランでは、チャットは[その時刻に自動で再開します](/ja/code/terminal)。`/usage` でドル建ての残高と上限を確認でき、`/model` で別のソースに切り替えられます。`model.fallback` のリストを設定しておけば、これを自動で行えます。別の支払い元が支払う場合は先に確認を求めます。残高を追加するには、$10 から[チャージ](/ja/account/credits)してください。
   </Accordion>
   <Accordion title="「This needs an Aristra plan」">
     自分のコンピューター上の Aristra は、自分のモデルを使えば無料です。Aristra がホストするその他の機能（Remote Control と共有チャット）は[プラン](/ja/account/plans)に含まれます。アカウントのメモリ、Artifacts、コネクターはすべてのアカウントに含まれます。プランがない場合、クラウドのチャットは[残高](/ja/account/credits)から支払われ（新規アカウントには $1 が付きます）、クラウドコンピューターはチャージした残高で動きます。`/status` でプランを確認できます。プランの一覧はアカウントの Billing にあります。
@@ -63,7 +65,7 @@ aristra logs -n 200     # the runtime's log; -f follows it
     Aristra One の提供開始直後は、プランを段階的に公開しています。料金は発生しておらず、アカウントも変わっていません。あとで Billing からもう一度試してください。
   </Accordion>
   <Accordion title="ウェブ検索で残高を使い切ったと表示される">
-    コンピューターからの Aristra の検索は、1 回 $0.0075 が残高から支払われます。[チャージ](/ja/account/credits)するか、コンピューターに自分の Brave キーを設定するか、無料の公開検索へのフォールバック（`web.keylessFallback`）をオンのままにしてください。フォールバックは、残高を使い切ったときに使われます。
+    コンピューターからの Aristra の検索は、1 回 $0.0075 が残高から支払われます。[チャージ](/ja/account/credits)するか、コンピューターに自分の Brave キーを設定するか、無料の公開検索へのフォールバック（`web.keylessFallback`）をオンのままにしてください。フォールバックは、残高を使い切ったときや、誰もサインインしていないときに使われます。
   </Accordion>
   <Accordion title="「Web search is set to your own Brave key」">
     このコンピューターに自分の Brave キーを設定していて、現在それを読み取れません。Aristra は、指示がない限り、残高から支払う検索に切り替えません。**Settings › Tools & keys** でキーを追加し直すか（または `aristra keys add brave`）、そこでキーを削除して（`aristra keys remove brave`）Aristra で検索してください。
@@ -96,11 +98,14 @@ aristra logs -n 200     # the runtime's log; -f follows it
 ## 承認
 
 <AccordionGroup>
+  <Accordion title="「don't ask again」の選択肢がない">
+    Aristra がこの選択肢を示すのは、以後同じコマンドが確認なしで実行されるようになる場合だけです。保護されたファイルを変更するコマンドや、Aristra が確実には読み取れないコマンドは毎回確認され、承認にもそう表示されます。
+  </Accordion>
   <Accordion title="承認が消えた">
     別のサーフェスが先に回答したか、30 分でタイムアウトして拒否されました。
   </Accordion>
   <Accordion title="スクリプトの実行がステータス 3 で終了する">
-    何かが承認を求めましたが、回答できる人がいませんでした。その実行で許可する（`--allow "shell(npm test *)"`）、モードを選ぶ（`--permission-mode auto`）、または設定にルールを追加してください。拒否されたものは `result.permissionDenials` に一覧表示されます。
+    何かが承認を求めましたが、回答できる人がいませんでした。その実行で許可する（`--allow "shell(npm test *)"`）、モードを選ぶ（`--permission-mode auto`）、または設定にルールを追加してください。拒否されたものは `result.permissionDenials` に一覧表示されます。スクリプトでこのような実行を完了として扱う場合は、`--exit-status lenient` を付けてください。
   </Accordion>
   <Accordion title="Auto モードで何度も確認を求められる">
     レビュアーは、3 ステップ連続、またはチャット内で 20 ステップをブロックすると一時停止します。1 つを承認すると再びオンになります。`/retry` で、ブロックされたステップを 1 回だけ実行させられます。

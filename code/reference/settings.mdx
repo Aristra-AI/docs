@@ -13,9 +13,10 @@ Settings live in `~/.aristra/settings.json` (yours), `<folder>/.aristra/settings
 | `model.model` | The plan's default | The model's id |
 | `model.effort` | The model's own | The reasoning level, for models that take one |
 | `model.fallback` | `[]` | Up to 10 `{source, model, effort}` tried in order when a call fails. *Yours only* |
-| `autoCompactWindow` | The model's window | How full the context gets before it is summarized: `"auto"` or 100,000 to 1,000,000 tokens |
+| `autoCompactWindow` | `"auto"` | How full the context gets before it is summarized: 100,000 to 1,000,000 tokens, or `"auto"`: 400,000 on a Claude model that holds more, else the model's window |
 | `modelSettings.<model>.autoCompactWindow` | none | The same, for one model. `/autocompact` writes it |
-| `auxiliary.title`, `auxiliary.summary`, `auxiliary.memory` | The plan's background model, else the chat's | `{source, model}` from one of your own sources (not `aristra`) for titles, summaries and the memory backstop. `auxiliary.title: "off"` keeps your first words. *Yours only* |
+| `auxiliary.title`, `auxiliary.memory` | The small model of the chat's own source, else the chat's | `{source, model}` from one of your own sources (not `aristra`) for titles and the memory backstop. `auxiliary.title: "off"` keeps your first words. *Yours only* |
+| `auxiliary.summary` | The chat's own model | `{source, model}` for the summaries of long chats. *Yours only* |
 
 ## Permissions
 
@@ -98,6 +99,13 @@ Settings live in `~/.aristra/settings.json` (yours), `<folder>/.aristra/settings
 | Key | Default | Does |
 |---|---|---|
 | `tui` | `"default"` | `"fullscreen"` for the fullscreen renderer |
+| `theme` | `"auto"` | The terminal's colors: `auto`, `dark`, `light`, `dark-daltonized`, `light-daltonized`, `dark-ansi`, `light-ansi` (`/theme`) |
+| `prefersReducedMotion` | your system's | `true`: nothing moves by itself; `false`: it may |
+| `editorMode` | `"normal"` | `"vim"`: the composer takes [Vim's keys](/code/terminal#vim-keys) |
+| `vimInsertModeRemaps` | none | `{"jj": "<Esc>"}`: two keys that leave Insert mode. *Yours only* |
+| `axScreenReader` | `false` | `true`: start [for a screen reader](/code/terminal#with-a-screen-reader). *Yours only* |
+| `autoContinueAtUsageLimit` | `true` | `false`: a chat a [usage limit](/code/terminal#when-a-usage-limit-stops-a-turn) stopped asks before it goes on. *Yours only* |
+| `terminalTitleEnabled` | `true` | `false`: leave the terminal tab's title alone |
 | `statusLine` | none | `{"type": "command", "command": "...", "padding": 1, "refreshInterval": 10}`: [your own status line](/code/configure/terminal#your-own-status-line) |
 | `subagentStatusLine` | none | `{"type": "command", "command": "..."}`: a line for each running agent in `/tasks` |
 | `copyOnSelect` | `true` | In fullscreen, copy a selection when you let go |
@@ -120,16 +128,16 @@ Settings live in `~/.aristra/settings.json` (yours), `<folder>/.aristra/settings
 | `runtime.maxRunningTurns` | no limit | How many turns may run at once; the rest wait |
 | `runtime.notifications` | `true` | Post a notification when nobody attached can show one |
 | `memory.enabled` | `true` | New chats start with memory on |
-| `web.keylessFallback` | `true` | When Aristra's search can't serve (your balance used up, or the service down), searches go to the free public search of Exa, Parallel, Firecrawl or Keenable, with only the search words sent (those services may keep them). `false` keeps them on your key or Aristra |
+| `web.keylessFallback` | `true` | When Aristra's search can't serve (nobody signed in, your balance used up, or the service down), searches go to the free public search of Exa, Parallel, Firecrawl or Keenable, with only the search words sent (those services may keep them). `false` keeps them on your key or Aristra |
 | `web.browser` | unset | The browser `browser_exec` uses in the terminal. Unset: your own Browserbase or Browser Use account when you set a key for one (`aristra keys add browser_use` or `browserbase`, or `BROWSER_USE_API_KEY` / `BROWSERBASE_API_KEY` in the environment), which charges you for it; pages on this computer or a private network still open in the headless Chromium below. Without a key, that Chromium. `"chromium"`: always a headless Chromium Aristra downloads on first use (about 110 MB, checked against the version it pins) and runs with a throwaway profile, stopped after 10 minutes unused. `"chrome"`: your own Chrome with your sign-ins (Edge, Brave and Arc work too): in Chrome, open `chrome://inspect/#remote-debugging`, turn on remote debugging and keep Chrome open; Chrome asks you to allow Aristra the first time. Aristra works in a tab of its own and never closes your browser. *Yours only* |
 | `remoteControl.allowStart` | `false` | Let the web and phone start chats on this computer (needs an Aristra plan). *Yours only* |
 | `remoteControl.startFolders` | `[]` | The trusted folders they may start chats in; never the home folder, a hidden folder in it or the root. *Yours only* |
 | `telemetry.usage` | `true` | Content-free usage events |
 | `telemetry.errors` | `true` | Error reports |
 | `credentials.store` | `auto` | Where secrets are kept: `auto`, `keychain`, `file`. *Yours only* |
-| `ui.theme` | `system` | Aristra Desktop's appearance: `system`, `light`, `dark` |
+| `ui.theme` | `system` | Aristra Desktop's appearance: `system`, `light`, `dark` (the terminal has `theme`) |
 | `ui.notifications` | `true` | Aristra Desktop's notifications |
 
 ## Managed policy only
 
-These keys count only in a [managed policy](/code/configure/managed-policy): `permissions.allowManagedPermissionRulesOnly`, `permissions.disableBypassPermissionsMode`, `sandbox.network.allowManagedDomainsOnly`, `sandbox.filesystem.allowManagedReadPathsOnly`, `allowedMcpServers`, `deniedMcpServers`, `allowManagedHooksOnly`, `strictKnownMarketplaces` (or `allowedMarketplaces`), `blockedMarketplaces`, `pluginTrustMessage` and `disableSideloadFlags`.
+These keys count only in a [managed policy](/code/configure/managed-policy): `requireSignIn`, `permissions.allowManagedPermissionRulesOnly`, `permissions.disableBypassPermissionsMode`, `sandbox.network.allowManagedDomainsOnly`, `sandbox.filesystem.allowManagedReadPathsOnly`, `allowedMcpServers`, `deniedMcpServers`, `allowManagedHooksOnly`, `strictKnownMarketplaces` (or `allowedMarketplaces`), `blockedMarketplaces`, `pluginTrustMessage` and `disableSideloadFlags`.

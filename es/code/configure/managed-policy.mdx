@@ -43,6 +43,10 @@ Los valores de la política ganan a la configuración de cualquier usuario y de 
 - **Las reglas de permitir** cuentan como las del usuario, en todas las carpetas.
 - **`permissions.allowManagedPermissionRulesOnly: true`** hace que solo cuenten las reglas de la política. Las aprobaciones ofrecen entonces solo Yes y No.
 
+## Inicio de sesión
+
+- **`requireSignIn: true`**: nada se ejecuta en la computadora hasta que alguien inicia sesión en Aristra. Sin este ajuste, se puede trabajar con [modelos propios y sin cuenta](/es/own-models).
+
 ## Modos
 
 - **`permissions.disableAutoMode: "disable"`** desactiva el modo Auto en todas partes. Un chat nuevo cuyo modo predeterminado es Auto empieza en Manual, y un chat que ya está en Auto pregunta a partir de su siguiente turno, con un aviso.

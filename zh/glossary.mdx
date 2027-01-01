@@ -75,7 +75,7 @@ description: "这些文档中的术语是什么意思：Aristra Code、使用端
 
 **Managed policy**（托管策略）：管理员在每台电脑上强制执行的设置。参见[托管策略](/zh/code/configure/managed-policy)。
 
-**Memory**（记忆）：Aristra对你的记忆，保存在你的账户中：在你们交谈时保存，并在每晚从你的对话中学习。每个账户都有记忆功能，用一个开关就能关闭。参见[记忆](/zh/memory)。
+**Memory**（记忆）：Aristra对你的记忆，保存在你的账户中（没有账户时，保存在你电脑上的文件中）：在你们交谈时保存，并在每晚从你的对话中学习。每个账户都有记忆功能，用一个开关就能关闭。参见[记忆](/zh/memory)。
 
 ## N
 
@@ -104,6 +104,10 @@ description: "这些文档中的术语是什么意思：Aristra Code、使用端
 **Sandbox**（沙箱）：开启后（`/sandbox`；默认关闭）命令所运行的操作系统边界：限定命令可以写入哪些位置、可以访问哪些主机。参见[沙箱](/zh/code/configure/sandbox)。
 
 **Scheduled task**（定时任务）：Aristra在设定时间运行的提示词；在云端，也可以在你的应用中发生某件事时运行。在你自己的电脑上，它不需要套餐（使用Aristra模型的任务从你的余额中扣费），并且只在Aristra于那台电脑上运行时执行；在Aristra的云端，它随套餐提供。参见[定时任务](/zh/scheduled-tasks)和[后台工作](/zh/code/guides/background)。
+
+**Session**（会话）：Aristra Code为单独的任务在你的对话旁边启动的对话，修改代码时使用它自己的分支，并会汇报结果。参见[子智能体与工作流](/zh/code/guides/subagents)。在云端针对某个仓库运行的是[云端会话](/zh/code/cloud-sessions)。
+
+**Side chat**（侧边对话）：在不打断对话的情况下，在它旁边提出的关于它的问题。在终端中为`/btw`。参见[对话](/zh/code/guides/chats)。
 
 **Skill**（技能）：一个针对某类任务的`SKILL.md`指令文件，Aristra Code会在合适时使用它，你也可以用`/name`运行它。参见[技能](/zh/code/extend/skills)。
 

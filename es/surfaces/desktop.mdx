@@ -3,7 +3,7 @@ title: "Aristra Desktop"
 description: "La app de Aristra para Mac: una pestaña Chat para tus conversaciones y una pestaña Code para Aristra Code, en este Mac, Aristra Cloud o tu computadora en la nube, con Files, Artifacts, entrada rápida, dictado y tu cuenta."
 ---
 
-Aristra Desktop es la app de Aristra para Mac (Apple silicon e Intel). Aún no está disponible para descargar. Las cuentas nuevas se abren por tandas: [pide acceso anticipado](https://app.aristralabs.com/sign-up). Inicias sesión en ella en tu navegador o con un código. Su barra lateral tiene dos pestañas:
+Aristra Desktop es la app de Aristra para Mac (Apple silicon e Intel). Aún no está disponible para descargar. Las cuentas nuevas se abren por tandas: [pide acceso anticipado](https://app.aristralabs.com/sign-up). La primera vez, elige **Sign in** (en tu navegador o con un código), **Use your own model** o **Create an account**. Su barra lateral tiene dos pestañas:
 
 - **Chat**: tus [chats](/es/chats) sin carpeta, con Files y Artifacts. Los chats en Aristra Cloud se guardan en tu cuenta, así que son los mismos chats que en el sitio web y en tu teléfono. Se pagan con tu [saldo](/es/account/credits): el crédito inicial de una cuenta nueva, el uso mensual de tu plan y luego las recargas.
 - **Code**: [Aristra Code](/es/code/desktop). Tus carpetas con sus chats, y todo lo que usas al programar junto al chat.
@@ -11,6 +11,14 @@ Aristra Desktop es la app de Aristra para Mac (Apple silicon e Intel). Aún no e
 Cambia entre ellas en la barra lateral, o con **⌥⌘←** y **⌥⌘→**. La pestaña en la que no estás muestra un punto cuando un chat de esa pestaña te está esperando (ámbar) o está trabajando (verde), o cuando la pestaña Code tiene ejecuciones programadas que no has leído (color de acento). Al abrir cualquier chat, desde la búsqueda, una notificación o el Dock, pasas a su pestaña.
 
 Aristra Desktop incluye Aristra Code, así que no necesitas instalar la Aristra CLI por separado. Ambos usan el mismo runtime y la misma carpeta `~/.aristra`: un chat iniciado en la terminal aparece en la pestaña Code, y al revés.
+
+## Sin cuenta
+
+**Use your own model** en la primera pantalla abre la app sin cuenta: añade tu plan de ChatGPT, una clave de API o un modelo en este Mac, y empieza. Los chats, las carpetas, los comandos, los servidores MCP, las tareas programadas y la memoria funcionan en este Mac, igual que los documentos, las presentaciones y los demás archivos que Aristra crea aquí. No se envía nada a Aristra.
+
+Necesitas una cuenta para los modelos de Aristra, las pizarras, publicar, compartir, editar con otras personas, los archivos guardados en tu cuenta, las apps conectadas, los chats en la nube, y los chats de este Mac en tu teléfono y en la web. Donde hace falta una, la app lo dice y ofrece **Sign in to Aristra**.
+
+Cuando inicies sesión más adelante, tus chats, carpetas y tareas pasan a la cuenta y se quedan en este Mac. No se sube nada, y Aristra pregunta antes de añadir lo que recuerda aquí a la memoria de tu cuenta. Si un inicio de sesión caduca tras 30 días sin uso, tus chats se quedan, y puedes seguir con tu propio modelo o elegir **Sign in again**. Más información en [Usar tu propio modelo](/es/own-models).
 
 ## Dónde se ejecutan los chats
 
@@ -45,11 +53,11 @@ En un chat nuevo de la pestaña Chat:
 
 **Files** muestra los archivos que tus chats de este Mac compartieron, crearon o cambiaron y, con la sesión iniciada, los archivos de tu cuenta. Consulta [Archivos](/es/files).
 
-**Artifacts** guarda tus documentos, escritos con Aristra o por tu cuenta. Se guardan en tu cuenta. Un documento que empiezas cuando Aristra Desktop no puede conectar con tu cuenta se guarda en este Mac hasta que lo muevas. Consulta [Artifacts](/es/artifacts).
+**Artifacts** muestra lo que Aristra crea contigo: tus documentos, tus páginas y sitios, y los archivos que te dio en este Mac. Con la sesión iniciada, los documentos se guardan en tu cuenta. Sin cuenta, o mientras Aristra Desktop no puede conectar con ella, un documento nuevo se guarda **On this Mac**, donde se abre, se edita, conserva sus versiones y se exporta; **Move to your account** lo lleva también a la web y a tu teléfono. Consulta [Artifacts](/es/artifacts).
 
 ## Encontrar algo que dijiste
 
-Pulsa **⌘K** y escribe. Debajo de los chats y comandos cuyos nombres coinciden, **In messages** muestra lo que se dijo en cualquier chat de este Mac que contenga tus palabras. Elige uno para abrir su chat. La búsqueda se ejecuta en este Mac y abarca los chats de este Mac. En el sitio web, la página Chats encuentra los chats en la nube por su título.
+Pulsa **⌘K** para ver tus últimos chats, o escribe para encontrar uno. Debajo de los chats y comandos cuyos nombres coinciden, **In messages** muestra lo que se dijo en cualquier chat de este Mac que contenga tus palabras. Elige uno para abrir su chat. La búsqueda se ejecuta en este Mac y abarca los chats de este Mac. En el sitio web, la página Chats encuentra los chats en la nube por su título.
 
 ## Tu plan y tu cuenta
 
@@ -68,8 +76,13 @@ Pulsa **⌘K** y escribe. Debajo de los chats y comandos cuyos nombres coinciden
 | ⌘K | Buscar chats, sus mensajes y comandos |
 | ⌘B | Mostrar u ocultar la barra lateral |
 | ⌘J | Terminal |
-| ⌥⌘B | Review |
+| ⌥⌘B | Panel lateral |
+| ⇧⌘D | Changes |
 | ⇧⌘B | Browser |
+| ⇧⌘F | Files |
+| ⌘P | Ir a un archivo por su nombre |
+| ⇧⌘Y | Mostrar u ocultar la carpeta junto a un archivo |
+| ⌘; | Chat lateral |
 | ⌘, | Settings |
 | ⌥Space | Entrada rápida, desde cualquier lugar (configurable) |
 | ⌘W | Cerrar una ventana de chat |

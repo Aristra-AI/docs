@@ -12,7 +12,7 @@ Cada chat funciona con un modelo de un **origen**, y cada origen tiene un **paga
 | Tú, con tu propia clave | your key | Una clave de un proveedor que añadiste, un endpoint personalizado |
 | Nadie | this computer (**This Mac** en Aristra Desktop) | Ollama, LM Studio, un endpoint personalizado en tu computadora o tu red |
 
-Todos los chats necesitan un inicio de sesión en Aristra, sea cual sea su origen: tu cuenta guarda tu memoria y tu configuración entre dispositivos. La configuración paso a paso de cada origen está en [Usar tu propio modelo](/es/own-models).
+Los modelos de Aristra necesitan una cuenta de Aristra. Los demás orígenes funcionan [sin cuenta](/es/own-models), en los chats de tu computadora. La configuración paso a paso de cada origen está en [Usar tu propio modelo](/es/own-models).
 
 ## Orígenes
 
@@ -27,7 +27,7 @@ Todos los chats necesitan un inicio de sesión en Aristra, sea cual sea su orige
   </Accordion>
   <Accordion title="Tus propias claves de proveedores">
     ```sh
-    aristra keys add openai        # asks for the key, hidden
+    aristra keys add openai        # asks for the key, hidden (or paste it in /model)
     aristra keys list              # which are set, never the key itself
     aristra keys remove openai
     ```
@@ -46,6 +46,8 @@ Todos los chats necesitan un inicio de sesión en Aristra, sea cual sea su orige
     | `minimax` | MiniMax |
 
     Las claves van al almacén de credenciales de Aristra, nunca a un archivo de configuración. Un chat recoge una clave cambiada en su siguiente turno.
+
+    Con tu clave de Anthropic, un comando largo no encarece el paso siguiente. Anthropic olvida el prompt de un chat 5 minutos después de la última lectura, y volver a guardarlo cuesta mucho más que leerlo. Por eso, mientras el agente trabaja en algo largo, Aristra hace que el prompt se lea de nuevo cada 4 minutos aproximadamente, al precio de una lectura en caché. Se detiene cuando termina el turno o mientras se te pregunta algo, y `/usage` lo cuenta.
   </Accordion>
   <Accordion title="Modelos en tu computadora">
     Ollama y LM Studio no necesitan clave. Hasta que su servidor responde, la terminal indica que no se está ejecutando, Settings de Aristra Desktop muestra **Not running** (también para Ollama sin modelos) y su menú de modelos los omite.
@@ -95,7 +97,7 @@ Un error del servidor, una sobrecarga o una conexión cortada se reintenta antes
 | Fallo | Qué sigue |
 |---|---|
 | Sobrecarga, red | Se reintenta y luego se pasa al siguiente modelo de tu lista de respaldo |
-| Límite de frecuencia | El siguiente modelo de la lista; si no hay, el turno falla e indica cuándo se restablece el límite |
+| Límite de frecuencia | El siguiente modelo de la lista; si no hay, el turno se detiene e indica cuándo se restablece el límite. Con un plan, o con un modelo gratuito o local, el chat [continúa solo en ese momento](/es/code/terminal) |
 | Sesión cerrada, saldo agotado | El siguiente modelo de la lista de otro origen |
 | Contexto demasiado largo | Se resume y se reintenta |
 | Solicitud rechazada, otros errores | El siguiente modelo de tu lista de respaldo |
@@ -122,11 +124,11 @@ La lista de respaldo es `model.fallback` en tu propia configuración:
 Los títulos, los resúmenes de los chats largos y el respaldo de la memoria también llaman a un modelo. Usan, por orden:
 
 1. El tuyo, de `auxiliary.title`, `auxiliary.summary` y `auxiliary.memory` en tu configuración, cada uno `{"source": ..., "model": ...}` de uno de tus propios orígenes (no `aristra`) (`auxiliary.title: "off"` conserva tus primeras palabras como título).
-2. Con los modelos de Aristra, el modelo de segundo plano de Aristra: un modelo más barato y más rápido, para los títulos y el respaldo de la memoria. Los resúmenes usan el propio modelo del chat.
-3. El propio modelo del chat.
+2. Para los títulos y el respaldo de la memoria, el modelo pequeño y más barato del origen del propio chat: el modelo de segundo plano de Aristra con los modelos de Aristra, Claude Haiku con tu clave de Anthropic, y así sucesivamente.
+3. El propio modelo del chat, que también escribe los resúmenes.
 
 Con un modelo local, los títulos esperan a que termine el turno. Un modelo auxiliar que falla nunca hace fallar el chat. El revisor del modo Auto tiene su propio modelo; consulta [Permisos](/es/code/configure/permissions).
 
 ## Uso
 
-`/usage` muestra los tokens de este chat por modelo y quién pagó, cuánto se ha llenado el contexto y cada plan en el que tienes la sesión iniciada: tu saldo de Aristra en dólares y cuándo se renueva, y los límites de tu plan de ChatGPT. También muestra qué está contribuyendo a tu uso en el último día y la última semana. `aristra run --usage-file <path>` escribe el uso de una ejecución de script.
+`/usage` muestra lo que este chat y sus agentes usaron en cada modelo, quién pagó y cuánto costó aproximadamente, cuánto se ha llenado el contexto y cada plan en el que tienes la sesión iniciada: tu saldo de Aristra en dólares y cuándo se renueva, y los límites de tu plan de ChatGPT. El costo es una estimación con los precios de lista de los proveedores. Se omite cuando el precio no se conoce, como con un servidor tuyo o el plan de ChatGPT. `/usage` también muestra qué está contribuyendo a tu uso en el último día y la última semana. `aristra run --usage-file <path>` escribe el uso de una ejecución de script.

@@ -41,17 +41,17 @@ Une fois connecté, ce qu'Aristra retient de vous est conservé dans votre compt
 | Les notes sur un dépôt | Des fichiers sur cet ordinateur, copiés dans un seul sens vers votre compte | Pareil |
 | Les fichiers | Sur cet ordinateur, sauf si vous enregistrez une copie dans votre compte | Pareil |
 
-Déconnecté, Aristra ne garde aucun souvenir de vous. Un ordinateur qui conservait la mémoire dans des fichiers avant que la mémoire soit incluse avec chaque compte envoie ces notes à votre compte une seule fois, la première fois qu'il démarre un chat en étant connecté.
+Sans compte, rien n'est envoyé à Aristra : les chats, les fichiers et ce qu'Aristra retient de vous restent dans des fichiers sur cet ordinateur, et ce que lit le modèle va au modèle que vous avez choisi. Quand vous vous connectez, vos chats restent sur cet ordinateur, et Aristra demande avant d'ajouter cette mémoire à votre compte. Un ordinateur qui conservait la mémoire dans des fichiers avant que la mémoire soit incluse avec chaque compte envoie ces notes à votre compte une seule fois, la première fois qu'il démarre un chat en étant connecté.
 
 ## La connexion
 
-`aristra login` (ou le premier lancement) ajoute cet ordinateur comme appareil de votre compte Aristra, dans votre navigateur ou avec un code à saisir sur n'importe quel appareil (par SSH, ou avec `--device-code`). Cela crée :
+Vous n'avez pas besoin de vous connecter pour travailler avec [un modèle à vous](/fr/own-models). `aristra login` (ou **Sign in to Aristra** au premier lancement) ajoute cet ordinateur comme appareil de votre compte Aristra, dans votre navigateur ou avec un code à saisir sur n'importe quel appareil (par SSH, ou avec `--device-code`). Cela crée :
 
 - **Un appareil** sur votre compte, que la liste des appareils du site web affiche et peut révoquer.
 - **Une clé d'appareil.** Sur un Mac, elle est créée dans la Secure Enclave et ne peut donc pas être copiée hors de la puce ; sous Linux, c'est une clé logicielle dans le magasin d'identifiants. Chaque renouvellement de la connexion est signé avec elle : un jeton volé est donc inutilisable ailleurs. Un Mac sans Secure Enclave (un Mac Intel sans puce T2, une machine virtuelle) se connecte sans clé d'appareil.
 - **Des jetons** : un jeton d'accès valable 15 minutes, et un jeton d'actualisation valable 30 jours, conservés dans le magasin d'identifiants.
 
-`aristra logout` vous déconnecte ici et révoque l'appareil. Déconnecter l'appareil depuis le site web le révoque aussi.
+`aristra logout` vous déconnecte ici et révoque l'appareil. Les chats du compte présents sur cet ordinateur sont mis de côté jusqu'à ce qu'il se reconnecte. Déconnecter l'appareil depuis le site web le révoque aussi.
 
 ## Où sont conservés les secrets
 
