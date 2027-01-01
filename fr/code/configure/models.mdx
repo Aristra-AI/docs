@@ -46,6 +46,8 @@ Les modèles d'Aristra nécessitent un compte Aristra. Les autres sources foncti
     | `minimax` | MiniMax |
 
     Les clés vont dans le magasin d'identifiants d'Aristra, jamais dans un fichier de paramètres. Un chat prend en compte une clé modifiée à son tour suivant.
+
+    Avec votre clé Anthropic, une longue commande ne rend pas l'étape suivante plus chère. Anthropic oublie le prompt d'un chat 5 minutes après sa dernière lecture, et le stocker à nouveau coûte bien plus que le lire. Pendant que l'agent travaille sur quelque chose de long, Aristra fait donc relire le prompt environ toutes les 4 minutes, au prix d'une lecture en cache. Cela s'arrête à la fin du tour ou pendant qu'une question vous est posée, et `/usage` le compte.
   </Accordion>
   <Accordion title="Les modèles sur votre ordinateur">
     Ollama et LM Studio ne nécessitent pas de clé. Tant que leur serveur ne répond pas, le terminal indique qu'il ne tourne pas, les Settings d'Aristra Desktop affichent **Not running** (y compris pour Ollama sans modèle), et son menu des modèles les omet.

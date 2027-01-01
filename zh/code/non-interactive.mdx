@@ -16,7 +16,7 @@ aristra run -o stream-json --partial --permission-mode auto --allow "shell(npm t
 由`aristra run`开始的新对话会信任它的文件夹，所以文件夹的`.aristra`设置会生效，这与Claude Code的`-p`相同。
 
 - **模型会被告知什么**。开始之前，它会得知没有人能批准步骤或回答问题，以及哪些操作无需询问即可运行。它会完成其余的工作，并在最后说明哪些没有做。
-- **运行何时结束**。随着它那一轮结束；这一轮会一直保持，直到它启动的智能体、工作流和监视器都给出了结果，这样它们的结果就能写进回复。它不会等待后台命令、唤醒或定时提示。
+- **运行何时结束**。随着它那一轮结束；这一轮会一直保持，直到它启动的智能体、工作流、监视器和后台命令都给出了结果，这样它们的结果就能写进回复。后台命令在这里有时间限制：从模型最后一次查看它算起10分钟，或者模型要求的时间，最长2小时。它不会等待命令用`&`留下运行的程序、唤醒或定时提示。
 
 ## 选项
 
@@ -39,7 +39,7 @@ aristra run -o stream-json --partial --permission-mode auto --allow "shell(npm t
 | `--no-session-persistence` | 不保留任何内容：运行结束时删除本次运行的对话 |
 | `-w, --worktree [name]` | 在仓库的git工作树中工作，新建或复用，之后保留 |
 | `--max-turns <n>` | 在`n`轮模型调用后结束（也可用`ARISTRA_MAX_TURNS`） |
-| `--run-budget <seconds>` | 达到这个时间的80%时，告诉智能体停止探索并交付已有的成果，并且不再等待智能体、工作流和监视器。到100%时不会强行中断任何内容 |
+| `--run-budget <seconds>` | 达到这个时间的80%时，告诉智能体停止探索并交付已有的成果，并且不再等待智能体、工作流、监视器和后台命令。到100%时不会强行中断任何内容 |
 | `--json-schema <schema>` | 回复必须是符合这个JSON Schema的值；它会作为`structuredOutput`返回 |
 | `--system-prompt <text>`, `--system-prompt-file <path>` | 替换新对话的Aristra系统提示词。你的`AGENTS.md`仍然生效 |
 | `--append-system-prompt <text>`, `--append-system-prompt-file <path>` | 追加到新对话系统提示词的末尾 |

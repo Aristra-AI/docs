@@ -16,7 +16,7 @@ Le texte transmis sur stdin est ajouté après le prompt, séparé par une ligne
 Un nouveau chat créé par `aristra run` fait confiance à son dossier : les paramètres `.aristra` du dossier s'appliquent donc, comme avec `-p` dans Claude Code.
 
 - **Ce que le modèle sait.** Avant de commencer, il apprend que personne ne peut approuver une étape ni répondre à une question, et ce qui s'exécute sans demander. Il fait le reste, et dit à la fin ce qui n'a pas été fait.
-- **Quand l'exécution se termine.** Avec son tour, qui reste ouvert jusqu'à ce que les agents, les workflows et les moniteurs qu'il a lancés aient rendu compte, pour que leurs résultats figurent dans la réponse. Elle n'attend pas les commandes en arrière-plan, les réveils ni les prompts planifiés.
+- **Quand l'exécution se termine.** Avec son tour, qui reste ouvert jusqu'à ce que les agents, les workflows, les moniteurs et les commandes en arrière-plan qu'il a lancés aient rendu compte, pour que leurs résultats figurent dans la réponse. Une commande en arrière-plan a ici une limite de temps : 10 minutes après la dernière fois que le modèle l'a consultée, ou le temps que le modèle a demandé, 2 heures au maximum. L'exécution n'attend pas ce qu'une commande a laissé tourner avec `&`, ni les réveils, ni les prompts planifiés.
 
 ## Options
 
@@ -39,7 +39,7 @@ Un nouveau chat créé par `aristra run` fait confiance à son dossier : les par
 | `--no-session-persistence` | Ne rien conserver : le chat de l'exécution est supprimé à la fin |
 | `-w, --worktree [name]` | Travailler dans un worktree git du dépôt, créé ou réutilisé, conservé ensuite |
 | `--max-turns <n>` | S'arrêter après `n` échanges avec le modèle (aussi `ARISTRA_MAX_TURNS`) |
-| `--run-budget <seconds>` | À 80 % de ce temps, demander à l'agent d'arrêter d'explorer et de livrer ce qu'il a, et de ne plus attendre les agents, les workflows et les moniteurs. Rien n'est coupé à 100 % |
+| `--run-budget <seconds>` | À 80 % de ce temps, demander à l'agent d'arrêter d'explorer et de livrer ce qu'il a, et de ne plus attendre les agents, les workflows, les moniteurs et les commandes en arrière-plan. Rien n'est coupé à 100 % |
 | `--json-schema <schema>` | La réponse doit être une valeur conforme à ce JSON Schema ; elle est renvoyée dans `structuredOutput` |
 | `--system-prompt <text>`, `--system-prompt-file <path>` | Remplacer le prompt système d'Aristra pour un nouveau chat. Votre `AGENTS.md` s'applique toujours |
 | `--append-system-prompt <text>`, `--append-system-prompt-file <path>` | Ajouter à la fin du prompt système d'un nouveau chat |

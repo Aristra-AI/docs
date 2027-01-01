@@ -7,13 +7,13 @@ description: "Mantén el trabajo en marcha mientras haces otra cosa: comandos en
 
 Un comando largo no bloquea el chat:
 
-- **Al llegar a su tiempo límite** (2 minutos de forma predeterminada, hasta 10 si el modelo lo pide), un comando que sigue ejecutándose pasa a segundo plano en lugar de detenerse, y Aristra Code recibe la salida que lleve hasta ese momento.
+- **Al llegar a su tiempo límite** (2 minutos de forma predeterminada, hasta 10 si el modelo lo pide), un comando que sigue ejecutándose pasa a segundo plano en lugar de detenerse, y Aristra Code recibe la salida que lleve hasta ese momento. Un comando que pide más de 10 minutos empieza en segundo plano.
 - **Ctrl+B** (dos veces dentro de tmux) mientras se ejecuta un comando lo envía tú mismo a segundo plano.
 - **Los servidores de desarrollo y los watchers** se inician en segundo plano cuando Aristra Code lo pide.
 
 Los comandos en segundo plano siguen ejecutándose entre turnos. Cuando uno termina, se avisa al chat, y Aristra Code lee su salida. Se detienen con su chat y con el runtime, y detener uno termina todo lo que inició. Cuando sales de la terminal mientras algo se ejecuta, Aristra Code pregunta si detenerlo, pasarlo a segundo plano y salir, o quedarte.
 
-Aristra Code ejecuta un servidor como un comando en segundo plano propio. Un comando que termina en `&` se convierte en uno. Un comando que pasa parte de sí mismo a segundo plano con `&`, `nohup`, `disown` o `setsid` se devuelve para dividirlo, ya que lo que deja en ejecución terminaría con él.
+Aristra Code ejecuta un servidor como un comando en segundo plano propio. Un servidor o un observador de archivos lanzado como un comando normal se devuelve, para iniciarlo de esa forma. Lo que un comando deja en ejecución (`server &`, `nohup`, un script que inicia uno) no se detiene con él: sigue como un comando en segundo plano propio, con su salida en `/tasks`. Solo un programa que abre su propia sesión (`setsid`, un demonio) no aparece ahí.
 
 ```text
 /tasks

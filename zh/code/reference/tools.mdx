@@ -53,7 +53,7 @@ description: "Aristra Code可以使用的所有工具：文件、命令、后台
 | `browser_*` | Aristra Desktop的浏览器面板：导航、后退、读取、查找、点击、输入、按键、滚动、选择和管理标签页，每个网站都需要你同意 |
 | `terminal_run`, `terminal_read`, `terminal_stop` | 在Aristra Desktop中：在对话旁边的终端标签页里运行命令（你可以观看，也可以在里面输入）、读取某个终端，或停止其中运行的内容。每条命令都按沙箱之外的命令进行检查 |
 | `panel_show`, `panel_tabs` | 在Aristra Desktop中：在对话旁边显示改动、某个文件或已打开的标签页，并查看打开了哪些标签页 |
-| `browser_exec` | 智能体用Python驱动的浏览器：打开网页、读取内容、点击、输入和截图，截图会以图片的形式返回。在终端里，它运行在你自己的电脑上：一个无界面的Chromium，Aristra在首次使用时下载（约110 MB），用一次性的配置文件运行；或者设置`web.browser: "chrome"`后使用你自己的Chrome（见[设置](/zh/code/reference/settings)）。设置你自己的Browserbase或Browser Use密钥后（`aristra keys add browser_use`），它会改在那个账户上运行，而你电脑上或私有网络里的页面仍在本地打开。它的代码在沙盒之外运行，所以沙盒开启时会被拒绝；Aristra Desktop打开时，由它的浏览器面板来处理对话。在云电脑上，它是电脑自己的Chromium，可以访问它的`localhost`，也可以在你自己的Browserbase或Browser Use账户上运行。见[云电脑](/zh/surfaces/cloud-computer/system)中的“它的浏览器” |
+| `browser_exec` | 智能体用Python驱动的浏览器：打开网页、读取内容、点击、输入和截图，截图会以图片的形式返回。在终端里，它运行在你自己的电脑上：一个无界面的Chromium，Aristra在首次使用时下载（约110 MB），用一次性的配置文件运行；或者设置`web.browser: "chrome"`后使用你自己的Chrome（见[设置](/zh/code/reference/settings)）。如果Linux服务器或容器缺少浏览器所需的库或字体，Aristra会一次列出所有缺少的内容，并给出安装它们的命令，但不会自行安装任何东西。设置你自己的Browserbase或Browser Use密钥后（`aristra keys add browser_use`），它会改在那个账户上运行，而你电脑上或私有网络里的页面仍在本地打开。它的代码在沙盒之外运行，所以沙盒开启时会被拒绝；Aristra Desktop打开时，由它的浏览器面板来处理对话。在云电脑上，它是电脑自己的Chromium，可以访问它的`localhost`，也可以在你自己的Browserbase或Browser Use账户上运行。见[云电脑](/zh/surfaces/cloud-computer/system)中的“它的浏览器” |
 
 ## 智能体和工作流
 
@@ -75,7 +75,7 @@ description: "Aristra Code可以使用的所有工具：文件、命令、后台
 | `library_search`, `library_read` | 你账户中的文件（网站上的**Files**） |
 | `library_save` | 只在你要求时，把这台电脑上某个文件的副本保存到你账户的文件中；再次保存会替换该副本 |
 | `craft_list`, `craft_create`, `craft_read`, `craft_edit`, `craft_comment` | Aristra Desktop中你的文档 |
-| `present_files` | 以卡片形式向你展示文件 |
+| `present_files` | 以卡片形式向你展示文件。对话文件夹之外的文件会先询问你，和读取它时一样 |
 | `send_user_file` | 在用[Remote Control](/zh/code/remote-control)共享的对话中，把文件发送到你的手机或网页版（*按需*） |
 
 ## MCP、连接器和代码智能

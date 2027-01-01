@@ -46,6 +46,8 @@ Aristra's models need an Aristra account. The other sources work [without one](/
     | `minimax` | MiniMax |
 
     Keys go to Aristra's credential store, never to a settings file. A chat picks up a changed key on its next turn.
+
+    On your Anthropic key, a long command doesn't make the next step dearer. Anthropic forgets a chat's prompt 5 minutes after it was last read, and storing it again costs far more than reading it. So while the agent works on something long, Aristra has the prompt read again about every 4 minutes, at the price of a cached read. It stops when the turn ends or while you are being asked something, and `/usage` counts it.
   </Accordion>
   <Accordion title="Models on your computer">
     Ollama and LM Studio need no key. Until their server answers, the terminal says it isn't running, Aristra Desktop's Settings shows **Not running** (also for Ollama with no models), and its model menu leaves them out.

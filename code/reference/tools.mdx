@@ -53,7 +53,7 @@ An edit that breaks a Python, JSON or TOML file's syntax is reported back to the
 | `browser_*` | Aristra Desktop's browser panel: navigate, go back, read, find, click, type, press keys, scroll, select and manage tabs, with your consent per site |
 | `terminal_run`, `terminal_read`, `terminal_stop` | In Aristra Desktop: run a command in a terminal tab beside the chat that you can watch and type in, read one, or stop what runs in it. Each command is checked as one outside the sandbox |
 | `panel_show`, `panel_tabs` | In Aristra Desktop: bring up the changes, a file or an open tab beside the chat, and see which tabs are open |
-| `browser_exec` | A browser the agent drives with Python: it opens pages, reads them, clicks, types and takes screenshots, which come back as pictures. In the terminal it runs on your own computer: a headless Chromium Aristra downloads on first use (about 110 MB) and runs with a throwaway profile, or your own Chrome with `web.browser: "chrome"` (see [Settings](/code/reference/settings#runtime-and-privacy)). With your own Browserbase or Browser Use key (`aristra keys add browser_use`), it runs on that account instead, and pages on your computer or a private network still open locally. Its code runs outside the sandbox, so it is refused while the sandbox is on, and while Aristra Desktop is open its browser panel serves the chat instead. On a cloud computer it is the computer's own Chromium, which reaches its `localhost` and can run on your own Browserbase or Browser Use account. See [Its browser](/surfaces/cloud-computer/system#its-browser) |
+| `browser_exec` | A browser the agent drives with Python: it opens pages, reads them, clicks, types and takes screenshots, which come back as pictures. In the terminal it runs on your own computer: a headless Chromium Aristra downloads on first use (about 110 MB) and runs with a throwaway profile, or your own Chrome with `web.browser: "chrome"` (see [Settings](/code/reference/settings#runtime-and-privacy)). On a Linux server or container that lacks libraries or fonts the browser needs, Aristra names everything missing at once, with the command that installs it, and installs nothing itself. With your own Browserbase or Browser Use key (`aristra keys add browser_use`), it runs on that account instead, and pages on your computer or a private network still open locally. Its code runs outside the sandbox, so it is refused while the sandbox is on, and while Aristra Desktop is open its browser panel serves the chat instead. On a cloud computer it is the computer's own Chromium, which reaches its `localhost` and can run on your own Browserbase or Browser Use account. See [Its browser](/surfaces/cloud-computer/system#its-browser) |
 
 ## Agents and workflows
 
@@ -75,7 +75,7 @@ An edit that breaks a Python, JSON or TOML file's syntax is reported back to the
 | `library_search`, `library_read` | The files in your account (**Files** on the website) |
 | `library_save` | Save a copy of a file on this computer to your account's files, only when you ask; saving it again replaces that copy |
 | `craft_list`, `craft_create`, `craft_read`, `craft_edit`, `craft_comment` | Your docs, in Aristra Desktop |
-| `present_files` | Show files to you as cards |
+| `present_files` | Show files to you as cards. A file outside the chat's folders asks first, as reading it does |
 | `send_user_file` | Send files to your phone or the web, in a chat shared with [Remote Control](/code/remote-control) (*on demand*) |
 
 ## MCP, connectors and code intelligence

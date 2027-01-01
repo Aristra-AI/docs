@@ -46,6 +46,8 @@ Aristra的模型需要Aristra账户。在你电脑上的对话中，其他来源
     | `minimax` | MiniMax |
 
     密钥保存在Aristra的凭据存储中，绝不会写入设置文件。对话会在下一轮使用更改后的密钥。
+
+    使用你自己的Anthropic密钥时，耗时很长的命令不会让下一步变贵。Anthropic会在最后一次读取对话提示的5分钟后将其遗忘，而重新存储的费用远高于读取。因此，当智能体在处理耗时的工作时，Aristra大约每4分钟让提示被重新读取一次，按缓存读取的价格计费。这一轮结束时，或者正在向你提问时，它就会停止，`/usage`会把它计算在内。
   </Accordion>
   <Accordion title="你电脑上的模型">
     Ollama和LM Studio不需要密钥。在它们的服务器响应之前，终端会提示它没有运行，Aristra Desktop的设置会显示**Not running**（Ollama没有模型时也是如此），模型菜单中也不会列出它们。

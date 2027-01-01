@@ -46,6 +46,8 @@ Los modelos de Aristra necesitan una cuenta de Aristra. Los demás orígenes fun
     | `minimax` | MiniMax |
 
     Las claves van al almacén de credenciales de Aristra, nunca a un archivo de configuración. Un chat recoge una clave cambiada en su siguiente turno.
+
+    Con tu clave de Anthropic, un comando largo no encarece el paso siguiente. Anthropic olvida el prompt de un chat 5 minutos después de la última lectura, y volver a guardarlo cuesta mucho más que leerlo. Por eso, mientras el agente trabaja en algo largo, Aristra hace que el prompt se lea de nuevo cada 4 minutos aproximadamente, al precio de una lectura en caché. Se detiene cuando termina el turno o mientras se te pregunta algo, y `/usage` lo cuenta.
   </Accordion>
   <Accordion title="Modelos en tu computadora">
     Ollama y LM Studio no necesitan clave. Hasta que su servidor responde, la terminal indica que no se está ejecutando, Settings de Aristra Desktop muestra **Not running** (también para Ollama sin modelos) y su menú de modelos los omite.

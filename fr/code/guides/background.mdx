@@ -7,13 +7,13 @@ description: "Faites avancer le travail pendant que vous faites autre chose : le
 
 Une longue commande ne bloque pas le chat :
 
-- **À son délai d'expiration** (2 minutes par défaut, jusqu'à 10 si le modèle le demande), une commande encore en cours passe en arrière-plan au lieu d'être arrêtée, et Aristra Code reçoit sa sortie jusque-là.
+- **À son délai d'expiration** (2 minutes par défaut, jusqu'à 10 si le modèle le demande), une commande encore en cours passe en arrière-plan au lieu d'être arrêtée, et Aristra Code reçoit sa sortie jusque-là. Une commande qui demande plus de 10 minutes démarre en arrière-plan.
 - **Ctrl+B** (deux fois dans tmux) pendant qu'une commande tourne l'envoie vous-même en arrière-plan.
 - **Les serveurs de développement et les watchers** démarrent en arrière-plan quand Aristra Code le demande.
 
 Les commandes en arrière-plan continuent de tourner entre les tours. Quand l'une d'elles se termine, le chat en est informé, et Aristra Code lit sa sortie. Elles s'arrêtent avec leur chat et avec le runtime, et arrêter l'une d'elles met fin à tout ce qu'elle a lancé. Quand vous quittez le terminal alors que quelque chose tourne, Aristra Code vous demande s'il faut l'arrêter, le passer en arrière-plan et quitter, ou rester.
 
-Aristra Code exécute un serveur comme une commande en arrière-plan à part entière. Une commande qui se termine par `&` en devient une. Une commande qui met une partie d'elle-même en arrière-plan avec `&`, `nohup`, `disown` ou `setsid` est renvoyée pour être découpée, puisque ce qu'elle laisse tourner s'arrêterait avec elle.
+Aristra Code exécute un serveur comme une commande en arrière-plan à part entière. Un serveur ou un programme de surveillance lancé comme une commande ordinaire est renvoyé, pour être démarré de cette façon. Ce qu'une commande laisse tourner (`server &`, `nohup`, un script qui en lance un) n'est pas arrêté avec elle : cela continue comme une commande en arrière-plan à part entière, avec sa sortie dans `/tasks`. Seul un programme qui ouvre sa propre session (`setsid`, un démon) n'y figure pas.
 
 ```text
 /tasks

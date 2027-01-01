@@ -16,7 +16,7 @@ El texto que llega por stdin se añade después del prompt, separado por una lí
 Un chat nuevo de `aristra run` confía en su carpeta, así que se aplica la configuración `.aristra` de la carpeta, igual que hace `-p` en Claude Code.
 
 - **Lo que se le dice al modelo.** Antes de empezar, que nadie puede aprobar un paso ni responder una pregunta, y qué se ejecuta sin preguntar. Hace el resto, y al final dice lo que no se hizo.
-- **Cuándo termina la ejecución.** Con su turno, que sigue abierto hasta que los agentes, flujos de trabajo y monitores que inició hayan informado, para que sus resultados lleguen a la respuesta. No espera a los comandos en segundo plano, los despertares ni los prompts programados.
+- **Cuándo termina la ejecución.** Con su turno, que sigue abierto hasta que los agentes, flujos de trabajo, monitores y comandos en segundo plano que inició hayan informado, para que sus resultados lleguen a la respuesta. Un comando en segundo plano tiene aquí un límite de tiempo: 10 minutos desde la última vez que el modelo lo consultó, o el tiempo que el modelo pidió, hasta 2 horas. La ejecución no espera a lo que un comando dejó en ejecución con `&`, ni a los despertares ni a los prompts programados.
 
 ## Opciones
 
@@ -39,7 +39,7 @@ Un chat nuevo de `aristra run` confía en su carpeta, así que se aplica la conf
 | `--no-session-persistence` | No guardar nada: el chat de la ejecución se elimina al terminar |
 | `-w, --worktree [name]` | Trabajar en un worktree de git del repositorio, creado o reutilizado, que se conserva después |
 | `--max-turns <n>` | Terminar después de `n` rondas del modelo (también `ARISTRA_MAX_TURNS`) |
-| `--run-budget <seconds>` | Al 80% de este tiempo, decirle al agente que deje de explorar y entregue lo que tenga, y que deje de esperar a los agentes, flujos de trabajo y monitores. Nada se corta al 100% |
+| `--run-budget <seconds>` | Al 80% de este tiempo, decirle al agente que deje de explorar y entregue lo que tenga, y que deje de esperar a los agentes, flujos de trabajo, monitores y comandos en segundo plano. Nada se corta al 100% |
 | `--json-schema <schema>` | La respuesta debe ser un valor que cumpla este JSON Schema; se devuelve como `structuredOutput` |
 | `--system-prompt <text>`, `--system-prompt-file <path>` | Sustituir el prompt del sistema de Aristra en un chat nuevo. Tu `AGENTS.md` sigue aplicándose |
 | `--append-system-prompt <text>`, `--append-system-prompt-file <path>` | Añadir al final del prompt del sistema de un chat nuevo |

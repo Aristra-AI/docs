@@ -16,7 +16,7 @@ Text piped on stdin is added after the prompt, separated by a blank line. With a
 A new chat from `aristra run` trusts its folder, so the folder's `.aristra` settings apply, as Claude Code's `-p` does.
 
 - **What the model is told.** Before it begins, that nobody can approve a step or answer a question, and what runs without asking. It does the rest, and says at the end what was not done.
-- **When the run ends.** With its turn, which stays open until the agents, workflows and monitors it started have reported, so their results reach the reply. It doesn't wait for background commands, wakeups or scheduled prompts.
+- **When the run ends.** With its turn, which stays open until the agents, workflows, monitors and background commands it started have reported, so their results reach the reply. A background command has a time limit here: 10 minutes after the model last looked at it, or the time the model asked for, up to 2 hours. The run doesn't wait for what a command left running with `&`, for wakeups or for scheduled prompts.
 
 ## Options
 
@@ -39,7 +39,7 @@ A new chat from `aristra run` trusts its folder, so the folder's `.aristra` sett
 | `--no-session-persistence` | Keep nothing: the run's chat is deleted when it ends |
 | `-w, --worktree [name]` | Work in a git worktree of the repository, made or reused, kept afterwards |
 | `--max-turns <n>` | End after `n` model rounds (also `ARISTRA_MAX_TURNS`) |
-| `--run-budget <seconds>` | At 80% of this time, tell the agent to stop exploring and deliver what it has, and stop waiting for agents, workflows and monitors. Nothing is cut off at 100% |
+| `--run-budget <seconds>` | At 80% of this time, tell the agent to stop exploring and deliver what it has, and stop waiting for agents, workflows, monitors and background commands. Nothing is cut off at 100% |
 | `--json-schema <schema>` | The reply must be a value matching this JSON Schema; it is returned as `structuredOutput` |
 | `--system-prompt <text>`, `--system-prompt-file <path>` | Replace Aristra's system prompt for a new chat. Your `AGENTS.md` still applies |
 | `--append-system-prompt <text>`, `--append-system-prompt-file <path>` | Add to the end of a new chat's system prompt |
